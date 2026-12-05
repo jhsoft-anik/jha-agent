@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">সিদ্ধান্ত মডেল</string>
+    <string name="jev_enabled">সিদ্ধান্ত মডেল ব্যবহার করুন</string>
+    <string name="jev_privacy">সক্ষম হলে, আপনার অনুরোধ, সাম্প্রতিক কথোপকথনের প্রসঙ্গ এবং প্রার্থীর রুটগুলি অভিপ্রায় বিচার করতে এবং রুটগুলি বেছে নিতে কনফিগার করা প্রদানকারীর কাছে পাঠানো হয়। যদি এটি ব্যর্থ হয়, Mika বিদ্যমান মডেল ব্যবহার করে. প্রধান, দৃষ্টি এবং হালকা মডেল সেটিংস আলাদা থাকে।</string>
+    <string name="jev_provider">প্রদানকারী</string>
+    <string name="jev_endpoint">শেষবিন্দু</string>
+    <string name="jev_model">মডেল আইডি</string>
+    <string name="jev_endpoint_note">সম্পূর্ণ SystemOne এন্ডপয়েন্ট URL লিখুন। স্থানীয় HTTP পরিষেবাগুলি ছাড়া HTTPS প্রয়োজন৷ এপিআই কী এই ডিভাইসে এনক্রিপ্ট করা আছে।</string>
+    <string name="jev_google_endpoint_note">মডেল gemini-decision-1 এর সাথে Gemini Developer API (generativelanguage.googleapis.com) ব্যবহার করে। অপরিবর্তিত থাকলে সেটিংস › মডেল থেকে আপনার বিদ্যমান জেমিনি API কী ব্যবহার করে। $0.10/1M ইনপুট টোকেন, $0 আউটপুট, 1,000 প্রশ্ন পর্যন্ত, 256K প্রসঙ্গ। এপিআই কী এই ডিভাইসে এনক্রিপ্ট করা আছে।</string>
+    <string name="jev_invalid">একটি বৈধ এন্ডপয়েন্ট এবং মডেল আইডি লিখুন। সক্ষম বা পরীক্ষা করার জন্যও একটি API কী প্রয়োজন৷</string>
+    <string name="jev_aiplatform_unsupported">Google Cloud AI প্ল্যাটফর্ম এন্ডপয়েন্ট (aiplatform.googleapis.com) সমর্থিত নয়। একটি Gemini API কী সহ Gemini Developer API (generativelanguage.googleapis.com) ব্যবহার করুন৷</string>
+    <string name="jev_apply_note">নতুন কাজে সুইচ এবং সংযোগ সেটিংস প্রয়োগ করতে সংরক্ষণ করুন।</string>
+    <string name="jev_test">পরীক্ষা সংযোগ</string>
+    <string name="jev_test_note">পরীক্ষা এই শেষ পয়েন্টে শুধুমাত্র একটি নির্দিষ্ট অভিবাদন এবং দুটি পছন্দ পাঠায়। এটি আপনার কথোপকথন, স্ক্রীন বা স্মৃতি পাঠায় না, পরিবর্তনগুলি সংরক্ষণ করে না বা পরিষেবা সক্ষম করে না।</string>
+    <string name="jev_test_success">সংযোগ কাজ করে; সিন্থেটিক পছন্দ সঠিক ছিল।</string>
+    <string name="jev_test_failed">পরীক্ষা ব্যর্থ হয়েছে। শেষ পয়েন্ট, মডেল, API কী এবং নেটওয়ার্ক পরীক্ষা করুন।</string>
+    <string name="jev_saved">সংরক্ষিত নতুন কাজ এই সেটিংস ব্যবহার করবে.</string>
+    <string name="jev_save_failed">বাঁচাতে পারেনি। আপনার আগের সংরক্ষিত সেটিংস অপরিবর্তিত।</string>
+</resources>

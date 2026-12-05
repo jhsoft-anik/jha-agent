@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">ডিফল্ট</string>
+    <string name="chat_model_sheet_title">এই চ্যাট জন্য প্রধান মডেল</string>
+    <string name="chat_model_sheet_note">এই চ্যাটের পরবর্তী কাজের জন্য প্রযোজ্য। একটি চলমান টাস্ক তার মডেল রাখে।</string>
+    <string name="chat_model_follow_note">প্রধান মডেল: %1$s</string>
+    <string name="chat_model_follow_none">কোনো প্রধান মডেল নির্বাচন করা হয়নি</string>
+    <string name="chat_model_group_members">%1$d সদস্য</string>
+    <string name="chat_model_more">আরও মডেল</string>
+    <string name="chat_model_unavailable">এই পছন্দ আর উপলব্ধ নেই; পরবর্তী কাজ সেটিংস অনুসরণ করে।</string>
+    <string name="chat_model_switch">মডেল পরিবর্তন করুন</string>
+    <string name="chat_model_reset">ডিফল্ট ব্যবহার করুন</string>
+    <string name="chat_thinking_switch">চিন্তার প্রচেষ্টা</string>
+    <string name="chat_thinking_title">এই আড্ডার জন্য ভাবনা প্রয়াস</string>
+    <string name="chat_thinking_note">এই চ্যাটের পরবর্তী কাজের জন্য প্রযোজ্য। ডিফল্ট সেটিংসে প্রধান মডেলের প্রচেষ্টা অনুসরণ করে।</string>
+</resources>

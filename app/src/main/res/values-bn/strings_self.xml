@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_self_operate">মিকাকে তার নিজস্ব স্ক্রীন পরিচালনা করতে দিন</string>
+    <string name="settings_self_operate_sub">এখনও আপনার ব্রাউজারে লিঙ্ক খোলার আগে জিজ্ঞাসা.</string>
+    <string name="settings_pip_operate">ছোট ভিউ সরাসরি পরিচালনা করুন</string>
+    <string name="settings_external_schedule">স্ক্রিপ্টগুলিকে নির্ধারিত কাজগুলি তৈরি করতে দিন</string>
+    <string name="settings_external_schedule_sub">অন্যান্য অ্যাপ্লিকেশানগুলি সম্প্রচারের মাধ্যমে কার্যগুলি জমা দিতে পারে, রেট-সীমিত এবং স্ক্রিপ্ট-তৈরি হিসাবে চিহ্নিত৷</string>
+    <string name="self_notify_channel">মিকা অ্যাকশন</string>
+    <string name="self_notify_channel_desc">মিকা কি খোলে বা দেখতে বলে</string>
+    <string name="self_notify_open">দেখুন</string>
+    <string name="self_screen_notice">মিকা আপনাকে %1$s দেখাতে চায়৷</string>
+    <string name="self_file_notice">মিকার কাছে আপনাকে দেখানোর জন্য একটি ফাইল আছে</string>
+    <string name="self_file_failed">সেই ফাইলটি খুলতে পারেনি</string>
+    <string name="self_consent_open">মিকা আপনার ব্রাউজারে এই পৃষ্ঠাটি খুলতে চায়। অনুমতি দেবেন?\n%1$s</string>
+    <string name="self_consent_search">Mika আপনার ব্রাউজারে “%1$s” সার্চ করতে চায়। অনুমতি দেবেন?</string>
+    <string name="self_consent_login">Mika %1$s খুলতে চায় যাতে আপনি সাইন ইন করতে পারেন। অনুমতি দেবেন?</string>
+    <string name="self_consent_replace">এটি আপনার খোলা পৃষ্ঠাটি প্রতিস্থাপন করবে।</string>
+    <string name="self_consent_allow">খোলা</string>
+    <string name="self_consent_deny">খুলবেন না</string>
+    <string name="self_browser_notice">আপনার ব্রাউজারে %1$s খুলতে আলতো চাপুন</string>
+    <string name="self_browser_failed">সেই পাতা খুলতে পারিনি</string>
+</resources>

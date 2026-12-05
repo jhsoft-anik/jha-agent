@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">ডিভাইস ফোল্ডার</string>
+    <string name="device_dirs_explanation">ফোল্ডার ইঙ্গিত মিকা ফাইল খুঁজে পেতে সাহায্য করে. একটি ইঙ্গিত যোগ করা প্রবেশাধিকার দেয় না; প্রতিটি সংরক্ষিত ফোল্ডার আলাদাভাবে অনুমোদন করুন।</string>
+    <string name="device_dirs_authorize">এই ডিরেক্টরি পড়ার অনুমতি দিন</string>
+    <string name="device_dirs_recursive">সাবফোল্ডার অন্তর্ভুক্ত করুন</string>
+    <string name="device_dirs_not_synced">অনুমোদন সিঙ্ক করা হয়নি</string>
+    <string name="device_dirs_synced">অনুমোদন সিঙ্ক হয়েছে৷</string>
+    <string name="device_dirs_retry_sync">সিঙ্ক্রোনাইজেশন পুনরায় চেষ্টা করুন</string>
+    <string name="device_dirs_edit_path">ফোল্ডার পাথ সম্পাদনা করুন এবং আবার চেষ্টা করুন.</string>
+    <string name="device_dirs_not_authorized">অনুমোদিত নয়</string>
+    <string name="device_dirs_write_failed">ফোল্ডার সেটিংস সংরক্ষণ করা যায়নি. অ্যাপটি পুনরায় চালু করুন এবং আবার চেষ্টা করুন।</string>
+    <string name="device_dirs_add">ফোল্ডার ইঙ্গিত যোগ করুন</string>
+    <string name="device_dirs_edit">ফোল্ডার ইঙ্গিত</string>
+    <string name="device_dirs_name">নাম</string>
+    <string name="device_dirs_path">ডিভাইসের পথ</string>
+    <string name="device_dirs_description">বর্ণনা</string>
+    <string name="device_dirs_invalid">একটি নাম এবং একটি অনন্য শেয়ার্ড-স্টোরেজ পাথ লিখুন৷</string>
+    <string name="device_dirs_delete">ইঙ্গিত মুছুন</string>
+    <string name="device_dirs_save">সংরক্ষণ করুন</string>
+    <string name="device_dirs_cancel">বাতিল করুন</string>
+    <string name="device_dirs_available">শুধুমাত্র পড়ুন/আমদানি করুন</string>
+    <string name="device_dirs_missing">ফোল্ডার পাওয়া যায়নি</string>
+    <string name="device_dirs_denied">অ্যাক্সেস অস্বীকার করা হয়েছে৷</string>
+    <string name="device_dirs_unknown">স্থিতি অনুপলব্ধ</string>
+    <string name="device_dirs_entry">ফোল্ডার ইঙ্গিত</string>
+    <string name="device_dirs_source_preset">প্রিসেট</string>
+    <string name="device_dirs_source_user">আপনার দ্বারা সম্পাদিত</string>
+    <string name="device_dirs_source_mika">মিকা দ্বারা সম্পাদিত</string>
+</resources>

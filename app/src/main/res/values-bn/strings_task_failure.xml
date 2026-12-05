@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="task_model_rate_limited">আবার চেষ্টা করার পরেও মডেল পরিষেবাটি অনুরোধের হার সীমিত করছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন বা আপনার অ্যাকাউন্টের হার সীমা চেক করুন।</string>
+</resources>

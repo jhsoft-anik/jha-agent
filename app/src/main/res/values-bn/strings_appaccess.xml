@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">অ্যাপ অ্যাক্সেস</string>
+    <string name="appaccess_intro">Mika কোন অ্যাপগুলি পড়তে পারে এবং স্ট্যান্ডার্ড ফোন টুলগুলির সাথে কাজ করতে পারে তা বেছে নিন। শেল কমান্ড, স্যান্ডবক্স এবং কম্পিউটার অ্যাক্সেস (MCP) এই সেটিং দ্বারা সীমাবদ্ধ নয়।</string>
+    <string name="appaccess_privacy">শ্রেণীকরণ এআই মডেলে অ্যাপের নাম এবং প্যাকেজের নাম পাঠায়; \"অ্যাপ তালিকা রিফ্রেশ করুন\" আপনাকে প্রথমে জিজ্ঞাসা করে।</string>
+    <string name="appaccess_unavailable">অ্যাপ অ্যাক্সেস সেটিংস পড়া যাবে না, তাই স্ট্যান্ডার্ড ফোন অ্যাক্সেস পজ করা হয়েছে। রিসেট করা সংরক্ষিত অনুমতি এবং বিভাগ সাফ করে।</string>
+    <string name="appaccess_reset">অ্যাপ অ্যাক্সেস রিসেট করুন</string>
+    <string name="appaccess_search">নাম বা প্যাকেজ খুঁজুন</string>
+    <string name="appaccess_refreshing">শ্রেণীবিভাগ করা হচ্ছে...</string>
+    <string name="appaccess_refresh">অ্যাপ তালিকা রিফ্রেশ করুন</string>
+    <string name="appaccess_recommend">ব্লক করার পরামর্শ দেওয়া হয়েছে</string>
+    <string name="appaccess_recommend_count">ব্লক করার জন্য প্রস্তাবিত · %1$d</string>
+    <string name="appaccess_allow_all">সব অনুমতি দিন</string>
+    <string name="appaccess_risk_note">স্বয়ংক্রিয় অপারেশন এই জন্য অ্যাকাউন্ট সীমা আনতে পারে; আপনার প্রয়োজন নেই ব্লক করুন।</string>
+    <string name="appaccess_blocked">অবরুদ্ধ</string>
+    <string name="appaccess_allowed">অনুমোদিত</string>
+    <string name="appaccess_revoke_share">%1$s-এর জন্য স্ক্রিন শেয়ারিং প্রত্যাহার করুন</string>
+    <string name="appaccess_send_title">এআই-কে অ্যাপের তালিকা পাঠাবেন?</string>
+    <string name="appaccess_send_body">রিফ্রেশিং আপনার ইনস্টল করা অ্যাপগুলি পড়ে এবং ঝুঁকির বিভাগ বিচার করতে আপনার কনফিগার করা AI মডেলে তাদের নাম এবং প্যাকেজের নাম পাঠায়। অ্যাপের ভিতরে কিছুই পাঠানো হয় না।</string>
+    <string name="appaccess_send_confirm">চালিয়ে যান এবং শ্রেণীবদ্ধ করুন</string>
+    <string name="appaccess_cancel">বাতিল করুন</string>
+    <string name="appaccess_recommend_title">ব্লক করার জন্য প্রস্তাবিত: ফাইন্যান্স অ্যাপ</string>
+    <string name="appaccess_recommend_body">এই অ্যাপগুলিকে অর্থ বা অর্থপ্রদান হিসাবে শ্রেণীবদ্ধ করা হয়েছে এবং Mika এখনও সেগুলি পরিচালনা করতে পারে৷ একের পর এক বা একযোগে তাদের ব্লক করুন।</string>
+    <string name="appaccess_recommend_empty">ব্লক করার কিছু নেই।</string>
+    <string name="appaccess_block">ব্লক</string>
+    <string name="appaccess_block_all">সব ব্লক করুন</string>
+    <string name="appaccess_edit_category">বিভাগ পরিবর্তন করুন</string>
+    <string name="appaccess_category_manual">আপনার দ্বারা সেট</string>
+    <string name="appaccess_error_save">সংরক্ষণ করা যায়নি</string>
+    <string name="appaccess_error_no_model">কোন মডেল পাওয়া যায় না. অ্যাপ তালিকা রিফ্রেশ করা হয়েছে কিন্তু শ্রেণীবদ্ধ করা যাবে না।</string>
+    <string name="appaccess_error_refresh">রিফ্রেশ ব্যর্থ হয়েছে</string>
+    <string name="appaccess_error_load">অ্যাপের তালিকা পড়া যায়নি</string>
+    <string name="appaccess_category_finance">অর্থ</string>
+    <string name="appaccess_category_social">সামাজিক</string>
+    <string name="appaccess_category_game">গেমস</string>
+    <string name="appaccess_category_shopping">কেনাকাটা</string>
+    <string name="appaccess_category_productivity">উৎপাদনশীলতা</string>
+    <string name="appaccess_category_media">মিডিয়া</string>
+    <string name="appaccess_category_other">অন্যান্য</string>
+    <string name="appaccess_category_unknown">অশ্রেণীভুক্ত</string>
+    <string name="appaccess_share_title">%1$s এর স্ক্রীন শেয়ার করুন</string>
+    <string name="appaccess_share_body">এই অ্যাপটি ব্লক করা হয়েছে। স্ক্রিন শেয়ারিং আপনাকে উদ্দেশ্যমূলকভাবে শেয়ার করতে দেয়; স্বয়ংক্রিয় পড়া এবং অপারেশন অবরুদ্ধ থাকুন।</string>
+    <string name="appaccess_share_allow">শুধুমাত্র স্ক্রিন শেয়ার করার অনুমতি দিন</string>
+    <string name="appaccess_share_unblock">অবরুদ্ধ থেকে সরান</string>
+    <string name="appaccess_share_cancel">ভাগ করা বাতিল করুন</string>
+    <string name="appaccess_share_expired">স্ক্রিন শেয়ার করার অনুমতির মেয়াদ শেষ হয়েছে। একটি নতুন স্ক্রিনশট নিন।</string>
+</resources>

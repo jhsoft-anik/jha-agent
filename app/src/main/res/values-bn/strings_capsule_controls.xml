@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_edge_reveal">ক্যাপসুল দেখান</string>
+    <string name="capsule_hide_at_edge">স্ক্রিনের প্রান্তে স্বয়ং-লুকান</string>
+    <string name="capsule_hide_fullscreen">পূর্ণস্ক্রীনে ক্যাপসুল লুকান</string>
+    <string name="capsule_tile_label">মিকা ক্যাপসুল</string>
+    <string name="capsule_tile_enabled">দ্রুত সেটিংসে উপলব্ধ৷</string>
+    <string name="capsule_tile_setup">Mika খুলুন এবং ভাসমান ক্যাপসুল ব্যবহার করতে ফোন নিয়ন্ত্রণ সেট আপ করুন।</string>
+    <string name="pip_size_smaller">ছোট প্রিভিউ</string>
+    <string name="pip_size_larger">আরও বড় প্রিভিউ</string>
+    <string name="pip_size_reset">পূর্বরূপ আকার রিসেট করুন</string>
+</resources>

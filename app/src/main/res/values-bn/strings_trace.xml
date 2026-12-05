@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trace_switch">বিস্তারিত ট্রেস রেকর্ড</string>
+    <string name="trace_switch_detail">নতুন রানের জন্য। অনুরোধ টেক্সট ব্যক্তিগত তথ্য থাকতে পারে. এটি বন্ধ করা অবিলম্বে ক্যাপচার বন্ধ করে।</string>
+    <string name="trace_storage_limit">ট্রেস স্টোরেজ সীমা</string>
+    <string name="trace_storage_hint">স্থান প্রয়োজন হলে পুরানো সমাপ্ত ট্রেস মুছে ফেলা হয়।</string>
+    <string name="trace_storage_value">%1$d MiB</string>
+    <string name="trace_title">বিস্তারিত ট্রেস</string>
+    <string name="trace_partial">আংশিক রেকর্ড</string>
+    <string name="trace_recorded">এই ডিভাইসে রেকর্ড করা হয়েছে</string>
+    <string name="trace_unknown">আনরিপোর্টেড</string>
+    <string name="trace_ok">ঠিক আছে</string>
+    <string name="trace_error">ত্রুটি</string>
+    <string name="trace_cancelled">বাতিল</string>
+    <string name="trace_attempt">ধাপ %1$d · প্রচেষ্টা %2$d · %3$s</string>
+    <string name="trace_tool">ধাপ %1$d · %2$s</string>
+    <string name="trace_counts">ইনপুট %1$s · ক্যাশে %2$s · আনক্যাশড %3$s · আউটপুট %4$s</string>
+    <string name="trace_largest">সর্বাধিক আনক্যাশড ইনপুট</string>
+    <string name="trace_diff">প্রথম পার্থক্য: %1$s</string>
+    <string name="trace_no_body">রিকোয়েস্ট বডি ক্যাপচার করা হয়নি</string>
+    <string name="trace_attach">সংশোধিত পাঠ্য অন্তর্ভুক্ত করুন</string>
+    <string name="trace_attach_hint">শুধুমাত্র স্থানীয় জিপ। সংরক্ষণ করার আগে উপরের অনুরোধের পাঠ্যটি পর্যালোচনা করুন।</string>
+    <string name="trace_save">এই ট্রেস সংরক্ষণ করুন</string>
+    <string name="trace_saved">ট্রেস সংরক্ষিত</string>
+    <string name="trace_failed">ট্রেস এক্সপোর্ট ব্যর্থ হয়েছে</string>
+    <string name="trace_send">OTLP/HTTP এর মাধ্যমে পাঠান</string>
+    <string name="trace_network_hint">শুধুমাত্র এই ট্রেসের মেটাডেটা পাঠান।</string>
+    <string name="trace_endpoint">শেষ বিন্দু ট্রেস</string>
+    <string name="trace_endpoint_hint">পাবলিক ঠিকানার জন্য HTTPS ব্যবহার করুন। লোকালহোস্ট এবং স্থানীয় নেটওয়ার্কে HTTP অনুমোদিত।</string>
+    <string name="trace_header_name">প্রমাণ শিরোনাম নাম</string>
+    <string name="trace_header_value">অথ হেডার মান (ঐচ্ছিক)</string>
+    <string name="trace_sent">ট্রেস গৃহীত</string>
+    <string name="trace_sent_warning">একটি রিসিভার সতর্কতা সহ গৃহীত ট্রেস</string>
+    <string name="trace_rejected">রিসিভার %1$d স্প্যান প্রত্যাখ্যান করেছে</string>
+    <string name="trace_http_error">রিসিভার HTTP %1$d ফেরত দিয়েছে</string>
+    <string name="trace_send_failed">ট্রেস পাঠাতে পারেনি</string>
+</resources>

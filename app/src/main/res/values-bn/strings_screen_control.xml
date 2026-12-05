@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_control_hint">Mika নিয়ন্ত্রণ · দখল নিতে আলতো চাপুন</string>
+    <string name="screen_control_wait">বর্তমান অ্যাকশন শেষ হওয়ার জন্য অপেক্ষা করা হচ্ছে...</string>
+    <string name="screen_control_active">আপনি নিয়ন্ত্রণ করুন · হ্যান্ড ব্যাক করতে আলতো চাপুন</string>
+    <string name="screen_control_failed">নিয়ন্ত্রণ অনুপলব্ধ বা স্ক্রিন পরিবর্তন করা হয়েছে৷ আবার চেষ্টা করুন.</string>
+    <string name="screen_control_resume">মিকা চালিয়ে যান</string>
+    <string name="screen_control_start">নিয়ন্ত্রণ নিন</string>
+    <string name="screen_control_text">ফোকাস করা ক্ষেত্রের জন্য পাঠ্য</string>
+    <string name="screen_control_send_text">পাঠ্য লিখুন</string>
+    <string name="screen_resize_panes">প্যানের আকার পরিবর্তন করুন</string>
+</resources>

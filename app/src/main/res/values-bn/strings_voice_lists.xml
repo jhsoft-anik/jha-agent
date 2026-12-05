@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_list_title">মডেল তালিকা</string>
+    <string name="voice_list_idle">এই অ্যাকাউন্টটি বিক্রেতার কাছ থেকে ব্যবহার করতে পারে এমন প্রতিটি মডেল আনুন</string>
+    <string name="voice_list_running">আনা হচ্ছে...</string>
+    <string name="voice_list_done">বিক্রেতার কাছ থেকে %1$dটি মডেল</string>
+    <string name="voice_list_done_voices">বিক্রেতার কাছ থেকে %1$dটি মডেল এবং %2$dটি ভয়েস</string>
+    <string name="voice_list_failed">আনা যায়নি: %1$s</string>
+    <string name="voice_list_failed_note">নীচের অন্তর্নির্মিত মডেলগুলি এখনও কাজ করে এবং আপনি এটির আইডি দ্বারা একটি মডেল যুক্ত করতে পারেন৷</string>
+    <string name="voice_list_none">এই বিক্রেতার কোন পাবলিক মডেল তালিকা নেই. অন্তর্নির্মিত মডেলগুলি নীচে রয়েছে; তার আইডি দ্বারা অন্য কোনো মডেল যোগ করুন.</string>
+    <string name="voice_other_models">অন্যান্য মডেল · %1$d</string>
+    <string name="voice_other_models_sub">বিক্রেতা বলেন না এগুলো কি করে। এটির উপর নির্ভর করার আগে একটি পরীক্ষা করুন।</string>
+    <string name="voice_add_model_id">আইডি দ্বারা একটি মডেল যোগ করুন</string>
+    <string name="voice_model_id">মডেল আইডি</string>
+    <string name="voice_add">যোগ করুন</string>
+    <string name="voice_enter_voice_id">একটি ভয়েস আইডি লিখুন</string>
+    <string name="voice_voice_id">ভয়েস আইডি</string>
+    <string name="voice_list_refresh">রিফ্রেশ</string>
+</resources>

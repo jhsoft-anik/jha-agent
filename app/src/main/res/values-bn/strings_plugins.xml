@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">প্লাগইন</string>
+    <string name="plugins_install">প্লাগইন ইনস্টল করুন</string>
+    <string name="plugins_installing">ইনস্টল করা হচ্ছে...</string>
+    <string name="plugins_empty">এখনো কোনো প্লাগইন নেই</string>
+    <string name="plugins_empty_sub">মিকা পড়তে পারে এমন দক্ষতা যোগ করতে একটি প্লাগইন জিপ ইনস্টল করুন। একটি প্লাগইন অ্যাপ সেটিংস পরিবর্তন করতে বা আপনার অন্যান্য ডেটা পড়তে পারে না।</string>
+    <string name="plugins_enabled">সক্রিয়</string>
+    <string name="plugins_skills">দক্ষতা</string>
+    <string name="plugins_no_skills">কোন দক্ষতা নেই</string>
+    <string name="plugins_permissions">অনুমতি</string>
+    <string name="plugins_none">কোনোটিই নয়</string>
+    <string name="plugins_version">সংস্করণ %1$s</string>
+    <string name="plugins_uninstall">আনইনস্টল করুন</string>
+    <string name="plugins_uninstall_body">এই প্লাগইন এবং এর দক্ষতা সরান? কথোপকথন এবং স্মৃতি প্রভাবিত হয় না.</string>
+    <string name="plugins_install_failed">ইনস্টলেশন ব্যর্থ হয়েছে: %1$s৷</string>
+    <string name="plugins_unsupported_in_version">এই সংস্করণটি শুধুমাত্র দক্ষতা ধারণ করে এমন প্লাগইন সমর্থন করে।</string>
+    <string name="plugins_error_too_new">এই প্লাগইনটি Mika এর একটি নতুন সংস্করণ প্রয়োজন।</string>
+    <string name="plugins_error_unsafe">প্যাকেজটিতে একটি অনিরাপদ পথ রয়েছে এবং প্রত্যাখ্যাত হয়েছে।</string>
+    <string name="plugins_error_too_large">প্যাকেজটি অনেক বড়।</string>
+    <string name="plugins_error_missing_manifest">প্যাকেজের মূলে কোনো manifest.json নেই।</string>
+    <string name="plugins_error_invalid">প্যাকেজটি একটি বৈধ প্লাগইন নয়৷</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="one">%1$d দক্ষতা</item>
+        <item quantity="other">%1$d দক্ষতা</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="one">%1$d প্লাগইন</item>
+        <item quantity="other">%1$dটি প্লাগইন</item>
+    </plurals>
+    <string name="env_vars_title">পরিবেশ পরিবর্তনশীল</string>
+    <string name="env_vars_add">পরিবর্তনশীল যোগ করুন</string>
+    <string name="env_vars_name">নাম</string>
+    <string name="env_vars_value">মান</string>
+    <string name="env_vars_empty">এখনও কোন পরিবেশ পরিবর্তনশীল</string>
+    <string name="plugins_disclosure_title">এই প্লাগইন কি করতে পারে</string>
+    <string name="plugins_disclosure_prompt">সিস্টেম প্রম্পট পুনর্লিখন করে</string>
+    <string name="plugins_disclosure_reads">আপনার কথোপকথন, মেমরি, এবং মডেল কী পড়তে পারেন</string>
+    <string name="plugins_rules">প্রম্পট নিয়ম</string>
+    <string name="plugins_rules_view">দেখুন</string>
+    <string name="plugins_rules_restore">ডিফল্ট পুনরুদ্ধার করুন</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_tool_added">\"%1$s\" এ যোগ করা হয়েছে</string>
+    <string name="desk_tool_answered">\"%1$s\" উত্তর দেওয়া হয়েছে</string>
+    <string name="desk_tool_cancelled">\"%1$s\" বাতিল করা হয়েছে</string>
+    <string name="desk_reply_failed">এখনই উত্তর দিতে পারিনি। আবার বলো?</string>
+    <string name="desk_thinking">ভাবছেন</string>
+    <string name="desk_phase_running">এর উপর</string>
+    <string name="desk_phase_queued">সারিবদ্ধ</string>
+    <string name="desk_phase_queued_at">সারিবদ্ধ · #%1$d</string>
+    <string name="desk_phase_needs_you">তোমাকে দরকার</string>
+    <string name="desk_phase_done">সম্পন্ন</string>
+    <string name="desk_phase_failed">কাজ করেনি</string>
+    <string name="desk_phase_cancelled">বাতিল</string>
+    <string name="desk_tray_expand">কাজ দেখান</string>
+    <string name="desk_tray_collapse">কাজ লুকান</string>
+    <string name="chat_time_yesterday">গতকাল %1$s</string>
+    <string name="desk_need_choose">একটি বাছুন · %1$s</string>
+    <string name="desk_need_answer">আপনার উত্তর প্রয়োজন · %1$s</string>
+    <string name="desk_need_takeover">দখল করুন · %1$s</string>
+    <string name="desk_need_handle">আপনার প্রয়োজন · %1$s</string>
+    <string name="desk_need_choose_foot">এগুলোর কোনটাই? নিচে টাইপ করুন বা কথা বলতে হোল্ড করুন।</string>
+    <string name="desk_need_answer_foot">নিচে টাইপ করুন বা কথা বলতে হোল্ড করুন।</string>
+    <string name="desk_need_takeover_foot">একবার আপনি স্ক্রিনে ট্যাপ করলে, আমি চালিয়ে যাব।</string>
+    <string name="desk_need_stop">এই কাজ বন্ধ করুন</string>
+    <string name="desk_tray_stop">থামো</string>
+    <string name="desk_tray_detail">সম্পূর্ণ প্রক্রিয়া দেখুন ›</string>
+    <string name="chat_menu_tasks">এই চ্যাট মধ্যে কাজ</string>
+    <string name="desk_tasks_empty">এই চ্যাটে এখনও কোনও কাজ হস্তান্তর করা হয়নি।</string>
+</resources>

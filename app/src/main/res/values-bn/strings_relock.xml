@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relock_guard_title">টাস্ক ফোন আনলক</string>
+    <string name="relock_guard_body">টাস্ক শেষ হলে মিকা আবার ফোন লক করবে। যদি মিকা অপ্রত্যাশিতভাবে থামে, ফোনটি লক করা আছে কিনা তা পরীক্ষা করুন।</string>
+    <string name="relock_failed_title">ফোন এখনও আনলক করা হতে পারে</string>
+    <string name="relock_failed_body">ফোনটি আবার লক করা হয়েছে তা নিশ্চিত করতে পারেননি মিকা। অনুগ্রহ করে চেক করুন এবং নিজে লক করুন।</string>
+    <string name="unlock_recovery_title">টাস্ক চালিয়ে যেতে আনলক করুন</string>
+    <string name="unlock_recovery_body">টাস্ক চলাকালীন ফোন লক করা এবং স্বয়ংক্রিয় আনলক কাজ করেনি। এটি নিজেই আনলক করুন এবং কাজটি চলতে থাকবে।</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="personal_system_interrupted">আগের উত্তরে বাধা দেওয়া হয়েছিল। আপনার চ্যাট ইতিহাস সংরক্ষণ করা হয়েছে, এবং আপনি কথোপকথন চালিয়ে যেতে পারেন. বিদ্যমান কাজগুলি অ্যাক্টিভিটিতে উপলব্ধ।</string>
+    <string name="personal_system_timeout">এই উত্তরের সময় শেষ। এর কারণে বিদ্যমান কাজগুলি পুনরাবৃত্তি করা হবে না এবং আপনি বার্তা পাঠানো চালিয়ে যেতে পারেন।</string>
+    <string name="personal_system_reply_failed">উত্তর দেওয়া যায়নি। পরে আবার চেষ্টা করুন।</string>
+    <string name="personal_system_task_start_failed">টাস্ক শুরু করতে ব্যর্থ হয়েছে৷</string>
+    <string name="personal_system_task_cancelled">টাস্ক বাতিল করা হয়েছে</string>
+    <string name="personal_system_no_model">সেটিংস থেকে একটি প্রাথমিক মডেল নির্বাচন করুন, তারপর কথোপকথন চালিয়ে যেতে ফিরে আসুন।</string>
+    <string name="personal_system_context_long">এই বার্তাটি বর্তমান মডেলের প্রসঙ্গ সীমা অতিক্রম করেছে৷ অনুগ্রহ করে এটিকে কয়েকটি বার্তায় ভাগ করুন।</string>
+    <string name="personal_system_empty_reply">মডেলটি প্রদর্শিত হতে পারে এমন একটি উত্তর ফেরত দেয়নি। আবার চেষ্টা করুন.</string>
+    <string name="personal_system_too_many_actions">এই পালা অনেক ক্রিয়া জড়িত, তাই প্রক্রিয়াকরণ বন্ধ হয়েছে. তৈরি করা টাস্ক এখনও অ্যাক্টিভিটিতে পাওয়া যায়।</string>
+    <string name="personal_system_message_long">এই বার্তাটি খুব দীর্ঘ৷ অনুগ্রহ করে এটিকে কয়েকটি বার্তায় ভাগ করুন।</string>
+    <string name="personal_system_task_done_detail">কাজ শেষ হয়েছে। ফলাফল দেখতে এটি খুলুন।</string>
+    <string name="personal_system_task_stopped_detail">কাজ থেমে গেছে। বর্তমান অগ্রগতি টাস্ক রেকর্ডে সংরক্ষিত আছে।</string>
+    <string name="personal_system_task_failed_detail">কাজটি সম্পন্ন করা যায়নি। কারণ দেখতে এটি খুলুন।</string>
+    <string name="personal_system_history_unreadable">চ্যাট ইতিহাস এই মুহূর্তে পড়া যাবে না. মূল ফাইলের ব্যাকআপ রাখা হয়েছে। আপনি চ্যাটিং চালিয়ে যেতে পারেন; পুনরুদ্ধারের জন্য ব্যাকআপ রাখুন.</string>
+    <string name="personal_system_task_interrupted">আগের রানটি বাধাগ্রস্ত হয়েছিল। চ্যাট এবং টাস্ক রেকর্ড সংরক্ষণ করা হয়েছে, আপনি আবার অনুরোধটি ব্যাখ্যা করতে পারেন।</string>
+    <string name="personal_system_wait_confirmation">আপনার নিশ্চিতকরণ প্রয়োজন. প্রতিক্রিয়া জানাতে টাস্ক খুলুন।</string>
+    <string name="personal_system_saving">ফলাফল সংরক্ষণ</string>
+    <string name="personal_system_waiting">শুরুর অপেক্ষায়</string>
+    <string name="personal_system_stop_not_ready">টাস্ক প্রস্তুত নয় বা ইতিমধ্যে শেষ হয়েছে। এর বিশদ বিবরণ পরীক্ষা করতে টাস্কটি খুলুন।</string>
+    <string name="personal_system_stop_failed">কাজ বন্ধ করা যায়নি। টাস্ক খুলে আবার চেষ্টা করুন।</string>
+    <string name="personal_system_task_amendment">অতিরিক্ত নির্দেশনা: %1$s</string>
+</resources>

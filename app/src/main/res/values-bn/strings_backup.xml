@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">ব্যাকআপ এবং ডেটা</string>
+    <string name="backup_warning_title">এই ব্যাকআপ এনক্রিপ্ট করা হয় না</string>
+    <string name="backup_warning_body">ZIP ফাইলটিতে আপনার সমস্ত গোপনীয়তা রয়েছে: API কী, OAuth টোকেন এবং পরিষেবার শংসাপত্র। এটি ব্যক্তিগত রাখুন, শেয়ার করবেন না এবং আমদানি করার পরে এটি মুছুন৷</string>
+    <string name="backup_included_label">কি অন্তর্ভুক্ত করা হয়</string>
+    <string name="backup_included_body">প্রদানকারী এবং কী, চ্যাট, ব্যক্তিত্ব, দক্ষতা, মেমরি, ওয়ার্কফ্লো, টাস্ক রান, মিনি অ্যাপস এবং তাদের ডেটা এবং সেটিংস।</string>
+    <string name="backup_excluded_body">অন্তর্ভুক্ত নয়: ওয়্যারলেস-ডিবাগিং পেয়ারিং (আমদানি করার পরে পুনরায় জোড়া), অ্যাক্সেসিবিলিটি পরিষেবা সেটিং (এটি অ্যান্ড্রয়েড সেটিংসে আবার চালু করুন), স্যান্ডবক্স ওয়ার্কস্পেস এবং ফাইল লাইব্রেরি সংযুক্তি৷ অফলাইন ভয়েস প্যাকগুলি বড় এবং ব্যাক আপ করা হয় না; পুনরুদ্ধার করার পরে আবার ডাউনলোড করুন। এই ফোনে কল রেকর্ডিং অন্তর্ভুক্ত করা হয় না.</string>
+    <string name="backup_export">ব্যাকআপ রপ্তানি করুন</string>
+    <string name="backup_import">ব্যাকআপ আমদানি করুন</string>
+    <string name="backup_exported">ব্যাকআপ সংরক্ষিত হয়েছে: %1$d ফাইল।</string>
+    <string name="backup_exported_skipped">ব্যাকআপ সংরক্ষিত হয়েছে: %1$d ফাইল। %2$d কী ডিক্রিপ্ট করা যায়নি এবং বাদ দেওয়া হয়েছে।</string>
+    <string name="backup_export_failed">ব্যাকআপ সংরক্ষণ করা যায়নি.</string>
+    <string name="backup_import_failed">এই ব্যাকআপ আমদানি করা যায়নি৷</string>
+    <string name="backup_import_confirm_title">বর্তমান ডেটা প্রতিস্থাপন করবেন?</string>
+    <string name="backup_import_confirm_body">এই ফোনে ইতিমধ্যেই চ্যাট এবং প্রদানকারী রয়েছে৷ আমদানি তাদের প্রতিস্থাপন করবে।</string>
+    <string name="backup_replace">সব প্রতিস্থাপন করুন</string>
+    <string name="backup_imported_title">ব্যাকআপ পুনরুদ্ধার করা হয়েছে</string>
+    <string name="backup_imported_body">%1$dটি ফাইল পুনরুদ্ধার করা হয়েছে।</string>
+    <string name="backup_after_import_body">মিকা বন্ধ করুন এবং পুনরুদ্ধার করা ডেটা ব্যবহার করতে এটি আবার খুলুন। তারপর ওয়্যারলেস ডিবাগিং পুনরায় জোড়া করুন, Android সেটিংসে অ্যাক্সেসিবিলিটি পরিষেবাটি আবার চালু করুন এবং ব্যাকআপ ZIP ফাইলটি মুছুন৷</string>
+    <string name="backup_close_app">মিকা বন্ধ করুন</string>
+    <string name="backup_restart_note">আপনি কিছু আনইনস্টল করার আগে প্রথমে রপ্তানি করুন: শুধুমাত্র এই ইনস্টলটি আপনার ডেটা ডিক্রিপ্ট করতে পারে।</string>
+</resources>

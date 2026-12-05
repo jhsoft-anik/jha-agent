@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_default_sim_settings">ডিফল্ট আউটগোয়িং সিম</string>
+    <string name="calls_device_and_permissions">ডিভাইস এবং অনুমতি</string>
+    <string name="calls_nav_receive">উত্তর</string>
+    <string name="calls_nav_task">ডায়াল করুন</string>
+    <string name="calls_rule_delay_summary">উত্তর দিতে দেরি: %1$d সেকেন্ড</string>
+    <string name="calls_rule_scope">কে এআই উত্তর দেয়</string>
+    <string name="calls_sim_ask_each_time">কোন পছন্দের সিম নেই</string>
+    <string name="calls_task_back_to_edit">সম্পাদনায় ফিরে যান</string>
+    <string name="calls_task_confirm_dial">নিশ্চিত করুন এবং ডায়াল করুন</string>
+    <string name="calls_task_confirm_note">মিকা এই কলের জন্য এই সংক্ষিপ্ত ব্যবহার করে। ডায়াল করা নির্বাচিত সিম ব্যবহার করে এবং ক্যারিয়ার এবং রিয়েলটাইম ভয়েস চার্জ বহন করতে পারে।</string>
+    <string name="calls_task_constraints">কি প্রতিশ্রুতি করা উচিত নয়</string>
+    <string name="calls_task_context">অতিরিক্ত প্রসঙ্গ</string>
+    <string name="calls_task_goal">এই কল কি অর্জন করা উচিত? (প্রয়োজনীয়)</string>
+    <string name="calls_task_goal_example">উদাহরণস্বরূপ, শুক্রবার উপলব্ধতা নিশ্চিত করুন এবং মূল্য নোট করুন।</string>
+    <string name="calls_task_limit">%1$d / %2$d অক্ষর</string>
+    <string name="calls_task_number_hint">7-15 সংখ্যা সহ একটি সাধারণ ফোন নম্বর লিখুন।</string>
+    <string name="calls_task_one_off">সংক্ষিপ্ত শুধুমাত্র এই কল প্রযোজ্য. ইতিহাসে কল এবং এর সংক্ষিপ্ত বিবরণ খুঁজুন।</string>
+    <string name="calls_task_pick_sim">এই কলের জন্য একটি সিম বেছে নিন</string>
+    <string name="calls_task_questions">প্রশ্ন জিজ্ঞাসা</string>
+    <string name="calls_task_question_add">প্রশ্ন যোগ করুন</string>
+    <string name="calls_task_question_remove">প্রশ্ন সরান: %1$s</string>
+    <string name="calls_task_questions_limit">%1$dটি পর্যন্ত প্রশ্ন, %2$dটি অক্ষর।</string>
+    <string name="calls_task_replace_action">খসড়া প্রতিস্থাপন</string>
+    <string name="calls_task_replace_note">এটি ইতিহাস থেকে একটি টাস্ক দিয়ে বর্তমান কল ড্রাফ্ট প্রতিস্থাপন করে৷ এটি ডায়াল করে না।</string>
+    <string name="calls_task_replace_title">এই খসড়াটি প্রতিস্থাপন করবেন?</string>
+    <string name="calls_task_review">কল টাস্ক পর্যালোচনা করুন</string>
+    <string name="calls_task_review_blocked">ডায়াল করার জন্য, ফোনটি অবশ্যই প্রস্তুত এবং নিষ্ক্রিয় হতে হবে, একটি সিম নির্বাচন করে।</string>
+    <string name="calls_contacts_tab">পরিচিতি</string>
+    <string name="calls_manual_tab">ম্যানুয়াল এন্ট্রি</string>
+    <string name="calls_contacts_search">নাম বা নম্বর দ্বারা অনুসন্ধান করুন</string>
+    <string name="calls_contacts_permission">মিকাকে তাদের নম্বর নির্বাচন করতে পরিচিতিগুলি পড়ার অনুমতি দিন। আপনি নিজেও নম্বর লিখতে পারেন।</string>
+    <string name="calls_contacts_empty">একটি ব্যবহারযোগ্য ফোন নম্বর সঙ্গে কোন পরিচিতি.</string>
+    <string name="calls_contacts_failed">পরিচিতি লোড করা যায়নি।</string>
+</resources>

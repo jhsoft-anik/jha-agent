@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sms_login_title">এসএমএস লগইন</string>
+    <string name="sms_login_enable">এসএমএস লগইন করার অনুমতি দিন</string>
+    <string name="sms_login_default_off">ডিফল্টরূপে বন্ধ · বিশ্বস্ত স্থানীয় প্রোফাইল</string>
+    <string name="sms_login_limits">কনফিগার করা নেটিভ অ্যাপগুলির জন্য স্বয়ংক্রিয় লগইন: সঠিক অ্যাপ স্বাক্ষর, প্রেরক, পরিষেবা এবং অ্যাকাউন্টের মিল। কোন প্রতি লগইন নিশ্চিতকরণ. অনুপস্থিত পরিচয়, অনুমতি বা যাচাইকৃত সাফল্য ম্যানুয়াল থাকে। যাচাইয়ের পরে স্থানীয় পাঠ্য পর্যবেক্ষণ পুনরায় শুরু হয়; এই রানের সময় ছবিগুলি স্থানীয় থাকে।</string>
+    <string name="sms_login_permission">অ্যান্ড্রয়েড এসএমএস অনুমতি</string>
+    <string name="sms_login_error">অনুমতি বা সংরক্ষণ ব্যর্থ হয়েছে. ম্যানুয়াল লগইন রাখুন; অ্যান্ড্রয়েড অ্যাপের অনুমতি পরীক্ষা করুন।</string>
+    <string name="sms_login_disclosure">আপনি এখানে কনফিগার করেছেন শুধুমাত্র অ্যাকাউন্ট এবং স্বাক্ষরিত অ্যাপগুলির জন্য স্বয়ংক্রিয় SMS লগইন সক্ষম করুন৷ Mika অনুরোধ করতে পারে, পূরণ করতে এবং আবার জিজ্ঞাসা না করে লগইন জমা দিতে পারে, তারপর স্থানীয়ভাবে অ্যাকাউন্ট যাচাই করতে পারে। কোন অর্থপ্রদান, পুনরুদ্ধার বা নিবন্ধন. এসএমএস এবং কোড কখনও সংরক্ষিত বা মডেল পাঠানো হয় না. প্রত্যাহার করতে একটি প্রোফাইল নিষ্ক্রিয় বা মুছুন।</string>
+    <string name="sms_login_sender">সঠিক এসএমএস প্রেরক</string>
+    <string name="sms_login_signature">বন্ধনীর ভিতরে পরিষেবার নাম</string>
+    <string name="sms_login_account">মিলে যাওয়া অ্যাকাউন্টের সংখ্যা (4-11)</string>
+    <string name="sms_login_listening">কনফিগার করা অ্যাকাউন্ট স্বয়ংক্রিয়ভাবে অনুরোধ করা, পূরণ করা এবং যাচাই করা। বাতিল এই প্রচেষ্টা বন্ধ করে.</string>
+    <string name="sms_login_tool">এসএমএস লগইন</string>
+    <string name="sms_profile_title">বিশ্বস্ত পরিষেবা এবং অ্যাকাউন্ট</string>
+    <string name="sms_profile_help">একবার কনফিগার করুন। সংরক্ষণ এই স্বাক্ষরিত অ্যাপের জন্য স্বয়ংক্রিয় কোড অনুরোধ, অ্যাকাউন্ট/কোড এন্ট্রি, চূড়ান্ত লগইন এবং অ্যাকাউন্ট যাচাইকরণ অনুমোদন করে। ম্যাপিংয়ের জন্য পর্যালোচনা করা নেটিভ রিসোর্স আইডি এবং একটি অনন্য লগ-ইন অ্যাকাউন্ট সূচক প্রয়োজন। প্রতি অ্যাপে একটি অ্যাকাউন্ট; প্রত্যাহার করতে সম্পাদনা বা মুছুন। অ্যান্ড্রয়েড কীস্টোর এনক্রিপশন সহ স্থানীয়ভাবে সংরক্ষিত।</string>
+    <string name="sms_profile_accountvalue">অ্যাকাউন্ট নম্বর (এই ডিভাইসে রাখা হয়েছে)</string>
+    <string name="sms_profile_package">ইনস্টল করা অ্যাপ প্যাকেজ</string>
+    <string name="sms_profile_accountfield">অ্যাকাউন্ট সম্পাদক সম্পদ আইডি</string>
+    <string name="sms_profile_codefield">কোড এডিটর রিসোর্স আইডি</string>
+    <string name="sms_profile_sendbutton">রিকোয়েস্ট-কোড বোতাম রিসোর্স আইডি</string>
+    <string name="sms_profile_loginbutton">চূড়ান্ত লগইন বোতাম রিসোর্স আইডি</string>
+    <string name="sms_profile_successview">লগ ইন সূচক সম্পদ আইডি</string>
+    <string name="sms_profile_successtext">সঠিক লগ-ইন নির্দেশক পাঠ্য</string>
+    <string name="sms_profile_successaccount">লগ-ইন অ্যাকাউন্ট ভিউ রিসোর্স আইডি</string>
+</resources>

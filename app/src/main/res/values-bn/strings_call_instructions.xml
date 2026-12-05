@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_instructions_title">কল নির্দেশাবলী</string>
+    <string name="call_instructions_intro">সংরক্ষিত নির্দেশাবলী ভবিষ্যতের কলগুলিতে প্রযোজ্য। সমস্ত সক্রিয় নির্দেশাবলী নির্বাচিত ভয়েস পরিষেবাতে পাঠানো হয় যখন একটি AI কল সেশন প্রস্তুত করা হয়, এমনকি যদি কলটির উত্তর না দেওয়া হয়। কলার বিবৃতি তাদের পরিবর্তন না.</string>
+    <string name="call_instructions_add">নির্দেশ যোগ করুন</string>
+    <string name="call_instructions_empty">সহকারী কী বলতে পারে এবং কী জিজ্ঞাসা করতে হবে তা যোগ করুন। পরিবর্তন পরবর্তী কলে প্রযোজ্য।</string>
+    <string name="call_instructions_heading">শিরোনাম</string>
+    <string name="call_instructions_situation">যখন এই প্রযোজ্য</string>
+    <string name="call_instructions_response">কিভাবে সাড়া</string>
+    <string name="call_instructions_save">নির্দেশ সংরক্ষণ করুন</string>
+    <string name="call_instructions_cancel">বাতিল করুন</string>
+    <string name="call_instructions_edit">সম্পাদনা করুন</string>
+    <string name="call_instructions_delete">মুছুন</string>
+    <string name="call_instructions_delete_confirm">এই নির্দেশ মুছবেন? এটি আর ভবিষ্যতের কলগুলিতে প্রযোজ্য হবে না৷</string>
+    <string name="call_instructions_expiry">জন্য বৈধ</string>
+    <string name="call_instructions_forever">যতক্ষণ না আমি এটি পরিবর্তন করি</string>
+    <string name="call_instructions_today">আজ রাত পর্যন্ত</string>
+    <string name="call_instructions_two_hours">দুই ঘন্টা</string>
+    <string name="call_instructions_expired">মেয়াদ শেষ</string>
+    <string name="call_instructions_saved">এই ফোনে সংরক্ষিত</string>
+    <string name="call_instructions_failed">বাঁচাতে পারেনি। আপনার খসড়া এখনও এখানে আছে.</string>
+    <string name="call_instructions_presets">একটি দৃশ্যকল্প থেকে শুরু করুন</string>
+    <string name="call_instructions_delivery">ডেলিভারি</string>
+    <string name="call_instructions_delivery_when">একটি কুরিয়ার বা ডেলিভারি ড্রাইভার কল</string>
+    <string name="call_instructions_delivery_reply">পার্সেল কোথায় আছে এবং একটি কলব্যাক প্রয়োজন কিনা জিজ্ঞাসা করুন। একটি ঠিকানা আবিষ্কার করবেন না বা অ্যাক্সেস মঞ্জুর করবেন না।</string>
+    <string name="call_instructions_business">ব্যবসায়িক তদন্ত</string>
+    <string name="call_instructions_business_when">একজন গ্রাহক একটি পণ্য, পরিষেবা বা অ্যাপয়েন্টমেন্ট সম্পর্কে জিজ্ঞাসা করে</string>
+    <string name="call_instructions_business_reply">তাদের কী প্রয়োজন, পরিমাণ বা পছন্দের সময় এবং একটি যোগাযোগের পদ্ধতি জিজ্ঞাসা করুন। মূল্য বা অ্যাপয়েন্টমেন্টের প্রতিশ্রুতি ছাড়াই একটি বার্তা নিন।</string>
+    <string name="call_instructions_review_limit">উত্তরটি পর্যালোচনা করুন এবং সংরক্ষণ করার আগে নির্দেশটি 800 অক্ষরের নিচে রাখুন।</string>
+</resources>

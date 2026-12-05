@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">এই ফোনে কল রেকর্ড করুন</string>
+    <string name="calls_recording_note">ডিফল্টরূপে বন্ধ। AI কলের সময় অন্য ব্যক্তি এবং AI উভয়কেই রেকর্ড করে, শুধুমাত্র এই ফোনে এনক্রিপ্ট করা অডিও সঞ্চয় করে এবং কখনও আপলোড করে না। কলের ইতিহাস এন্ট্রি থেকে একটি রেকর্ডিং চালান বা মুছুন; কলটি মুছে দিলে তার রেকর্ডিং মুছে যায়। অনেক জায়গায় রেকর্ড করার আগে অন্য ব্যক্তিকে বলার প্রয়োজন হয়—আপনি অনুমতি পেয়েছেন তা নিশ্চিত করুন।</string>
+    <string name="calls_recording_play">রেকর্ডিং চালান</string>
+    <string name="calls_recording_stop">থামো</string>
+    <string name="calls_recording_delete">রেকর্ডিং মুছুন</string>
+</resources>

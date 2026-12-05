@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_ready_title">প্রস্তুত</string>
+    <string name="calls_ready_standby">স্ট্যান্ডবাইতে স্বয়ংক্রিয়-উত্তর · মিলিত কলের উত্তর %1$d সেকেন্ডের পরে</string>
+    <string name="calls_ready_manual">আপনি AI উত্তর পেতে পারেন বা হাতে কল করতে পারেন</string>
+    <string name="calls_ready_missing">এটি কাজ করার আগে %1$dটি ধাপ বাকি</string>
+    <string name="calls_ready_view">দেখুন</string>
+    <string name="calls_ready_finish">শেষ করুন</string>
+    <string name="calls_step_voice">শুনুন এবং কথা বলুন</string>
+    <string name="calls_step_voice_missing">কলের জন্য একটি অনলাইন লিসেন মডেল এবং একটি স্পিক মডেল বেছে নিন</string>
+    <string name="calls_step_phone">ফোন অনুমতি এবং বিজ্ঞপ্তি</string>
+    <string name="calls_step_phone_sub">কল স্টেট, প্লেস কল, ইনকামিং কল নোটিশ পড়ুন</string>
+    <string name="calls_step_helper_sub">কল শুনতে এবং কথা বলার জন্য AI এর প্রয়োজন</string>
+    <string name="calls_step_audio">একটি কল পরীক্ষা করুন</string>
+    <string name="calls_step_audio_sub">একটি পরীক্ষা কল করুন এবং উভয় পক্ষ একে অপরকে শুনতে পরীক্ষা করুন</string>
+    <string name="calls_step_standby">ব্যাকগ্রাউন্ড স্ট্যান্ডবাই</string>
+    <string name="calls_step_standby_sub">স্বয়ংক্রিয় উত্তর স্ক্রিন লক করা বা পটভূমিতে থাকা অ্যাপের সাথে কাজ করে</string>
+    <string name="calls_step_go">সেট আপ করুন</string>
+    <string name="calls_step_test">পরীক্ষা</string>
+    <string name="calls_step_change">পরিবর্তন</string>
+    <string name="calls_checklist_title">চেকলিস্ট সেটআপ করুন</string>
+    <string name="calls_checklist_lead">এআই কলের যা কিছু প্রয়োজন তা এই পৃষ্ঠায় রয়েছে। তালিকা নিচে কাজ এবং এটি প্রস্তুত.</string>
+    <string name="calls_checklist_note">কল অডিও মোড পরিবর্তন পরীক্ষা সাফ করে; একটি কল পরীক্ষা না হওয়া পর্যন্ত স্বয়ংক্রিয় উত্তর বন্ধ থাকে।</string>
+    <string name="calls_checklist_left">%1$d ধাপ বাকি</string>
+    <string name="calls_checklist_done">সব সম্পন্ন</string>
+    <string name="calls_settings_title">ফোন সেটিংস</string>
+    <string name="calls_settings_sound">ভয়েস</string>
+    <string name="calls_settings_this_phone">এই ফোন</string>
+    <string name="calls_settings_records">রেকর্ডস</string>
+    <string name="calls_voice_needs_change">পরিবর্তন</string>
+    <string name="calls_disable_sub">ইনকামিং কল এবং ডায়ালিং সব সিস্টেম ফোনে ফিরে যায়</string>
+    <string name="calls_how_to_talk">যখন উত্তর দেয়</string>
+    <string name="calls_stage_listen">শুনুন</string>
+    <string name="calls_stage_think">ভাবুন</string>
+    <string name="calls_stage_speak">কথা বলুন</string>
+    <string name="calls_stage_now">এখন: %1$s</string>
+</resources>

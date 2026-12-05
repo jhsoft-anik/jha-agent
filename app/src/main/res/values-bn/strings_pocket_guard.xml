@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pocket_guard_title">পকেট স্পর্শ সুরক্ষা</string>
+    <string name="pocket_guard_summary">কাজের সময়, ফোনটি আবৃত এবং অন্ধকার হয়ে গেলে ব্লক স্পর্শ করে। প্রস্থান করতে সোয়াইপ করুন।</string>
+    <string name="pocket_guard_unavailable">এই ফোনে প্রক্সিমিটি এবং লাইট সেন্সর প্রয়োজন।</string>
+    <string name="pocket_guard_exit">প্রস্থান করার জন্য ডানদিকে স্লাইড করুন</string>
+    <string name="pocket_completion_lock_title">একটি আচ্ছাদিত কাজ বন্ধ হয়ে গেলে লক করুন</string>
+    <string name="pocket_completion_lock_summary">ফোন আবৃত এবং অন্ধকার হলে স্ক্রীন লক করে।</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">ওয়েব অনুসন্ধান</string>
+    <string name="web_search_provider">সার্চ সার্ভিস</string>
+    <string name="web_search_note_you">একটি চাবি ছাড়া কাজ করে (বিনামূল্যে, দিনে 100 অনুসন্ধান); একটি কী দিয়ে এটি প্রদত্ত API ব্যবহার করে।</string>
+    <string name="web_search_searxng_url">ইনস্ট্যান্স URL</string>
+    <string name="web_search_note_jina">একটি API কী প্রয়োজন। জিনা অনুসন্ধান (s.jina.ai) থেকে ফলাফল আসে।</string>
+    <string name="web_search_note_exa">একটি API কী প্রয়োজন। Exa সার্চ (api.exa.ai) থেকে ফলাফল আসে।</string>
+    <string name="web_search_note_deepseek">একটি API কী প্রয়োজন (একইটি চ্যাটের জন্য কাজ করে)। ডিপসিক অনুসন্ধান (api.deepseek.com) থেকে ফলাফল আসে।</string>
+    <string name="web_search_note_searxng">আপনার নিজের SearXNG উদাহরণ; কোন চাবি নেই উদাহরণটি অবশ্যই JSON আউটপুটকে অনুমতি দেবে (settings.yml-এ search.formats-এ json যোগ করুন)।</string>
+    <string name="web_search_api_key_required">API কী (প্রয়োজনীয়)</string>
+    <string name="web_search_missing_key">%1$s-এর কাজ করার জন্য একটি API কী প্রয়োজন৷</string>
+    <string name="web_search_get_key">একটি API কী পান</string>
+    <string name="web_search_privacy">কী এই ফোনে এনক্রিপ্ট করা আছে। অনুসন্ধান ফলাফল অবিশ্বস্ত হিসাবে বিবেচিত হয়.</string>
+    <string name="web_search_enabled">ওয়েব অনুসন্ধান সক্ষম করুন</string>
+    <string name="web_search_api_key">API কী (ঐচ্ছিক)</string>
+    <string name="web_search_invalid_endpoint">ক্যোয়ারী প্যারামিটার ছাড়াই একটি HTTP বা HTTPS URL লিখুন।</string>
+    <string name="web_search_action">ওয়েব অনুসন্ধান করুন</string>
+    <string name="web_search_google_grounding_toggle">গুগল সার্চ গ্রাউন্ডিং (মিথুন)</string>
+    <string name="web_search_note_google">আপনার বিদ্যমান জেমিনি API কী ব্যবহার করে (সরঞ্জাম: [{googleSearch: {}}])। 5,000 ফ্রি গ্রাউন্ডেড প্রম্পট/মাস, তারপর $14/1,000 প্রশ্ন; একটি প্রশ্ন বিভিন্ন অনুসন্ধান ট্রিগার করতে পারে.</string>
+    <string name="web_search_google_unavailable_provider">Google অনুসন্ধান গ্রাউন্ডিং %1$s এ উপলব্ধ নয়৷ এটি একটি মিথুন প্রধান মডেল প্রয়োজন.</string>
+    <string name="web_search_google_unavailable_none">Google অনুসন্ধান গ্রাউন্ডিংয়ের জন্য সেটিংস › মডেলে একটি মিথুন প্রধান মডেল প্রয়োজন৷</string>
+    <string name="web_search_google_unavailable_value">অনুপলব্ধ</string>
+</resources>

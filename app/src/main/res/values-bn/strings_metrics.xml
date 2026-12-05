@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="metrics_model">মডেল চিন্তা</string>
+    <string name="metrics_observe">পর্দা পড়া</string>
+    <string name="metrics_act">কর্ম</string>
+    <string name="metrics_other">অন্যান্য (অপেক্ষা, পুনরায় চেষ্টা)</string>
+    <string name="metrics_title">পরিসংখ্যান চালান</string>
+    <string name="metrics_sub">সময়, মডেল রাউন্ড ট্রিপ এবং সাম্প্রতিক রানের টোকেন</string>
+    <string name="metrics_empty">এখনও কোন রান পরিসংখ্যান. মিকাকে কিছু করতে বলুন এবং এটি এখানে রেকর্ড করা হবে।</string>
+    <string name="metrics_note">এই ফোনে শুধুমাত্র শেষ %1$d রান গণনা করা হয়েছে। সময় শুরু হয় যখন মিকা কাজ শুরু করে; প্রথম প্রতিক্রিয়া হল যখন আপনি প্রথম দেখেন এটি কি করছে।</string>
+    <string name="metrics_copy">JSON কপি করুন</string>
+    <string name="metrics_share">JSON শেয়ার করুন</string>
+    <string name="metrics_last_10">শেষ ১০</string>
+    <plurals name="metrics_runs">
+        <item quantity="one">%1$d</item>
+        <item quantity="other">%1$d</item>
+    </plurals>
+    <string name="duration_h_m">%1$d ঘন্টা %2$d মিনিট</string>
+    <string name="metrics_total">মোট %1$s</string>
+    <plurals name="metrics_round_trips">
+        <item quantity="one">%1$dটি মডেল রাউন্ড ট্রিপ</item>
+        <item quantity="other">%1$dটি মডেল রাউন্ড ট্রিপ</item>
+    </plurals>
+    <string name="metrics_first_feedback_at">প্রথম প্রতিক্রিয়া %1$s</string>
+    <string name="metrics_retry_wait">যার মধ্যে আবার চেষ্টা অপেক্ষা করছে</string>
+    <string name="metrics_input_tokens">ইনপুট টোকেন</string>
+    <string name="metrics_output_tokens">আউটপুট টোকেন</string>
+    <string name="usage_cached">ক্যাশে হিট</string>
+    <string name="metrics_no_usage">কোন ব্যবহার রিপোর্ট করা হয়নি</string>
+    <string name="metrics_all_calls">সমস্ত যৌক্তিক মডেল কল</string>
+    <string name="metrics_all_http_calls">সমস্ত HTTP অনুরোধ</string>
+    <plurals name="metrics_all_calls_value">
+        <item quantity="one">%1$d (সাইড কল এবং পুনঃপ্রচেষ্টা সহ)</item>
+        <item quantity="other">%1$d (সাইড কল এবং পুনঃপ্রচেষ্টা সহ)</item>
+    </plurals>
+    <string name="metrics_steps">ধাপ</string>
+    <string name="metrics_observe_act">পড়া/ক্রিয়া</string>
+    <string name="metrics_observe_act_value">%1$d / %2$d</string>
+    <string name="metrics_counted">গণনা করা হয়েছে</string>
+    <plurals name="metrics_n_runs">
+        <item quantity="one">%1$d রান</item>
+        <item quantity="other">%1$d রান</item>
+    </plurals>
+    <string name="metrics_success_rate">সাফল্যের হার</string>
+    <string name="metrics_success_value">%1$s (%2$d/%3$d)</string>
+    <string name="metrics_median_time">মাঝারি সময়</string>
+    <string name="metrics_median_feedback">মধ্যম প্রথম প্রতিক্রিয়া</string>
+    <string name="metrics_avg_round_trips">গড় মডেল রাউন্ড ট্রিপ</string>
+    <string name="metrics_avg_round_trips_value">%1$s</string>
+    <string name="metrics_avg_tokens">গড় টোকেন</string>
+    <plurals name="metrics_copied">
+        <item quantity="one">%1$d রানের সারাংশ কপি করা হয়েছে</item>
+        <item quantity="other">%1$d রানের সারাংশ কপি করা হয়েছে</item>
+    </plurals>
+    <string name="metrics_export_failed">রপ্তানি করা যায়নি; তথ্য খুব বড় হতে পারে. একটি ছোট পরিসর চেষ্টা করুন.</string>
+    <string name="metrics_where_time">দেখুন সময় কোথায় গেল</string>
+    <string name="metrics_overview">ওভারভিউ</string>
+    <string name="metrics_time_split">সময় কোথায় গেল</string>
+    <string name="metrics_export">রপ্তানি</string>
+    <plurals name="metrics_summary_of">
+        <item quantity="one">এই %1$d রানের সারাংশ</item>
+        <item quantity="other">এই %1$d রানের সারাংশ</item>
+    </plurals>
+    <string name="metrics_summary_sub">আপনার নিজস্ব বিশ্লেষণের জন্য প্রতি রানে একটি এন্ট্রি</string>
+    <plurals name="chat_steps_n">
+        <item quantity="one">%1$d ধাপ</item>
+        <item quantity="other">%1$dটি ধাপ</item>
+    </plurals>
+</resources>

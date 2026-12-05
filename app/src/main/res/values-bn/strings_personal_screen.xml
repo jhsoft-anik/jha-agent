@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="personal_status_running">চলছে</string>
+    <string name="personal_status_queued">সারিবদ্ধ</string>
+    <string name="personal_status_needs_you">আপনার প্রয়োজন</string>
+    <string name="personal_status_paused">চালিয়ে যাওয়ার অপেক্ষায়</string>
+    <string name="personal_status_finishing">ফিনিশিং</string>
+    <string name="personal_status_completed">সম্পন্ন</string>
+    <string name="personal_status_cancelled">থেমে গেল</string>
+    <string name="personal_status_partial">আংশিকভাবে সম্পূর্ণ</string>
+    <string name="personal_status_incomplete">অসম্পূর্ণ</string>
+    <string name="personal_send_failed">পাঠানো যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="personal_welcome_title">কথোপকথন চালিয়ে যান।</string>
+    <string name="personal_welcome_body">ধারণা, দৈনন্দিন জীবন, এবং আপনি আমাকে যা করতে বলেন।\nযখন খুশি ফিরে আসুন, আমরা যেখানে থেমেছিলাম সেখান থেকেই শুরু করুন।</string>
+    <string name="personal_view_model">বর্তমান মডেল দেখুন</string>
+    <string name="personal_received">গৃহীত</string>
+    <string name="personal_view_task">টাস্ক দেখুন</string>
+    <string name="personal_latest">সর্বশেষে ফিরে যান</string>
+    <string name="personal_ok">বুঝেছি</string>
+    <string name="personal_close">বন্ধ</string>
+    <string name="personal_no_tasks">এখনো কোনো কাজ নেই।</string>
+    <string name="personal_open_sidebar">সাইডবার খুলুন</string>
+    <string name="personal_view_activity">কার্যকলাপ দেখুন</string>
+    <string name="personal_expand_phone">ফোনের স্ক্রিন বড় করুন</string>
+    <string name="personal_task_details">কাজের বিবরণ দেখুন</string>
+    <string name="personal_goal">টাস্ক লক্ষ্য</string>
+    <string name="personal_progress">অগ্রগতি</string>
+    <string name="personal_result">টাস্ক ফলাফল</string>
+    <string name="personal_handle_task">ব্যবস্থা নিতে টাস্ক খুলুন</string>
+    <string name="personal_view_execution">মৃত্যুদন্ড দেখুন</string>
+    <string name="personal_view_replay">রিপ্লে দেখুন</string>
+    <string name="personal_stop_task">এই কাজ বন্ধ করুন</string>
+    <string name="personal_tab_tasks">কাজ</string>
+    <string name="personal_tab_memory">স্মৃতি</string>
+    <string name="personal_tab_skills">দক্ষতা</string>
+</resources>

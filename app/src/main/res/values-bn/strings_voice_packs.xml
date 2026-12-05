@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">অফলাইন ভয়েস প্যাক</string>
+    <string name="voice_packs_lead">একবার ডাউনলোড হয়ে গেলে, নেটওয়ার্ক সংযোগ ছাড়াই বক্তৃতা পাঠ্যে পরিণত হয় এবং আপনার ভয়েস ফোনে থাকে। যখন ফোনের অন্তর্নির্মিত স্বীকৃতি ব্যবহার করা যায় না, তখন অটো একটি ইনস্টল করা ভয়েস প্যাক ব্যবহার করে।</string>
+    <string name="voice_packs_entry_sub">নেটওয়ার্ক ছাড়াই বক্তৃতা থেকে টেক্সট</string>
+    <string name="voice_pack_recommended">প্রস্তাবিত</string>
+    <string name="voice_pack_languages_count">%1$dটি ভাষা</string>
+    <string name="voice_pack_meta">%1$s · %2$s · %3$s লাইসেন্স</string>
+    <string name="voice_pack_status_not_installed">ডাউনলোড করা হয়নি</string>
+    <string name="voice_pack_status_downloading">ডাউনলোড হচ্ছে</string>
+    <string name="voice_pack_status_downloading_percent">ডাউনলোড হচ্ছে %1$d%%</string>
+    <string name="voice_pack_status_installed">ইনস্টল করা হয়েছে · সংস্করণ %1$d · %2$s</string>
+    <string name="voice_pack_status_corrupt">ক্ষতিগ্রস্ত, আবার ডাউনলোড করা প্রয়োজন</string>
+    <string name="voice_pack_status_update">নতুন সংস্করণ উপলব্ধ; পুরানো এখনও কাজ করে</string>
+    <string name="voice_pack_status_importing">আমদানি করা হচ্ছে...</string>
+    <string name="voice_pack_download">ডাউনলোড করুন</string>
+    <string name="voice_pack_redownload">আবার ডাউনলোড করুন</string>
+    <string name="voice_pack_update">আপডেট</string>
+    <string name="voice_pack_cancel">ডাউনলোড বাতিল করুন</string>
+    <string name="voice_pack_delete">মুছুন</string>
+    <string name="voice_pack_import">ফাইল থেকে আমদানি করুন</string>
+    <string name="voice_pack_copy_urls">ডাউনলোড লিঙ্ক কপি করুন</string>
+    <string name="voice_pack_download_failed">ডাউনলোড শেষ হয়নি। আবার চেষ্টা করুন, বা কম্পিউটারে ফাইলগুলি ডাউনলোড করুন এবং সেগুলি আমদানি করুন৷</string>
+    <string name="voice_pack_mirror">আয়নার মাধ্যমে ডাউনলোড করুন</string>
+    <string name="voice_pack_mirror_note">যখন GitHub ধীর বা পৌঁছানো যায় না তখন চালু করুন। আয়না তৃতীয় পক্ষ দ্বারা পরিচালিত হয়; প্রতিটি ফাইল এখনও তার চেকসামের বিরুদ্ধে চেক করা হয়। মিকা সম্পর্কে \"ডাউনলোডের জন্য আয়না ব্যবহার করুন\" এর মতো একই সেটিং।</string>
+    <string name="voice_pack_download_failed_mirror_off">ডাউনলোড ব্যর্থ হয়েছে৷ যদি গিটহাব ধীরগতিতে বা পৌঁছানো যায় না, তাহলে উপরে \"আয়নার মাধ্যমে ডাউনলোড করুন\" চালু করুন এবং আবার চেষ্টা করুন, বা কম্পিউটারে ডাউনলোড করুন এবং ফাইলগুলি থেকে আমদানি করুন।</string>
+    <string name="voice_pack_metered_title">মোবাইল ডেটার মাধ্যমে ডাউনলোড করবেন?</string>
+    <string name="voice_pack_metered_body">এই ভয়েস প্যাকটি প্রায় %1$s। আপনি একটি মিটারযুক্ত নেটওয়ার্কে আছেন (যেমন মোবাইল ডেটা বা হটস্পট)।</string>
+    <string name="voice_pack_metered_confirm">যাইহোক ডাউনলোড করুন</string>
+    <string name="voice_pack_delete_title">ভয়েস প্যাক মুছবেন?</string>
+    <string name="voice_pack_delete_body">এই ফোন থেকে %1$s সরানো হবে৷ ভয়েস ইনপুট এটি ব্যবহার করলে, এটি অটোতে ফিরে যায়।</string>
+    <string name="voice_pack_no_space">পর্যাপ্ত স্থান নেই: %1$s প্রয়োজন, শুধুমাত্র %2$s খালি আছে।</string>
+    <string name="voice_pack_unsupported">এই ডিভাইস এই ভয়েস প্যাক চালাতে পারবে না।</string>
+    <string name="voice_pack_not_started">ডাউনলোড শুরু করা যায়নি: এটি ইতিমধ্যেই ডাউনলোড বা আমদানি করা হতে পারে, অথবা কোনো ডাউনলোড লিঙ্ক ব্যবহারযোগ্য নয়।</string>
+    <string name="voice_pack_import_done">আমদানিকৃত। ব্যবহারের জন্য প্রস্তুত।</string>
+    <string name="voice_pack_import_missing">নির্বাচিত ফাইলগুলি অনুপস্থিত: %1$s৷</string>
+    <string name="voice_pack_import_mismatch">%1$s ক্যাটালগের সাথে মেলে না (ভিন্ন আকার বা চেকসাম), তাই কিছুই আমদানি করা হয়নি।</string>
+    <string name="voice_pack_import_busy">এই ভয়েস প্যাকটি ইতিমধ্যেই ডাউনলোড বা আমদানি করা হচ্ছে৷ হয়ে গেলে আবার চেষ্টা করুন।</string>
+    <string name="voice_pack_import_failed">আমদানি করা যায়নি: ফাইলগুলি পড়া যায়নি, বা ফোনে সংরক্ষণ করা যায়নি।</string>
+    <string name="voice_pack_delete_failed">সবকিছু মুছে ফেলতে পারিনি। পরে আবার চেষ্টা করুন.</string>
+    <string name="voice_pack_copied">ডাউনলোড লিঙ্ক কপি করা হয়েছে.</string>
+    <string name="voice_pack_needs_download">ডাউনলোড প্রয়োজন</string>
+    <string name="voice_pack_corrupt_error">ভয়েস প্যাক নষ্ট হয়ে গেছে। আবার ডাউনলোড করুন.</string>
+    <string name="voice_on_device_failed">অফলাইন স্বীকৃতি ব্যর্থ হয়েছে৷ আবার চেষ্টা করুন</string>
+    <string name="voice_go_voice_packs">একটি অফলাইন ভয়েস প্যাক ডাউনলোড করুন</string>
+</resources>

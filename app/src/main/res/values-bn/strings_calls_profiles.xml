@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_voice_service">রিয়েলটাইম ভয়েস পরিষেবা</string>
+    <string name="calls_voice_profiles_intro">একাধিক রিয়েলটাইম ভয়েস কনফিগারেশন সংরক্ষণ করুন। ইনকামিং এবং আউটগোয়িং কল ডিফল্ট ব্যবহার করে; একটি বহির্গামী কল অন্য ব্যবহার করতে পারেন. কানেকশন টেস্টিং এবং অন-ডিভাইস কল-অডিও ভেরিফিকেশন আলাদা।</string>
+    <string name="calls_voice_profile_subtitle">%1$s · %2$s</string>
+    <string name="calls_voice_audio_verified">ফোন অডিও যাচাই করা হয়েছে</string>
+    <string name="calls_voice_audio_unverified">ফোন অডিও যাচাই করা হয়নি</string>
+    <string name="calls_voice_selected">ডিফল্ট কনফিগারেশন</string>
+    <string name="calls_voice_status_untested">সংযোগ পরীক্ষা প্রয়োজন</string>
+    <string name="calls_voice_status_tested">সংযোগ পরীক্ষা করা হয়েছে</string>
+    <string name="calls_voice_select">ডিফল্ট হিসাবে ব্যবহার করুন</string>
+    <string name="calls_voice_delete">কনফিগারেশন মুছুন</string>
+    <string name="calls_voice_delete_confirm">%1$s এবং এর স্থানীয়ভাবে সঞ্চিত শংসাপত্রগুলি মুছবেন? বিদ্যমান কল রেকর্ড মুছে ফেলা হয় না.</string>
+    <string name="calls_voice_test">পরীক্ষা সংযোগ</string>
+    <string name="calls_voice_testing">পরীক্ষা করা হচ্ছে...</string>
+    <string name="calls_voice_add">রিয়েলটাইম ভয়েস কনফিগারেশন যোগ করুন</string>
+    <string name="calls_voice_edit">রিয়েলটাইম ভয়েস কনফিগারেশন সম্পাদনা করুন</string>
+    <string name="calls_voice_test_note">একটি সফল সংযোগ পরীক্ষা দ্বি-মুখী ক্যারিয়ার-কল অডিও যাচাই করে না। স্বয়ংক্রিয় উত্তর সক্ষম করার আগে একটি বাস্তব পরীক্ষার কল সম্পূর্ণ করুন৷</string>
+    <string name="calls_voice_name">কনফিগারেশন নাম</string>
+    <string name="calls_voice_endpoint">শেষ বিন্দু (WSS)</string>
+    <string name="calls_voice_model">রিয়েলটাইম সংলাপের মডেল</string>
+    <string name="calls_voice_default_name">ডিফল্ট রিয়েলটাইম ভয়েস</string>
+    <string name="calls_voice_protocol">ইন্টিগ্রেটেড রিয়েলটাইম ভয়েস: স্বীকৃতি, সংলাপ এবং বক্তৃতা একটি পরিষেবা দ্বারা পরিচালিত হয়।</string>
+    <string name="calls_voice_credentials_keep">সংরক্ষিত শংসাপত্রগুলি রাখতে ফাঁকা ছেড়ে দিন; নতুন শংসাপত্র প্রবেশ করা তাদের প্রতিস্থাপন করে এবং অন্য সংযোগ পরীক্ষা প্রয়োজন।</string>
+</resources>

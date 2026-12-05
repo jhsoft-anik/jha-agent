@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_auto_off_short">বন্ধ</string>
+    <string name="calls_auto_standby_short">পাশে দাঁড়িয়েছে</string>
+    <string name="calls_rule_delay">পরে উত্তর দিন</string>
+    <string name="calls_seconds_value">%1$d সেকেন্ড</string>
+    <string name="calls_none_added">কোনোটিই নয়</string>
+    <string name="calls_not_set">সেট করা হয়নি</string>
+    <string name="calls_is_set">সেট</string>
+    <string name="calls_numbers_count">%1$dটি সংখ্যা</string>
+    <string name="calls_scope_all_short">সব কল</string>
+    <string name="calls_scope_strangers_short">অজানা নম্বর</string>
+    <string name="calls_allowlist_empty_short">তালিকা খালি</string>
+    <string name="calls_list_count_short">তালিকায় %1$d</string>
+    <string name="calls_not_confirmed">নিশ্চিত করা হয়নি</string>
+    <string name="calls_task_more">প্রশ্ন, পটভূমি, সীমা</string>
+    <string name="calls_this_call">এই কল</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_choose_readonly">একটি শুধুমাত্র পঠন ফোল্ডার নির্বাচন করুন</string>
+    <string name="folder_grant_choose">পড়তে এবং লিখতে একটি ফোল্ডার নির্বাচন করুন</string>
+    <string name="folder_grant_writable">পড়ুন এবং লিখুন</string>
+    <string name="folder_grant_readonly">শুধু পড়ুন</string>
+    <string name="folder_grant_unavailable">ফোল্ডার অনুপলব্ধ — এটি আবার চয়ন করুন</string>
+    <string name="folder_grant_revoke">অ্যাক্সেস সরান</string>
+    <string name="folder_grant_loading">ফোল্ডার লোড হচ্ছে...</string>
+    <string name="folder_grant_error">ফোল্ডার অ্যাক্সেস করা যায়নি. একটি পঠনযোগ্য ফোল্ডার চয়ন করুন এবং আবার চেষ্টা করুন৷</string>
+    <string name="tool_list_folder_files">মঞ্জুর করা ফোল্ডার ব্রাউজ করুন</string>
+</resources>

@@ -42,7 +42,7 @@ internal fun CapsuleController.toggleTalk() {
 /**
  * 开始说。说给谁按 [expand] 会展开的那张卡片(空闲图标上先去读最近那段对话,读到后面板顶上那句跟着换);
  * 扇形「说话」给了 [into] 时就是那张聊天卡片(有任务在进行时是新对话),记在 [talkInto],说完发给它。
- * 没有录音权限(胶囊弹不了权限框)、语音输入用不了时不录,胶囊上说一句,点一下打开 Mika。
+ * 没有录音权限(胶囊弹不了权限框)、语音输入用不了时不录,胶囊上说一句,点一下打开 JHA。
  */
 internal fun CapsuleController.beginTalk(byTouch: Boolean, into: CardView.Chat? = null) {
     val v = view ?: return
@@ -91,7 +91,7 @@ internal fun CapsuleController.spoken(drop: CapsuleVoice.Drop, state: HoldToTalk
             when (val why = state.why) {
                 null -> showNote(VoiceCopy.NO_MATCH, CapsuleKind.Failed, opensMika = false, NOTE_SHORT_MS)
                 SpeechFailure.NoPermission -> showNote(tr(R.string.capsule_voice_need_mic), CapsuleKind.Failed, opensMika = true, NOTE_LONG_MS)
-                // 缺权限的是识别服务:胶囊上说不清,带到 Mika 里(在那里按住说话会有说明和去它设置页的按钮)
+                // 缺权限的是识别服务:胶囊上说不清,带到 JHA 里(在那里按住说话会有说明和去它设置页的按钮)
                 is SpeechFailure.ServiceNoPermission ->
                     showNote(tr(R.string.capsule_voice_service_need_mic), CapsuleKind.Failed, opensMika = true, NOTE_LONG_MS)
                 is SpeechFailure.Unavailable -> showNote(tr(R.string.capsule_voice_not_ready), CapsuleKind.Failed, opensMika = true, NOTE_LONG_MS)

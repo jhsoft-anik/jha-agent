@@ -75,7 +75,7 @@
     <string name="slack_tokens_label">অ্যাপ এবং বট টোকেন</string>
     <string name="slack_pair_step1_title">1. পেয়ারিং কোড কপি করুন</string>
     <string name="slack_pair_step2_title">2. স্ল্যাক ডিএম খুলুন এবং পাঠান</string>
-    <string name="slack_pair_step2_sub">কোডটি স্বয়ংক্রিয়ভাবে অনুলিপি করে। পেস্ট করুন এবং আপনার Mika অ্যাপ DM এ পাঠান।</string>
+    <string name="slack_pair_step2_sub">কোডটি স্বয়ংক্রিয়ভাবে অনুলিপি করে। পেস্ট করুন এবং আপনার JHA অ্যাপ DM এ পাঠান।</string>
     <string name="slack_open_dm_short">ডিএম খুলুন</string>
     <string name="slack_cap_text">পাঠ্য বার্তা এবং ফলো-আপ উত্তর</string>
     <string name="slack_cap_images">ছবি এবং ফাইল আপলোড</string>

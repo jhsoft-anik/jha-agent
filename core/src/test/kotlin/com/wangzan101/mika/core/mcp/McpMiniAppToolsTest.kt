@@ -177,7 +177,7 @@ class McpMiniAppToolsTest {
 
     @Test fun pausedRefusesRunButStillListsAndQueries() = runTest {
         val l = ledger()
-        // 暂停 Mika：电脑是远程的 Agent，不是用户自己在手机上手动记，写入和其他会动手机的工具一样拒
+        // 暂停 JHA：电脑是远程的 Agent，不是用户自己在手机上手动记，写入和其他会动手机的工具一样拒
         val pausedTools = McpTaskTools(RemoteTaskService(FakeRemoteTasks(), paused = PauseFlag { true }), miniapps = port)
         try {
             pausedTools.call(McpMiniAppTools.RUN, args("""{"id":"$l","action":"add","params":{"amount":30}}"""))

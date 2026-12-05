@@ -21,7 +21,7 @@
     <string name="about_group">লেখকের সাথে যোগাযোগ করুন</string>
     <string name="about_group_sub">WeChat</string>
     <string name="about_group_sheet_title">লেখকের সাথে যোগাযোগ করুন</string>
-    <string name="about_group_sheet_sub">ব্যবহার সম্পর্কে চ্যাট বা শেয়ার ধারনা. WeChat এ যোগ করার সময়, আপনার অনুরোধে Mika উল্লেখ করুন</string>
+    <string name="about_group_sheet_sub">ব্যবহার সম্পর্কে চ্যাট বা শেয়ার ধারনা. WeChat এ যোগ করার সময়, আপনার অনুরোধে JHA উল্লেখ করুন</string>
     <string name="about_group_hint">সংরক্ষণ করতে দীর্ঘক্ষণ প্রেস করুন · বা WeChat-এ স্ক্যান করুন</string>
     <string name="about_save_qr">QR কোড সংরক্ষণ করুন</string>
     <string name="about_qr_saved">QR কোড ফটোতে সংরক্ষিত</string>
@@ -32,7 +32,7 @@
     <string name="about_repo_sub">%1$s · তারা স্বাগতম</string>
     <string name="about_guide">গাইড এবং কিভাবে অবদান রাখতে হবে</string>
     <string name="about_guide_sub">শুরু করা; কোডিং ছাড়াই অ্যাপ জ্ঞান যোগ করুন</string>
-    <string name="about_data_note">আপনি মিকাকে যা পাঠান — বার্তা, স্ক্রিন সামগ্রী এবং স্ক্রিনশট — শুধুমাত্র আপনার সেট আপ করা মডেল প্রদানকারীর কাছে যায়৷ Mika এর নিজস্ব কোন সার্ভার নেই এবং আপনার কোন তথ্য সংগ্রহ করে না; আপডেট চেক যোগাযোগ GitHub বা আপনার সক্ষম আয়না.</string>
+    <string name="about_data_note">আপনি মিকাকে যা পাঠান — বার্তা, স্ক্রিন সামগ্রী এবং স্ক্রিনশট — শুধুমাত্র আপনার সেট আপ করা মডেল প্রদানকারীর কাছে যায়৷ JHA এর নিজস্ব কোন সার্ভার নেই এবং আপনার কোন তথ্য সংগ্রহ করে না; আপডেট চেক যোগাযোগ GitHub বা আপনার সক্ষম আয়না.</string>
     <string name="about_license_link">Apache-2.0 লাইসেন্স</string>
     <string name="about_author">Wang Zan · © 2026 দ্বারা তৈরি</string>
     <string name="about_license_title">Apache-2.0 লাইসেন্স</string>
@@ -48,7 +48,7 @@
     <string name="about_update_error">ডাউনলোড বা ইনস্টলেশন সম্পূর্ণ হয়নি। পরে আবার চেষ্টা করুন.</string>
     <string name="about_update_bad_file">ডাউনলোড করা প্যাকেজটি অসম্পূর্ণ বা রিলিজের সাথে মেলে না। এটা মুছে ফেলা হয়েছে; আবার ডাউনলোড করুন.</string>
     <string name="about_update_not_newer">ডাউনলোড করা প্যাকেজটি ইনস্টল করা মিকার চেয়ে নতুন নয়। এটা মুছে ফেলা হয়েছে.</string>
-    <string name="about_update_bad_signer">এই প্যাকেজটি ইনস্টল করা Mika থেকে আলাদাভাবে স্বাক্ষরিত, তাই এটি আপডেট করতে পারে না। এটা মুছে ফেলা হয়েছে. আপনি যদি নিজেই মিকা তৈরি করেন, তাহলে প্রথমে এটি আনইনস্টল করুন, তারপর অফিসিয়াল সংস্করণটি ইনস্টল করুন।</string>
+    <string name="about_update_bad_signer">এই প্যাকেজটি ইনস্টল করা JHA থেকে আলাদাভাবে স্বাক্ষরিত, তাই এটি আপডেট করতে পারে না। এটা মুছে ফেলা হয়েছে. আপনি যদি নিজেই মিকা তৈরি করেন, তাহলে প্রথমে এটি আনইনস্টল করুন, তারপর অফিসিয়াল সংস্করণটি ইনস্টল করুন।</string>
     <string name="about_update_later">পরে</string>
     <string name="about_no_browser">লিঙ্ক খোলার জন্য কোন ব্রাউজার উপলব্ধ নেই</string>
     <string name="about_version">সংস্করণ %1$s</string>
@@ -72,8 +72,8 @@
     <string name="about_auto_update">স্বয়ংক্রিয় আপডেট</string>
     <string name="about_auto_update_detail">শুধুমাত্র Wi-Fi-এ পটভূমিতে নতুন সংস্করণ ডাউনলোড করুন। মিকা ইন্সটল করার আগে জিজ্ঞেস করে।</string>
     <string name="about_auto_update_disable">স্বয়ংক্রিয় আপডেট বন্ধ করুন</string>
-    <string name="about_auto_update_ready">Mika %1$s ডাউনলোড হয়েছে৷</string>
-    <string name="about_auto_update_confirm_title">একটি নতুন Mika সংস্করণ প্রস্তুত</string>
+    <string name="about_auto_update_ready">JHA %1$s ডাউনলোড হয়েছে৷</string>
+    <string name="about_auto_update_confirm_title">একটি নতুন JHA সংস্করণ প্রস্তুত</string>
     <string name="about_auto_update_confirm_detail">এখনই %1$s ইনস্টল করুন, অথবা স্বয়ংক্রিয়-আপডেট বন্ধ করুন এবং সেটিংসে ম্যানুয়ালি আপডেটগুলি পরীক্ষা করুন৷</string>
     <string name="about_auto_update_now">এখনই আপডেট করুন</string>
     <string name="about_mirror_download">ডাউনলোডের জন্য আয়না ব্যবহার করুন</string>

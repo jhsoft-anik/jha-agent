@@ -37,7 +37,7 @@ data class DeskNotice(val conversationId: String, val title: String, val text: S
  * (聊天页的进度条和问题卡看的是任务的实时状态,不靠会话里的行)。写下的行带上那件任务最近一轮导出的文件、存和写过的小应用([taskOutput]),
  * 打开会话时下面出文件卡片、小应用卡片,和页面开着时写的一样。前台正跟着的那次运行收尾时任务不再自己发「任务完成」
  * ([DeskRegistry.reportsEnding]),所以一件任务办完只有这一条。
- * 只有这条会话没有入口接着时才会走到这里(用户没在看它),所以不管 Mika 在不在前台都发。
+ * 只有这条会话没有入口接着时才会走到这里(用户没在看它),所以不管 JHA 在不在前台都发。
  */
 class DeskNotifier(
     private val conversations: ConversationStore,

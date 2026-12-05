@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_logout_partial">কিছু সাইন-ইন থাকতে পারে; সবকিছু পরিষ্কার করতে \"সকল থেকে সাইন আউট\" ব্যবহার করুন।</string>
-    <string name="web_challenged_note">Mika সম্প্রতি এই সাইটে একটি ক্যাপচা বা অ্যাক্সেস ব্লক আঘাত. যদি এটি ঘটতে থাকে, তাহলে এই সাইটের ডেটা (কুকিজ এবং ওয়েব স্টোরেজ) সাফ করুন এবং আবার সাইন ইন করুন৷</string>
-    <string name="web_data_note">ওয়েবসাইট সাইন-ইন ডেটা এই ফোনে শুধুমাত্র Mika-এর ব্যক্তিগত ফোল্ডারে সংরক্ষণ করা হয়, অতিরিক্ত এনক্রিপশন ছাড়াই — সিস্টেম ব্রাউজারের মতোই সুরক্ষা।</string>
+    <string name="web_challenged_note">JHA সম্প্রতি এই সাইটে একটি ক্যাপচা বা অ্যাক্সেস ব্লক আঘাত. যদি এটি ঘটতে থাকে, তাহলে এই সাইটের ডেটা (কুকিজ এবং ওয়েব স্টোরেজ) সাফ করুন এবং আবার সাইন ইন করুন৷</string>
+    <string name="web_data_note">ওয়েবসাইট সাইন-ইন ডেটা এই ফোনে শুধুমাত্র JHA-এর ব্যক্তিগত ফোল্ডারে সংরক্ষণ করা হয়, অতিরিক্ত এনক্রিপশন ছাড়াই — সিস্টেম ব্রাউজারের মতোই সুরক্ষা।</string>
     <string name="web_none">কোন সাইট এখনও পরিদর্শন</string>
-    <string name="web_none_sub">Mika কাজ করার পরে বা আপনি এখানে সাইন ইন করার পরে সাইটগুলি এখানে উপস্থিত হয়৷</string>
-    <string name="web_signed_in_by_you">Mika মধ্যে সাইন ইন</string>
+    <string name="web_none_sub">JHA কাজ করার পরে বা আপনি এখানে সাইন ইন করার পরে সাইটগুলি এখানে উপস্থিত হয়৷</string>
+    <string name="web_signed_in_by_you">JHA মধ্যে সাইন ইন</string>
     <string name="web_challenged">একটি চেক বা ব্লক আঘাত</string>
     <string name="web_last_visit">%1$s-এ শেষবার দেখা হয়েছে</string>
     <string name="web_manage">পরিচালনা করুন</string>
     <string name="web_logout_all_title">সব থেকে সাইন আউট করুন এবং ওয়েব ডেটা সাফ করুন</string>
-    <string name="web_you_signed_in">আপনি Mika-এর মধ্যে এই সাইটে সাইন ইন করেছেন৷</string>
+    <string name="web_you_signed_in">আপনি JHA-এর মধ্যে এই সাইটে সাইন ইন করেছেন৷</string>
     <string name="web_mika_visited">মিকা এই সাইট পরিদর্শন করেছেন.</string>
     <string name="web_open_login">সাইন-ইন খুলুন</string>
     <string name="web_cleared">%1$s এর জন্য কুকিজ এবং ওয়েব স্টোরেজ সাফ করা হয়েছে; আপনাকে আবার সাইন ইন করতে হবে। কিছু তথ্য থাকতে পারে; সবকিছু পরিষ্কার করতে \"সকল থেকে সাইন আউট\" ব্যবহার করুন।</string>
@@ -22,7 +22,7 @@
     <string name="web_logged_out_all">সব থেকে সাইন আউট করে ওয়েব ডেটা সাফ করেছে৷</string>
     <string name="web_logout_all">সব থেকে সাইন আউট</string>
     <string name="date_pattern_md_compact">MMM d</string>
-    <string name="web_takeover_login">Mika এর ব্রাউজারে সাইন ইন করুন, তারপর \"সম্পন্ন\" এ আলতো চাপুন</string>
+    <string name="web_takeover_login">JHA এর ব্রাউজারে সাইন ইন করুন, তারপর \"সম্পন্ন\" এ আলতো চাপুন</string>
     <string name="web_takeover_waiting">মিকা আপনার জন্য অপেক্ষা করছে: %1$s</string>
     <string name="web_reason_security">নিরাপত্তা চেক</string>
     <string name="kept_notif_title">পটভূমিতে ওয়েব পেজ চলছে</string>

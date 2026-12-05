@@ -69,8 +69,8 @@ internal object Refusals {
         }
         RefusalStyle.Script -> {
             val message = when (code) {
-                "guard_stopped" -> "Mika's operation guard stopped the task."
-                "guard_warning" -> "Mika's operation guard flagged this action; it was not run."
+                "guard_stopped" -> "JHA's operation guard stopped the task."
+                "guard_warning" -> "JHA's operation guard flagged this action; it was not run."
                 "confirmation_required" -> "this step needs the user's approval (${hit?.matched})"
                 "confirmation_mismatch" -> "this step (${hit?.matched}) does not match what the user approved ($reason)"
                 "approval_unavailable" -> "this step needs the user's approval and this run cannot get it; the action was not run"

@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Control Mika via private Discord DMs with your own bot</string>
-    <string name="discord_intro">Connect your personal Discord bot so you can send tasks and images to Mika in a private DM, with zero third-party relay servers.</string>
+    <string name="discord_entry_subtitle">Control JHA via private Discord DMs with your own bot</string>
+    <string name="discord_intro">Connect your personal Discord bot so you can send tasks and images to JHA in a private DM, with zero third-party relay servers.</string>
     <string name="discord_entry_unbound">Not connected</string>
     <string name="discord_entry_paused">Paused</string>
     <string name="discord_entry_connected">Connected</string>
@@ -23,7 +23,7 @@
     <string name="discord_open_bot_dm">Open Bot DM</string>
     <string name="discord_waiting_pair">Waiting for your pairing DM…</string>
     <string name="discord_change_token">Use a different token</string>
-    <string name="discord_pair_confirmed_reply">Paired with Mika! You can now send tasks and images to this DM.</string>
+    <string name="discord_pair_confirmed_reply">Paired with JHA! You can now send tasks and images to this DM.</string>
     <string name="discord_pair_success">Discord bot paired</string>
     <string name="discord_status_connected">Connected</string>
     <string name="discord_status_connected_detail">Listening for your private DMs as %1$s.</string>
@@ -44,7 +44,7 @@
     <string name="discord_actions_section">Actions</string>
     <string name="discord_send_test">Send test message</string>
     <string name="discord_sending_test">Sending test…</string>
-    <string name="discord_test_message">Hello from Mika! Your Discord channel is connected and ready.</string>
+    <string name="discord_test_message">Hello from JHA! Your Discord channel is connected and ready.</string>
     <string name="discord_test_sent">Test message sent</string>
     <string name="discord_test_failed">Failed to send test message</string>
     <string name="discord_unbind">Unbind Discord bot</string>

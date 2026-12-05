@@ -268,7 +268,7 @@ class MainActivity : ComponentActivity() {
         takeDraftText(intent)
     }
 
-    /** 别处（小应用的「问 Mika」）要开一个新对话并预填输入框：和分享来的文字走同一条路，处理完同样换掉 intent。 */
+    /** 别处（小应用的「问 JHA」）要开一个新对话并预填输入框：和分享来的文字走同一条路，处理完同样换掉 intent。 */
     private fun takeDraftText(intent: Intent) {
         val text = intent.getStringExtra(EXTRA_DRAFT_TEXT)?.takeIf { it.isNotBlank() } ?: return
         requestedSharedDraft = SharedDraftRequest(SharedDraft("", text), ++shareSerial, inCurrentConversation = false)
@@ -332,9 +332,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        // 用户先前点了「完全退出」:打开 Mika 就回来,胶囊和退出时略过的启动工作在这里补上
+        // 用户先前点了「完全退出」:打开 JHA 就回来,胶囊和退出时略过的启动工作在这里补上
         com.wangzan101.mika.MikaQuit.resume(this)
-        // 主人亲手打开 Mika:清掉「系统里被主动停止」的记录,按已有授权重新排上来电待命的周期检查
+        // 主人亲手打开 JHA:清掉「系统里被主动停止」的记录,按已有授权重新排上来电待命的周期检查
         CallStandbyRecoveryJob.onOwnerOpenedApp(application as MikaApp)
         monitor.start()
         // 每次打开都悄悄查一次新版本(两分钟内连着打开的只查一次),失败不吭声
@@ -485,7 +485,7 @@ class MainActivity : ComponentActivity() {
 }
 
 /**
- * 打开网页链接(GitHub、X、说明文档等):Mika 自带浏览器,网页一律在内置浏览器的新标签页里打开;
+ * 打开网页链接(GitHub、X、说明文档等):JHA 自带浏览器,网页一律在内置浏览器的新标签页里打开;
  * 不是网页的链接(或内置浏览器还没准备好)才交给系统。
  */
 internal fun openInBrowser(context: Context, url: String) {
@@ -499,7 +499,7 @@ internal object InAppLinks {
     @Volatile var open: ((String) -> Boolean)? = null
 }
 
-/** 一定用系统浏览器打开:登录授权页要回跳 Mika,得走系统浏览器。 */
+/** 一定用系统浏览器打开:登录授权页要回跳 JHA,得走系统浏览器。 */
 internal fun openInSystemBrowser(context: Context, url: String) {
     try {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE))
@@ -564,7 +564,7 @@ private fun MikaRoot(
                 openPhoneOps = true
                 nav.push(Route.Settings)
             }
-            // 「暂停 Mika」是设置里的一页:直接打开它。
+            // 「暂停 JHA」是设置里的一页:直接打开它。
             Fix.OpenPause -> {
                 openPause = true
                 nav.push(Route.Settings)
@@ -1119,7 +1119,7 @@ private fun MikaRoot(
     }
 }
 
-/** 自身工具能打开的 Mika 顶层页;只给这几页,不给权限/root/开发者子页。 */
+/** 自身工具能打开的 JHA 顶层页;只给这几页,不给权限/root/开发者子页。 */
 private fun com.wangzan101.mika.core.self.SelfScreen.route(): Route = when (this) {
     com.wangzan101.mika.core.self.SelfScreen.Chat -> Route.Chat
     com.wangzan101.mika.core.self.SelfScreen.Settings -> Route.Settings

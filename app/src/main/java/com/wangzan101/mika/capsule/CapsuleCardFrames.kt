@@ -84,7 +84,7 @@ internal fun CardFrame(height: Dp, fixed: Boolean = true, content: @Composable C
     )
 }
 
-/** 标题栏(按着它能拖卡片,见 [CapsuleCard] 的 onHandle):左边 Mika 图标,中间标题和状态,右边收起。 */
+/** 标题栏(按着它能拖卡片,见 [CapsuleCard] 的 onHandle):左边 JHA 图标,中间标题和状态,右边收起。 */
 @Composable
 internal fun Header(title: String, sub: String, actions: CardActions, handle: Modifier) {
     val c = MikaTheme.colors
@@ -134,7 +134,7 @@ private fun IconButton(icon: ImageVector, label: String, onClick: () -> Unit) {
 
 /**
  * 「完全退出」的确认:标题栏的电源按钮点过后替掉卡片内容。说清楚会发生什么:后台任务停下、胶囊和通知收起,
- * 下次打开 Mika 就回来。「取消」回到刚才那张卡片,「退出」交给 [CardActions.quit]。
+ * 下次打开 JHA 就回来。「取消」回到刚才那张卡片,「退出」交给 [CardActions.quit]。
  * 卡片按内容高,最矮和任务卡片一样,最高不超过 [height]。
  */
 @Composable
@@ -167,7 +167,7 @@ internal fun QuitCard(actions: CardActions, height: Dp = Dp.Unspecified) {
 /**
  * 常用任务的小列表(扇形里点了「常用任务」):和 [QuitCard] 一样替掉卡片内容,按内容高、最高 [height],放不下时列表自己滚。
  * 每行是任务标题,右边写点了会怎样(「直接发」或「先填再发」,见 [CapsuleLauncher.savedAction]),点一行交给 [onPick];
- * 一条都没有时说一句,给一个去 Mika 里添加的入口([onManage])。读屏下每行是一个按钮,读标题和右边那句。
+ * 一条都没有时说一句,给一个去 JHA 里添加的入口([onManage])。读屏下每行是一个按钮,读标题和右边那句。
  */
 @Composable
 internal fun SavedCard(
@@ -264,7 +264,7 @@ internal fun Detail(
     val r = card.run
     val sub = listOfNotNull(CapsuleCards.status(r.kind), elapsed(r.startedAt)).joinToString(" · ")
     CardFrame(height, fixed = false) {
-        Header(ScreenCopy.plain(r.run.goal).ifBlank { "Mika" }, sub, actions, handle)
+        Header(ScreenCopy.plain(r.run.goal).ifBlank { "JHA" }, sub, actions, handle)
         val screen = preview?.takeIf { CapsuleCards.showsScreen(card.content) }
         // 步骤那段的高度上限 = 小画面的高;还没有画面时按主屏的宽高比算同样的高,画面来了不跳
         val config = LocalConfiguration.current

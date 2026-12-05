@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">অ্যাপ অ্যাক্সেস</string>
-    <string name="appaccess_intro">Mika কোন অ্যাপগুলি পড়তে পারে এবং স্ট্যান্ডার্ড ফোন টুলগুলির সাথে কাজ করতে পারে তা বেছে নিন। শেল কমান্ড, স্যান্ডবক্স এবং কম্পিউটার অ্যাক্সেস (MCP) এই সেটিং দ্বারা সীমাবদ্ধ নয়।</string>
+    <string name="appaccess_intro">JHA কোন অ্যাপগুলি পড়তে পারে এবং স্ট্যান্ডার্ড ফোন টুলগুলির সাথে কাজ করতে পারে তা বেছে নিন। শেল কমান্ড, স্যান্ডবক্স এবং কম্পিউটার অ্যাক্সেস (MCP) এই সেটিং দ্বারা সীমাবদ্ধ নয়।</string>
     <string name="appaccess_privacy">শ্রেণীকরণ এআই মডেলে অ্যাপের নাম এবং প্যাকেজের নাম পাঠায়; \"অ্যাপ তালিকা রিফ্রেশ করুন\" আপনাকে প্রথমে জিজ্ঞাসা করে।</string>
     <string name="appaccess_unavailable">অ্যাপ অ্যাক্সেস সেটিংস পড়া যাবে না, তাই স্ট্যান্ডার্ড ফোন অ্যাক্সেস পজ করা হয়েছে। রিসেট করা সংরক্ষিত অনুমতি এবং বিভাগ সাফ করে।</string>
     <string name="appaccess_reset">অ্যাপ অ্যাক্সেস রিসেট করুন</string>
@@ -20,7 +20,7 @@
     <string name="appaccess_send_confirm">চালিয়ে যান এবং শ্রেণীবদ্ধ করুন</string>
     <string name="appaccess_cancel">বাতিল করুন</string>
     <string name="appaccess_recommend_title">ব্লক করার জন্য প্রস্তাবিত: ফাইন্যান্স অ্যাপ</string>
-    <string name="appaccess_recommend_body">এই অ্যাপগুলিকে অর্থ বা অর্থপ্রদান হিসাবে শ্রেণীবদ্ধ করা হয়েছে এবং Mika এখনও সেগুলি পরিচালনা করতে পারে৷ একের পর এক বা একযোগে তাদের ব্লক করুন।</string>
+    <string name="appaccess_recommend_body">এই অ্যাপগুলিকে অর্থ বা অর্থপ্রদান হিসাবে শ্রেণীবদ্ধ করা হয়েছে এবং JHA এখনও সেগুলি পরিচালনা করতে পারে৷ একের পর এক বা একযোগে তাদের ব্লক করুন।</string>
     <string name="appaccess_recommend_empty">ব্লক করার কিছু নেই।</string>
     <string name="appaccess_block">ব্লক</string>
     <string name="appaccess_block_all">সব ব্লক করুন</string>

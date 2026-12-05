@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Control Mika via private Slack DMs using Socket Mode</string>
+    <string name="slack_entry_subtitle">Control JHA via private Slack DMs using Socket Mode</string>
     <string name="slack_intro">Connect your personal Slack app via Socket Mode so you can send tasks and images in a private DM, with zero public server required.</string>
     <string name="slack_entry_unbound">Not connected</string>
     <string name="slack_entry_paused">Paused</string>
@@ -27,7 +27,7 @@
     <string name="slack_open_bot_dm">Open Bot DM</string>
     <string name="slack_waiting_pair">Waiting for your pairing DM…</string>
     <string name="slack_change_tokens">Use different tokens</string>
-    <string name="slack_pair_confirmed_reply">Paired with Mika! You can now send tasks and images in this Slack DM.</string>
+    <string name="slack_pair_confirmed_reply">Paired with JHA! You can now send tasks and images in this Slack DM.</string>
     <string name="slack_pair_success">Slack app paired</string>
     <string name="slack_status_connected">Connected</string>
     <string name="slack_status_connected_detail">Listening for your private DMs in %1$s.</string>
@@ -49,7 +49,7 @@
     <string name="slack_actions_section">Actions</string>
     <string name="slack_send_test">Send test message</string>
     <string name="slack_sending_test">Sending test…</string>
-    <string name="slack_test_message">Hello from Mika! Your Slack channel is connected and ready.</string>
+    <string name="slack_test_message">Hello from JHA! Your Slack channel is connected and ready.</string>
     <string name="slack_test_sent">Test message sent</string>
     <string name="slack_test_failed">Failed to send test message</string>
     <string name="slack_unbind">Unbind Slack app</string>
@@ -75,7 +75,7 @@
     <string name="slack_tokens_label">App &amp; Bot Tokens</string>
     <string name="slack_pair_step1_title">1. Copy pairing code</string>
     <string name="slack_pair_step2_title">2. Open Slack DM &amp; send</string>
-    <string name="slack_pair_step2_sub">Auto-copies the code. Paste and send in your Mika app DM.</string>
+    <string name="slack_pair_step2_sub">Auto-copies the code. Paste and send in your JHA app DM.</string>
     <string name="slack_open_dm_short">Open DM</string>
     <string name="slack_cap_text">Text messages &amp; follow-up replies</string>
     <string name="slack_cap_images">Images &amp; file uploads</string>

@@ -115,8 +115,8 @@ object MiniAppTransfer {
     // ---- 导入：拿到包 ----
 
     /**
-     * 外面给的地址只收 content://，而且不能是 Mika 自己的内容提供方（[ownPackage] 或以它开头的授权）：
-     * 不然别的 App 能借导入页让 Mika 读自己的附件、小应用文件（借刀）。
+     * 外面给的地址只收 content://，而且不能是 JHA 自己的内容提供方（[ownPackage] 或以它开头的授权）：
+     * 不然别的 App 能借导入页让 JHA 读自己的附件、小应用文件（借刀）。
      */
     internal fun acceptsUri(scheme: String?, authority: String?, ownPackage: String): Boolean =
         scheme.equals(ContentResolver.SCHEME_CONTENT, ignoreCase = true) && !authority.isNullOrEmpty() &&

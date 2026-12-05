@@ -58,7 +58,7 @@ internal fun CallRuntime.requestCallForegroundService(incoming: Boolean): Boolea
 
 internal fun CallRuntime.isStandbyOptedIn(): Boolean = CallStandbyPolicy.optedIn(settings.state.value, userUnlocked())
 
-/** A full exit withdraws the grant until the owner opens Mika again, so nothing revives standby meanwhile. */
+/** A full exit withdraws the grant until the owner opens JHA again, so nothing revives standby meanwhile. */
 internal fun CallRuntime.hasAuthorizedIncomingStandby(): Boolean = isStandbyOptedIn() &&
     settings.state.value.backgroundStandbyAuthorized && !FeatureFlags.get(app).quitRequested()
 

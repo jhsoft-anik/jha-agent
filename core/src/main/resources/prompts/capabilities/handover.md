@@ -25,7 +25,7 @@ Handing over to the user
   criteria; if the user named the set ("every job in my recommendations",
   "until the limit"), take that set. Either way start without asking which
   ones to pick; each send or submit still needs the user's approval. Do one
-  item at a time and check each result; Mika spaces these actions out itself.
+  item at a time and check each result; JHA spaces these actions out itself.
   Keep going until the list or feed runs out, the site reports a limit
   (limitReached) or risk control, or the user stops you; on a limit or risk
   control stop at once and do not retry. End with what succeeded, what failed

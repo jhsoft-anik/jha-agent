@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Kendi botunuzla özel Discord DM üzerinden Mika’yı yönetin</string>
-    <string name="discord_intro">Üçüncü taraf aktarım sunucusu olmadan özel DM üzerinden Mika’ya görev ve görsel göndermek için kişisel Discord botunuzu bağlayın.</string>
+    <string name="discord_entry_subtitle">Kendi botunuzla özel Discord DM üzerinden JHA’yı yönetin</string>
+    <string name="discord_intro">Üçüncü taraf aktarım sunucusu olmadan özel DM üzerinden JHA’ya görev ve görsel göndermek için kişisel Discord botunuzu bağlayın.</string>
     <string name="discord_entry_unbound">Bağlı değil</string>
     <string name="discord_entry_paused">Duraklatıldı</string>
     <string name="discord_entry_connected">Bağlı</string>
@@ -23,7 +23,7 @@
     <string name="discord_open_bot_dm">Bot DM’ini aç</string>
     <string name="discord_waiting_pair">Eşleştirme DM’iniz bekleniyor…</string>
     <string name="discord_change_token">Farklı token kullan</string>
-    <string name="discord_pair_confirmed_reply">Mika ile eşleştirildi! Artık bu DM üzerinden görev ve görsel gönderebilirsiniz.</string>
+    <string name="discord_pair_confirmed_reply">JHA ile eşleştirildi! Artık bu DM üzerinden görev ve görsel gönderebilirsiniz.</string>
     <string name="discord_pair_success">Discord botu eşleştirildi</string>
     <string name="discord_status_connected">Bağlı</string>
     <string name="discord_status_connected_detail">Özel DM’leriniz %1$s olarak dinleniyor.</string>
@@ -44,7 +44,7 @@
     <string name="discord_actions_section">İşlemler</string>
     <string name="discord_send_test">Test mesajı gönder</string>
     <string name="discord_sending_test">Gönderiliyor…</string>
-    <string name="discord_test_message">Mika’dan merhaba! Discord kanalınız bağlı ve hazır.</string>
+    <string name="discord_test_message">JHA’dan merhaba! Discord kanalınız bağlı ve hazır.</string>
     <string name="discord_test_sent">Test mesajı gönderildi</string>
     <string name="discord_test_failed">Test mesajı gönderilemedi</string>
     <string name="discord_unbind">Discord botunun bağlantısını kes</string>

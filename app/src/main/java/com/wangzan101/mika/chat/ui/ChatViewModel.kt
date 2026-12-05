@@ -159,7 +159,7 @@ class ChatViewModel(
     /** 正在跟用户学习时不另开任务，也不把这句话记成已经开始。 */
     internal val teaching: () -> Boolean = { false },
     internal val onTeachingBlocked: () -> Unit = {},
-    /** 用户暂停了 Mika:这句话不发出去(不进前台、不开任务),提示一声。 */
+    /** 用户暂停了 JHA:这句话不发出去(不进前台、不开任务),提示一声。 */
     internal val paused: () -> Boolean = { false },
     internal val onPausedBlocked: () -> Unit = {},
     /** 朗读一条回答;没配置声音模型时不做。 */
@@ -563,7 +563,7 @@ class ChatViewModel(
     /** 停下前台派出的一件。 */
     fun cancelDeskTask(taskId: String) { desking?.cancel(taskId) }
 
-    /** 正在办的一件事([taskId] 即它跑的那个对话)要你动手时,问题卡上的按钮:只作用于这一件;停止照样经由 Mika。 */
+    /** 正在办的一件事([taskId] 即它跑的那个对话)要你动手时,问题卡上的按钮:只作用于这一件;停止照样经由 JHA。 */
     internal fun deskNeedOps(taskId: String) = NeedOps(
         cancel = { cancelDeskTask(taskId) }, resume = { actions.resumeIn(taskId) }, takeOver = { actions.takeOverIn(taskId) },
         handBack = { actions.handBackIn(taskId) }, finishedMyself = { actions.finishedMyselfIn(taskId) }, skip = { actions.skipIn(taskId) },

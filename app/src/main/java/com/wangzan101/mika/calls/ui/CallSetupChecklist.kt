@@ -181,7 +181,7 @@ internal fun CallChecklistPage(
     }
 }
 
-/** ⑫: three cells, the lit one is what Mika is doing now, so a pause never looks like a hang. */
+/** ⑫: three cells, the lit one is what JHA is doing now, so a pause never looks like a hang. */
 @Composable
 internal fun CallVoiceStageRow(stage: CallVoiceStage, modifier: Modifier = Modifier) {
     val c = MikaTheme.colors

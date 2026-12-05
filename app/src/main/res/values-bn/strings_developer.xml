@@ -26,5 +26,5 @@
     <string name="dev_screen_tables">কম্প্যাক্ট নতুন পর্দা উপাদান</string>
     <string name="dev_screen_tables_sub">স্ক্রীন প্রথমবার পড়ার সময় টেবিল কলাম হিসাবে বারবার ক্ষেত্রগুলি পাঠান। উপাদান refs এবং সম্পূর্ণ গাছ রাখা হয়.</string>
     <string name="dev_device_files">ডিভাইস ফাইল আমদানি করুন</string>
-    <string name="dev_device_files_sub">Mika কে শেয়ার করা ডিভাইস স্টোরেজ থেকে ওয়ার্কস্পেসে ফাইল কপি করতে দিন। পরিবর্তনগুলি নতুন কাজের ক্ষেত্রে প্রযোজ্য।</string>
+    <string name="dev_device_files_sub">JHA কে শেয়ার করা ডিভাইস স্টোরেজ থেকে ওয়ার্কস্পেসে ফাইল কপি করতে দিন। পরিবর্তনগুলি নতুন কাজের ক্ষেত্রে প্রযোজ্য।</string>
 </resources>

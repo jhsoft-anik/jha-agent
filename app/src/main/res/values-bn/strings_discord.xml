@@ -2,7 +2,7 @@
 <resources>
     <string name="discord_title">বিরোধ</string>
     <string name="discord_entry_subtitle">আপনার নিজের বট দিয়ে ব্যক্তিগত ডিসকর্ড ডিএম-এর মাধ্যমে মিকা নিয়ন্ত্রণ করুন</string>
-    <string name="discord_intro">আপনার ব্যক্তিগত ডিসকর্ড বটকে সংযুক্ত করুন যাতে আপনি শূন্য তৃতীয় পক্ষের রিলে সার্ভার সহ একটি ব্যক্তিগত DM-তে Mika-কে কাজ এবং ছবি পাঠাতে পারেন।</string>
+    <string name="discord_intro">আপনার ব্যক্তিগত ডিসকর্ড বটকে সংযুক্ত করুন যাতে আপনি শূন্য তৃতীয় পক্ষের রিলে সার্ভার সহ একটি ব্যক্তিগত DM-তে JHA-কে কাজ এবং ছবি পাঠাতে পারেন।</string>
     <string name="discord_entry_unbound">সংযুক্ত নয়</string>
     <string name="discord_entry_paused">বিরতি দেওয়া হয়েছে</string>
     <string name="discord_entry_connected">সংযুক্ত</string>

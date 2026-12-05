@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">تحكم في Mika عبر رسائل Discord الخاصة ببوتك</string>
-    <string name="discord_intro">اربط بوت Discord الشخصي الخاص بك لإرسال المهام والصور إلى Mika في رسالة خاصة دون أي خوادم وسيطة.</string>
+    <string name="discord_entry_subtitle">تحكم في JHA عبر رسائل Discord الخاصة ببوتك</string>
+    <string name="discord_intro">اربط بوت Discord الشخصي الخاص بك لإرسال المهام والصور إلى JHA في رسالة خاصة دون أي خوادم وسيطة.</string>
     <string name="discord_entry_unbound">غير متصل</string>
     <string name="discord_entry_paused">متوقف مؤقتًا</string>
     <string name="discord_entry_connected">متصل</string>
@@ -23,7 +23,7 @@
     <string name="discord_open_bot_dm">فتح محادثة البوت</string>
     <string name="discord_waiting_pair">بانتظار رسالة الربط الخاصة…</string>
     <string name="discord_change_token">استخدام رمز آخر</string>
-    <string name="discord_pair_confirmed_reply">تم الربط مع Mika! يمكنك الآن إرسال المهام والصور هنا.</string>
+    <string name="discord_pair_confirmed_reply">تم الربط مع JHA! يمكنك الآن إرسال المهام والصور هنا.</string>
     <string name="discord_pair_success">تم ربط بوت Discord</string>
     <string name="discord_status_connected">متصل</string>
     <string name="discord_status_connected_detail">يستقبل رسائلك الخاصة بصفتك %1$s.</string>
@@ -44,7 +44,7 @@
     <string name="discord_actions_section">إجراءات</string>
     <string name="discord_send_test">إرسال رسالة تجريبية</string>
     <string name="discord_sending_test">جارٍ الإرسال…</string>
-    <string name="discord_test_message">مرحبًا من Mika! قناة Discord متصلة وجاهزة.</string>
+    <string name="discord_test_message">مرحبًا من JHA! قناة Discord متصلة وجاهزة.</string>
     <string name="discord_test_sent">تم إرسال الرسالة التجريبية</string>
     <string name="discord_test_failed">فشل إرسال الرسالة التجريبية</string>
     <string name="discord_unbind">إلغاء ربط بوت Discord</string>

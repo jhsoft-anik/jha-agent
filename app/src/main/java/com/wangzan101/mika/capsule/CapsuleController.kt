@@ -58,7 +58,7 @@ import kotlinx.coroutines.launch
 
 /**
  * 悬浮胶囊的接线:把各任务的状态([TaskCenterState.runs] 和每个 [TaskRun] 的状态、接管阶段、活动)、开关、
- * Mika 界面在不在前台([AppForeground])、屏幕亮没亮([DeviceStateWatcher])、无障碍服务在不在交给 [CapsuleModel],
+ * JHA 界面在不在前台([AppForeground])、屏幕亮没亮([DeviceStateWatcher])、无障碍服务在不在交给 [CapsuleModel],
  * 按它的结果经 [com.wangzan101.mika.cap.phone.a11y.OverlayHost] 加上、挪动或拆掉浮层窗口。
  * 点一颗或胶囊马上沿它停的那条边展开一圈扇形入口(见 [openArc]、[ArcOverlay]:一块浮层窗口,只盖扇形那片;再点胶囊、点扇形里按钮以外的地方或外面收起,
  * 扇形开着时一颗让开);有急事、App 已交到你手上时照旧直接展开卡片([CapsuleLauncher.opensArc]),扇形开着时变成急事就收起。
@@ -246,7 +246,7 @@ class CapsuleController(
     @OptIn(ExperimentalCoroutinesApi::class)
     fun start() {
         val screen = DeviceStateWatcher(context) { -1 }
-        // 用户点了「完全退出」:按开关关着算,直到用户重新打开 Mika([resume] 清掉标记后再亮出来)
+        // 用户点了「完全退出」:按开关关着算,直到用户重新打开 JHA([resume] 清掉标记后再亮出来)
         val mode = combine(flags.capsuleModeChanges(), flags.quitChanges()) { m, quit -> if (quit) CapsuleMode.Off else m }
         val fullscreen = combine(flags.capsuleHideFullscreenChanges(), ScreenAccessibility.instance, mode) { enabled, service, m ->
             service.takeIf { enabled && m != CapsuleMode.Off }
@@ -323,7 +323,7 @@ class CapsuleController(
         hide(clearLastLook = true)
     }
 
-    /** 用户又打开了 Mika:退出标记已清掉,按此刻的状态重新画(进程没被杀、又回到前台时用得上)。 */
+    /** 用户又打开了 JHA:退出标记已清掉,按此刻的状态重新画(进程没被杀、又回到前台时用得上)。 */
     fun resume() {
         quitConfirm = false
         refresh()
@@ -620,5 +620,5 @@ internal fun capsuleWindowVisibility(
 ): CapsuleWindowVisibility =
     CapsuleWindowVisibility(capsule = !launching && (!arcOpen || arcClosing) && (!expanded || !cardOut || closing), card = expanded)
 
-/** 胶囊上临时闪的一句:[kind] 定前面的标记(办好了是勾、没办成是叹号);[opensMika] 时点它打开 Mika;[id] 每句不同(胶囊按它重新定宽)。 */
+/** 胶囊上临时闪的一句:[kind] 定前面的标记(办好了是勾、没办成是叹号);[opensMika] 时点它打开 JHA;[id] 每句不同(胶囊按它重新定宽)。 */
 internal data class CapsuleNote(val text: String, val kind: CapsuleKind, val opensMika: Boolean, val id: Int)

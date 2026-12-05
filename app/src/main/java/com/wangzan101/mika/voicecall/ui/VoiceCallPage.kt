@@ -111,8 +111,8 @@ import kotlin.math.sin
 /**
  * 语音通话页:只放这一通(整条对话在聊天页里,通话里说的一句句也排在那里)。页面栈里的一页,跟随 App 的浅/深色与强调色。
  *
- * 顶栏:收起 ⌄ + 小点阵球(形态随状态)+「和 Mika 通话中」与一句状态(在听你说 / 在想 / Mika 在说 /
- * 正在办事 / 已静音;终态是结束或出错文案)。中间是对话流:你说的、Mika 说的实时成气泡(说到一半的半透明),
+ * 顶栏:收起 ⌄ + 小点阵球(形态随状态)+「和 JHA 通话中」与一句状态(在听你说 / 在想 / JHA 在说 /
+ * 正在办事 / 已静音;终态是结束或出错文案)。中间是对话流:你说的、JHA 说的实时成气泡(说到一半的半透明),
  * 办事是步骤卡,出错是带「重试」的卡,还没人开口时居中放一颗大球。底部控制台:声波条 + 静音 / 打字 /
  * 挂断(带计时)/ 免提;结束后控制台换成「回到聊天」。通话记录和通话设置从聊天页右上角的 ⋯ 进。
  *
@@ -411,7 +411,7 @@ private fun SystemPill(text: String) {
     }
 }
 
-/** 一句话的气泡:你说的靠右淡强调色底(同聊天里你的气泡),Mika 说的靠左卡片底;说到一半的半透明。 */
+/** 一句话的气泡:你说的靠右淡强调色底(同聊天里你的气泡),JHA 说的靠左卡片底;说到一半的半透明。 */
 @Composable
 private fun SaidBubble(item: VoiceCallFeedItem.Said, max: androidx.compose.ui.unit.Dp) {
     val c = MikaTheme.colors
@@ -427,7 +427,7 @@ private fun SaidBubble(item: VoiceCallFeedItem.Said, max: androidx.compose.ui.un
                 style = MikaType.Body, color = c.ink,
             )
         } else {
-            // Mika 的回答可能带 Markdown(打字请求的结果就是任务的书面答复),和聊天里一样渲染,别露出星号
+            // JHA 的回答可能带 Markdown(打字请求的结果就是任务的书面答复),和聊天里一样渲染,别露出星号
             MarkdownText(
                 item.text, MikaType.Body.copy(color = c.ink),
                 base.background(c.surface, shape).border(1.dp, c.hair, shape).padding(horizontal = 14.dp, vertical = 10.dp).testTag("voicecall-said-mika"),
@@ -539,7 +539,7 @@ private fun FailedCard(text: String, onRetry: () -> Unit) {
 }
 
 /**
- * 底部控制台:声波条(你说话是强调色,Mika 说话是次级墨色,静音时平躺)、可展开的打字行,
+ * 底部控制台:声波条(你说话是强调色,JHA 说话是次级墨色,静音时平躺)、可展开的打字行,
  * 一排按钮:静音、打字、挂断(带计时)、免提。没接通前静音与打字不可用。
  */
 @Composable

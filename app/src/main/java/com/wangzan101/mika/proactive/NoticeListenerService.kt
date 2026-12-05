@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 
 /**
  * 主动能力和小应用通知数据来源共用的通知监听。组件默认是停用的,主动能力打开、或开了通知类数据来源时才启用
- * (见 [ListenerComponent];系统「通知使用权」列表里才有 Mika)。
+ * (见 [ListenerComponent];系统「通知使用权」列表里才有 JHA)。
  * 这里只把系统回调转给 [ProactiveRuntime];新到的通知先交一份给小应用的数据来源分发(不看主动能力开没开)。
  * 主动能力关着、它的运行时又还没建过时不为这些回调把它建起来(见 [runtimeOrNull])。
  */

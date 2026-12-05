@@ -54,7 +54,7 @@ class PhoneSetupFlowTest {
         assertEquals(SetupStep.entries, PhoneSetupFlow.view(fresh).order)
         assertEquals(SetupStep.DeveloperOptions, PhoneSetupFlow.view(fresh.copy(accessibilityConfirmationPending = true)).current)
 
-        // 能替用户点:无障碍挪到最前面,开了还要回到 Mika 确认
+        // 能替用户点:无障碍挪到最前面,开了还要回到 JHA 确认
         val assist = fresh.copy(accessibilityFirst = true, accessibilityConfirmationPending = true)
         val first = PhoneSetupFlow.view(assist)
         assertEquals(SetupStep.Accessibility, first.order.first())

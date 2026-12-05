@@ -3,7 +3,7 @@
     <string name="viewer_no_open_app">কোনো অ্যাপ এই ফাইলটি খুলতে পারে না</string>
     <string name="viewer_no_share_app">কোনো অ্যাপ এই ফাইলটি শেয়ার করতে পারবে না</string>
     <string name="viewer_open_elsewhere">অন্য অ্যাপ দিয়ে খুলুন</string>
-    <string name="viewer_unsupported">এই ফাইলটি Mika এ দেখা যাবে না।</string>
+    <string name="viewer_unsupported">এই ফাইলটি JHA এ দেখা যাবে না।</string>
     <string name="viewer_read_error">এই ফাইলটি পড়ার সময় কিছু ভুল হয়েছে৷</string>
     <string name="viewer_page">পৃষ্ঠা %1$d</string>
     <string name="viewer_truncated">এই ফাইলটি বড়; শুধুমাত্র শুরু দেখানো হয়.</string>

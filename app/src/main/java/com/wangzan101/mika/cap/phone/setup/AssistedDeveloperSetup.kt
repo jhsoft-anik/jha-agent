@@ -15,7 +15,7 @@ internal enum class AssistOutcome { Done, Stopped, Failed }
 
 /**
  * 用户点了一次自动协助:替用户点开开发者选项、USB 调试和配对窗口,系统弹出的确认仍由用户自己点。
- * 中途没成([AssistOutcome.Failed])时,如果还停在系统设置里,就把 Mika 叫回前台,引导页退回手动步骤。
+ * 中途没成([AssistOutcome.Failed])时,如果还停在系统设置里,就把 JHA 叫回前台,引导页退回手动步骤。
  */
 internal suspend fun runAssistedDeveloperSetup(
     phone: PhoneServices,

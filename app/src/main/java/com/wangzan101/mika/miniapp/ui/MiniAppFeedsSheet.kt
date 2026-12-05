@@ -208,7 +208,7 @@ private fun days(weekdays: List<Int>): String = weekdays.filter { it in 1..7 }.d
     .joinToString(", ") { DayOfWeek.of(it).getDisplayName(TextStyle.SHORT, uiLocale()) }
 
 /**
- * Mika 有没有通知使用权。直接问通知服务（和 ProactiveRuntime.authorized 同一个判断），
+ * JHA 有没有通知使用权。直接问通知服务（和 ProactiveRuntime.authorized 同一个判断），
  * 不经 `MikaApp.proactive`：那会把主动能力的运行时建起来，只是看一眼面板不该有这个副作用。
  */
 private fun listenerAccess(context: Context): Boolean = runCatching {
@@ -217,7 +217,7 @@ private fun listenerAccess(context: Context): Boolean = runCatching {
 }.getOrDefault(false)
 
 /**
- * 去系统的通知使用权页。先启用监听组件：它默认是停用的，主动能力没开过时那一页里没有 Mika。启用只是一次组件状态的改动，
+ * 去系统的通知使用权页。先启用监听组件：它默认是停用的，主动能力没开过时那一页里没有 JHA。启用只是一次组件状态的改动，
  * 不读盘，在点按钮的线程上做。
  */
 private fun openListenerSettings(context: Context) {
@@ -270,7 +270,7 @@ private fun AppPickerSheet(chosen: List<String>, onDismiss: () -> Unit, onDone: 
     }
 }
 
-/** 桌面上能打开的应用（不含 Mika 自己）加上 [chosen] 里的，按名字排。 */
+/** 桌面上能打开的应用（不含 JHA 自己）加上 [chosen] 里的，按名字排。 */
 private fun launcherApps(context: Context, chosen: List<String>): List<PickApp> {
     val pm = context.packageManager
     val launchable = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)

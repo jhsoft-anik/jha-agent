@@ -38,8 +38,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /**
- * 导入页（设计稿 §12.2）：别人给的小应用先在这里给人看全——名字、说明、记哪些数据、能做什么（联网、AI、交给 Mika、
- * 脚本、读通知）、数据来源（一律先关着）、交给 Mika 的目标原文、带不带数据和条数、包多大——用户点「添加」才装。
+ * 导入页（设计稿 §12.2）：别人给的小应用先在这里给人看全——名字、说明、记哪些数据、能做什么（联网、AI、交给 JHA、
+ * 脚本、读通知）、数据来源（一律先关着）、交给 JHA 的目标原文、带不带数据和条数、包多大——用户点「添加」才装。
  * 读包、核对数据都在后台；清单检查不过时列出问题、不能添加。
  */
 @Composable
@@ -153,7 +153,7 @@ private fun Details(p: MiniAppTransfer.Preview, origin: AppOrigin) {
         GroupLabel(stringResource(R.string.miniapp_import_section_feeds))
         GroupCard {
             m.feeds.forEachIndexed { i, f ->
-                // 目标原文照登，不改写：用户看到的就是会交给 Mika 的
+                // 目标原文照登，不改写：用户看到的就是会交给 JHA 的
                 ListRow(null, f.title, describe(f, emptyList()), first = i == 0, detail = f.goal ?: f.on.notification?.match)
             }
         }

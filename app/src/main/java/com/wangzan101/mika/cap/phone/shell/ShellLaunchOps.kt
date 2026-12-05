@@ -48,7 +48,7 @@ internal fun ShellService.startAsShell(intent: Intent, resolvedType: String?, op
 }
 
 /**
- * 启动前的占用检查:[onMain] 为真(用户在主屏用着)→ [START_IN_USE_ON_MAIN];[packages] 在 Mika 另一块屏上
+ * 启动前的占用检查:[onMain] 为真(用户在主屏用着)→ [START_IN_USE_ON_MAIN];[packages] 在 JHA 另一块屏上
  * ([userId] 不为空时只看那份用户里的)→ [START_IN_USE_BY_OTHER];都没有为 null。
  * 看不清任务状态时为 [START_ERROR]:宁可不启动,也不冒险打扰用户。
  */
@@ -69,7 +69,7 @@ internal fun ShellService.linkInUseOnMain(packages: List<String>): Boolean =
 
 /**
  * 在 [userId] 那份用户里启动 [packageName](见 [startApp]);占用只看这一份(包名 + 用户)。
- * [userId] 是 Mika 自己的用户时按原来的方式启动(USER_CURRENT、包管理器给的入口);别的用户先在那份用户里查启动入口,
+ * [userId] 是 JHA 自己的用户时按原来的方式启动(USER_CURRENT、包管理器给的入口);别的用户先在那份用户里查启动入口,
  * 再以那份用户启动,接口不可用时退回 `am start --user`。
  */
 internal fun ShellService.start(displayId: Int, packageName: String, userId: Int): Int = synchronized(launchLock) {
@@ -96,7 +96,7 @@ internal fun ShellService.start(displayId: Int, packageName: String, userId: Int
 
 /**
  * 像桌面那样打开另一份用户 [userId] 里的启动页 [component]:ILauncherApps.startActivityAsUser(LauncherApps.startMainActivity
- * 背后的接口),带同样的 [options](启动到 Mika 的屏)。系统那边按调用方查能不能碰那份用户:shell 有跨用户的权限,
+ * 背后的接口),带同样的 [options](启动到 JHA 的屏)。系统那边按调用方查能不能碰那份用户:shell 有跨用户的权限,
  * 包名也对得上自己的 uid。接口不在、或被拒(抛错)返回 false,调用方改走 startActivityAsUser。
  */
 internal fun ShellService.startAsLauncher(component: ComponentName, userId: Int, options: Bundle): Boolean = try {
@@ -114,7 +114,7 @@ internal fun ShellService.startAsLauncher(component: ComponentName, userId: Int,
 }
 
 /**
- * 打开 [packageName] 用的 intent:Mika 自己的用户里就是包管理器给的入口;别的用户里查那份用户的启动页
+ * 打开 [packageName] 用的 intent:JHA 自己的用户里就是包管理器给的入口;别的用户里查那份用户的启动页
  * (隐藏接口 queryIntentActivitiesAsUser,不行改问 `cmd package query-activities --user`)。查不到为 null。
  */
 @SuppressLint("PrivateApi")
@@ -134,7 +134,7 @@ internal fun ShellService.launchIntent(packageName: String, userId: Int): Intent
     return Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(ComponentName(pkg, cls))
 }
 
-/** 这些包里有在 Mika 另一块屏(不是 [displayId])上的任务:那是别的任务正在用的 App。[userId] 不为空时只看那份用户里的。 */
+/** 这些包里有在 JHA 另一块屏(不是 [displayId])上的任务:那是别的任务正在用的 App。[userId] 不为空时只看那份用户里的。 */
 internal fun ShellService.onOtherOwnDisplay(packages: Collection<String>, displayId: Int, userId: Int? = null): Boolean {
     val others = synchronized(displays) { displays.keys.toSet() } - displayId
     if (others.isEmpty()) return false
@@ -151,9 +151,9 @@ internal fun ShellService.restart(displayId: Int, packageName: String, userId: I
     // 不是自己建的屏(含主屏)一律不动,更不能先结束进程
     if (!ownDisplay(displayId)) return START_ERROR
     val decision = try {
-        // 别的任务正在 Mika 另一块屏上用它:绝不结束它的进程
+        // 别的任务正在 JHA 另一块屏上用它:绝不结束它的进程
         if (onOtherOwnDisplay(listOf(packageName), displayId, userId)) return START_IN_USE_BY_OTHER
-        // 要从头开:上次任务留在主屏后面的那份是 Mika 自己留下的,先关掉,不算用户的状态
+        // 要从头开:上次任务留在主屏后面的那份是 JHA 自己留下的,先关掉,不算用户的状态
         dropKept(packageName, userId)
         val displayField = TASK_INFO.getField("displayId")
         val taskDisplays = allTasks().filter { isCopy(it, packageName, userId) }.map { displayField.getInt(it) }
@@ -219,16 +219,16 @@ internal fun ShellService.users(): List<AppCopies.User>? {
 internal fun ShellService.flagNames(s: String): List<String> = s.trim('{', '}', ' ').split('|', ' ', ',').map(String::trim).filter(String::isNotEmpty)
 
 /**
- * 以 shell 身份把 Mika 的兼容性自检页([SystemIntents.OWN_PAGE_CLASS])开到这块屏,和 [startApp] 同一条路
+ * 以 shell 身份把 JHA 的兼容性自检页([SystemIntents.OWN_PAGE_CLASS])开到这块屏,和 [startApp] 同一条路
  * (startActivityAsUser 带 setLaunchDisplayId,不行退回 `am start --display`)。那一页只对持有 INTERACT_ACROSS_USERS_FULL 的
- * 调用方开放(shell 有,普通 App 没有);shell 启动不受后台启动页面的限制。包名必须是 Mika 自己的,别的组件一律不开。
+ * 调用方开放(shell 有,普通 App 没有);shell 启动不受后台启动页面的限制。包名必须是 JHA 自己的,别的组件一律不开。
  */
 internal fun ShellService.startOwnPage(displayId: Int, intent: Intent): Int {
     val component = intent.component ?: return START_INVALID_LINK
     val mine = runCatching { context.packageManager.getPackagesForUid(allowedUid)?.toList() }.getOrNull().orEmpty()
-    // 只有 Mika 调得到这个服务;包名再核一次(查不到 Mika 的包名时只认类名)
+    // 只有 JHA 调得到这个服务;包名再核一次(查不到 JHA 的包名时只认类名)
     if (component.className != SystemIntents.OWN_PAGE_CLASS || (mine.isNotEmpty() && component.packageName !in mine)) return START_INVALID_LINK
-    // 每次都从头开一页:旧的那一页连同它的任务清掉,新的一定在 Mika 屏的最上面
+    // 每次都从头开一页:旧的那一页连同它的任务清掉,新的一定在 JHA 屏的最上面
     val page = Intent().setComponent(component).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
     val options = ActivityOptions.makeBasic().setLaunchDisplayId(displayId).toBundle()
     val ok = try {
@@ -327,7 +327,7 @@ internal fun ShellService.launchShareFile(displayId: Int, packageName: String, u
 /** [ShellService.startSystemAction] 的实现。 */
 internal fun ShellService.launchSystemAction(displayId: Int, intent: Intent, asMika: PendingIntent?): Int = synchronized(launchLock) {
     if (!ownDisplay(displayId)) return START_ERROR
-    // Mika 自己的兼容性自检页:以 shell 身份直接开到这块屏
+    // JHA 自己的兼容性自检页:以 shell 身份直接开到这块屏
     if (intent.component?.className == SystemIntents.OWN_PAGE_CLASS) return startOwnPage(displayId, intent)
     if (!SystemIntents.allowed(intent.action, intent.dataString)) return START_INVALID_LINK
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -352,7 +352,7 @@ internal fun ShellService.launchSystemAction(displayId: Int, intent: Intent, asM
         asMika.send(context, 0, null, null, null, null, options.toBundle())
         START_OK
     } catch (t: Throwable) {
-        Log.w(TAG, "sending ${intent.action} as Mika failed", t)
+        Log.w(TAG, "sending ${intent.action} as JHA failed", t)
         START_ERROR
     }
 }

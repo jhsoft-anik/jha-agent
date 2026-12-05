@@ -152,7 +152,7 @@ internal class PhoneRuntime(
     }
 
     /**
-     * 这次任务的静音规则(见 [AppMuter]):Mika 自己不静;没有桌面入口的系统包不静(系统界面、选择框一类);
+     * 这次任务的静音规则(见 [AppMuter]):JHA 自己不静;没有桌面入口的系统包不静(系统界面、选择框一类);
      * 用户在主屏上看得见的不静;没静成的记下,任务进度上提示可能出声。
      */
     fun appMuter(shell: IMikaShell, audio: AudioMute): AppMuter {
@@ -196,9 +196,9 @@ internal class PhoneRuntime(
         side.launch(Dispatchers.IO) {
             p.screen.foregroundApps().collect { t ->
                 if (handoverRef()?.handedOver == true) return@collect
-                // 用户在主屏上点通知、图标打开的 App 落到了 Mika 屏上(焦点在这块屏时系统往这儿开):挪回用户主屏,任务不被顶掉
+                // 用户在主屏上点通知、图标打开的 App 落到了 JHA 屏上(焦点在这块屏时系统往这儿开):挪回用户主屏,任务不被顶掉
                 if (p.screen.openedByUser(t) && p.screen.sendToMain(t)) {
-                    Log.i(TAG, "user-opened ${t.packageName} moved off Mika's display")
+                    Log.i(TAG, "user-opened ${t.packageName} moved off JHA's display")
                     return@collect
                 }
                 p.audio.opened(t.packageName, copyUser(t.userId))
@@ -282,7 +282,7 @@ internal class PhoneRuntime(
 
     private companion object {
         const val TAG = "MikaTask"
-        /** Mika 屏上的前台 App 两次重读之间至少隔这么久。 */
+        /** JHA 屏上的前台 App 两次重读之间至少隔这么久。 */
         const val FOREGROUND_GAP_MS = 300L
         /** 窗口变化后查一次主屏上有没有已静的 App,两次之间至少隔这么久。 */
         const val MAIN_CHECK_GAP_MS = 500L

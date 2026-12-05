@@ -105,7 +105,7 @@ internal fun TaskService.onRunEnded(run: TaskRun, store: ConversationStore) {
         val id = lastStartId
         taskState._busy.value = false
         stopSelf(id)
-        // 定时任务跑完、没别的任务、Mika 界面也不在前台:用户开了「跑完后退出」就退(闹钟照排,#962);条件检查派出了动作的等动作跑完
+        // 定时任务跑完、没别的任务、JHA 界面也不在前台:用户开了「跑完后退出」就退(闹钟照排,#962);条件检查派出了动作的等动作跑完
         val app = application as com.wangzan101.mika.MikaApp
         val flags = com.wangzan101.mika.settings.FeatureFlags.get(app)
         if (exitsAfterScheduledRun(run.provenance.origin, run.conditionCheck, flags.exitAfterScheduled(), flags.quitRequested(),
@@ -181,7 +181,7 @@ internal fun TaskService.keptNotification(page: com.wangzan101.mika.cap.web.Kept
 }
 
 /**
- * 给模型的上文里,留页那一轮的页面此刻是不是还开着:记着「留着」却已经不在了(Mika 中途退出过)的,按已关算。
+ * 给模型的上文里,留页那一轮的页面此刻是不是还开着:记着「留着」却已经不在了(JHA 中途退出过)的,按已关算。
  */
 internal fun TaskService.withKeptState(t: Turn): Turn =
     if (t.keptPage != null && t.keptPageClosed == null && keeper.page.value?.runId != t.runId) t.copy(keptPageClosed = KeptPageClose.AppExit.wire) else t

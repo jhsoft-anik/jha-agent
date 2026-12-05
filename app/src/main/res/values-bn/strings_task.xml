@@ -9,7 +9,7 @@
     <string name="skill_verified">দক্ষতা কাজ করেছে, এখন নিয়মিত ব্যবহার করা হচ্ছে: %1$s</string>
     <string name="skill_learned">মিকা একটি দক্ষতা শিখেছে: %1$s</string>
     <string name="skill_app_draft">মিকা আপনার পর্যালোচনা করার জন্য %1$s সম্পর্কে কয়েকটি তথ্য উল্লেখ করেছে</string>
-    <string name="skill_app_revised">আপনার পর্যালোচনা করার জন্য Mika %1$s-এ তার নোটগুলি সংশোধন করেছে৷</string>
+    <string name="skill_app_revised">আপনার পর্যালোচনা করার জন্য JHA %1$s-এ তার নোটগুলি সংশোধন করেছে৷</string>
     <string name="recovered_result">পুনরুদ্ধার করা টাস্ক ফলাফল</string>
     <string name="recover_delivery_failed">শেষ কাজ শেষ হয়েছে, কিন্তু ফলাফল বিজ্ঞপ্তি ব্যর্থ হয়েছে. চ্যাট চেক করুন.</string>
     <string name="recover_maybe_delivered">শেষ ফলাফল ইতিমধ্যে বিতরণ করা হতে পারে. এটি দুবার করা এড়াতে প্রথমে চ্যাটটি পরীক্ষা করুন।</string>
@@ -33,11 +33,11 @@
     <string name="task_waiting_display">সারিবদ্ধ: অন্য কাজ শেষ হওয়ার পরে শুরু হয়</string>
     <string name="task_waiting_seat">ফোনের সাথে \"%1$s\" শেষ হওয়ার জন্য অপেক্ষা করা হচ্ছে৷</string>
     <string name="task_waiting_seat_other">ফোন দিয়ে অন্য কাজ শেষ করার জন্য অপেক্ষা করছি</string>
-    <string name="task_no_phone_helper">ফোন নিয়ন্ত্রণ প্রস্তুত নয়। Mika-এ \"ফোন নিয়ন্ত্রণ সেট আপ\" শেষ করুন। ওয়েব এবং ফাইল কাজ প্রভাবিত হয় না.</string>
-    <string name="task_no_a11y">Mika এর অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ আছে। সিস্টেম সেটিংসে অ্যাক্সেসিবিলিটির অধীনে Mika চালু করুন।</string>
-    <string name="task_a11y_not_running">Mika এর অ্যাক্সেসিবিলিটি পরিষেবা সক্ষম করা হয়েছে, কিন্তু Android এটি সংযুক্ত করেনি। সিস্টেম সেটিংসে অ্যাক্সেসযোগ্যতার অধীনে Mika বন্ধ করুন এবং আবার চালু করুন। যদি অ্যান্ড্রয়েড এটি ব্লক করে, তাহলে প্রথমে মিকার অ্যাপের তথ্যে সীমাবদ্ধ সেটিংসের অনুমতি দিন।</string>
+    <string name="task_no_phone_helper">ফোন নিয়ন্ত্রণ প্রস্তুত নয়। JHA-এ \"ফোন নিয়ন্ত্রণ সেট আপ\" শেষ করুন। ওয়েব এবং ফাইল কাজ প্রভাবিত হয় না.</string>
+    <string name="task_no_a11y">JHA এর অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ আছে। সিস্টেম সেটিংসে অ্যাক্সেসিবিলিটির অধীনে JHA চালু করুন।</string>
+    <string name="task_a11y_not_running">JHA এর অ্যাক্সেসিবিলিটি পরিষেবা সক্ষম করা হয়েছে, কিন্তু Android এটি সংযুক্ত করেনি। সিস্টেম সেটিংসে অ্যাক্সেসযোগ্যতার অধীনে JHA বন্ধ করুন এবং আবার চালু করুন। যদি অ্যান্ড্রয়েড এটি ব্লক করে, তাহলে প্রথমে মিকার অ্যাপের তথ্যে সীমাবদ্ধ সেটিংসের অনুমতি দিন।</string>
     <string name="task_error">টাস্ক ত্রুটি: %1$s৷</string>
-    <string name="task_app_blocked">\"%1$s\" অক্ষম আছে, তাই Mika এটি পড়তে বা পরিচালনা করতে পারে না৷ সেটিংস › অ্যাপ অ্যাক্সেসের অনুমতি দিন এবং আবার চেষ্টা করুন।</string>
+    <string name="task_app_blocked">\"%1$s\" অক্ষম আছে, তাই JHA এটি পড়তে বা পরিচালনা করতে পারে না৷ সেটিংস › অ্যাপ অ্যাক্সেসের অনুমতি দিন এবং আবার চেষ্টা করুন।</string>
     <string name="task_app_this_app">এই অ্যাপ</string>
     <string name="task_app_access_unavailable">অ্যাপ্লিকেশন অ্যাক্সেস সেটিংস পড়া যাবে না. সেটিংস › অ্যাপ অ্যাক্সেসে সেগুলি রিসেট করুন এবং আবার চেষ্টা করুন৷</string>
     <string name="task_app_protected">এই পর্দা আপনি নিজেই এটি পরিচালনা করতে হবে; মিকা এটি স্বয়ংক্রিয় করতে পারে না।</string>
@@ -88,7 +88,7 @@
     <string name="task_trigger_time_limit">নির্ধারিত টাস্কটি %1$d মিনিটের বেশি চলেছিল, তাই এটি বন্ধ হয়ে গেছে।</string>
     <string name="trigger_failed_streak">নির্ধারিত টাস্ক পরপর %1$d বার ব্যর্থ হয়েছে৷</string>
     <string name="trigger_failed_streak_hint">আপনি নির্ধারিত কার্য পৃষ্ঠায় এই পরিকল্পনাটি থামাতে বা পরিবর্তন করতে পারেন।</string>
-    <string name="task_no_phone_helper_shizuku">ফোন নিয়ন্ত্রণ প্রস্তুত নয়। Shizuku শুরু করুন এবং Mika অনুমতি দিন (বা সেটিংসে ফোন নিয়ন্ত্রণ চেক করুন)। ওয়েব এবং ফাইল কাজ প্রভাবিত হয় না.</string>
+    <string name="task_no_phone_helper_shizuku">ফোন নিয়ন্ত্রণ প্রস্তুত নয়। Shizuku শুরু করুন এবং JHA অনুমতি দিন (বা সেটিংসে ফোন নিয়ন্ত্রণ চেক করুন)। ওয়েব এবং ফাইল কাজ প্রভাবিত হয় না.</string>
     <string name="task_video_submitted">ভিডিও চাকরি জমা দেওয়া হয়েছে</string>
     <string name="task_video_queued">ভিডিও কাজ সারিবদ্ধ</string>
     <string name="task_video_running">ভিডিও তৈরি করা হচ্ছে...</string>

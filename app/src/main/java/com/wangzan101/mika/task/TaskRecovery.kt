@@ -81,10 +81,10 @@ class ShellAudio(private val shell: IMikaShell) : AudioPort {
 }
 
 /**
- * 任务期间关掉目标 App 的声音。静音前把原模式写进持久化记录:shell 服务随 Mika 进程一起结束,
+ * 任务期间关掉目标 App 的声音。静音前把原模式写进持久化记录:shell 服务随 JHA 进程一起结束,
  * 它内存里的原值会丢,只有这份记录能让下次启动时恢复。
  *
- * 几个任务先后静同一个 App(同一个键)时共用一个原值:后来的任务不读此刻的模式(那时已是 Mika 写的静音值),
+ * 几个任务先后静同一个 App(同一个键)时共用一个原值:后来的任务不读此刻的模式(那时已是 JHA 写的静音值),
  * 而是抄已有记录里的原值([priorElsewhere]);收尾时别的在跑的任务还静着它([heldElsewhere])就只删自己的记录、不写回,
  * 最后一个放手的任务才写回原值。用户要它出声(接管、主屏上看得见、明确恢复)时用 [restore] 的 force,照样写回。
  */
@@ -130,7 +130,7 @@ class AudioMute(
 }
 
 /**
- * Mika 借剪贴板粘贴期间用户原来的剪贴板文字(和 Mika 放进去的文字)的加密留底:外壳进程随 Mika 一起被杀时,
+ * JHA 借剪贴板粘贴期间用户原来的剪贴板文字(和 JHA 放进去的文字)的加密留底:外壳进程随 JHA 一起被杀时,
  * 它内存里的原剪贴板就没了,下次启动只能靠这份把用户的内容还回去。用 [cipher] 加密后存成一段文字,还原后删掉。
  */
 class ClipBackup(private val read: () -> String?, private val write: (String?) -> Unit, private val cipher: KeyCipher) {
@@ -139,7 +139,7 @@ class ClipBackup(private val read: () -> String?, private val write: (String?) -
         write(Base64.getEncoder().encodeToString(cipher.encrypt(plain)))
     }
 
-    /** (原来的文字, Mika 放进去的文字);没有留底、或解不开(密钥已换)时为 null。 */
+    /** (原来的文字, JHA 放进去的文字);没有留底、或解不开(密钥已换)时为 null。 */
     fun load(): Pair<String, String>? = runCatching {
         val data = read() ?: return null
         val o = Json.parseToJsonElement(String(cipher.decrypt(Base64.getDecoder().decode(data)))).jsonObject
@@ -150,7 +150,7 @@ class ClipBackup(private val read: () -> String?, private val write: (String?) -
 }
 
 /**
- * Mika 异常退出后留下的系统改动(App 静音、粘贴期间暂时换掉的剪贴板、关掉的系统动画),在下次启动时恢复。
+ * JHA 异常退出后留下的系统改动(App 静音、粘贴期间暂时换掉的剪贴板、关掉的系统动画),在下次启动时恢复。
  * 静音记录每个任务一份(按 [TaskRun.key]),几个任务同时跑时各记各的包。
  * 任务期间的改动由任务自己收尾,恢复只处理没人收尾的那些:还在跑的任务([live])的记录不动,
  * 有任务在跑时也不还原剪贴板(那时它可能正借着剪贴板粘贴)。
@@ -218,7 +218,7 @@ class TaskRecovery(context: Context, private val sharedShell: SharedShell) {
         live -= runKey
     }
 
-    /** 粘贴期间剪贴板是 Mika 的;进程在这期间结束,下次启动让 shell 把用户原来的剪贴板还回去。 */
+    /** 粘贴期间剪贴板是 JHA 的;进程在这期间结束,下次启动让 shell 把用户原来的剪贴板还回去。 */
     fun markClipHeld(held: Boolean) {
         prefs().edit().putBoolean(CLIP_HELD, held).apply { if (!held) remove(CLIP_BACKUP) }.commit()
     }
@@ -242,7 +242,7 @@ class TaskRecovery(context: Context, private val sharedShell: SharedShell) {
         if (live.isNotEmpty()) return
         if (!runCatching { animations(shell).restore() }.getOrDefault(false)) Log.w(TAG, "animations not restored yet")
         // shell 进程还在就还原它记着的原剪贴板(剪贴板已被用户换掉时它不会动);
-        // shell 也被杀过就按加密留底还原,两步都只在剪贴板仍是 Mika 的时才换
+        // shell 也被杀过就按加密留底还原,两步都只在剪贴板仍是 JHA 的时才换
         val inShell = runCatching { shell.restoreClip() }.getOrDefault(false)
         val fromBackup = restoreClip(clipBackup()) { o, u -> shell.restoreClipText(o, u) }
         if (inShell && fromBackup) markClipHeld(false)
@@ -288,8 +288,8 @@ class TaskRecovery(context: Context, private val sharedShell: SharedShell) {
         private const val MUTED = "muted"
 
         /**
-         * Mika 为干活关着系统动画时,用户原来的动画时长缩放(没设过为 1);没关着时为 null。
-         * Mika 自己的界面按它决定要不要动效,不跟着 Mika 临时设的 0 走。
+         * JHA 为干活关着系统动画时,用户原来的动画时长缩放(没设过为 1);没关着时为 null。
+         * JHA 自己的界面按它决定要不要动效,不跟着 JHA 临时设的 0 走。
          */
         fun userAnimatorScale(context: Context): Float? {
             val saved = PrefsMarker(context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE), ANIMATIONS).load() ?: return null

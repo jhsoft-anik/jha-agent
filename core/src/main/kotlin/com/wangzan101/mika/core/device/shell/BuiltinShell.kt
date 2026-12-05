@@ -19,7 +19,7 @@ sealed interface BuiltinShellStatus {
     data object Running : BuiltinShellStatus
 
     /**
-     * 用户手动暂停了 Mika:助手已停下,看门狗不会把它起回来。
+     * 用户手动暂停了 JHA:助手已停下,看门狗不会把它起回来。
      * 配对没有解除(钥匙、端口缓存都还在),恢复时直接用已配对的连接重连,不用重新配对。
      * [BuiltinShellControl.paired] 仍为 true,所以这不是 [NotPaired]。
      */
@@ -37,7 +37,7 @@ enum class BuiltinShellFailure(val defaultFix: BuiltinShellFix, val duringPairin
     PairingWindowClosed(BuiltinShellFix.RePair, duringPairing = true),
     /** 没连 Wi-Fi:无线调试打不开或连不上。 */
     NoWifi(BuiltinShellFix.OpenWifi, duringPairing = false),
-    /** Mika 替用户打开无线调试,系统马上又关掉了:这个 Wi-Fi 还没被允许无线调试,要用户亲手打开一次并允许。 */
+    /** JHA 替用户打开无线调试,系统马上又关掉了:这个 Wi-Fi 还没被允许无线调试,要用户亲手打开一次并允许。 */
     WifiNotAllowed(BuiltinShellFix.OpenWirelessDebugging, duringPairing = false),
     /** 连不上本机的无线调试。 */
     ConnectFailed(BuiltinShellFix.Retry, duringPairing = false),
@@ -50,7 +50,7 @@ enum class BuiltinShellFailure(val defaultFix: BuiltinShellFix, val duringPairin
     /** 连上了,助手却没能启动或交接。 */
     HelperStartFailed(BuiltinShellFix.Retry, duringPairing = false),
     /**
-     * 经 USB 启动命令起的助手停了(多半是手机重启过),又没配对过无线调试,Mika 自己起不来:
+     * 经 USB 启动命令起的助手停了(多半是手机重启过),又没配对过无线调试,JHA 自己起不来:
      * 再运行一次启动命令。不往无线调试引:有的手机根本没有能用的无线调试。
      */
     UsbHelperStopped(BuiltinShellFix.RunUsbCommand, duringPairing = false),
@@ -66,7 +66,7 @@ enum class BuiltinShellFailure(val defaultFix: BuiltinShellFix, val duringPairin
     ShizukuNotInstalled(BuiltinShellFix.Retry, duringPairing = false),
     /** Shizuku 装了但服务没跑起来(比如重启后还没激活)。 */
     ShizukuNotRunning(BuiltinShellFix.Retry, duringPairing = false),
-    /** Shizuku 跑着,还没给 Mika 授权。 */
+    /** Shizuku 跑着,还没给 JHA 授权。 */
     ShizukuPermissionNeeded(BuiltinShellFix.Retry, duringPairing = false),
     /** 经 Shizuku 调起助手,却没能绑定或交接过来。 */
     ShizukuBindFailed(BuiltinShellFix.Retry, duringPairing = false),
@@ -92,16 +92,16 @@ enum class BuiltinShellFix {
 enum class HelperRestart {
     /** 还没设置过。 */
     None,
-    /** 配对过无线调试:Mika 自己经它再起;手机重启后打开无线调试就行(能替用户打开时连这一步也不用)。 */
+    /** 配对过无线调试:JHA 自己经它再起;手机重启后打开无线调试就行(能替用户打开时连这一步也不用)。 */
     Wireless,
     /**
-     * 只用 USB 启动命令起过、没配对过无线调试:Mika 自己起不来,停了(比如手机重启后)要再运行一次命令。
+     * 只用 USB 启动命令起过、没配对过无线调试:JHA 自己起不来,停了(比如手机重启后)要再运行一次命令。
      * 有的手机没有能用的无线调试,只能走这条路,所以这时不提示去打开无线调试。
      */
     UsbCommand,
     /**
-     * 用 USB 启动命令起过,命令顺带打开了本机 `adb tcpip` 端口,Mika 的钥匙也被认了:到下次重启前,
-     * 助手停了、Mika 更新了,Mika 都自己经这个端口起助手;重启后端口关了,再运行一次命令。
+     * 用 USB 启动命令起过,命令顺带打开了本机 `adb tcpip` 端口,JHA 的钥匙也被认了:到下次重启前,
+     * 助手停了、JHA 更新了,JHA 都自己经这个端口起助手;重启后端口关了,再运行一次命令。
      */
     LocalPort,
     /** 经 Shizuku 起助手:不需要无线调试或电脑命令。 */
@@ -123,7 +123,7 @@ interface BuiltinShellControl {
     val status: StateFlow<BuiltinShellStatus>
     val pairingDiscovery: StateFlow<PairingDiscovery>
 
-    /** 配对过无线调试(Mika 能自己经它起助手、跑命令)。助手也可能是电脑经 USB 起的,所以在运行不等于配对过。 */
+    /** 配对过无线调试(JHA 能自己经它起助手、跑命令)。助手也可能是电脑经 USB 起的,所以在运行不等于配对过。 */
     val paired: Boolean get() = status.value != BuiltinShellStatus.NotPaired
 
     /** 助手停了以后靠什么再起来(见 [HelperRestart])。 */
@@ -155,10 +155,10 @@ interface BuiltinShellControl {
     /** 用已配对的钥匙重新连接并启动助手。 */
     suspend fun retry()
 
-    /** 删除配对钥匙、停掉助手、撤销助手给 Mika 的授权;之后状态是 [BuiltinShellStatus.NotPaired]。 */
+    /** 删除配对钥匙、停掉助手、撤销助手给 JHA 的授权;之后状态是 [BuiltinShellStatus.NotPaired]。 */
     suspend fun unpair()
 
-    /** 用户是否暂停了 Mika(读持久化的暂停标记,不另存):暂停时看门狗不重起助手,[status] 是 [BuiltinShellStatus.Paused]。 */
+    /** 用户是否暂停了 JHA(读持久化的暂停标记,不另存):暂停时看门狗不重起助手,[status] 是 [BuiltinShellStatus.Paused]。 */
     val paused: Boolean get() = false
 
     /**

@@ -98,7 +98,7 @@ object TriggerRuntime {
                 arm(context, null)
                 return
             }
-            // 定时任务跑完后自动退出的:下一个定时任务到点,Mika 自己恢复再开跑
+            // 定时任务跑完后自动退出的:下一个定时任务到点,JHA 自己恢复再开跑
             com.wangzan101.mika.MikaQuit.resumeForSchedule(context)
         }
         engine(context, store(context)).fire(System.currentTimeMillis())

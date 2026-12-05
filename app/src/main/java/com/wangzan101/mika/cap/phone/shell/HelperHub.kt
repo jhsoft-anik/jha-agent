@@ -29,7 +29,7 @@ import java.io.IOException
 import com.wangzan101.mika.shell.IMikaShell
 
 /**
- * Mika 进程里内置助手 Binder 的落点。助手经 [HandoffProvider] 交来 Binder,在这里核对后收下;
+ * JHA 进程里内置助手 Binder 的落点。助手经 [HandoffProvider] 交来 Binder,在这里核对后收下;
  * 由 [com.wangzan101.mika.cap.phone.PhoneServices] 建一份(助手只认一个进程里的一个落点),
  * [BuiltinShellConnection] 和看门狗都看它的 [shell]。
  */
@@ -39,7 +39,7 @@ class HelperHub internal constructor(
     initialShell: IMikaShell? = null,
 ) {
     private val app = context.applicationContext
-    /** 用户暂停了 Mika:交接一律拒绝,见 [offer]、[attachShizuku]。读持久化的暂停标记,每次交接时现读。 */
+    /** 用户暂停了 JHA:交接一律拒绝,见 [offer]、[attachShizuku]。读持久化的暂停标记,每次交接时现读。 */
     private val pause = com.wangzan101.mika.settings.MikaPause.get(app)
 
     private val _shell = MutableStateFlow<IMikaShell?>(initialShell)
@@ -47,7 +47,7 @@ class HelperHub internal constructor(
     val shell: StateFlow<IMikaShell?> = _shell.asStateFlow()
 
     private val _restores = MutableStateFlow<HelperRestoreReport?>(null)
-    /** 助手交接时报来的「Mika 被杀后由它拉起来」的记录(诊断信息用);没拉过为 null。 */
+    /** 助手交接时报来的「JHA 被杀后由它拉起来」的记录(诊断信息用);没拉过为 null。 */
     val restores: StateFlow<HelperRestoreReport?> = _restores.asStateFlow()
 
     private val handoffDiagnostics = HandoffDiagnostics()
@@ -110,7 +110,7 @@ class HelperHub internal constructor(
     /** 成功时调用方须关闭返回的 fd。 */
     fun openFile(path: String): Bundle = deviceFileCall { it.openFile(path) }
 
-    /** 交给助手的本进程令牌:Mika 进程一死,助手就从它的死亡通知得知,撤掉 Mika 留下的改动。 */
+    /** 交给助手的本进程令牌:JHA 进程一死,助手就从它的死亡通知得知,撤掉 JHA 留下的改动。 */
     private val token = Binder()
     private val nonces: HandoffNonces by lazy { HandoffNonces(PrefsNonceStore(app), SystemClock::elapsedRealtime, System::currentTimeMillis) }
 
@@ -195,7 +195,7 @@ class HelperHub internal constructor(
     fun attachShizuku(binder: IBinder): IMikaShell? {
         // 启动前查过暂停、Binder 却在暂停之后才到:不收,调用方见 null 会解绑
         if (pause.paused()) {
-            Log.w(TAG, "shizuku helper refused: Mika is paused")
+            Log.w(TAG, "shizuku helper refused: JHA is paused")
             return null
         }
         val shell = IMikaShell.Stub.asInterface(binder) ?: return null
@@ -225,7 +225,7 @@ class HelperHub internal constructor(
         return shell
     }
 
-    /** Detach the Shizuku-backed helper and release any resources it held for Mika. */
+    /** Detach the Shizuku-backed helper and release any resources it held for JHA. */
     fun detachShizuku(shell: IMikaShell? = null) {
         val target = synchronized(deviceFilesLock) {
             val current = _shell.value
@@ -262,7 +262,7 @@ class HelperHub internal constructor(
             prefs.getString("resume", null), prefs.getString("launch", null), prefs.getLong("launchAt", 0),
             prefs.getString("usb", null), prefs.getLong("usbAt", 0),
         )
-        // 同步写:助手拿到新口令后 Mika 可能马上被杀,新进程要认得它
+        // 同步写:助手拿到新口令后 JHA 可能马上被杀,新进程要认得它
         override fun save(slots: NonceSlots) {
             prefs.edit().putString("resume", slots.resume).putString("launch", slots.launch).putLong("launchAt", slots.launchAt)
                 .putString("usb", slots.usb).putLong("usbAt", slots.usbAt).commit()

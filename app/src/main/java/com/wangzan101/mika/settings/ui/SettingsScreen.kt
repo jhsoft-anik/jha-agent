@@ -138,7 +138,7 @@ fun SettingsScreen(
     /** 任务运行里的「自主模式」:当前值和换它的办法。 */
     autonomous: Boolean = false,
     onAutonomous: (Boolean) -> Unit = {},
-    /** 查到的新版本号;有它时「关于 Mika」一行写「x 可更新」带红点。 */
+    /** 查到的新版本号;有它时「关于 JHA」一行写「x 可更新」带红点。 */
     updateVersion: String? = null,
     onOpenAbout: () -> Unit = {},
     /** 通话设置迁移后打开统一语音模型目录。 */
@@ -151,7 +151,7 @@ fun SettingsScreen(
     onOpenPersonas: (() -> Unit)? = null,
     openPhoneOps: Boolean = false,
     onPhoneOpsOpened: () -> Unit = {},
-    /** 别处的「去暂停页」(如助手已暂停的提示)直接打开「暂停 Mika」页。 */
+    /** 别处的「去暂停页」(如助手已暂停的提示)直接打开「暂停 JHA」页。 */
     openPause: Boolean = false,
     onPauseOpened: () -> Unit = {},
     /** 模型下的子页(用量、语音输入、朗读、通话方式、语音服务、图片/视频模型),由 Activity 路由打开。 */
@@ -614,7 +614,7 @@ internal fun SettingsContent(
     onOpenLanguage: () -> Unit = {},
     onOpenMemory: (() -> Unit)? = null,
     onOpenBackup: (() -> Unit)? = null,
-    /** 「暂停 Mika」页的入口;暂停着时首页这一行写「已暂停」。 */
+    /** 「暂停 JHA」页的入口;暂停着时首页这一行写「已暂停」。 */
     onOpenPause: (() -> Unit)? = null,
     mikaPaused: Boolean = false,
     onOpenRecommendations: () -> Unit = {},
@@ -722,7 +722,7 @@ internal fun SettingsContent(
                 RowValue(languageLabel(language))
                 RowChevron()
             }
-            // 人格和语言、外观是一类:定 Mika 怎么表现的全局取值。行尾是现在在用的,主界面上没有别的地方显示它
+            // 人格和语言、外观是一类:定 JHA 怎么表现的全局取值。行尾是现在在用的,主界面上没有别的地方显示它
             onOpenPersonas?.let { open ->
                 val personas = (LocalContext.current.applicationContext as? com.wangzan101.mika.MikaApp)?.personas
                 ListRow(MikaIcons.Chats, stringResource(R.string.persona_title), onClick = open) {
@@ -793,7 +793,7 @@ internal fun SettingsContent(
         GroupCard {
             ListRow(MikaIcons.Wrench, stringResource(R.string.settings_advanced), first = true, onClick = onOpenAdvanced) { RowChevron() }
         }
-        // 暂停是少用的总闸:像「退出 Mika」一样单独一块,放在首页下面
+        // 暂停是少用的总闸:像「退出 JHA」一样单独一块,放在首页下面
         onOpenPause?.let {
             GroupCard {
                 ListRow(
@@ -918,7 +918,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        // 完全退出:和无障碍服务不同,它只是让 Mika 安静下来;下次打开 App 就回来
+        // 完全退出:和无障碍服务不同,它只是让 JHA 安静下来;下次打开 App 就回来
         GroupCard {
             ListRow(
                 MikaIcons.Power, stringResource(R.string.quit_title), note = stringResource(R.string.quit_row_sub),

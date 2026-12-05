@@ -11,7 +11,7 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import javax.crypto.KeyGenerator
 
-/** 暂停 Mika 时的工作流:不开始、不继续,在进行的到下一步就停下,恢复后不自动接着跑。 */
+/** 暂停 JHA 时的工作流:不开始、不继续,在进行的到下一步就停下,恢复后不自动接着跑。 */
 class WorkflowPauseTest {
     @get:Rule val tmp = TemporaryFolder()
     private val key = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()

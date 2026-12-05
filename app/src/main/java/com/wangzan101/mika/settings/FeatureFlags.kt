@@ -39,7 +39,7 @@ class FeatureFlags(private val prefs: SharedPreferences) {
 
     fun personalStart(): Boolean = prefs.getBoolean(PERSONAL_START, false)
 
-    /** 用户自己打开 App 时自动点掉开屏广告(Mika 任务里打开的 App 一直会点)。默认开。 */
+    /** 用户自己打开 App 时自动点掉开屏广告(JHA 任务里打开的 App 一直会点)。默认开。 */
     fun splashSkip(): Boolean = prefs.getBoolean(SPLASH_SKIP, true)
 
     fun setSplashSkip(on: Boolean) {
@@ -309,7 +309,7 @@ class FeatureFlags(private val prefs: SharedPreferences) {
     }
 
     /**
-     * 允许 Mika 改自己的设置(见 core 的 SelfConfig):模型与 Key、删数据不在允许之列。
+     * 允许 JHA 改自己的设置(见 core 的 SelfConfig):模型与 Key、删数据不在允许之列。
      * 默认关;开着的时候任务里才有 settings_list、settings_set 这两件工具。
      */
     fun selfConfig(): Boolean = prefs.getBoolean(SELF_CONFIG, false)
@@ -319,7 +319,7 @@ class FeatureFlags(private val prefs: SharedPreferences) {
     }
 
     /**
-     * 允许 Mika 操作自己的界面(见 core 的 SelfPort):打开 Mika 的页、把工作区文件用 App 内查看器打开、
+     * 允许 JHA 操作自己的界面(见 core 的 SelfPort):打开 JHA 的页、把工作区文件用 App 内查看器打开、
      * 发通知、写剪贴板。默认关;模型改不了这个开关。
      */
     fun selfOperate(): Boolean = prefs.getBoolean(SELF_OPERATE, false)
@@ -484,7 +484,7 @@ class FeatureFlags(private val prefs: SharedPreferences) {
     fun capsuleHoldToTalkChanges(): Flow<Boolean> = booleanChanges(CAPSULE_HOLD_TO_TALK, ::capsuleHoldToTalk)
 
     /**
-     * 用户点了「完全退出」,要到下次打开 Mika 的界面为止([com.wangzan101.mika.MikaQuit])。
+     * 用户点了「完全退出」,要到下次打开 JHA 的界面为止([com.wangzan101.mika.MikaQuit])。
      * 在这期间进程可能被无障碍服务重新拉起:胶囊不画、后台服务不补起、自动恢复也不做,直到用户自己打开 App。
      */
     fun quitRequested(): Boolean = prefs.getBoolean(QUIT_REQUESTED, false)
@@ -500,7 +500,7 @@ class FeatureFlags(private val prefs: SharedPreferences) {
     /** 定时任务的闹钟此刻该不该撤掉:用户点了「完全退出」才撤,定时任务跑完后的自动退出不撤。 */
     fun schedulesSuspended(): Boolean = quitRequested() && !quitKeepsSchedules()
 
-    /** 定时任务跑完、手上没别的事时自动退出 Mika;默认关(#962)。 */
+    /** 定时任务跑完、手上没别的事时自动退出 JHA;默认关(#962)。 */
     fun exitAfterScheduled(): Boolean = prefs.getBoolean(EXIT_AFTER_SCHEDULED, false)
     fun setExitAfterScheduled(on: Boolean) { prefs.edit().putBoolean(EXIT_AFTER_SCHEDULED, on).commit() }
 

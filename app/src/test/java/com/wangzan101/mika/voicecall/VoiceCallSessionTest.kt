@@ -499,7 +499,7 @@ class VoiceCallSessionTest {
         assertEquals(1, h.rt.cues.size)
     }
 
-    @Test fun `typing, Mika speaking and task progress each start the quiet clock again`() = runTest {
+    @Test fun `typing, JHA speaking and task progress each start the quiet clock again`() = runTest {
         val h = quietCall(this)
         wait(80_000L)
         h.session.sendUserText("在吗")
@@ -517,7 +517,7 @@ class VoiceCallSessionTest {
         assertTrue(h.session.state.value is VoiceCallState.Active)
     }
 
-    @Test fun `Mika asking whether you are still there does not itself keep the call open`() = runTest {
+    @Test fun `JHA asking whether you are still there does not itself keep the call open`() = runTest {
         val h = quietCall(this)
         wait(91_000L)
         assertEquals(1, h.rt.cues.size)

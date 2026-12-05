@@ -171,7 +171,7 @@ fun PlansScreen(context: Context, onBack: () -> Unit, onOpenConversation: (Strin
                 }
             }
         }
-        // 定时任务跑完后退出 Mika(#962):默认关,闹钟照排
+        // 定时任务跑完后退出 JHA(#962):默认关,闹钟照排
         var exitAfter by remember { mutableStateOf(com.wangzan101.mika.settings.FeatureFlags.get(context).exitAfterScheduled()) }
         GroupLabel("")
         GroupCard {

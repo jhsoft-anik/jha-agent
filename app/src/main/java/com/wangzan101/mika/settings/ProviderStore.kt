@@ -57,8 +57,8 @@ class ProviderStore(
     /** 每次请求前实时查询这家当前本地日的已报告 Token；默认不启用每日限制。 */
     internal val dailyUsage: (String) -> Long = { 0L },
     internal val newId: () -> String = { UUID.randomUUID().toString() },
-    /** 发给模型服务的 User-Agent;App 给 `Mika/<版本>`。 */
-    internal val userAgent: String = "Mika",
+    /** 发给模型服务的 User-Agent;App 给 `JHA/<版本>`。 */
+    internal val userAgent: String = "JHA",
     /** 列模型:接口类型、地址、Key、每个请求都带的头。 */
     internal val modelLister: suspend (ProviderConfig.Kind, String, String?, Map<String, String>) -> ModelListResult = ::listAvailable,
     /** 「用 ChatGPT 登录」的授权服务(换令牌、刷新、注销)。 */

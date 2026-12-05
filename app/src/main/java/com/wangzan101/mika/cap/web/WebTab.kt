@@ -444,7 +444,7 @@ class WebTab(
         val done = CompletableDeferred<Boolean>()
         pending = done
         loading = true
-        // Mika 去打开一个网址,要的是这一刻的页面:主文档像浏览器「刷新」一样先问服务器(没改过回 304,照用缓存),
+        // JHA 去打开一个网址,要的是这一刻的页面:主文档像浏览器「刷新」一样先问服务器(没改过回 304,照用缓存),
         // 不把没写明有效期的旧副本直接当新的;页面里的图片、脚本照常走缓存
         view.loadUrl(url, REVALIDATE)
         val ok = withTimeoutOrNull(timeoutMs) { done.await() }

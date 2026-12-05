@@ -7,7 +7,7 @@
     <string name="card_screen">ব্যাকগ্রাউন্ড স্ক্রীন, বড় করতে আলতো চাপুন</string>
     <string name="card_screen_label">পটভূমি</string>
     <string name="card_zoomed">বর্ধিত ব্যাকগ্রাউন্ড স্ক্রীন, বন্ধ করতে আলতো চাপুন</string>
-    <string name="card_zoom_hint">Mika ব্যাকগ্রাউন্ডে কাজ করছে · বন্ধ করতে আলতো চাপুন</string>
+    <string name="card_zoom_hint">JHA ব্যাকগ্রাউন্ডে কাজ করছে · বন্ধ করতে আলতো চাপুন</string>
     <string name="card_continuing">“%1$s” চালিয়ে যান</string>
     <string name="card_queued_ahead">আগে অন্য টেকওভার শেষ করুন, তারপর এটি</string>
     <string name="card_hint_answer">মিকাকে উত্তর দাও...</string>
@@ -27,7 +27,7 @@
     <string name="capsule_talk">মিকার সাথে কথা বলুন</string>
     <string name="capsule_swap_side">অন্য দিকে সরান</string>
     <string name="capsule_desc_needs">%1$s, পরিচালনা করতে আলতো চাপুন</string>
-    <string name="capsule_desc_running">Mika কাজ করছে: %1$s, বিশদ বিবরণের জন্য আলতো চাপুন</string>
+    <string name="capsule_desc_running">JHA কাজ করছে: %1$s, বিশদ বিবরণের জন্য আলতো চাপুন</string>
     <string name="capsule_desc_other">মিকা: %1$s, বিশদ বিবরণের জন্য আলতো চাপুন</string>
     <string name="capsule_then_tap_right">হয়ে গেলে ডান দিকে ট্যাপ করুন</string>
     <string name="capsule_need_of_total">%1$d কে আপনার প্রয়োজন · মোট %2$d</string>

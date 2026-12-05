@@ -108,7 +108,7 @@ class SkillImportFlow(
 
     /**
      * 分享出去的 zip:一个以技能名命名的目录,里面是 SKILL.md 和附件,Claude、Codex 这类都能直接装。
-     * Mika 自己的技能把 Mika 才有的头部字段挪进 `metadata`。
+     * JHA 自己的技能把 JHA 才有的头部字段挪进 `metadata`。
      */
     fun exportZip(skill: PersonalSkill): ByteArray {
         val md = if (skill.standardImport) skill.markdown else SkillImport.standardMarkdown(SkillImport.shareable(skill.markdown))

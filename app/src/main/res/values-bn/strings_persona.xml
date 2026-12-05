@@ -11,7 +11,7 @@
     <string name="persona_prompt_hint">টোন, দৈর্ঘ্য, বাক্যাংশ, বিন্যাস...</string>
     <string name="persona_counter">%1$d অক্ষর · প্রায় %2$d টোকেন</string>
     <string name="persona_preview">সম্পূর্ণ প্রম্পট পূর্বরূপ</string>
-    <string name="persona_preview_note">ধূসর নিয়ম স্থির করা হয়. একটি ব্যক্তিত্ব সুর এবং শব্দ পরিবর্তন করতে পারে, কখনও নিরাপত্তা, অনুমতি, বা Mika যা রিপোর্ট করে।</string>
+    <string name="persona_preview_note">ধূসর নিয়ম স্থির করা হয়. একটি ব্যক্তিত্ব সুর এবং শব্দ পরিবর্তন করতে পারে, কখনও নিরাপত্তা, অনুমতি, বা JHA যা রিপোর্ট করে।</string>
     <string name="persona_manage">ব্যক্তিত্ব পরিচালনা করুন</string>
     <string name="persona_delete_title">\"%1$s\" মুছবেন?</string>
     <string name="persona_delete_body">এটি পূর্বাবস্থায় ফেরানো যাবে না। যদি এটি ব্যবহার করা হয়, মিকা কথা বলার স্বাভাবিক পদ্ধতিতে ফিরে যায়।</string>

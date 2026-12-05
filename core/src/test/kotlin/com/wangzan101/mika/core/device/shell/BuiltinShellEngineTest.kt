@@ -553,7 +553,7 @@ class BuiltinShellEngineTest {
         assertEquals(1, platform.calls.count { it == "authorizeLocal" })
     }
 
-    /** 本机端口认过钥匙、没配对:助手停了 Mika 自己经端口起回来;端口没了(重启过)就让用户再运行命令。 */
+    /** 本机端口认过钥匙、没配对:助手停了 JHA 自己经端口起回来;端口没了(重启过)就让用户再运行命令。 */
     @Test
     fun localPortRestartsHelperAndFallsBackToUsbCommand() = runTest {
         platform.localPort = true
@@ -571,7 +571,7 @@ class BuiltinShellEngineTest {
         assertEquals(0, launches())
     }
 
-    /** 没配对时电脑起的助手停了:不当作从没设置过,说它停了;Mika 自己不去起(起不来)。 */
+    /** 没配对时电脑起的助手停了:不当作从没设置过,说它停了;JHA 自己不去起(起不来)。 */
     @Test
     fun usbHelperStoppingSaysSoAndDoesNotLaunch() = runTest {
         val e = engine()

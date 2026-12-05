@@ -1,9 +1,14 @@
-# JHA Agent
+# JHA - Junior Harness Agent
 
 A Bangla-first Android phone agent, forked from **Mika**
 ([`wangzan101/Mika`](https://github.com/wangzan101/Mika), Apache-2.0).
 The goal is a Maya-style assistant that can actually operate the phone — with
 a visible plan, a confirmation before sensitive actions, and an audit trail.
+
+The product name is **JHA** (short) and **JHA - Junior Harness Agent** (full).
+Technical identifiers keep the upstream `mika` spelling (`com.wangzan101.mika`,
+`mika.local` page hosts, `mika_*` tool names, `.mikaapp` packages) so upstream
+merges and existing data keep working.
 
 **Status: Phase 0 spike.** This is not a finished product. The first job is to
 prove the upstream build runs on the target phone and that the core phone-control
@@ -22,7 +27,7 @@ loop is reliable enough to justify an MVP.
 
 | Area | Change |
 |---|---|
-| App identity | Launcher label `JHA Agent`; `applicationId` `com.jha2.app`. Kotlin namespace stays `com.wangzan101.mika` for a clean upstream merge. |
+| App identity | Launcher label `JHA`; `applicationId` `com.jha2.app`. Kotlin namespace stays `com.wangzan101.mika` for a clean upstream merge. |
 | Build | `tools/phone-build-wrappers.sh` runs the x86-64 `aapt`/`aidl`/`zipalign` through `qemu-x86_64`; `core/build.gradle.kts` uses the container's arm64 `/usr/bin/protoc`; Gradle heap and workers reduced for a 4 GB phone. |
 | Safety | `ApprovalPolicy` asks for every `External`, `Irreversible`, and `Unknown` action, not just payment; unattended or off-phone runs deny those actions. `ApprovalPolicyTest` and the MCP unattended-call test lock this in. |
 | Docs | `FORK.md` (this file) and the Phase 0 plan in `../JHA 2/docs/maya-spike-plan.md`. |

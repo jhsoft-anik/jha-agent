@@ -253,7 +253,7 @@ class DeskBrainTest {
         }
 
         withContext(meter) {
-            LlmBrain(inner, "You are Mika", listOf(tool), background = background).reply("帮我查天气", ctx)
+            LlmBrain(inner, "You are JHA", listOf(tool), background = background).reply("帮我查天气", ctx)
         }
 
         assertEquals(250L, totals.input)

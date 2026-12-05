@@ -78,7 +78,7 @@
     <string name="capsule_settings_title">ভাসমান ক্যাপসুল</string>
     <string name="capsule_settings_sub">অন্যান্য অ্যাপ ব্যবহার করার সময় স্ক্রিনে কাজের অগ্রগতি দেখুন</string>
     <string name="capsule_settings_foot">ক্যাপসুলটি মিকার অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে আঁকা হয়েছে যা ইতিমধ্যে চালু রয়েছে, তাই কোনও অতিরিক্ত অনুমতির প্রয়োজন নেই। যদি সেই পরিষেবাটি বন্ধ থাকে বা আঁকতে না পারে, আপনি এখনও বিজ্ঞপ্তি পাবেন।</string>
-    <string name="capsule_settings_background">কিছু ফোন ব্যাকগ্রাউন্ডে অ্যাপ বন্ধ করে দেয়। ক্যাপসুলটি অদৃশ্য হয়ে গেলে, Mika কে ব্যাকগ্রাউন্ডে চালানোর অনুমতি দিন এবং আপনার ফোনের সিস্টেম সেটিংসে স্বয়ংক্রিয়ভাবে শুরু হতে দিন।</string>
+    <string name="capsule_settings_background">কিছু ফোন ব্যাকগ্রাউন্ডে অ্যাপ বন্ধ করে দেয়। ক্যাপসুলটি অদৃশ্য হয়ে গেলে, JHA কে ব্যাকগ্রাউন্ডে চালানোর অনুমতি দিন এবং আপনার ফোনের সিস্টেম সেটিংসে স্বয়ংক্রিয়ভাবে শুরু হতে দিন।</string>
     <string name="capsule_mode_off">বন্ধ</string>
     <string name="capsule_mode_tasks">কাজের সময়</string>
     <string name="capsule_mode_always">সর্বদা</string>
@@ -105,7 +105,7 @@
     <string name="clear">পরিষ্কার</string>
     <string name="net_proxy">নেটওয়ার্ক প্রক্সি</string>
     <string name="net_proxy_row_sub">মডেল অনুরোধ, আপডেট, ইন-অ্যাপ ব্রাউজার এবং কমান্ডের জন্য</string>
-    <string name="net_proxy_hint">নেটওয়ার্ক অ্যাক্সেস চালু থাকা অবস্থায় Mika-এর মডেল অনুরোধ (চ্যাট, মডেল তালিকা, অ্যাকাউন্ট সাইন-ইন), অ্যাপ-মধ্যস্থ আপডেট ডাউনলোড, অ্যাপ-মধ্যস্থ ব্রাউজার এবং ফাইল ও কম্পিউটিং পরিবেশে কমান্ডের জন্য ব্যবহৃত হয়। এই ফোনে বা আপনার স্থানীয় নেটওয়ার্কে ঠিকানা (স্থানীয় হোস্ট, 192.168.x.x, 10.x.x.x, নাম শেষ হয় .local) সর্বদা সরাসরি সংযুক্ত থাকে, তাই স্থানীয় মডেলগুলি কাজ করতে থাকে। এতে user:password@, এই ফোনে এনক্রিপ্ট করা সংরক্ষিত থাকতে পারে। সরাসরি সংযোগের জন্য খালি ছেড়ে দিন।</string>
+    <string name="net_proxy_hint">নেটওয়ার্ক অ্যাক্সেস চালু থাকা অবস্থায় JHA-এর মডেল অনুরোধ (চ্যাট, মডেল তালিকা, অ্যাকাউন্ট সাইন-ইন), অ্যাপ-মধ্যস্থ আপডেট ডাউনলোড, অ্যাপ-মধ্যস্থ ব্রাউজার এবং ফাইল ও কম্পিউটিং পরিবেশে কমান্ডের জন্য ব্যবহৃত হয়। এই ফোনে বা আপনার স্থানীয় নেটওয়ার্কে ঠিকানা (স্থানীয় হোস্ট, 192.168.x.x, 10.x.x.x, নাম শেষ হয় .local) সর্বদা সরাসরি সংযুক্ত থাকে, তাই স্থানীয় মডেলগুলি কাজ করতে থাকে। এতে user:password@, এই ফোনে এনক্রিপ্ট করা সংরক্ষিত থাকতে পারে। সরাসরি সংযোগের জন্য খালি ছেড়ে দিন।</string>
     <string name="net_proxy_summary">মডেল অনুরোধ, আপডেট, ইন-অ্যাপ ব্রাউজার এবং ফাইল-এনভায়রনমেন্ট কমান্ড এই প্রক্সির মাধ্যমে যায়।</string>
     <string name="details">বিস্তারিত</string>
     <string name="net_proxy_invalid">এটিকে http://host:port হিসেবে লিখুন (socks5, socks5h এবং httpsও কাজ করে), ঐচ্ছিকভাবে হোস্টের আগে user:password@ দিয়ে।</string>
@@ -168,7 +168,7 @@
     <string name="settings_step_limit_invalid">1 থেকে 500 পর্যন্ত একটি পূর্ণ সংখ্যা লিখুন।</string>
     <string name="mcp_servers_title">MCP সার্ভার</string>
     <string name="mcp_servers_empty">কোনো MCP সার্ভার যোগ করা হয়নি</string>
-    <string name="mcp_servers_empty_sub">একটি বহিরাগত MCP সার্ভার যোগ করুন যাতে এটির সরঞ্জামগুলিকে Mika-তে প্রকাশ করা যায়।</string>
+    <string name="mcp_servers_empty_sub">একটি বহিরাগত MCP সার্ভার যোগ করুন যাতে এটির সরঞ্জামগুলিকে JHA-তে প্রকাশ করা যায়।</string>
     <string name="mcp_servers_add">সার্ভার যোগ করুন</string>
     <string name="mcp_servers_name">নাম</string>
     <string name="mcp_servers_url">সার্ভার URL</string>
@@ -232,7 +232,7 @@
     <string name="mcp_connect_view_tools">টুল দেখুন</string>
     <string name="mcp_connect_data_note">আপনার অনুরোধ এবং ডেটা এই পরিষেবাতে পাঠানো হয়।</string>
     <string name="mcp_connect_package_title">ডাউনলোড আবশ্যক</string>
-    <string name="mcp_connect_package_body">এই সার্ভারটি ব্যবহার করতে, Mika ডিভাইসে এই প্যাকেজটি ডাউনলোড এবং ক্যাশে করবে:\n%1$s %2$s\n%3$s থেকে</string>
+    <string name="mcp_connect_package_body">এই সার্ভারটি ব্যবহার করতে, JHA ডিভাইসে এই প্যাকেজটি ডাউনলোড এবং ক্যাশে করবে:\n%1$s %2$s\n%3$s থেকে</string>
     <string name="mcp_connect_package_confirm">ডাউনলোড করুন এবং সংযোগ করুন</string>
     <string name="mcp_connect_help">একটি API কী পান</string>
     <string name="mcp_connect_official">অফিসিয়াল ডকুমেন্টেশন</string>

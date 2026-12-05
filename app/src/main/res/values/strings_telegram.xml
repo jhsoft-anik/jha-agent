@@ -1,6 +1,6 @@
 <resources>
     <string name="telegram_title">Telegram</string>
-    <string name="telegram_intro">Message Mika from a private Telegram chat using your own personal bot. No relay server is required.</string>
+    <string name="telegram_intro">Message JHA from a private Telegram chat using your own personal bot. No relay server is required.</string>
 
     <string name="telegram_status_connected">Connected</string>
     <string name="telegram_status_connecting">Connecting</string>
@@ -40,7 +40,7 @@
     <string name="telegram_open_in_telegram">Open in Telegram</string>
     <string name="telegram_copy_pair_link">Copy link</string>
     <string name="telegram_pair_failed">Pairing failed or timed out. Please try again.</string>
-    <string name="telegram_pair_welcome">Connected to Mika! Send any task, question, or image here.</string>
+    <string name="telegram_pair_welcome">Connected to JHA! Send any task, question, or image here.</string>
 
     <string name="telegram_connection">Connection</string>
     <string name="telegram_receive">Receive Telegram messages</string>
@@ -51,7 +51,7 @@
     <string name="telegram_owner_label">Paired owner</string>
     <string name="telegram_test_send">Send test</string>
     <string name="telegram_open_bot_chat">Open chat</string>
-    <string name="telegram_test_message">Hello from Mika! Telegram delivery is working.</string>
+    <string name="telegram_test_message">Hello from JHA! Telegram delivery is working.</string>
     <string name="telegram_test_ok">Test message sent to Telegram</string>
     <string name="telegram_unbind">Unbind bot</string>
     <string name="telegram_unbind_confirm">Remove the saved bot token and unpair your Telegram account? You can re-pair anytime.</string>
@@ -65,7 +65,7 @@
     <string name="telegram_cap_phone">Phone automation &amp; remote unlock</string>
     <string name="telegram_footer">Only private 1-on-1 messages from your paired Telegram user ID are accepted; group chats and other users are ignored.</string>
 
-    <string name="telegram_notif_title">Mika Telegram active</string>
+    <string name="telegram_notif_title">JHA Telegram active</string>
     <string name="telegram_notif_body">Listening for private commands from your paired Telegram account</string>
     <string name="telegram_turn_off">Turn off</string>
     <string name="telegram_image_receive_failed">The images could not be received. No task was started. Please resend fewer or smaller images.</string>

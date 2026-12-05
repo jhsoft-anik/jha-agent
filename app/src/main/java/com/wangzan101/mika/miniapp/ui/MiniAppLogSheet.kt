@@ -59,7 +59,7 @@ internal fun undoOutcome(r: ActionResult?): UndoOutcome = when {
 /** 写入来源的种类（`user`、`mika:…`、`mcp`、`feed:…`、`script:…`、`import`），面板里写成给人看的名字。 */
 enum class LogSource(@StringRes val label: Int?) {
     You(R.string.miniapp_log_by_you),
-    Mika(R.string.miniapp_log_by_mika),
+    JHA(R.string.miniapp_log_by_mika),
     Computer(R.string.miniapp_log_by_computer),
     Feed(R.string.miniapp_log_by_feed),
     Script(R.string.miniapp_log_by_script),
@@ -102,7 +102,7 @@ private const val LOG_LINES = 100
 
 /**
  * 「变化记录」面板（设计稿 §7.3）：最近 100 条变化，一批一行：动作和摘要，时间和来源。
- * Mika、数据来源、脚本、电脑、导入写的那一批给「撤销」：在后台以用户的名义撤一次，撤的时候按钮点不了；
+ * JHA、数据来源、脚本、电脑、导入写的那一批给「撤销」：在后台以用户的名义撤一次，撤的时候按钮点不了；
  * 结果照实说（撤了一部分、已经撤过、没东西可撤都不说成「已撤销」）。数据变了（别处写入、刚撤销）自动重读。
  */
 @Composable

@@ -31,7 +31,7 @@
     <string name="model_key_website">একটি API কী পান</string>
     <string name="model_test_save">পরীক্ষা করুন এবং সংরক্ষণ করুন</string>
     <string name="model_testing">পরীক্ষা করা হচ্ছে...</string>
-    <string name="model_test_catalog_note">Mika এই প্রদানকারীর মডেল তালিকা নিয়ে আসে এবং সংরক্ষণ করে। যদি এখনও কোনও প্রধান মডেল না থাকে, তবে এটি প্রস্তাবিত মডেলটিকে একবার একটি পরীক্ষার সরঞ্জাম কল করতে বলে এবং এটি কাজ করলেই এটিকে প্রধান মডেল করে।</string>
+    <string name="model_test_catalog_note">JHA এই প্রদানকারীর মডেল তালিকা নিয়ে আসে এবং সংরক্ষণ করে। যদি এখনও কোনও প্রধান মডেল না থাকে, তবে এটি প্রস্তাবিত মডেলটিকে একবার একটি পরীক্ষার সরঞ্জাম কল করতে বলে এবং এটি কাজ করলেই এটিকে প্রধান মডেল করে।</string>
     <string name="next">পরবর্তী</string>
     <string name="model_failed">সংযোগ ব্যর্থ হয়েছে: %1$s৷</string>
     <string name="model_list_fail_auth">API কীটি অবৈধ বা কোনো অনুমতি নেই৷</string>
@@ -64,7 +64,7 @@
     <string name="model_manual_catalog_note">প্রদানকারীর ডকুমেন্টেশন থেকে মডেল আইডি লিখুন। সংরক্ষণ করার পরে, প্রদানকারীর বিবরণে এর ভূমিকা চয়ন করুন।</string>
     <string name="model_save_untested">পরীক্ষা করবেন না, যাইহোক সংরক্ষণ করুন</string>
     <string name="model_save_untested_title">পরীক্ষা ছাড়া সংরক্ষণ?</string>
-    <string name="model_save_untested_body">Mika আপনার দেওয়া ঠিকানা এবং কী দিয়ে এই প্রদানকারীকে সংরক্ষণ করবে, মডেল তালিকাভুক্ত করা বা পরীক্ষা কল না করে। Mika এমন একটি মডেলের প্রয়োজন যা কাজগুলি সম্পন্ন করার জন্য সরঞ্জামগুলিকে কল করতে পারে এবং একটি অ-পরীক্ষিত ব্যক্তি সংযোগ করতে পারে না বা সরঞ্জামগুলিকে কল করতে পারে না৷ আপনি পরে প্রদানকারীর পৃষ্ঠা থেকে এটি পরীক্ষা করতে পারেন।</string>
+    <string name="model_save_untested_body">JHA আপনার দেওয়া ঠিকানা এবং কী দিয়ে এই প্রদানকারীকে সংরক্ষণ করবে, মডেল তালিকাভুক্ত করা বা পরীক্ষা কল না করে। JHA এমন একটি মডেলের প্রয়োজন যা কাজগুলি সম্পন্ন করার জন্য সরঞ্জামগুলিকে কল করতে পারে এবং একটি অ-পরীক্ষিত ব্যক্তি সংযোগ করতে পারে না বা সরঞ্জামগুলিকে কল করতে পারে না৷ আপনি পরে প্রদানকারীর পৃষ্ঠা থেকে এটি পরীক্ষা করতে পারেন।</string>
     <string name="model_save_untested_confirm">যাই হোক সংরক্ষণ করুন</string>
     <string name="model_saved_untested">পরীক্ষা ছাড়াই %1$s সংরক্ষণ করা হয়েছে৷ আপনি প্রদানকারীর পৃষ্ঠা থেকে মডেল তালিকা রিফ্রেশ করতে পারেন।</string>
     <string name="cap_typed">টাইপ করেছেন</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">ব্যাকআপ #%1$d</string>
     <string name="model_fallback_add_first">ব্যাকআপ মডেল যোগ করুন</string>
     <string name="model_fallback_add_another">আরেকটি ব্যাকআপ মডেল যোগ করুন (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">যদি %1$s হারের সীমা বা কোটায় আঘাত করে, তাহলে Mika স্বয়ংক্রিয়ভাবে চেইনটি সুইচ ডাউন করে যাতে কাজগুলি কোনও বাধা ছাড়াই শেষ হয়৷</string>
+    <string name="model_fallback_footer_note">যদি %1$s হারের সীমা বা কোটায় আঘাত করে, তাহলে JHA স্বয়ংক্রিয়ভাবে চেইনটি সুইচ ডাউন করে যাতে কাজগুলি কোনও বাধা ছাড়াই শেষ হয়৷</string>
     <string name="model_fallback_collapse_hint">সক্রিয় ক্যাসকেড · ভেঙে পড়তে আলতো চাপুন</string>
     <string name="model_keys_title">API কী</string>
     <string name="model_keys_pool_one">API কী পুল · 1 কী</string>

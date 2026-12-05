@@ -24,7 +24,7 @@ import org.junit.Assert.fail
 import org.junit.Test
 import java.net.InetAddress
 
-/** 暂停 Mika 时电脑那边:会动手机的工具都回同一句 UNAVAILABLE,读状态、挂断照常。 */
+/** 暂停 JHA 时电脑那边:会动手机的工具都回同一句 UNAVAILABLE,读状态、挂断照常。 */
 class McpPauseTest {
     private var paused = true
     private val writes = mutableListOf<String>()

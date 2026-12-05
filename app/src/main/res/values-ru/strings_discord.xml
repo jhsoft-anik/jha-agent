@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Управление Mika через личные сообщения со своим ботом</string>
-    <string name="discord_intro">Подключите собственного бота Discord, чтобы отправлять Mika задачи и изображения в ЛС без сторонних серверов.</string>
+    <string name="discord_entry_subtitle">Управление JHA через личные сообщения со своим ботом</string>
+    <string name="discord_intro">Подключите собственного бота Discord, чтобы отправлять JHA задачи и изображения в ЛС без сторонних серверов.</string>
     <string name="discord_entry_unbound">Не подключено</string>
     <string name="discord_entry_paused">Пауза</string>
     <string name="discord_entry_connected">Подключено</string>
@@ -23,7 +23,7 @@
     <string name="discord_open_bot_dm">Открыть ЛС бота</string>
     <string name="discord_waiting_pair">Ожидание вашего сообщения в ЛС…</string>
     <string name="discord_change_token">Другой токен</string>
-    <string name="discord_pair_confirmed_reply">Привязка к Mika выполнена! Теперь сюда можно отправлять задачи и изображения.</string>
+    <string name="discord_pair_confirmed_reply">Привязка к JHA выполнена! Теперь сюда можно отправлять задачи и изображения.</string>
     <string name="discord_pair_success">Бот Discord привязан</string>
     <string name="discord_status_connected">Подключено</string>
     <string name="discord_status_connected_detail">Прослушивание личных сообщений как %1$s.</string>
@@ -44,7 +44,7 @@
     <string name="discord_actions_section">Действия</string>
     <string name="discord_send_test">Отправить тестовое сообщение</string>
     <string name="discord_sending_test">Отправка…</string>
-    <string name="discord_test_message">Привет от Mika! Канал Discord подключён и готов к работе.</string>
+    <string name="discord_test_message">Привет от JHA! Канал Discord подключён и готов к работе.</string>
     <string name="discord_test_sent">Тестовое сообщение отправлено</string>
     <string name="discord_test_failed">Не удалось отправить тест</string>
     <string name="discord_unbind">Отвязать бота Discord</string>

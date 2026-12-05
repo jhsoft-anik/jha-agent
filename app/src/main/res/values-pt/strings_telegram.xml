@@ -1,6 +1,6 @@
 <resources>
     <string name="telegram_title">Telegram</string>
-    <string name="telegram_intro">Envie tarefas para a Mika em um chat privado do Telegram usando seu próprio bot pessoal, sem servidor intermediário.</string>
+    <string name="telegram_intro">Envie tarefas para a JHA em um chat privado do Telegram usando seu próprio bot pessoal, sem servidor intermediário.</string>
 
     <string name="telegram_status_connected">Conectado</string>
     <string name="telegram_status_connecting">Conectando</string>
@@ -40,7 +40,7 @@
     <string name="telegram_open_in_telegram">Abrir no Telegram</string>
     <string name="telegram_copy_pair_link">Copiar link</string>
     <string name="telegram_pair_failed">Falha ou tempo esgotado ao parear. Tente novamente.</string>
-    <string name="telegram_pair_welcome">Conectado à Mika! Envie qualquer tarefa, pergunta ou imagem aqui.</string>
+    <string name="telegram_pair_welcome">Conectado à JHA! Envie qualquer tarefa, pergunta ou imagem aqui.</string>
 
     <string name="telegram_connection">Conexão</string>
     <string name="telegram_receive">Receber mensagens do Telegram</string>
@@ -51,7 +51,7 @@
     <string name="telegram_owner_label">Dono pareado</string>
     <string name="telegram_test_send">Enviar teste</string>
     <string name="telegram_open_bot_chat">Abrir chat</string>
-    <string name="telegram_test_message">Olá da Mika! O envio pelo Telegram está funcionando.</string>
+    <string name="telegram_test_message">Olá da JHA! O envio pelo Telegram está funcionando.</string>
     <string name="telegram_test_ok">Mensagem de teste enviada para o Telegram</string>
     <string name="telegram_unbind">Desvincular bot</string>
     <string name="telegram_unbind_confirm">Remover o token salvo e desvincular sua conta do Telegram? Você pode parear novamente quando quiser.</string>
@@ -65,7 +65,7 @@
     <string name="telegram_cap_phone">Automação do celular e desbloqueio remoto</string>
     <string name="telegram_footer">Apenas mensagens privadas 1 a 1 do seu ID de usuário pareado são aceitas; grupos e outros usuários são ignorados.</string>
 
-    <string name="telegram_notif_title">Mika Telegram ativo</string>
+    <string name="telegram_notif_title">JHA Telegram ativo</string>
     <string name="telegram_notif_body">Ouvindo comandos privados da sua conta pareada do Telegram</string>
     <string name="telegram_turn_off">Desativar</string>
     <string name="telegram_image_receive_failed">Não foi possível receber as imagens. Nenhuma tarefa foi iniciada; reenvie menos imagens ou menores.</string>

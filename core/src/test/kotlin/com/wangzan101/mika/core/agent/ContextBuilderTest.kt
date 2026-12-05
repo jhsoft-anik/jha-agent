@@ -209,7 +209,7 @@ class ContextBuilderTest {
         assertTrue(ContextBuilder.bodyOf(piece)!!.endsWith("</untrusted>"))
     }
 
-    // 前台的补充说明:Mika 写的、套着自己的外壳(不是用户原话),排在通知那一段之后、用户的话之前;压缩折叠旧步骤时留着
+    // 前台的补充说明:JHA 写的、套着自己的外壳(不是用户原话),排在通知那一段之后、用户的话之前;压缩折叠旧步骤时留着
     @Test fun deskNoteIsPinnedMikaPieceNotUserWords() {
         val b = ContextBuilder(zone = utc)
         val s = b.start("帮我订明早的票", memory = "记忆", observed = "Today so far:\n- x", deskNote = "用户刚才说要靠窗", channel = "可用渠道:…")

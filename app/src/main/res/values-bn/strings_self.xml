@@ -12,8 +12,8 @@
     <string name="self_file_notice">মিকার কাছে আপনাকে দেখানোর জন্য একটি ফাইল আছে</string>
     <string name="self_file_failed">সেই ফাইলটি খুলতে পারেনি</string>
     <string name="self_consent_open">মিকা আপনার ব্রাউজারে এই পৃষ্ঠাটি খুলতে চায়। অনুমতি দেবেন?\n%1$s</string>
-    <string name="self_consent_search">Mika আপনার ব্রাউজারে “%1$s” সার্চ করতে চায়। অনুমতি দেবেন?</string>
-    <string name="self_consent_login">Mika %1$s খুলতে চায় যাতে আপনি সাইন ইন করতে পারেন। অনুমতি দেবেন?</string>
+    <string name="self_consent_search">JHA আপনার ব্রাউজারে “%1$s” সার্চ করতে চায়। অনুমতি দেবেন?</string>
+    <string name="self_consent_login">JHA %1$s খুলতে চায় যাতে আপনি সাইন ইন করতে পারেন। অনুমতি দেবেন?</string>
     <string name="self_consent_replace">এটি আপনার খোলা পৃষ্ঠাটি প্রতিস্থাপন করবে।</string>
     <string name="self_consent_allow">খোলা</string>
     <string name="self_consent_deny">খুলবেন না</string>

@@ -177,7 +177,7 @@ private fun CapsuleController.statusRun(v: CapsuleView.Shown): CardRun? {
 }
 
 /**
- * 常用任务(和对话页同一份):还没读过时先读一次,文件还没有时和对话页一样用内置示例初始化。进程刚被拉起、还没开过 Mika 时,
+ * 常用任务(和对话页同一份):还没读过时先读一次,文件还没有时和对话页一样用内置示例初始化。进程刚被拉起、还没开过 JHA 时,
  * 换进固定四格的那条、常用任务的列表也拿得到。读过以后直接返回。
  */
 internal fun CapsuleController.savedTasks(): List<RecommendedTask> {
@@ -204,7 +204,7 @@ internal suspend fun CapsuleController.launchTarget(): CardView.Chat? {
  * 有任务在进行时另开新对话,不插进、不打断那件事,那件事只从状态入口进。
  * 去卡片的(状态入口、问这一屏、打字、新对话、常用任务、要先填的那条)直接收起不放动效:收起那 180ms 扇形窗口还压在卡片上面,
  * 会吞掉点在重叠处的那一下;问这一屏截屏前扇形也得已经不在屏幕上。这几个从点下到卡片出来,胶囊一直让开([launchCard])。
- * 去别处的(说话、直接发的那条、语音通话、教 Mika、打开 Mika、隐藏)照常放收起动效。
+ * 去别处的(说话、直接发的那条、语音通话、教 JHA、打开 JHA、隐藏)照常放收起动效。
  */
 internal fun CapsuleController.onArcItem(item: ArcItem) {
     if (!arcOpen || arcClosing) return
@@ -280,7 +280,7 @@ internal fun CapsuleController.startAskScreenRegionCapture() {
 }
 
 /**
- * 钉在四格里的小应用:打开它的界面(另起一个任务,和 Mika 主界面分开)。
+ * 钉在四格里的小应用:打开它的界面(另起一个任务,和 JHA 主界面分开)。
  * 小应用已经删了时由界面自己提示「不在了」并关掉。
  */
 private fun CapsuleController.openMiniApp(id: String?) {
@@ -358,7 +358,7 @@ internal fun CapsuleController.showSaved(chat: CardView.Chat) {
 /**
  * 点了一条常用任务(列表里的一行,或换进固定四格的那一条):没待填的直接发进 [chat],胶囊上闪「已发出:…」,列表开着就收起;
  * 有待填的卡片换成 [FillCard]:每个待填项一个输入框,第一个拿到焦点、键盘弹出,每项都填了才能发([sendFill])。
- * 暂停了 Mika、在教 Mika 时不发,提示一句。
+ * 暂停了 JHA、在教 JHA 时不发,提示一句。
  */
 internal fun CapsuleController.pickSaved(task: RecommendedTask, chat: CardView.Chat) {
     if (view == null) return

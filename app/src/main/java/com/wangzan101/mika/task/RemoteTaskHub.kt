@@ -36,7 +36,7 @@ class RemoteTaskHub(
     private val context: Context,
     private val runs: () -> List<TaskRun> = { (context.applicationContext as com.wangzan101.mika.MikaApp).taskState.runs.value },
     private val clock: () -> Long = System::currentTimeMillis,
-    /** 用户暂停了 Mika:查过重发之后、记回执之前拒([refuseRemote])。 */
+    /** 用户暂停了 JHA:查过重发之后、记回执之前拒([refuseRemote])。 */
     private val pause: PauseFlag = MikaPause.get(context),
 ) : McpTaskHost, RemoteTasks, RemoteRunIndex {
     private val receipts by lazy { RemoteTaskReceipts(context) }
@@ -79,7 +79,7 @@ class RemoteTaskHub(
         startOwned(null, goal, conversation, requestId, attachments)
 
     private fun startOwned(owner: String?, said: String, conversation: String?, requestId: String?, attachments: List<String>): StartOutcome = try {
-        // 电脑交来的字:去掉小应用页面值的标记(从 Mika 拷出去的字可能带着,见 PageValues),不能被当成页面填进来的值
+        // 电脑交来的字:去掉小应用页面值的标记(从 JHA 拷出去的字可能带着,见 PageValues),不能被当成页面填进来的值
         val goal = PageValues.plain(said)
         val id = requestId ?: UUID.randomUUID().toString()
         // 带附件的要先用掉上传的文件:暂停时在这之前就拒,文件留着,恢复后同一请求还能再发
@@ -93,7 +93,7 @@ class RemoteTaskHub(
         throw e
     } catch (e: Exception) {
         Log.w(TAG, "could not start remote task", e)
-        StartOutcome.Refused("Mika could not start the task on the phone. Check its status before trying again.")
+        StartOutcome.Refused("JHA could not start the task on the phone. Check its status before trying again.")
     }
 
     private fun startWithFiles(owner: String?, id: String, goal: String, conversation: String?, attachments: List<String>): RemoteTask {
@@ -120,20 +120,20 @@ class RemoteTaskHub(
         receipts.insert(task, newChat = conversation == null, fileRequest = fileRequest)
         try { TaskService.startMcp(context, goal, task.conversation, id, attendance) }
         catch (e: Exception) {
-            receipts.finish(id, TaskState.Failed("Mika could not start the task on the phone.", FailKind.Environment), emptyList())
+            receipts.finish(id, TaskState.Failed("JHA could not start the task on the phone.", FailKind.Environment), emptyList())
             throw e
         }
         return task
     }
 
-    /** 用户在手机上暂停了 Mika:不记回执、不排队,明确拒绝;恢复后要电脑重新发。 */
+    /** 用户在手机上暂停了 JHA:不记回执、不排队,明确拒绝;恢复后要电脑重新发。 */
     private fun refuseWhilePaused() = pause.refuseRemote()
 
     fun claimStart(id: String): Boolean = try {
         receipts.claimStart(id)
     } catch (e: SQLiteException) {
         Log.e(TAG, "Could not claim remote task", e)
-        ended(id, TaskState.Failed("Mika could not record this task's start. Check phone storage.", FailKind.Environment), emptyList())
+        ended(id, TaskState.Failed("JHA could not record this task's start. Check phone storage.", FailKind.Environment), emptyList())
         false
     }
 

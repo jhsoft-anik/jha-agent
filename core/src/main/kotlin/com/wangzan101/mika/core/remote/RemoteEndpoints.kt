@@ -20,7 +20,7 @@ class RemoteEndpoints(
     private val records: RunExportSource? = null,
     private val calls: com.wangzan101.mika.core.calls.PhoneCallPort? = null,
     private val companion: RemoteCompanion? = null,
-    /** 用户暂停了 Mika:MCP 与 CLI 接口共用这一个标记([refuseRemote])。 */
+    /** 用户暂停了 JHA:MCP 与 CLI 接口共用这一个标记([refuseRemote])。 */
     private val paused: com.wangzan101.mika.core.run.PauseFlag = com.wangzan101.mika.core.run.PauseFlag.Never,
     /** 远程任务记录:电脑开的每个任务记一条(经哪条路、从哪来、要做什么)。 */
     private val log: RemoteTaskLog? = null,

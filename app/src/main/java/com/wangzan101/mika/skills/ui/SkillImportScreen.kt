@@ -215,7 +215,7 @@ private fun Preview(flow: SkillImportFlow, origin: SkillOrigin, c: ImportCandida
     }
 }
 
-/** 规则处理不了时的兜底:把原文交给对话,让 Mika 改写成自己的格式另存一份(原样那份不动)。 */
+/** 规则处理不了时的兜底:把原文交给对话,让 JHA 改写成自己的格式另存一份(原样那份不动)。 */
 private fun rewrite(context: Context, c: ImportCandidate) {
     val text = tr(R.string.skill_rewrite_prompt, c.markdown.take(90_000))
     context.startActivity(Intent(Intent.ACTION_SEND).setClass(context, MainActivity::class.java)

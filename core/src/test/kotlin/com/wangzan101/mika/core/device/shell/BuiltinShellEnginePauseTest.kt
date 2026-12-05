@@ -19,7 +19,7 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 /**
- * 暂停 Mika 时内置助手的投影:暂停标记(唯一真相来源)由测试持有,引擎每次都现读它;
+ * 暂停 JHA 时内置助手的投影:暂停标记(唯一真相来源)由测试持有,引擎每次都现读它;
  * [BuiltinShellEngine.pauseChanged] 只是通知它按标记重新投影。
  */
 class BuiltinShellEnginePauseTest {

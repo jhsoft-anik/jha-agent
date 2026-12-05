@@ -110,7 +110,7 @@ class MiniApps private constructor(context: Context) {
         com.wangzan101.mika.core.miniapp.Feeds.runTitle(appId, runCatching { store.manifest(appId) }.getOrNull(), goal)
 
     /**
-     * 小应用绑定的对话（设计稿 §11.2）：「派 Mika 去办」、「改一改」、建议的「好的」都进这一个；没绑过就新开一个并绑上。
+     * 小应用绑定的对话（设计稿 §11.2）：「派 JHA 去办」、「改一改」、建议的「好的」都进这一个；没绑过就新开一个并绑上。
      * 判断和绑定在登记的同一把锁里，同时来的两次只绑一个。小应用不在了为 null。
      */
     fun conversationFor(appId: String): String? {
@@ -252,7 +252,7 @@ class MiniApps private constructor(context: Context) {
 
     /**
      * 开发者菜单「装入样板小应用」：把技能里的三个例子（core 资源 `skills/miniapp-authoring/examples/`）经 [port] 存进来，
-     * 同名的已有就跳过；新建的账本放几行不同来源的数据（Mika 记的、自动记的、导入的），行上的来源标记和「撤销这条」才看得到。
+     * 同名的已有就跳过；新建的账本放几行不同来源的数据（JHA 记的、自动记的、导入的），行上的来源标记和「撤销这条」才看得到。
      * 返回账本的 id；存不进去抛出，消息是保存结果的原话。
      */
     internal suspend fun installSamples(): String {

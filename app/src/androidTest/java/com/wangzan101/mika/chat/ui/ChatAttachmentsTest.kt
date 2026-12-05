@@ -413,7 +413,7 @@ class ChatAttachmentsTest {
                 )
             }
         }
-        // 第一排四个按钮,中间教 Mika 和技能,下面一行「常用」
+        // 第一排四个按钮,中间教 JHA 和技能,下面一行「常用」
         listOf("plus-camera", "plus-album", "plus-files", "plus-clipboard", "plus-teach", "plus-skills")
             .forEach { compose.onNodeWithTag(it).assertExists() }
         compose.onNodeWithText("常用").assertExists()

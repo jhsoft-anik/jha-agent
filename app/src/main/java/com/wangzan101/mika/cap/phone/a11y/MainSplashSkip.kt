@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 
 /**
  * 用户自己打开 App 时跳开屏广告:主屏上换到一个新 App(冷启动或从后台回来)就盯 [WATCH_MS],界面一变就查一次,
- * 用和 Mika 屏上一样的定向查找([SplashScan])和规则([SplashAdSkipper.watch]),出了「跳过」就点。
+ * 用和 JHA 屏上一样的定向查找([SplashScan])和规则([SplashAdSkipper.watch]),出了「跳过」就点。
  * [allowed] 说这个包能不能碰(开关关了、用户禁了这个 App、正在填验证码时不碰)。
  */
 internal class MainSplashSkip(private val service: ScreenAccessibility, private val allowed: (String) -> Boolean) {
@@ -31,7 +31,7 @@ internal class MainSplashSkip(private val service: ScreenAccessibility, private 
     private var last: String? = null
     private var watch: Job? = null
 
-    /** 换到这些包不算打开了 App:Mika 自己、系统界面、桌面。 */
+    /** 换到这些包不算打开了 App:JHA 自己、系统界面、桌面。 */
     private val ignored: Set<String> by lazy {
         val home = service.packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
             .mapNotNull { it.activityInfo?.packageName }

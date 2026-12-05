@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">تحكم في Mika عبر رسائل Slack الخاصة باستخدام Socket Mode</string>
+    <string name="slack_entry_subtitle">تحكم في JHA عبر رسائل Slack الخاصة باستخدام Socket Mode</string>
     <string name="slack_intro">اربط تطبيق Slack الشخصي عبر Socket Mode لإرسال المهام والصور في رسالة خاصة دون الحاجة لخادم عام.</string>
     <string name="slack_entry_unbound">غير متصل</string>
     <string name="slack_entry_paused">متوقف مؤقتًا</string>
@@ -27,7 +27,7 @@
     <string name="slack_open_bot_dm">فتح محادثة البوت</string>
     <string name="slack_waiting_pair">بانتظار رسالة الربط الخاصة…</string>
     <string name="slack_change_tokens">استخدام رموز أخرى</string>
-    <string name="slack_pair_confirmed_reply">تم الربط مع Mika! يمكنك الآن إرسال المهام والصور في رسالة Slack هذه.</string>
+    <string name="slack_pair_confirmed_reply">تم الربط مع JHA! يمكنك الآن إرسال المهام والصور في رسالة Slack هذه.</string>
     <string name="slack_pair_success">تم ربط تطبيق Slack</string>
     <string name="slack_status_connected">متصل</string>
     <string name="slack_status_connected_detail">يستقبل رسائلك الخاصة في %1$s.</string>
@@ -49,7 +49,7 @@
     <string name="slack_actions_section">إجراءات</string>
     <string name="slack_send_test">إرسال رسالة تجريبية</string>
     <string name="slack_sending_test">جارٍ الإرسال…</string>
-    <string name="slack_test_message">مرحبًا من Mika! قناة Slack متصلة وجاهزة.</string>
+    <string name="slack_test_message">مرحبًا من JHA! قناة Slack متصلة وجاهزة.</string>
     <string name="slack_test_sent">تم إرسال الرسالة التجريبية</string>
     <string name="slack_test_failed">فشل إرسال الرسالة التجريبية</string>
     <string name="slack_unbind">إلغاء ربط تطبيق Slack</string>
@@ -75,7 +75,7 @@
     <string name="slack_tokens_label">رموز App و Bot</string>
     <string name="slack_pair_step1_title">1. انسخ رمز الاقتران</string>
     <string name="slack_pair_step2_title">2. افتح DM في Slack وأرسل</string>
-    <string name="slack_pair_step2_sub">يتم نسخ الرمز تلقائياً. الصق وأرسل في DM تطبيق Mika.</string>
+    <string name="slack_pair_step2_sub">يتم نسخ الرمز تلقائياً. الصق وأرسل في DM تطبيق JHA.</string>
     <string name="slack_open_dm_short">فتح DM</string>
     <string name="slack_cap_text">الرسائل النصية والردود</string>
     <string name="slack_cap_images">الصور والملفات</string>

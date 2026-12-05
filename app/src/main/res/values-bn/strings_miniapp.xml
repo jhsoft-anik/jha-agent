@@ -40,7 +40,7 @@
     <string name="miniapp_suggestion">মিকা পরামর্শ দিয়েছেন: %1$s</string>
     <string name="miniapp_suggestion_yes">ঠিক আছে</string>
     <string name="miniapp_suggestion_no">না ধন্যবাদ</string>
-    <string name="miniapp_paused">মিকা থমকে আছে। আপনি এখনও এখানে দেখতে এবং রেকর্ড করতে পারেন; Mika বা AI কে হস্তান্তর করা কিছু আপনার পুনরায় শুরু না হওয়া পর্যন্ত অপেক্ষা করে।</string>
+    <string name="miniapp_paused">মিকা থমকে আছে। আপনি এখনও এখানে দেখতে এবং রেকর্ড করতে পারেন; JHA বা AI কে হস্তান্তর করা কিছু আপনার পুনরায় শুরু না হওয়া পর্যন্ত অপেক্ষা করে।</string>
     <string name="miniapp_unavailable">এই মিনি অ্যাপটি আর উপলব্ধ নেই৷</string>
     <string name="dev_miniapp_samples">নমুনা মিনি অ্যাপ্লিকেশন ইনস্টল করুন</string>
     <string name="dev_miniapp_samples_sub">খাতা, মূল্য ঘড়ি এবং পার্সেল কোড যোগ করুন, তারপর খাতা খুলুন</string>
@@ -156,7 +156,7 @@
     <string name="miniapp_market_note">একটি ডাউনলোড করা মিনি অ্যাপ প্রথমে অ্যাড পৃষ্ঠায় খোলে। আপনি যোগ ট্যাপ না করা পর্যন্ত কিছুই যোগ করা হয় না।</string>
     <string name="miniapp_import_why_invalid">এটি একটি বৈধ মিনি অ্যাপ প্যাকেজ নয়</string>
     <string name="miniapp_import_why_too_large">এটি 5 MB এর চেয়ে বড়</string>
-    <string name="miniapp_import_why_newer">এটি মিকার একটি নতুন সংস্করণ দিয়ে তৈরি করা হয়েছিল; এটি যোগ করতে Mika আপডেট করুন</string>
+    <string name="miniapp_import_why_newer">এটি মিকার একটি নতুন সংস্করণ দিয়ে তৈরি করা হয়েছিল; এটি যোগ করতে JHA আপডেট করুন</string>
     <string name="miniapp_import_why_not_allowed">এখান থেকে খোলা যাবে না</string>
     <string name="miniapp_import_why_read_failed">ফাইল পড়া যাবে না</string>
     <string name="miniapp_import_data_why_unreadable">এটি একটি পঠনযোগ্য ডাটাবেস নয়</string>

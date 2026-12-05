@@ -22,7 +22,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** 用户从 Mika 发起配对后，打开无线调试和配对窗口。系统 WLAN 提示由用户确认。 */
+/** 用户从 JHA 发起配对后，打开无线调试和配对窗口。系统 WLAN 提示由用户确认。 */
 internal object WirelessPairingNavigator {
     private const val TIMEOUT_MS = 60_000L
     private const val CHECK_INTERVAL_MS = 400L

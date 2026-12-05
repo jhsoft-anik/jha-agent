@@ -81,7 +81,7 @@
     <string name="call_think_use_fallback">ফেইলওভার চেইনও ব্যবহার করুন</string>
     <string name="call_think_use_fallback_count">%1$dটি ব্যাকআপ মডেল কনফিগার করা হয়েছে৷</string>
     <string name="call_think_use_fallback_empty">কোনো ব্যাকআপ মডেল এখনও কনফিগার করা হয়নি৷</string>
-    <string name="call_think_use_fallback_note">চালু হলে, নির্বাচিত মডেল ব্যর্থ হলে, Mika তার কনফিগার করা ব্যাকআপ মডেলগুলিকে ক্রমানুসারে চেষ্টা করে।</string>
+    <string name="call_think_use_fallback_note">চালু হলে, নির্বাচিত মডেল ব্যর্থ হলে, JHA তার কনফিগার করা ব্যাকআপ মডেলগুলিকে ক্রমানুসারে চেষ্টা করে।</string>
     <string name="call_think_manage_models">মডেলগুলিতে পরিচালনা করুন</string>
     <string name="call_think_test_section">যাচাই করুন</string>
     <string name="call_think_test">টেস্ট মডেল</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="screen_control_hint">Mika নিয়ন্ত্রণ · দখল নিতে আলতো চাপুন</string>
+    <string name="screen_control_hint">JHA নিয়ন্ত্রণ · দখল নিতে আলতো চাপুন</string>
     <string name="screen_control_wait">বর্তমান অ্যাকশন শেষ হওয়ার জন্য অপেক্ষা করা হচ্ছে...</string>
     <string name="screen_control_active">আপনি নিয়ন্ত্রণ করুন · হ্যান্ড ব্যাক করতে আলতো চাপুন</string>
     <string name="screen_control_failed">নিয়ন্ত্রণ অনুপলব্ধ বা স্ক্রিন পরিবর্তন করা হয়েছে৷ আবার চেষ্টা করুন.</string>

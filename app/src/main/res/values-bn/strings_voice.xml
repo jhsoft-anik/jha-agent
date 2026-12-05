@@ -25,7 +25,7 @@
     <string name="voice_mic_unavailable">মাইক্রোফোন উপলব্ধ নেই। অন্য একটি অ্যাপ হয়তো এটি ব্যবহার করছে</string>
     <string name="voice_hold_to_talk">কথা বলতে চেপে ধরুন</string>
     <string name="voice_mic_blocked_title">মাইক্রোফোন এখনও উপলব্ধ নয়</string>
-    <string name="voice_mic_blocked_body">রেকর্ডিং ইতিমধ্যে অনুমোদিত, কিন্তু Mika এখনও রেকর্ড করতে পারেন না. দ্রুত সেটিংসে মাইক্রোফোন অ্যাক্সেস সুইচ চালু আছে কিনা দেখুন (Android 12 এবং পরবর্তী), এবং সিস্টেমের অনুমতি পরিচালকে Mika-এর মাইক্রোফোন বন্ধ করা নেই। অন্য অ্যাপও মাইক্রোফোন ব্যবহার করতে পারে।</string>
+    <string name="voice_mic_blocked_body">রেকর্ডিং ইতিমধ্যে অনুমোদিত, কিন্তু JHA এখনও রেকর্ড করতে পারেন না. দ্রুত সেটিংসে মাইক্রোফোন অ্যাক্সেস সুইচ চালু আছে কিনা দেখুন (Android 12 এবং পরবর্তী), এবং সিস্টেমের অনুমতি পরিচালকে JHA-এর মাইক্রোফোন বন্ধ করা নেই। অন্য অ্যাপও মাইক্রোফোন ব্যবহার করতে পারে।</string>
     <string name="voice_provider_failed">এটিকে পাঠ্যে পরিণত করা যায়নি: %1$s৷</string>
     <string name="voice_unavailable_title">ভয়েস ইনপুট প্রস্তুত নয়</string>
     <string name="voice_unavailable_no_engine">এই ফোনে কোনো বিল্ট-ইন স্পিচ রিকগনিশন নেই, এবং কোনো স্পিচ-টু-টেক্সট মডেল বাছাই করা হয়নি। সেটিংস › মডেল › ভয়েস ইনপুটে একটি প্রদানকারীর বক্তৃতা মডেল চয়ন করুন এবং এটি কাজ করবে।</string>
@@ -41,7 +41,7 @@
     <string name="voice_unavailable_on_device_unsupported">এই ডিভাইসটি অফলাইন স্বীকৃতি সমর্থন করে না। সেটিংস › মডেল › ভয়েস ইনপুটে আরেকটি স্বীকৃতি পদ্ধতি বেছে নিন।</string>
     <string name="voice_go_pick">একটি বেছে নিন</string>
     <string name="voice_permission_title">মিকার মাইক্রোফোন দরকার</string>
-    <string name="voice_permission_body">কথা বলার সময় আপনাকে শুনতে, মিকাকে অডিও রেকর্ড করতে হবে। এটি আগে অস্বীকার করা হয়েছিল, তাই ফোনটি আর জিজ্ঞাসা করবে না। সিস্টেম সেটিংসে Mika এর অনুমতি পৃষ্ঠায় মাইক্রোফোন চালু করুন।</string>
+    <string name="voice_permission_body">কথা বলার সময় আপনাকে শুনতে, মিকাকে অডিও রেকর্ড করতে হবে। এটি আগে অস্বীকার করা হয়েছিল, তাই ফোনটি আর জিজ্ঞাসা করবে না। সিস্টেম সেটিংসে JHA এর অনুমতি পৃষ্ঠায় মাইক্রোফোন চালু করুন।</string>
     <string name="voice_permission_open">সেটিংস খুলুন</string>
     <string name="capsule_voice_talk">কথা</string>
     <string name="capsule_voice_send">পাঠান</string>
@@ -59,7 +59,7 @@
     <string name="capsule_voice_steered">টাস্ক বলেছেন: %1$s</string>
     <string name="capsule_voice_answered">উত্তর: %1$s</string>
     <string name="capsule_voice_sent">পাঠানো হয়েছে: %1$s</string>
-    <string name="capsule_voice_need_mic">Mika-এ মাইকের অনুমতি দিতে আলতো চাপুন</string>
+    <string name="capsule_voice_need_mic">JHA-এ মাইকের অনুমতি দিতে আলতো চাপুন</string>
     <string name="capsule_voice_not_ready">ভয়েস ইনপুট প্রস্তুত নয় · আলতো চাপুন</string>
     <string name="capsule_voice_service_need_mic">বক্তৃতা শনাক্তকরণ এখনও রেকর্ড করা যাবে না · আলতো চাপুন</string>
     <string name="capsule_voice_open">মিকা খুলুন</string>

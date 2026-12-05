@@ -120,8 +120,8 @@ private val StepSetSaver = Saver<Set<SetupStep>, String>(
 
 /**
  * 「设置手机操作」引导页:接上实时状态。每一步按系统开关自动打勾,读不到或读不准时用户点「我已经打开了,下一步」;
- * 点清单里前面的某一步可以回去重做。停在配对一步时开始找配对窗口:无障碍开着就由 Mika 自己读配对码,否则发带输入框的通知。
- * 安卓 11 以上、Mika 认得这台手机的设置页时,多一层自动协助:无障碍挪到第一步,开了以后由 Mika 替用户点开开发者选项、
+ * 点清单里前面的某一步可以回去重做。停在配对一步时开始找配对窗口:无障碍开着就由 JHA 自己读配对码,否则发带输入框的通知。
+ * 安卓 11 以上、JHA 认得这台手机的设置页时,多一层自动协助:无障碍挪到第一步,开了以后由 JHA 替用户点开开发者选项、
  * USB 调试和配对窗口。手动的按钮一直都在;自动操作中途没成,就退回原来的手动步骤并说一句。[repair] 是从设置页「重新配对」进来的。
  */
 @Composable
@@ -627,7 +627,7 @@ private fun CurrentStepBody(
         }
     }
 
-    // 一句说明。配对一步:无障碍开着就说 Mika 自己读码;没开就是三行「在通知里填码」
+    // 一句说明。配对一步:无障碍开着就说 JHA 自己读码;没开就是三行「在通知里填码」
     val assistedDeveloper = assistDeveloperOptions && step == SetupStep.DeveloperOptions
     val a11y = step == SetupStep.Accessibility
     when {
@@ -647,7 +647,7 @@ private fun CurrentStepBody(
     }
 
     // 一个主按钮,其余是文字链接
-    // 不能自动协助时和原来一样:无障碍一步推荐跳过,配对后 Mika 自己打开,也不会被「受限制的设置」拦住
+    // 不能自动协助时和原来一样:无障碍一步推荐跳过,配对后 JHA 自己打开,也不会被「受限制的设置」拦住
     val skipFirst = a11y && !assistAccessibility
     if (skipFirst) actions += StepAction(PhoneSetupCopy.ACCESSIBILITY_SKIP, "setup-skip-a11y", true, onSkipAccessibility)
     if (view.failure == null && copy.action != null) {

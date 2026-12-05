@@ -4,7 +4,7 @@ import com.wangzan101.mika.core.prompt.PersonaPrompt
 import com.wangzan101.mika.core.prompt.Prompts
 
 /**
- * 前台用的人格,和后台任务同一套:[assistant] 是助理的称呼(默认 Mika),[layer] 是拼好的人格层
+ * 前台用的人格,和后台任务同一套:[assistant] 是助理的称呼(默认 JHA),[layer] 是拼好的人格层
  * ([PersonaPrompt.layer],没选人格或全默认时为 null)。
  */
 data class DeskPersona(val assistant: String = PersonaPrompt.DEFAULT_NICKNAME, val layer: String? = null)

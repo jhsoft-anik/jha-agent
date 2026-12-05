@@ -227,7 +227,7 @@ class TaskRun(
     internal var triggerThreadId: String? = null
     internal var mcpExternalId: String? = null
     internal var workflowAttemptId: String? = null
-    /** 前台派活时附的补充说明;进任务上下文时是 Mika 的说明,不是用户原话。没有为 null。 */
+    /** 前台派活时附的补充说明;进任务上下文时是 JHA 的说明,不是用户原话。没有为 null。 */
     internal var brief: String? = null
     internal var channelPeer: ChannelPeer? = null
     internal var channelMessageId: String? = null
@@ -675,7 +675,7 @@ class TaskRun(
         withContext(Dispatchers.IO + NonCancellable) {
             // 前面哪步抛错,屏和网页显示也照放(按建的反序)
             try {
-                // 先定 Mika 屏上 App 的去留(留下的挪到主屏后面、正在出声的关掉)并释放屏,再还原静音:留下的不会突然出声
+                // 先定 JHA 屏上 App 的去留(留下的挪到主屏后面、正在出声的关掉)并释放屏,再还原静音:留下的不会突然出声
                 val apps = phone?.takeIf { !shellDied }?.let { p ->
                     p.display.current?.let { d -> AppsAfterTaskEnd.finish(p.shell, d.displayId, c.afterTask) }
                 }

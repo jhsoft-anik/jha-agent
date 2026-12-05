@@ -117,9 +117,9 @@ interface CardActions {
     fun closeKeptPage() {}
     /** 卡片最底下的「关闭悬浮胶囊」:设置里的开关改成关闭,胶囊和卡片当场收掉(任务照常跑、照常发通知)。 */
     fun hideCapsule() {}
-    /** 空闲卡片上的「教 Mika」。 */
+    /** 空闲卡片上的「教 JHA」。 */
     fun teach() {}
-    /** 空闲卡片上的「语音聊天」:打开 Mika 直进通话页。 */
+    /** 空闲卡片上的「语音聊天」:打开 JHA 直进通话页。 */
     fun voiceChat() {}
     /** 胶囊卡片里切换「引导 / 排队」。 */
     fun setFollowUpMode(mode: FollowUpMode) {}
@@ -127,7 +127,7 @@ interface CardActions {
     fun askQuit() {}
     /** 退出确认里的「取消」:回到刚才那张卡片。 */
     fun cancelQuit() {}
-    /** 退出确认里的「退出」:真正完全退出 Mika。 */
+    /** 退出确认里的「退出」:真正完全退出 JHA。 */
     fun quit() {}
 }
 
@@ -180,7 +180,7 @@ fun CapsuleCard(
     onQueued: (() -> Unit)? = null,
 ) {
     val field = CapsuleCards.input(card)
-    // 任务还在进行(干活中、Mika 问你、等条件)时,停止和对话页一样放在输入框右边,不另占一个按钮
+    // 任务还在进行(干活中、JHA 问你、等条件)时,停止和对话页一样放在输入框右边,不另占一个按钮
     val stopKey = CapsuleCards.stopKey(card)
     val h = if (height == Dp.Unspecified) (LocalConfiguration.current.screenHeightDp * CardDocking.SHARE).dp else height
     val report by rememberUpdatedState(onHandle)

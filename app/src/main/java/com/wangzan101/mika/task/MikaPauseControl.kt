@@ -26,13 +26,13 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * 「暂停 Mika」:用户亲手让 Mika 整个停下,直到亲手恢复。
+ * 「暂停 JHA」:用户亲手让 JHA 整个停下,直到亲手恢复。
  *
  * 暂停做的事只有这些,界面上的说法也只承诺这些:
  * - 写下持久的暂停标记([MikaPause]),之后任务服务、定时、渠道、电脑交来的任务、工作流、自动修复都按它挡住新工作;
  * - 停下在跑和排着的任务,持久排队清空;
  * - 停下内置助手和配对监听,看门狗不再把它起回来;
- * - 关掉 Mika 的无障碍服务和无线调试。
+ * - 关掉 JHA 的无障碍服务和无线调试。
  * 配对钥匙、端口缓存和「已配对」标记一律不动:暂停不是解除配对,[BuiltinShellControl.unpair] 在这里绝不能调。
  *
  * 有两件事 App 不一定做得了,恢复时做不成的要列成步骤交给用户:
@@ -204,7 +204,7 @@ data class ResumeResult(val steps: List<ResumeStep>)
 
 /** 恢复时 App 自己做不成、必须用户亲手做的步骤。 */
 enum class ResumeStep {
-    /** 去系统设置里打开 Mika 的无障碍服务:自动修复没路可走或修了没连上时才需要。 */
+    /** 去系统设置里打开 JHA 的无障碍服务:自动修复没路可走或修了没连上时才需要。 */
     OpenAccessibilitySettings,
     /** 去开发者选项里打开无线调试:App 写不进去开关时才需要。 */
     OpenWirelessDebuggingPage,

@@ -31,7 +31,7 @@
     <string name="skill_update_apply">আপডেট</string>
     <string name="skill_update_overwrites">এই ফোনে আপনার সম্পাদনাগুলি প্রতিস্থাপন করা হবে৷</string>
     <string name="skill_update_done">আপডেট করা হয়েছে। \"পূর্ববর্তী সংস্করণ পুনরুদ্ধার করুন\" পুরানোটিকে ফিরিয়ে আনে।</string>
-    <string name="skill_rewrite_prompt">নীচের দক্ষতাটি Mika এর দক্ষতা বিন্যাসে আবার লিখুন এবং এটি একটি নতুন ব্যক্তিগত দক্ষতা হিসাবে সংরক্ষণ করুন। এর পদক্ষেপ এবং চেক রাখুন; মূল দক্ষতা যেমন আছে রেখে দিন।\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">নীচের দক্ষতাটি JHA এর দক্ষতা বিন্যাসে আবার লিখুন এবং এটি একটি নতুন ব্যক্তিগত দক্ষতা হিসাবে সংরক্ষণ করুন। এর পদক্ষেপ এবং চেক রাখুন; মূল দক্ষতা যেমন আছে রেখে দিন।\n\n%1$s</string>
     <string name="skill_share_zip">জিপ হিসাবে শেয়ার করুন</string>
     <string name="skill_fix_line_endings">লাইন শেষ স্বাভাবিক করা হয়েছে</string>
     <string name="skill_fix_skill_file_renamed">SKILL.md হিসাবে ব্যবহৃত প্রধান ফাইল</string>

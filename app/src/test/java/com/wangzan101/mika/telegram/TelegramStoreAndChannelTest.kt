@@ -38,7 +38,7 @@ class TelegramStoreAndChannelTest {
         botToken = "123456:ABCdefGHIjklMNOpqrsTUVwxyz",
         botId = 123456L,
         botUsername = "mika_test_bot",
-        botName = "Mika",
+        botName = "JHA",
         ownerUserId = 777L,
         ownerChatId = 777L,
         ownerUsername = "owner",

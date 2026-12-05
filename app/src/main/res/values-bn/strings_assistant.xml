@@ -12,9 +12,9 @@
     <string name="assistant_mic">কথা বলতে ধরে থাকুন, নির্দেশ দিতে আলতো চাপুন</string>
     <string name="assistant_role_title">ডিফল্ট ডিজিটাল সহকারী</string>
     <string name="assistant_role_on">বর্তমান স্ক্রিনের সাথে মিকাকে কল করতে পাওয়ার বা হোম বোতামটি দীর্ঘক্ষণ-টিপুন</string>
-    <string name="assistant_role_off">Mika কে ডিফল্ট ডিজিটাল অ্যাসিস্ট্যান্ট হিসাবে সেট করুন যাতে এটি একটি দীর্ঘ প্রেসের মাধ্যমে কল করা যায়, কোন ক্যাপসুলের প্রয়োজন নেই</string>
+    <string name="assistant_role_off">JHA কে ডিফল্ট ডিজিটাল অ্যাসিস্ট্যান্ট হিসাবে সেট করুন যাতে এটি একটি দীর্ঘ প্রেসের মাধ্যমে কল করা যায়, কোন ক্যাপসুলের প্রয়োজন নেই</string>
     <string name="assistant_role_held">চালু</string>
     <string name="assistant_role_not_held">বন্ধ</string>
     <string name="assistant_role_set_now">বিল্ট-ইন হেল্পার দিয়ে এটি সেট করুন</string>
-    <string name="assistant_role_set_failed">সেট করতে পারিনি। পরিবর্তে সিস্টেম সেটিংস থেকে Mika চয়ন করুন.</string>
+    <string name="assistant_role_set_failed">সেট করতে পারিনি। পরিবর্তে সিস্টেম সেটিংস থেকে JHA চয়ন করুন.</string>
 </resources>

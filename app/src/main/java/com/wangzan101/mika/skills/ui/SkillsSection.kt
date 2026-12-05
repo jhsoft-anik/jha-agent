@@ -142,7 +142,7 @@ internal fun SkillsSection(vm: MemoryViewModel, ui: SkillsUi, pending: Boolean, 
             listOfNotNull(
                 SheetAction(if (viewing == s.id) stringResource(R.string.skills_hide_full) else stringResource(R.string.skills_view_full)) { toggle(s.id) },
                 SheetAction(stringResource(R.string.skills_edit_full)) { editingSkill = s },
-                // 原样导入的技能带着附件,只分享成 zip;Mika 自己的技能两种都行
+                // 原样导入的技能带着附件,只分享成 zip;JHA 自己的技能两种都行
                 if (!s.standard) SheetAction(stringResource(R.string.skills_share)) {
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain")
                         .putExtra(Intent.EXTRA_SUBJECT, s.display).putExtra(Intent.EXTRA_TEXT, SkillImport.shareable(s.markdown))

@@ -7,7 +7,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** 词标「Mika」统一用这个字重:比标题轻一档,顶栏、侧栏、回答头看起来是同一个名字。 */
+/** 词标「JHA」统一用这个字重:比标题轻一档,顶栏、侧栏、回答头看起来是同一个名字。 */
 val WordmarkWeight = FontWeight.Medium
 
 /** 字号与字重。只定大小、字重、行高,颜色由用的地方给。 */
@@ -88,9 +88,9 @@ object MikaShapes {
     val SheetTop = RoundedCornerShape(topStart = MikaRadius.Bubble, topEnd = MikaRadius.Bubble)
     /** 用户消息气泡:右下角是尾角。 */
     val UserBubble = RoundedCornerShape(MikaRadius.ChatBubble, MikaRadius.ChatBubble, MikaRadius.BubbleTail, MikaRadius.ChatBubble)
-    /** Mika 的回答:左下角是尾角,和用户气泡对称。 */
+    /** JHA 的回答:左下角是尾角,和用户气泡对称。 */
     val AnswerBubble = RoundedCornerShape(MikaRadius.ChatBubble, MikaRadius.ChatBubble, MikaRadius.ChatBubble, MikaRadius.BubbleTail)
-    /** Mika 连发时后面那几条:和上一条相连的左上角也收小。 */
+    /** JHA 连发时后面那几条:和上一条相连的左上角也收小。 */
     val AnswerBubbleJoined = RoundedCornerShape(MikaRadius.BubbleTail, MikaRadius.ChatBubble, MikaRadius.ChatBubble, MikaRadius.BubbleTail)
     val Button = RoundedCornerShape(MikaRadius.Button)
     val Tile = RoundedCornerShape(MikaRadius.Tile)

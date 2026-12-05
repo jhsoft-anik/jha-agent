@@ -90,7 +90,7 @@ object PhoneSetupCopy {
     /** 系统拦着不让打开无障碍时(没从应用商店装的 App 常见)的去处。 */
     val APP_INFO: String get() = tr(R.string.phone_app_info)
 
-    /** 配对一步:无障碍开着时 Mika 自己读码。 */
+    /** 配对一步:无障碍开着时 JHA 自己读码。 */
     val AUTO_READ_HINT: String get() = tr(R.string.phone_auto_read)
     /** 读不到时的退路:填码通知一开始就静静放在通知栏里。 */
     val AUTO_READ_FALLBACK: String get() = tr(R.string.phone_auto_read_fallback, NOTIFY_ENTER_TITLE)
@@ -285,7 +285,7 @@ object PhoneSetupCopy {
         BuiltinShellStatus.NotPaired -> tr(R.string.settings_not_set) to ValueTone.Bad
         BuiltinShellStatus.WirelessDebuggingOff -> tr(R.string.phone_wireless_off) to ValueTone.Bad
         BuiltinShellStatus.Connecting -> tr(R.string.phone_connecting) to ValueTone.Plain
-        // Mika 暂停着:不是故障,用户亲手停的。
+        // JHA 暂停着:不是故障,用户亲手停的。
         BuiltinShellStatus.Paused -> tr(R.string.pause_helper_paused) to ValueTone.Plain
         is BuiltinShellStatus.Failed -> tr(R.string.phone_error) to ValueTone.Bad
     }
@@ -313,7 +313,7 @@ object PhoneSetupCopy {
             rootStart -> ROOT_STARTING_LINE
             else -> tr(R.string.phone_connecting)
         }
-        // Mika 暂停着:说清是用户亲手停的、停了什么。
+        // JHA 暂停着:说清是用户亲手停的、停了什么。
         BuiltinShellStatus.Paused -> tr(R.string.pause_paused_body)
         is BuiltinShellStatus.Failed -> when (s.reason) {
             BuiltinShellFailure.NoWifi -> NO_WIFI_LINE
@@ -375,7 +375,7 @@ object PhoneSetupCopy {
         RootGrant.Granted -> tr(R.string.phone_root_start_sub)
     }
 
-    /** 「允许 Mika 执行 root 命令」那一行下面的说明。 */
+    /** 「允许 JHA 执行 root 命令」那一行下面的说明。 */
     fun rootCommandsLine(on: Boolean, grant: RootGrant): String = when {
         grant == RootGrant.Pending -> ROOT_PENDING
         !on && (grant == RootGrant.Denied || grant == RootGrant.NoAnswer) -> tr(R.string.phone_root_commands_denied)

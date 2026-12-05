@@ -51,7 +51,7 @@ internal fun LearnRunner.digests(which: DigestLevel, level: LearnLevel, tier: (S
 
 /**
  * 要拿归纳去用(给任务、挑该做哪一份)之前:过了留存期的先去掉,有去掉的就存。
- * 到期不靠定时器(息屏不干活),谁来读谁先清——不然不开「Mika 知道了什么」那一页,过期的归纳照样会被带进任务。
+ * 到期不靠定时器(息屏不干活),谁来读谁先清——不然不开「JHA 知道了什么」那一页,过期的归纳照样会被带进任务。
  */
 internal fun LearnRunner.freshDigest(): DigestPool? = loadedDigest()?.also { if (it.expire(dayOf(clock()))) saveDigest(it) }
 

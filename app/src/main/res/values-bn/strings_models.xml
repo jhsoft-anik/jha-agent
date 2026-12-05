@@ -72,7 +72,7 @@
     <string name="main_fallback_clear">কোন ফলব্যাক</string>
     <string name="main_fallback_failed">ফলব্যাক মডেল সেট করা যায়নি</string>
     <string name="main_fallback_is_main">এটি বর্তমান প্রধান মডেল, তাই এটি এর ফলব্যাকও হতে পারে না</string>
-    <string name="role_vision_hint">ঐচ্ছিক: এটি ছাড়া Mika পাঠ্য হিসাবে স্ক্রীনটি পড়ে।</string>
+    <string name="role_vision_hint">ঐচ্ছিক: এটি ছাড়া JHA পাঠ্য হিসাবে স্ক্রীনটি পড়ে।</string>
     <string name="role_light_hint">সস্তা এবং দ্রুত সেরা।</string>
     <string name="models_delete_title">\"%1$s\" মুছবেন?</string>
     <string name="models_delete_body">এর API কীও মুছে ফেলা হবে।</string>
@@ -101,9 +101,9 @@
     </plurals>
     <string name="models_used_by">%1$s হিসাবে ব্যবহৃত</string>
     <string name="chatgpt_use_plan_title">আপনার ChatGPT প্ল্যান ব্যবহার করুন</string>
-    <string name="chatgpt_use_plan_body">আপনার ChatGPT প্ল্যান বা ক্রেডিট ব্যালেন্সে অন্তর্ভুক্ত ব্যবহার সহ এই অ্যাপে যোগ্য AI অনুরোধগুলি সম্পূর্ণ করুন। ChatGPT Plus এবং Pro এর সাথে কাজ করে। মিকা নিজেই মুক্ত; Mika দ্বারা কিছুই চার্জ করা হয় না.</string>
+    <string name="chatgpt_use_plan_body">আপনার ChatGPT প্ল্যান বা ক্রেডিট ব্যালেন্সে অন্তর্ভুক্ত ব্যবহার সহ এই অ্যাপে যোগ্য AI অনুরোধগুলি সম্পূর্ণ করুন। ChatGPT Plus এবং Pro এর সাথে কাজ করে। মিকা নিজেই মুক্ত; JHA দ্বারা কিছুই চার্জ করা হয় না.</string>
     <string name="chatgpt_continue">ChatGPT দিয়ে চালিয়ে যান</string>
-    <string name="chatgpt_waiting">আপনার ব্রাউজারে সাইন ইন করা শেষ করুন, তারপর Mika এ ফিরে আসুন।</string>
+    <string name="chatgpt_waiting">আপনার ব্রাউজারে সাইন ইন করা শেষ করুন, তারপর JHA এ ফিরে আসুন।</string>
     <string name="chatgpt_welcome_title">আপনি আপনার ChatGPT প্ল্যান ব্যবহার করছেন</string>
     <string name="chatgpt_welcome_body">এই অ্যাপে যোগ্য ব্যবহার আপনার ChatGPT প্ল্যান ব্যবহার করে। আপনার ChatGPT সেটিংসে ব্যবহার পরিচালনা করুন।</string>
     <string name="chatgpt_got_it">বুঝেছি</string>
@@ -114,7 +114,7 @@
     <string name="chatgpt_manage_usage">ব্যবহার পরিচালনা করুন</string>
     <string name="chatgpt_plan_note">ChatGPT প্ল্যান ব্যবহার করা। প্লাসে, আপনার প্ল্যান ব্যবহার করে এমন অন্যান্য অ্যাপের সাথে 5-ঘন্টার সীমা ভাগ করা হয়; Pro এর কোন 5-ঘন্টা সীমা নেই।</string>
     <string name="chatgpt_signed_out_note">এই ফোনে সাইন আউট করেছেন৷ আপনার প্ল্যান আবার ব্যবহার করতে ChatGPT এর সাথে চালিয়ে যান; আপনার মডেল পছন্দ রাখা হয়.</string>
-    <string name="chatgpt_revoke_unconfirmed">এই ফোনে সাইন আউট করেছেন, কিন্তু ChatGPT এটি নিশ্চিত করেনি। এছাড়াও আপনি আপনার ChatGPT সেটিংস থেকে Mika সংযোগ বিচ্ছিন্ন করতে পারেন।</string>
+    <string name="chatgpt_revoke_unconfirmed">এই ফোনে সাইন আউট করেছেন, কিন্তু ChatGPT এটি নিশ্চিত করেনি। এছাড়াও আপনি আপনার ChatGPT সেটিংস থেকে JHA সংযোগ বিচ্ছিন্ন করতে পারেন।</string>
     <string name="chatgpt_fail_denied">সাইন-ইন বাতিল করা হয়েছে। যদি পৃষ্ঠাটি বলে যে প্রয়োজনীয় অনুমতি পাওয়া যাচ্ছে না: আপনার প্ল্যান ব্যবহার করার জন্য ChatGPT Plus বা Pro প্রয়োজন। একটি বিনামূল্যের অ্যাকাউন্টের সাথে, পরিবর্তে অন্য প্রদানকারীর API কী যোগ করুন।</string>
     <string name="chatgpt_fail_mismatch">সাইন-ইন উত্তর এই প্রচেষ্টার সাথে মেলেনি। আবার চেষ্টা করুন.</string>
     <string name="chatgpt_fail_no_client">ChatGPT মিকাকে নিবন্ধন করা শেষ করেনি। আবার চেষ্টা করুন.</string>
@@ -137,7 +137,7 @@
     <string name="models_retest">আবার পরীক্ষা করুন</string>
     <string name="models_retest_model">%1$s পরীক্ষা করুন</string>
     <string name="models_retest_confirm_title">টেস্ট মডেল?</string>
-    <string name="models_retest_confirm_body">Mika %2$s এ %1$s মডেলে একটি টুল-কলিং পরীক্ষার অনুরোধ পাঠাবে।</string>
+    <string name="models_retest_confirm_body">JHA %2$s এ %1$s মডেলে একটি টুল-কলিং পরীক্ষার অনুরোধ পাঠাবে।</string>
     <string name="account_signin_copied">কপি করা হয়েছে</string>
     <string name="account_signin_notif_title">আপনার অ্যাকাউন্টে সাইন ইন করা হচ্ছে</string>
     <string name="account_signin_notif_body">আপনার ব্রাউজারে সাইন ইন করা শেষ করার জন্য অপেক্ষা করা হচ্ছে৷</string>
@@ -161,7 +161,7 @@
     <string name="signin_use_key">পরিবর্তে একটি API কী ব্যবহার করুন</string>
     <string name="signin_stored_note">সাইন-ইন বিশদ শুধুমাত্র এই ফোনে এনক্রিপ্ট করা হয় এবং লগগুলিতে কখনও লেখা হয় না।</string>
     <string name="signin_xai_title">xAI দিয়ে সাইন ইন করুন</string>
-    <string name="signin_xai_body">আপনার SuperGrok বা X প্রিমিয়াম+ সাবস্ক্রিপশন সহ Mika-এ Grok ব্যবহার করুন, কেনার জন্য আলাদা API ক্রেডিট ছাড়াই। অনুরোধ সরাসরি xAI-তে যান।</string>
+    <string name="signin_xai_body">আপনার SuperGrok বা X প্রিমিয়াম+ সাবস্ক্রিপশন সহ JHA-এ Grok ব্যবহার করুন, কেনার জন্য আলাদা API ক্রেডিট ছাড়াই। অনুরোধ সরাসরি xAI-তে যান।</string>
     <string name="signin_xai_risk">এই সাইন-ইনটি xAI-এর অফিসিয়াল কমান্ড-লাইন টুলের পাবলিক সাইন-ইন এন্ট্রি ধার করে; xAI এটি মিকার জন্য সেট আপ করেনি। xAI এই ব্যবহার সীমিত করতে পারে, এবং কিছু সাবস্ক্রিপশন স্তর এখনও সাইন ইন করার পরে কল করতে পারে না (আপনি 403 দেখতে পাবেন)। যদি এটি ঘটে তবে পরিবর্তে একটি xAI API কী ব্যবহার করুন।</string>
     <string name="signin_xai_starting">xAI নিশ্চিতকরণ পৃষ্ঠা খোলা হচ্ছে...</string>
     <string name="signin_xai_code_title">আপনার ব্রাউজারে নিশ্চিত করুন</string>
@@ -176,7 +176,7 @@
     <string name="signin_openrouter_authorize">OpenRouter-এ অনুমোদন করুন</string>
     <string name="signin_openrouter_waiting">ব্রাউজারে অনুমোদন করুন, তারপর মিকায় ফিরে আসুন।</string>
     <string name="signin_openrouter_manage">OpenRouter এর কী পৃষ্ঠা খুলুন</string>
-    <string name="signin_openrouter_signed_in_note">ব্যবহার আপনার OpenRouter ব্যালেন্স থেকে বেরিয়ে আসে। কী এই ফোনে এনক্রিপ্ট করা আছে; এটি ব্যবহার বন্ধ করতে, OpenRouter-এর কী পৃষ্ঠায় \"Mika\" নামের কীটি মুছুন।</string>
+    <string name="signin_openrouter_signed_in_note">ব্যবহার আপনার OpenRouter ব্যালেন্স থেকে বেরিয়ে আসে। কী এই ফোনে এনক্রিপ্ট করা আছে; এটি ব্যবহার বন্ধ করতে, OpenRouter-এর কী পৃষ্ঠায় \"JHA\" নামের কীটি মুছুন।</string>
     <string name="signin_openrouter_signed_out_note">এই ফোন থেকে চাবি মুছে ফেলা হয়েছে. এটি এখনও OpenRouter এ বিদ্যমান; কী পৃষ্ঠায় এটি মুছুন। মডেল পছন্দ রাখা হয়.</string>
     <string name="signin_set_main">প্রধান মডেল হিসাবে সেট করুন</string>
     <string name="signin_set_main_note">মিকা জিনিসগুলি সম্পন্ন করতে এটি ব্যবহার করে</string>
@@ -205,7 +205,7 @@
     <string name="models_daily_token_budget_sub">স্থানীয় ক্যালেন্ডার দিনে এই প্রদানকারীর জন্য সমস্ত মডেল এবং উদ্দেশ্য গণনা করে। শুধুমাত্র রিপোর্ট করা ইনপুট এবং আউটপুট টোকেন গণনা। সীমাতে, পরবর্তী অনুরোধটি ব্লক করা হয়েছে; ইন-ফ্লাইট অনুরোধ এটি অতিক্রম করতে পারে. স্থানীয় তারিখ পরিবর্তিত হলে পুনরায় সেট করুন।</string>
     <string name="models_daily_token_budget_save_failed">বাজেট সংরক্ষণ করা যায়নি। পূর্ববর্তী সেটিং এখনও সক্রিয় আছে.</string>
     <string name="role_voice">ভয়েস মডেল</string>
-    <string name="role_voice_what">Mika কথা বলতে এবং উচ্চস্বরে উত্তর পড়তে দিন</string>
+    <string name="role_voice_what">JHA কথা বলতে এবং উচ্চস্বরে উত্তর পড়তে দিন</string>
     <string name="voice_enable">মিকাকে কথা বলতে দিন</string>
     <string name="voice_enable_note">স্বয়ংক্রিয়-পঠন চালু না থাকলে, আপনি জোরে পড়ুন ট্যাপ করলেই বক্তৃতা তৈরি হয়</string>
     <string name="voice_no_providers">প্রথমে \"মডেল\" এর অধীনে একটি প্রদানকারী যোগ করুন।</string>
@@ -230,7 +230,7 @@
     <string name="voice_loading">কণ্ঠস্বর প্রস্তুত করা হচ্ছে...</string>
     <string name="voice_play_failed">কণ্ঠস্বর চালানো যায়নি: %1$s</string>
     <string name="voice_save_enabled">মিউজিক লাইব্রেরিতে অডিও সেভ করার অনুমতি দিন</string>
-    <string name="voice_save_note">ডিফল্টভাবে বন্ধ। সেভ করলে Music/Mika ফোল্ডারে লেখা হয়।</string>
+    <string name="voice_save_note">ডিফল্টভাবে বন্ধ। সেভ করলে Music/JHA ফোল্ডারে লেখা হয়।</string>
     <string name="voice_ask_before_save">প্রতিটি অডিও সংরক্ষণ করার আগে জিজ্ঞাসা করুন</string>
     <string name="tool_audio_generate">বক্তৃতা তৈরি করুন</string>
     <string name="tool_audio_save">অডিও সংরক্ষণ করুন</string>
@@ -307,7 +307,7 @@
     <string name="tool_share_video">অ্যাপে ভিডিও শেয়ার করুন</string>
     <string name="role_video">ভিডিও মডেল</string>
     <string name="role_video_what">মিকাকে ছোট ভিডিও তৈরি করতে দিন</string>
-    <string name="video_hint">Mika আপনার নিজের ভিডিও মডেলের সাথে একটি প্রম্পট থেকে ছোট ভিডিও তৈরি করতে পারে। আপনার বাছাই করা পরিষেবাতে প্রম্পট পাঠানো হয় এবং প্রতিটি ভিডিও সেই পরিষেবা দ্বারা বিল করা হয়।</string>
+    <string name="video_hint">JHA আপনার নিজের ভিডিও মডেলের সাথে একটি প্রম্পট থেকে ছোট ভিডিও তৈরি করতে পারে। আপনার বাছাই করা পরিষেবাতে প্রম্পট পাঠানো হয় এবং প্রতিটি ভিডিও সেই পরিষেবা দ্বারা বিল করা হয়।</string>
     <string name="video_enable">মিকাকে ভিডিও তৈরি করার অনুমতি দিন</string>
     <string name="video_enable_note">ডিফল্টরূপে বন্ধ। প্রতিটি প্রজন্ম পরিষেবা দ্বারা বিল করা হয়</string>
     <string name="video_provider">সেবা</string>

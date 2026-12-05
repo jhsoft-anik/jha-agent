@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Điều khiển Mika qua tin nhắn riêng Discord bằng bot của bạn</string>
-    <string name="discord_intro">Kết nối bot Discord cá nhân để gửi tác vụ và hình ảnh cho Mika qua DM riêng tư, không cần máy chủ trung gian.</string>
+    <string name="discord_entry_subtitle">Điều khiển JHA qua tin nhắn riêng Discord bằng bot của bạn</string>
+    <string name="discord_intro">Kết nối bot Discord cá nhân để gửi tác vụ và hình ảnh cho JHA qua DM riêng tư, không cần máy chủ trung gian.</string>
     <string name="discord_entry_unbound">Chưa kết nối</string>
     <string name="discord_entry_paused">Đã tạm dừng</string>
     <string name="discord_entry_connected">Đã kết nối</string>
@@ -23,7 +23,7 @@
     <string name="discord_open_bot_dm">Mở DM với Bot</string>
     <string name="discord_waiting_pair">Đang chờ tin nhắn ghép nối…</string>
     <string name="discord_change_token">Đổi token khác</string>
-    <string name="discord_pair_confirmed_reply">Đã ghép nối với Mika! Bạn có thể gửi tác vụ và hình ảnh tại đây.</string>
+    <string name="discord_pair_confirmed_reply">Đã ghép nối với JHA! Bạn có thể gửi tác vụ và hình ảnh tại đây.</string>
     <string name="discord_pair_success">Đã ghép nối bot Discord</string>
     <string name="discord_status_connected">Đã kết nối</string>
     <string name="discord_status_connected_detail">Đang lắng nghe DM riêng tư dưới tên %1$s.</string>
@@ -44,7 +44,7 @@
     <string name="discord_actions_section">Thao tác</string>
     <string name="discord_send_test">Gửi tin nhắn thử</string>
     <string name="discord_sending_test">Đang gửi…</string>
-    <string name="discord_test_message">Xin chào từ Mika! Kênh Discord của bạn đã kết nối và sẵn sàng.</string>
+    <string name="discord_test_message">Xin chào từ JHA! Kênh Discord của bạn đã kết nối và sẵn sàng.</string>
     <string name="discord_test_sent">Đã gửi tin nhắn thử</string>
     <string name="discord_test_failed">Gửi tin nhắn thử thất bại</string>
     <string name="discord_unbind">Hủy liên kết bot Discord</string>

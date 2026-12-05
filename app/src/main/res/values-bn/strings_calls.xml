@@ -113,7 +113,7 @@
     <string name="calls_notification_connected">এআই সংযুক্ত। আপনি যে কোনো সময় নিতে পারেন.</string>
     <string name="calls_only_types">শুধুমাত্র নির্বাচিত কল প্রকার</string>
     <string name="calls_pick_types">অন্তত একটি কল টাইপ নির্বাচন করুন</string>
-    <string name="calls_type_note">রিং করা কলের সাথে ফোন অ্যাপের লেবেল এবং নম্বর মেলাতে Mika অ্যাক্সেসিবিলিটি ব্যবহার করে। অচেনা কল আপনার জন্য বাকি আছে.</string>
+    <string name="calls_type_note">রিং করা কলের সাথে ফোন অ্যাপের লেবেল এবং নম্বর মেলাতে JHA অ্যাক্সেসিবিলিটি ব্যবহার করে। অচেনা কল আপনার জন্য বাকি আছে.</string>
     <string name="calls_type_accessibility">অ্যাক্সেসিবিলিটি সেটিংস খুলুন</string>
     <string name="calls_type_takeout">খাদ্য বিতরণ</string>
     <string name="calls_type_parcel">পার্সেল</string>

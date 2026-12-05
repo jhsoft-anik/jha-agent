@@ -47,7 +47,7 @@ import kotlin.math.ceil
 
 /**
  * 扇形的样子:读屏下按从上到下读出每个入口,点空白处只收起,状态入口读出全文。只画 [ArcContent],不碰控制器。
- * 点了「常用任务」后卡片里的小列表([SavedCard]):每行写明点了会怎样,没有时给去 Mika 里添加的入口。
+ * 点了「常用任务」后卡片里的小列表([SavedCard]):每行写明点了会怎样,没有时给去 JHA 里添加的入口。
  */
 @RunWith(AndroidJUnit4::class)
 class CapsuleArcTest {
@@ -258,7 +258,7 @@ class CapsuleArcTest {
         }
         compose.waitForIdle()
         compose.onNodeWithText("还没有常用任务").assertExists()
-        compose.onNodeWithText("去 Mika 里添加").performClick()
+        compose.onNodeWithText("去 JHA 里添加").performClick()
         assertEquals(1, managed)
     }
 }

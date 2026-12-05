@@ -36,8 +36,8 @@ sealed interface VoiceCallState {
 }
 
 /**
- * 接通后这一刻轮到谁:听(等你开口/你在说)、想(你说完了,等回答)、说(Mika 的声音正在播)。
- * 只在 [VoiceCallState.Active] 里有意义;通话页据此给出「在听你说 / 在想 / Mika 在说」。
+ * 接通后这一刻轮到谁:听(等你开口/你在说)、想(你说完了,等回答)、说(JHA 的声音正在播)。
+ * 只在 [VoiceCallState.Active] 里有意义;通话页据此给出「在听你说 / 在想 / JHA 在说」。
  */
 enum class VoiceCallTurn { Listening, Thinking, Speaking }
 
@@ -83,7 +83,7 @@ class VoiceCallSession(
     /** 助手这一轮到目前为止的文字(逐段累积),供通话页实时显示;落定仍走 [onAssistantTranscript]。 */
     private val onAssistantDraft: (text: String) -> Unit = {},
     /**
-     * 通话里多久没有新内容就挂断;null 不自动挂。新内容:你开口(说到一半也算)、打字、Mika 说话、任务有进展([onActivity])。
+     * 通话里多久没有新内容就挂断;null 不自动挂。新内容:你开口(说到一半也算)、打字、JHA 说话、任务有进展([onActivity])。
      * 到点前 [IDLE_WARNING_MS] 先问一句还在不在:能让模型接着回话的会话交 [idleCue] 由它转述,不能的照念 [idleLine];
      * 这句提醒本身不算新内容。
      */
@@ -114,7 +114,7 @@ class VoiceCallSession(
     /** 最近一次有新内容的时刻(clockNanos);静默计时从这里算。 */
     @Volatile private var lastActivityNanos = 0L
 
-    /** 已经问过「还在吗」、还没等到你或任务的新动静:这期间 Mika 自己说的话不重新计时(那就是在念提醒)。 */
+    /** 已经问过「还在吗」、还没等到你或任务的新动静:这期间 JHA 自己说的话不重新计时(那就是在念提醒)。 */
     @Volatile private var idleWarned = false
 
     private val lock = Any()

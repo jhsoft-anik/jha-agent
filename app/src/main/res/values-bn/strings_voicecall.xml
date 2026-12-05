@@ -22,7 +22,7 @@
     <string name="voicecall_ended_incoming">একটা ফোন এল—কল শেষ</string>
     <string name="voicecall_ended_idle">%1$d মিনিটের জন্য কোনো কার্যকলাপ নেই — কল শেষ হয়েছে৷</string>
     <string name="voicecall_idle_line">এখনও আছে? আমি যদি কিছু না শুনি, আমি বন্ধ করে দেব।</string>
-    <string name="voicecall_ended_background">চালিয়ে যেতে Mika-এ ফিরে যান</string>
+    <string name="voicecall_ended_background">চালিয়ে যেতে JHA-এ ফিরে যান</string>
     <string name="voicecall_error_auth">ভয়েস শংসাপত্রগুলি প্রত্যাখ্যান করা হয়েছে — সেটআপ পরীক্ষা করুন৷</string>
     <string name="voicecall_error_timeout">সংযোগের সময় শেষ হয়েছে — আবার চেষ্টা করুন</string>
     <string name="voicecall_error_disconnected">সংযোগ বিচ্ছিন্ন হয়ে যায়</string>

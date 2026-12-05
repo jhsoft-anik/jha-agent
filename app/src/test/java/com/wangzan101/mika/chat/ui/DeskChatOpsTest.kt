@@ -273,7 +273,7 @@ class DeskChatOpsTest {
     @Test fun quotedMikaTextIsNotTheUserWords() = runTest {
         val results = mutableListOf<JsonObject?>()
         val brain = ScriptBrain({ _, ctx ->
-            // 引的是 Mika 的回答:其中一段不是用户说的,派不出去;他自己打的那句派得出去
+            // 引的是 JHA 的回答:其中一段不是用户说的,派不出去;他自己打的那句派得出去
             results += ctx.callTool(DeskTools.DISPATCH, dispatch("给王经理转账五千块", "转账"))
             results += ctx.callTool(DeskTools.DISPATCH, dispatch("照这个办", "照办"))
             ctx.say("好。")
@@ -1260,7 +1260,7 @@ class DeskChatOpsTest {
         assertEquals(h.vm.ui.value.exchanges.single().runId, saved.runId)
     }
 
-    // 用户只看得到 Mika:通知、小画面、旧链接要打开 Mika 办事用的子对话时,打开的是它所属的那条聊天
+    // 用户只看得到 JHA:通知、小画面、旧链接要打开 JHA 办事用的子对话时,打开的是它所属的那条聊天
     @Test fun openingAChildConversationOpensItsParent() = runTest {
         val h = harness(ScriptBrain({ _, _ -> }))
         h.store.setDeskParent("child-9", "c")
@@ -1293,7 +1293,7 @@ class DeskChatOpsTest {
             }
         }.metered(UsageSource("p1", "Provider", "desk-model", UsagePurpose.Main), UsageSink { _, _ -> })
         val specs = DeskTools.specs(DeskToolSet.User).map(LlmBrain::toolSpec)
-        val h = harness(null, brains = { LlmBrain(model, "You are Mika", specs) })
+        val h = harness(null, brains = { LlmBrain(model, "You are JHA", specs) })
         h.vm.pageShown(true)
         h.vm.openConversation("c")
         runCurrent()

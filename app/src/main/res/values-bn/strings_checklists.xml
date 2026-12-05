@@ -14,7 +14,7 @@
     <string name="checklist_content">বিষয়বস্তু</string>
     <string name="checklist_delete_question">এই চেকলিস্ট এবং এর ইতিহাস মুছবেন?</string>
     <string name="checklist_supplement">অতিরিক্ত তথ্য</string>
-    <string name="checklist_next">Mika পরবর্তী কি করা উচিত?</string>
+    <string name="checklist_next">JHA পরবর্তী কি করা উচিত?</string>
     <string name="checklist_fill_input">ইনপুট পূরণ করুন</string>
     <string name="checklist_previous_title">পূর্ববর্তী শিরোনাম: %1$s</string>
     <string name="checklist_added">যোগ করা বা পুনরায় লিখিত</string>

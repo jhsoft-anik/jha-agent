@@ -42,7 +42,7 @@ class MikaColors(
     val badSoft: Color,
     /** 图标块的底。 */
     val neutralSoft: Color,
-    /** Mika 回答的底:比页面背景深一点点的灰,和用户的蓝色气泡区分开。 */
+    /** JHA 回答的底:比页面背景深一点点的灰,和用户的蓝色气泡区分开。 */
     val answer: Color,
     /** 灰色胶囊、关着的开关。 */
     val greySoft: Color,
@@ -76,7 +76,7 @@ class MikaColors(
     )
 
     /**
-     * 聊天页用的颜色:浅色下页面是纯白,Mika 的回答是浅灰实色气泡,用户气泡是实色淡强调色;
+     * 聊天页用的颜色:浅色下页面是纯白,JHA 的回答是浅灰实色气泡,用户气泡是实色淡强调色;
      * 深色下回答是比页面亮一级的实色。实色不叠透明黑,避免发灰发脏。
      */
     fun forChat(): MikaColors {

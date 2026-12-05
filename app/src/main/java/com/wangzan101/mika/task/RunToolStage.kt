@@ -122,7 +122,7 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         ownerAlive = { job?.isActive == true },
     ).also { children = it } else null
     // 自身端口:只给手机上、有用户的 UI 主任务;子任务、条件检查、定时、渠道、MCP 都没有。
-    // 状态只读工具一直给;操作类工具等用户打开「允许 Mika 操作自己的界面」。
+    // 状态只读工具一直给;操作类工具等用户打开「允许 JHA 操作自己的界面」。
     val selfPort = if (provenance.origin == RunOrigin.Ui && !conditionCheck) {
         (service.application as? MikaApp)?.let { app -> com.wangzan101.mika.self.AndroidSelfPort(app, conversationId, key) }
     } else null
@@ -162,7 +162,7 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         phoneCalls = (service.application as MikaApp).callPort.takeIf {
             !conditionCheck && (service.application as MikaApp).calls.settings.state.value.enabled
         },
-        // 设置里允许 Mika 改自己时,才把 settings_list、settings_set 发给模型
+        // 设置里允许 JHA 改自己时,才把 settings_list、settings_set 发给模型
         selfConfig = if (FeatureFlags.get(service).selfConfig()) {
             com.wangzan101.mika.settings.SelfConfigImpl(FeatureFlags.get(service))
         } else null,
@@ -234,10 +234,10 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
         mcpServers = mcpEndpoints(),
         // 仅用户明确配置并启用时提供通用搜索;否则继续用浏览器搜索。
         webSearch = com.wangzan101.mika.settings.WebSearchSettings.get(service).service(),
-        // 已 root 的手机上用户打开了「允许 Mika 执行 root 命令」才登记 root 工具(子任务、条件检查不给)
+        // 已 root 的手机上用户打开了「允许 JHA 执行 root 命令」才登记 root 工具(子任务、条件检查不给)
         root = phoneServices.shellManager.root.takeIf { !conditionCheck && it.commandsAllowed() }
             ?.let { r -> RootCommands(RootShell::su, r::commandsAllowed) { a -> if (a == null) r.suGone() else r.commandsDenied(a) } },
-        // 看/操作 Mika 自己;开关关着时只给只读状态
+        // 看/操作 JHA 自己;开关关着时只给只读状态
         self = selfPort,
         selfOperate = selfPort?.takeIf { FeatureFlags.get(service).selfOperate() },
         pluginTools = pluginTools, pluginScriptRunner = pluginRunner,

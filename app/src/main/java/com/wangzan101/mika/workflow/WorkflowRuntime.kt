@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * The Android adapter only starts an intent; TaskService owns execution and calls complete.
- * 用户暂停了 Mika([paused]):开始、继续、确认都拒绝([WorkflowProblem.Paused]);
+ * 用户暂停了 JHA([paused]):开始、继续、确认都拒绝([WorkflowProblem.Paused]);
  * 已在进行的流程到了要派下一步时不派:停在「已暂停」(已认领待派的那一步记失败 [PauseFlag.REASON]、停在待确认),
  * 恢复后由用户点继续,不自动接着跑。
  */
@@ -52,7 +52,7 @@ class WorkflowRuntime(
         try { advance(id) } catch (_: WorkflowException) { _saveError.value = true }
     }
     private fun refuseWhilePaused() { if (paused.paused()) throw WorkflowException(WorkflowProblem.Paused) }
-    /** 用户刚暂停了 Mika:还没派出下一步的流程都停下(见 [advance]);正在跑的那一步随任务被取消而结束。 */
+    /** 用户刚暂停了 JHA:还没派出下一步的流程都停下(见 [advance]);正在跑的那一步随任务被取消而结束。 */
     @Synchronized fun haltForPause() {
         try {
             store.load()

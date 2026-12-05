@@ -40,7 +40,7 @@ import com.wangzan101.mika.shell.IMikaShell
  * 隐藏接口一律反射调用,反射失败时退回到同等效果的 shell 命令。
  */
 class ShellService(
-    /** 只接受这个 uid(Mika)的调用。 */
+    /** 只接受这个 uid(JHA)的调用。 */
     internal val allowedUid: Int,
     /** 静音记录放的目录;shell 身份能写的位置。 */
     stateDir: File = File("/data/local/tmp"),
@@ -58,7 +58,7 @@ class ShellService(
     internal data class FilePolicyState(val session: String, val revision: Long, val roots: List<String>, val recursive: List<Boolean>, val policy: DeviceFilePolicy)
     internal val filePolicyLock = Any()
     @Volatile internal var filePolicy: FilePolicyState? = null
-    /** Mika 所在的用户:本来那份 App 装在这里;别的用户里的是另一份(分身、工作资料)。 */
+    /** JHA 所在的用户:本来那份 App 装在这里;别的用户里的是另一份(分身、工作资料)。 */
     internal val myUser = allowedUid / PER_USER_RANGE
 
     // 不能用 getSystemService:那样拿到的 DisplayManager 绑的是系统上下文,包名与 shell uid 对不上
@@ -75,7 +75,7 @@ class ShellService(
     /** setClipText 之前用户的剪贴板(null 表示原先确实是空的,读不到的不会换出);[clipSaved] 为 false 表示没有待还原的。 */
     internal var savedClip: ClipData? = null
     internal var clipSaved = false
-    /** Mika 最后放进去的文字;还原前据此判断剪贴板还是不是 Mika 的(用户中途复制了别的就不动)。 */
+    /** JHA 最后放进去的文字;还原前据此判断剪贴板还是不是 JHA 的(用户中途复制了别的就不动)。 */
     internal var ourText: String? = null
 
     internal val taskManager: Any by lazy {
@@ -159,7 +159,7 @@ class ShellService(
      * 否则系统会把用户正在看的界面挪走或打断。后台任务可以被拉到虚拟屏上。
      * 再解析启动入口(包里有些 Activity 是跳板,直接启动会立刻跳走、只在虚拟屏留下空任务),
      * 以 shell 包名调用 IActivityTaskManager.startActivityAsUser,带 ActivityOptions.setLaunchDisplayId。
-     * 占用只看本来那份(Mika 所在用户里的):用户在主屏用着装在别的用户里的那份时,不挡这一份。
+     * 占用只看本来那份(JHA 所在用户里的):用户在主屏用着装在别的用户里的那份时,不挡这一份。
      */
     override fun startApp(displayId: Int, packageName: String): Int = start(displayId, packageName, myUser)
 
@@ -172,7 +172,7 @@ class ShellService(
     }
 
     /**
-     * 只有这个 App 的任务全在 Mika 的屏上时才结束进程再启动(回到初始页面)。
+     * 只有这个 App 的任务全在 JHA 的屏上时才结束进程再启动(回到初始页面)。
      * 它在别的屏上还有任务(用户的状态)就绝不结束,改为普通启动并返回 [START_OK_COLD_IGNORED];
      * 用户正在主屏用它时不启动。
      */
@@ -230,8 +230,8 @@ class ShellService(
 
     /**
      * 系统动作(见 [SystemIntents]):只放行那几种 intent。没有页面接返回 [START_UNRESOLVED];和 [startView] 一样,
-     * 接手的 App 在主屏有任务就不启动。先以 shell 身份启动;不成(接手的页面要求 shell 没有的权限,如设闹钟)时发出 Mika 做好的
-     * [asMika]:以 Mika 的身份启动(权限按 Mika 查),屏和后台启动按发出的这一方(shell)查,仍落在这块屏上。
+     * 接手的 App 在主屏有任务就不启动。先以 shell 身份启动;不成(接手的页面要求 shell 没有的权限,如设闹钟)时发出 JHA 做好的
+     * [asMika]:以 JHA 的身份启动(权限按 JHA 查),屏和后台启动按发出的这一方(shell)查,仍落在这块屏上。
      */
     override fun startSystemAction(displayId: Int, intent: Intent, asMika: android.app.PendingIntent?): Int =
         launchSystemAction(displayId, intent, asMika)
@@ -308,7 +308,7 @@ class ShellService(
 
     /**
      * IActivityTaskManager.moveRootTaskToDisplay(taskId, displayId),即 `am display move-stack` 背后的调用。
-     * 真机(安卓 14)手动验证:任务在虚拟屏与主屏之间双向都能挪。Mika 启动的任务都是根任务。
+     * 真机(安卓 14)手动验证:任务在虚拟屏与主屏之间双向都能挪。JHA 启动的任务都是根任务。
      */
     override fun moveTask(taskId: Int, displayId: Int): Boolean = try {
         taskManager.javaClass.getMethod("moveRootTaskToDisplay", Int::class.java, Int::class.java)
@@ -320,7 +320,7 @@ class ShellService(
     }
 
     /**
-     * 任务结束时留在主屏后面的任务:任务编号 → 键([AppsAfterTask.keyOf])和记下的时刻。下次 Mika 打开同一份 App 时把它挪回来([resumeKept])。
+     * 任务结束时留在主屏后面的任务:任务编号 → 键([AppsAfterTask.keyOf])和记下的时刻。下次 JHA 打开同一份 App 时把它挪回来([resumeKept])。
      * 之后用户自己把它拉到过前台的就是用户的了,不再挪、不再关([KeptTask.userTookOver])。
      * 只在内存里:助手重启后不认得,打开时照常走启动入口(系统多半也会把这个后台任务拉过来)。
      */
@@ -329,7 +329,7 @@ class ShellService(
     /**
      * 任务结束:按 [AppsAfterTask] 定下这块屏上每个任务的去留,留下的挪到主屏最后面,再释放这块屏(屏带着
      * FLAG_DESTROY_CONTENT_ON_REMOVAL,没挪走的随屏关掉)。顺序:定去留 → 挪留下的 → 再看一眼出声的 → 等它们退到看不见([SettleBehind])
-     * → 还看得见的挪回这块屏 → 释放。静音由 Mika 在这之后还原,留下的 App 不会在还原时突然出声。
+     * → 还看得见的挪回这块屏 → 释放。静音由 JHA 在这之后还原,留下的 App 不会在还原时突然出声。
      *
      * 挪到最后面的做法(都是安卓原版的接口):先用 WindowContainerTransaction.setHidden 把任务藏起来,
      * 再 moveRootTaskToDisplay 挪到主屏(系统总是把它放在最上面,藏着就不显示、不拿焦点、不让用户正在用的页面暂停),
@@ -398,7 +398,7 @@ class ShellService(
 
     /**
      * 一根手指的一笔:按下、按 [times] 逐点移动、在最后一点抬起;每个事件到了它的时刻才注入(事件时间就是那一刻),
-     * App 看到的速度就是 Mika 排好的快慢。只发到 Mika 自己的屏。按下没注入成功返回 false(调用方改走别的路);
+     * App 看到的速度就是 JHA 排好的快慢。只发到 JHA 自己的屏。按下没注入成功返回 false(调用方改走别的路);
      * 按下之后中途哪个点没注入成功也照样往下走,最后一定补发抬起,不让手指一直按着。
      */
     override fun injectStroke(displayId: Int, xs: IntArray, ys: IntArray, times: LongArray): Boolean = sendStroke(displayId, xs, ys, times)
@@ -419,7 +419,7 @@ class ShellService(
      * `appops set <pkg> PLAY_AUDIO deny`;首次静音时记下原模式(同时落文件),取消静音时恢复。
      * 用 deny 而不是 ignore:`ignore` 只是把声音压掉,App 仍处于「在播」、仍持有音频焦点,会抢走前台正在播的 App 的声音(#483/#228);
      * `deny` 让它的音频起不来,也就不占焦点。原来没设置过的恢复成 allow,不写 default(见 [AudioMuteLedger.restoreMode])。
-     * 命令失败返回 false,且不记录原模式(读不到原值就不改)。作用在 Mika 所在的用户上(本来那份)。
+     * 命令失败返回 false,且不记录原模式(读不到原值就不改)。作用在 JHA 所在的用户上(本来那份)。
      */
     override fun setAudioMuted(packageName: String, muted: Boolean): Boolean = audioMuted(packageName, null, muted)
 
@@ -451,7 +451,7 @@ class ShellService(
 
     /**
      * 该包([userId] 那份用户里的)在主屏上有看得见的任务:用户正在主屏用它。静音按包作用,这时静了它用户手上的也没声了,
-     * Mika 据此不去静它。看不清主屏时按「在用」答,宁可不静也不把用户正在用的静了。
+     * JHA 据此不去静它。看不清主屏时按「在用」答,宁可不静也不把用户正在用的静了。
      */
     override fun visibleOnMainScreen(packageName: String, userId: Int): Boolean =
         try {
@@ -491,7 +491,7 @@ class ShellService(
     }
 
     public override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
-        // 内置助手的进程不跟着 Mika 结束,Binder 也可能被别人拿到:只有 Mika 能调用接口方法
+        // 内置助手的进程不跟着 JHA 结束,Binder 也可能被别人拿到:只有 JHA 能调用接口方法
         if (code in FIRST_CALL_TRANSACTION..LAST_CALL_TRANSACTION &&
             Binder.getCallingUid() != allowedUid
         ) {
@@ -559,7 +559,7 @@ class ShellService(
 
     override fun runCommand(command: String): Bundle = exec(command, null)
 
-    /** 助手进程看 Mika 交来的心愿(见 [setRestoreWish]);Mika 死后据此决定要不要把它拉起来。 */
+    /** 助手进程看 JHA 交来的心愿(见 [setRestoreWish]);JHA 死后据此决定要不要把它拉起来。 */
     @Volatile var onRestoreWish: ((Int) -> Unit)? = null
 
     override fun setRestoreWish(flags: Int) {
@@ -579,10 +579,10 @@ class ShellService(
 
     override fun openDevtoolsSocket(name: String): ParcelFileDescriptor? {
         val pid = DevtoolsSocket.pidOf(name) ?: return null
-        // 只连 Mika 自己进程的调试套接字:别的 App 的网页不经这里
+        // 只连 JHA 自己进程的调试套接字:别的 App 的网页不经这里
         val uid = runCatching { DevtoolsSocket.procUid(File("/proc/$pid/status").readText()) }.getOrNull()
         if (uid != allowedUid) {
-            Log.w(TAG, "devtools socket refused: pid $pid is not Mika's (uid $uid)")
+            Log.w(TAG, "devtools socket refused: pid $pid is not JHA's (uid $uid)")
             return null
         }
         val socket = LocalSocket()
@@ -635,13 +635,13 @@ class ShellService(
         const val START_IN_USE_ON_MAIN = 1
         const val START_NOT_FOUND = 2
         const val START_ERROR = 3
-        /** 冷启动被改成了普通启动:App 在 Mika 的屏以外还有任务。 */
+        /** 冷启动被改成了普通启动:App 在 JHA 的屏以外还有任务。 */
         const val START_OK_COLD_IGNORED = 4
         /** startView:没有 App 能打开这个链接。 */
         const val START_UNRESOLVED = 5
         /** startView:链接不允许打开(见 [ShellLinks])。 */
         const val START_INVALID_LINK = 6
-        /** 这个 App 正在 Mika 的另一块屏上给别的任务用。 */
+        /** 这个 App 正在 JHA 的另一块屏上给别的任务用。 */
         const val START_IN_USE_BY_OTHER = 7
         /** startAppInUser:那份用户不在能用之列(见 [AppCopies])。 */
         const val START_USER_NOT_ALLOWED = 8
@@ -656,7 +656,7 @@ class ShellService(
         const val CLIP_SET = 0
         const val CLIP_UNREADABLE = 1
         const val CLIP_FAILED = 2
-        internal const val CLIP_LABEL = "Mika"
+        internal const val CLIP_LABEL = "JHA"
         // AppOpsManager 里这个名字是隐藏的
         internal const val OPSTR_READ_CLIPBOARD = "android:read_clipboard"
         internal const val READ_CLIPBOARD_IN_BACKGROUND = "android.permission.READ_CLIPBOARD_IN_BACKGROUND"

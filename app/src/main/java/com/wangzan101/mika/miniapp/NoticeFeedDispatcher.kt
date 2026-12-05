@@ -44,7 +44,7 @@ import java.util.concurrent.TimeoutException
  * 来源记 `feed:<数据来源 id>`，不许 ask_mika。
  *
  * - [apps]：(小应用 id, 当前清单, 登记)；退出了、没有开着的通知类数据来源时给空。只看 [FeedState.enabled] 的数据来源。
- * - [paused]：「暂停 Mika」期间不写，也不去问模型；这一条不记成办过，恢复后同一条再来照写。
+ * - [paused]：「暂停 JHA」期间不写，也不去问模型；这一条不记成办过，恢复后同一条再来照写。
  * - 同一条通知（同一个 key 加同样的正文）只办一次；记最近 [SEEN_MAX] 条，只在内存里。
  * - 通知正文是别的 App 写的：先截到 [MAX_TEXT] 个字；正则按条限时 [matchBudgetMs]（清单里的正则可能灾难性回溯，见 [match]），
  *   超时当没命中；问模型限时 [extractTimeoutMs]，超时、没回、回的不是 JSON 都当没取到：必填的不全这一条不写，齐了照写。
@@ -57,7 +57,7 @@ class NoticeFeedDispatcher(
     private val extract: suspend (String) -> String?,
     private val paused: () -> Boolean,
     private val scope: CoroutineScope,
-    /** Mika 自己的包名：自己发的通知不算。 */
+    /** JHA 自己的包名：自己发的通知不算。 */
     private val ownPackage: String? = null,
     private val log: (String) -> Unit = {},
     private val matchBudgetMs: Long = MATCH_BUDGET_MS,

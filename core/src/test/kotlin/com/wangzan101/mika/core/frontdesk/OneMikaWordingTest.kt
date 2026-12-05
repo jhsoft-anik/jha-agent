@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * 用户眼里只有 Mika:模型读得到的字(回话、通话、电话的提示词,每轮的背景标记,工具说明,给任务的之前几轮)
+ * 用户眼里只有 JHA:模型读得到的字(回话、通话、电话的提示词,每轮的背景标记,工具说明,给任务的之前几轮)
  * 不能带内部分层的说法,否则模型会照着说出「交给后台了」。唯一的例外是提示词里明说「别这么说」的那一条。
  */
 class OneMikaWordingTest {
@@ -31,7 +31,7 @@ class OneMikaWordingTest {
     @Test fun replyPromptsSpeakAsOneMika() {
         for (spoken in listOf(false, true)) {
             val prompt = DeskPrompt.user(spoken)
-            assertTrue(prompt.startsWith(if (spoken) LlmBrain.SPOKEN_STYLE else "You are Mika"))
+            assertTrue(prompt.startsWith(if (spoken) LlmBrain.SPOKEN_STYLE else "You are JHA"))
             assertNoInsideWords("回话提示词(spoken=$spoken)", withoutTheDontSayRule(prompt))
         }
     }

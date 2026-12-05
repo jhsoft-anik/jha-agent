@@ -49,7 +49,7 @@ internal fun ShellService.ownDisplay(displayId: Int): Boolean = synchronized(dis
 
 /**
  * STEAL_TOP_FOCUS_DISABLED 保住主屏焦点,但有的系统因此不再采纳后台 Activity 的转屏请求。
- * 有 Mika 的屏时开一个方向监听,只纠正自己这块屏的方向,保留原来的焦点隔离。
+ * 有 JHA 的屏时开一个方向监听,只纠正自己这块屏的方向,保留原来的焦点隔离。
  * 监听在锁外建(注册要走 binder);两次建屏同时进来时只留一个,多出来的关掉。
  */
 internal fun ShellService.ensureOrientationWatch() {
@@ -105,7 +105,7 @@ internal fun ShellService.syncDisplayOrientations() {
 }
 
 /**
- * 只设置刚建好的 Mika 屏,不改主屏。有的系统会把新建的外接/虚拟屏默认设成 freeform,
+ * 只设置刚建好的 JHA 屏,不改主屏。有的系统会把新建的外接/虚拟屏默认设成 freeform,
  * App 因此缩成小窗,无障碍坐标还会受窗口缩放影响。建屏后、启动任何页面前明确使用全屏模式,
  * 后续的 App 启动、页面跳转和从主屏挪回来的任务都沿用这块屏的策略。
  */

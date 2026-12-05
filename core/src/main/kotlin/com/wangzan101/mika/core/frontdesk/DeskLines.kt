@@ -7,8 +7,8 @@ const val DESK_LINE_MAX_CHARS = 40
 const val DESK_RESULT_MAX_CHARS = 1_800
 
 /**
- * 垫历史时最近一条 Mika 的话(多半是刚写进对话的完整结果)最多带这么多字:用户看着全文追问「第 8 条是什么」时,
- * 回话的模型也得看得到,不然就像 Mika 忘了自己刚说的话。更早的照 [DESK_RESULT_MAX_CHARS] 截。
+ * 垫历史时最近一条 JHA 的话(多半是刚写进对话的完整结果)最多带这么多字:用户看着全文追问「第 8 条是什么」时,
+ * 回话的模型也得看得到,不然就像 JHA 忘了自己刚说的话。更早的照 [DESK_RESULT_MAX_CHARS] 截。
  */
 const val DESK_SEED_LATEST_MAX_CHARS = 12_000
 

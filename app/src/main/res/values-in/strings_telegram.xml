@@ -1,6 +1,6 @@
 <resources>
     <string name="telegram_title">Telegram</string>
-    <string name="telegram_intro">Kirim tugas ke Mika lewat chat pribadi Telegram menggunakan bot pribadimu sendiri, tanpa server perantara.</string>
+    <string name="telegram_intro">Kirim tugas ke JHA lewat chat pribadi Telegram menggunakan bot pribadimu sendiri, tanpa server perantara.</string>
 
     <string name="telegram_status_connected">Terhubung</string>
     <string name="telegram_status_connecting">Menghubungkan</string>
@@ -40,7 +40,7 @@
     <string name="telegram_open_in_telegram">Buka di Telegram</string>
     <string name="telegram_copy_pair_link">Salin tautan</string>
     <string name="telegram_pair_failed">Penautan gagal atau habis waktu. Coba lagi.</string>
-    <string name="telegram_pair_welcome">Terhubung ke Mika! Kirim tugas, pertanyaan, atau gambar di sini.</string>
+    <string name="telegram_pair_welcome">Terhubung ke JHA! Kirim tugas, pertanyaan, atau gambar di sini.</string>
 
     <string name="telegram_connection">Koneksi</string>
     <string name="telegram_receive">Terima pesan Telegram</string>
@@ -51,7 +51,7 @@
     <string name="telegram_owner_label">Pemilik tertaut</string>
     <string name="telegram_test_send">Kirim tes</string>
     <string name="telegram_open_bot_chat">Buka chat</string>
-    <string name="telegram_test_message">Halo dari Mika! Pengiriman Telegram berfungsi normal.</string>
+    <string name="telegram_test_message">Halo dari JHA! Pengiriman Telegram berfungsi normal.</string>
     <string name="telegram_test_ok">Pesan tes dikirim ke Telegram</string>
     <string name="telegram_unbind">Putuskan tautan bot</string>
     <string name="telegram_unbind_confirm">Hapus token tersimpan dan putuskan tautan akun Telegram? Kamu bisa menautkan ulang kapan saja.</string>
@@ -65,7 +65,7 @@
     <string name="telegram_cap_phone">Otomatisasi ponsel &amp; buka kunci jarak jauh</string>
     <string name="telegram_footer">Hanya pesan pribadi 1-lawan-1 dari ID pengguna Telegram tertaut yang diterima; grup dan pengguna lain diabaikan.</string>
 
-    <string name="telegram_notif_title">Mika Telegram aktif</string>
+    <string name="telegram_notif_title">JHA Telegram aktif</string>
     <string name="telegram_notif_body">Mendengarkan perintah pribadi dari akun Telegram tertaut</string>
     <string name="telegram_turn_off">Matikan</string>
     <string name="telegram_image_receive_failed">Gambar gagal diterima. Tidak ada tugas dimulai; kirim ulang gambar lebih sedikit atau lebih kecil.</string>

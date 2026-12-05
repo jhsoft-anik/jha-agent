@@ -44,7 +44,7 @@
     <string name="browser_permission_allow">অনুমতি দিন</string>
     <string name="browser_permission_block">ব্লক</string>
     <string name="browser_crashed">পৃষ্ঠাটি একটি সমস্যায় পড়েছিল এবং বন্ধ হয়ে গিয়েছিল৷ আপনি এটি আবার খুলতে পারেন.</string>
-    <string name="browser_logged_in">সাইন ইন করেছেন — Mika এটাকে কাজেও ব্যবহার করতে পারে।</string>
+    <string name="browser_logged_in">সাইন ইন করেছেন — JHA এটাকে কাজেও ব্যবহার করতে পারে।</string>
     <string name="browser_desktop">ডেস্কটপ</string>
     <string name="browser_login_done">সাইন ইন করেছেন</string>
     <string name="browser_close_page">পৃষ্ঠা বন্ধ করুন</string>
@@ -54,8 +54,8 @@
     <string name="browser_home">শুরু পাতা</string>
     <string name="share">শেয়ার করুন</string>
     <string name="more">আরও</string>
-    <string name="browser_login_for_mika">Mika জন্য সাইন ইন করুন</string>
-    <string name="browser_login_for_mika_sub">· %1$s সংস্করণ খোলে যা মিকা কাজের জন্য ব্যবহার করে; আপনি একবার সাইন ইন করলে Mikaও এটি ব্যবহার করতে পারেন</string>
+    <string name="browser_login_for_mika">JHA জন্য সাইন ইন করুন</string>
+    <string name="browser_login_for_mika_sub">· %1$s সংস্করণ খোলে যা মিকা কাজের জন্য ব্যবহার করে; আপনি একবার সাইন ইন করলে JHAও এটি ব্যবহার করতে পারেন</string>
     <string name="browser_mobile">মোবাইল</string>
     <string name="browser_copy_link">লিঙ্ক কপি করুন</string>
     <string name="browser_open_outside">অন্য ব্রাউজারে খুলুন</string>
@@ -80,7 +80,7 @@
     <string name="browser_search_hint">একটি URL অনুসন্ধান করুন বা টাইপ করুন</string>
     <string name="browser_engine_note">%1$s দিয়ে অনুসন্ধান করুন</string>
     <string name="browser_typing_note">URL সরাসরি খোলা; অন্য কিছু %1$s দিয়ে অনুসন্ধান করা হয়</string>
-    <string name="browser_login_legend">সাইন ইন করেছেন — Mika এটি সরাসরি কাজের জন্য ব্যবহার করতে পারে</string>
+    <string name="browser_login_legend">সাইন ইন করেছেন — JHA এটি সরাসরি কাজের জন্য ব্যবহার করতে পারে</string>
     <string name="browser_add_hint">একটি সাইট খুলুন, তারপরে \"আরো\" এর অধীনে \"প্রিয়তে যোগ করুন\" এ আলতো চাপুন</string>
     <string name="browser_edit_favorites">পছন্দসই সম্পাদনা করুন</string>
     <string name="browser_tap_x">অপসারণ করতে উপরের বাম দিকে × আলতো চাপুন</string>

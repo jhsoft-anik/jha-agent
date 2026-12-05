@@ -291,7 +291,7 @@ class MiniAppActivity : ComponentActivity() {
             val result = withContext(Dispatchers.IO) { runCatching { MiniAppTransfer.export(this@MiniAppActivity, appId, withData) } }
             exporting = false
             result.onSuccess { uri ->
-                // 分享面板里不列 Mika 自己的「添加小应用」：导出的文件在 Mika 自己的内容提供方里，那边按设计不收（防借刀）
+                // 分享面板里不列 JHA 自己的「添加小应用」：导出的文件在 JHA 自己的内容提供方里，那边按设计不收（防借刀）
                 val self = listOf(ComponentName(this@MiniAppActivity, MiniAppImportActivity::class.java))
                 FileViewer.share(this@MiniAppActivity, uri, uri.lastPathSegment.orEmpty(), exclude = self)
             }.onFailure { e ->
@@ -493,7 +493,7 @@ class MiniAppActivity : ComponentActivity() {
 
     // ---- 顶栏与建议条 ----
 
-    /** 「问 Mika」：主界面开一个新对话，输入框预填「关于<名字>：」。 */
+    /** 「问 JHA」：主界面开一个新对话，输入框预填「关于<名字>：」。 */
     private fun askMika(name: String) {
         startActivity(
             Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_DRAFT_TEXT, getString(R.string.miniapp_ask_about, name)),

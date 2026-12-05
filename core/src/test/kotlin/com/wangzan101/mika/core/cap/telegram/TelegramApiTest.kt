@@ -67,12 +67,12 @@ class TelegramApiTest {
     @Test
     fun `getMe parses bot info`() = runBlocking {
         server.enqueue(
-            MockResponse().setBody("""{"ok":true,"result":{"id":42,"username":"mika_demo_bot","first_name":"Mika"}}"""),
+            MockResponse().setBody("""{"ok":true,"result":{"id":42,"username":"mika_demo_bot","first_name":"JHA"}}"""),
         )
         val info = api.getMe("123456:ABCdefGHIjklMNOpqrsTUVwxyz")
         assertEquals(42L, info.id)
         assertEquals("mika_demo_bot", info.username)
-        assertEquals("Mika", info.firstName)
+        assertEquals("JHA", info.firstName)
         val req = server.takeRequest()
         assertEquals("/bot123456:ABCdefGHIjklMNOpqrsTUVwxyz/getMe", req.path)
     }

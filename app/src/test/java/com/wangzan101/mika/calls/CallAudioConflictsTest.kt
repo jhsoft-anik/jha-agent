@@ -26,9 +26,9 @@ class CallAudioConflictsTest {
     fun oneWayCallsAreFlaggedWhicheverDirectionIsMissing() {
         // 音频桥中途断了
         assertTrue(CallAudioConflicts.oneWay(record(failed = true)))
-        // Mika 说了话,却一次没听到对方说话
+        // JHA 说了话,却一次没听到对方说话
         assertTrue(CallAudioConflicts.oneWay(record(report(speech = 0L, received = 4_000L, pipe = 4_000L, device = 4_000L))))
-        // Mika 的声音写出去了,电话一个字节没收
+        // JHA 的声音写出去了,电话一个字节没收
         assertTrue(CallAudioConflicts.oneWay(record(report(speech = 2L, received = 4_000L, pipe = 4_000L, device = 0L))))
     }
 

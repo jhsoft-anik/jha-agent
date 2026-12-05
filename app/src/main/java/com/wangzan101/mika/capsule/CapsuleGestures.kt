@@ -14,7 +14,7 @@ import com.wangzan101.mika.capsule.CapsuleController.Companion.TAG
 
 // 胶囊:点按、展开收起与卡片动作
 /**
- * 点一颗或胶囊(真实触摸和读屏的点按一样,不等双击):闪着一句时只处理那句(说要打开 Mika 就打开,否则收掉);
+ * 点一颗或胶囊(真实触摸和读屏的点按一样,不等双击):闪着一句时只处理那句(说要打开 JHA 就打开,否则收掉);
  * 从扇形「说话」开始、还在听时马上发出;扇形开着时收起;能出扇形时马上展开扇形,有急事、App 已交到你手上时照旧直接展开卡片。
  */
 internal fun CapsuleController.tapCapsule() {
@@ -51,7 +51,7 @@ internal fun CapsuleController.expand(): Job? {
     pinned = null
     savedList = false
     savedFill = null
-    // 值得提醒:点开时把挑出来的几条通知写进今天的提醒对话(Mika 的一条消息,不调模型),那个对话成为当前对话;
+    // 值得提醒:点开时把挑出来的几条通知写进今天的提醒对话(JHA 的一条消息,不调模型),那个对话成为当前对话;
     // 再和空闲时一样展开卡片,卡片接着的就是它。没写成(出了错)也照常展开。发送屏幕、长按说话和空闲时一样
     if (v.kind == CapsuleKind.Notice) {
         return scope.launch {
@@ -86,13 +86,13 @@ internal fun CapsuleController.open() {
     syncWindowVisibility()
 }
 
-/** 回到 Mika 的那个对话(和点通知同一个入口)。 */
+/** 回到 JHA 的那个对话(和点通知同一个入口)。 */
 internal fun CapsuleController.open(conversationId: String?) {
     runCatching { context.startActivity(TaskService.openAppIntent(context, conversationId)) }
-        .onFailure { Log.w(TAG, "could not open Mika from capsule", it) }
+        .onFailure { Log.w(TAG, "could not open JHA from capsule", it) }
 }
 
-/** 打开 Mika 的「教 Mika」;[hint] 是带过去的目标(卡片输入框里没发出的字),没有时不带。 */
+/** 打开 JHA 的「教 JHA」;[hint] 是带过去的目标(卡片输入框里没发出的字),没有时不带。 */
 internal fun CapsuleController.openTeach(hint: String? = null) {
     val intent = TaskService.openAppIntent(context).putExtra(com.wangzan101.mika.ui.MainActivity.EXTRA_OPEN_TEACH, true)
     if (hint != null) intent.putExtra(com.wangzan101.mika.ui.MainActivity.EXTRA_TEACH_GOAL, hint)

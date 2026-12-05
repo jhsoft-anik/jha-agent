@@ -20,11 +20,11 @@ import com.wangzan101.mika.task.TaskService
 import com.wangzan101.mika.task.TriggerRuntime
 
 /**
- * 完全退出 Mika:用户滑掉界面、或进程被系统回收时,无障碍服务还开着,悬浮胶囊和后台任务会一直在。
+ * 完全退出 JHA:用户滑掉界面、或进程被系统回收时,无障碍服务还开着,悬浮胶囊和后台任务会一直在。
  * 这里由用户明确点「退出」来做一次真正的退出:
  * 记下退出标记([FeatureFlags.quitRequested]),收起浮层,停掉任务、电脑连接和几个前台服务,收掉通知,最后结束进程。
- * 无障碍服务本身不关(那是用户自己的系统设置,下次打开 Mika 还要用);系统把它重新绑起来时,进程按退出标记安静地待着,
- * 不画胶囊、不补起电脑连接、也不替用户恢复,直到用户自己打开 Mika([resume])。
+ * 无障碍服务本身不关(那是用户自己的系统设置,下次打开 JHA 还要用);系统把它重新绑起来时,进程按退出标记安静地待着,
+ * 不画胶囊、不补起电脑连接、也不替用户恢复,直到用户自己打开 JHA([resume])。
  */
 object MikaQuit {
     private val handler = Handler(Looper.getMainLooper())
@@ -42,7 +42,7 @@ object MikaQuit {
         runCatching { TriggerRuntime.suspendAlarms(app) }
         stopAll(app)
         (context as? Activity)?.finishAndRemoveTask()
-        // 小应用各占一格任务:留在最近任务里的话,进程结束后它顶到最前,系统会为它把 Mika 又拉起来
+        // 小应用各占一格任务:留在最近任务里的话,进程结束后它顶到最前,系统会为它把 JHA 又拉起来
         runCatching { closeAllTasks(app.getSystemService(ActivityManager::class.java).appTasks) { it.finishAndRemoveTask() } }
         runCatching { app.getSystemService(NotificationManager::class.java)?.cancelAll() }
         scheduleExit(app, EXIT_DELAY_MS, clearNotifications = true)
@@ -89,7 +89,7 @@ object MikaQuit {
     private fun stopAll(app: MikaApp) {
         // 浮层挂在无障碍服务上,进程结束前也可能还活着:先当场拆掉,别等进程
         runCatching { app.capsule.stopNow() }
-        // 来电待命的周期检查一并撤掉;重新打开 Mika 时按原授权再排上
+        // 来电待命的周期检查一并撤掉;重新打开 JHA 时按原授权再排上
         CallStandbyRecoveryJob.reconcile(app, authorized = false)
         runCatching { RuntimePreparer.stop(app) }
         // 每个远程渠道停下监听、停掉保活服务
@@ -107,7 +107,7 @@ object MikaQuit {
     }
 
     /**
-     * 用户又打开了 Mika:撤掉还没执行的退出,清掉退出标记,让胶囊和启动时略过的事(没结束的运行的善后、
+     * 用户又打开了 JHA:撤掉还没执行的退出,清掉退出标记,让胶囊和启动时略过的事(没结束的运行的善后、
      * 运行环境准备)照常。进程已经被结束、系统重新拉起来时走的也是这里。
      */
     fun resume(context: Context) {
@@ -141,7 +141,7 @@ object MikaQuit {
     private const val SCHEDULE_EXIT_DELAY_MS = 5_000L
 }
 
-/** 退出时把 Mika 的每一格任务([tasks])都用 [close] 收掉;某一格收不掉(已经没了)也接着收后面的。 */
+/** 退出时把 JHA 的每一格任务([tasks])都用 [close] 收掉;某一格收不掉(已经没了)也接着收后面的。 */
 internal fun <T> closeAllTasks(tasks: List<T>, close: (T) -> Unit) {
     tasks.forEach { runCatching { close(it) } }
 }

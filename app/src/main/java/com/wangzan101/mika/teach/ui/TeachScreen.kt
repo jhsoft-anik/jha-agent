@@ -160,7 +160,7 @@ internal fun TeachIntroPage(initial: String, onStart: (String) -> Unit) {
                 TeachStep(2, stringResource(R.string.teach_step2), stringResource(R.string.teach_step2_note))
                 TeachStep(3, stringResource(R.string.teach_step3), stringResource(R.string.teach_step3_note))
             }
-            // 说清什么值得教:Mika 自己摸不到的事
+            // 说清什么值得教:JHA 自己摸不到的事
             Text(
                 stringResource(R.string.teach_good_for),
                 Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp), style = MikaType.Caption, color = c.ink3,

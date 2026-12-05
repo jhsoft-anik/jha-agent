@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class MikaQuitTest {
-    /** 完全退出时 Mika 的每一格任务都收掉（主界面和各个小应用另起的那一格），某一格收不掉也接着收后面的。 */
+    /** 完全退出时 JHA 的每一格任务都收掉（主界面和各个小应用另起的那一格），某一格收不掉也接着收后面的。 */
     @Test fun quitClosesEveryTaskEvenIfOneFails() {
         val closed = mutableListOf<String>()
         closeAllTasks(listOf("main", "miniapp:app-5922", "miniapp:app-129e")) { task ->

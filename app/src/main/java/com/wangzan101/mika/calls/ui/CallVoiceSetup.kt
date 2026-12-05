@@ -263,7 +263,7 @@ internal fun callVoiceSummary(runtime: CallRuntime): String {
 }
 
 /**
- * 「手机通话音频」: how call audio reaches Mika on this phone, and the user's confirmation that both directions work.
+ * 「手机通话音频」: how call audio reaches JHA on this phone, and the user's confirmation that both directions work.
  * Auto-answer stays blocked until that confirmation, for the route in use.
  */
 @Composable

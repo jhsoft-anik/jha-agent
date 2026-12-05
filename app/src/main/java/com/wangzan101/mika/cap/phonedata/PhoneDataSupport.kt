@@ -25,7 +25,7 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-/** 一组数据要的运行时权限和权限操作(appops);内置助手(shell)替 Mika 授。 */
+/** 一组数据要的运行时权限和权限操作(appops);内置助手(shell)替 JHA 授。 */
 internal enum class Access(val permissions: List<String>, val appOps: List<String> = emptyList()) {
     Sms(listOf(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS), listOf("WRITE_SMS")),
     CallLog(listOf(Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG)),
@@ -45,7 +45,7 @@ internal enum class Access(val permissions: List<String>, val appOps: List<Strin
 }
 
 /**
- * 经内置助手(shell)跑命令、替 Mika 授权限。助手不在、命令失败时什么也不改,调用方照常往下走:
+ * 经内置助手(shell)跑命令、替 JHA 授权限。助手不在、命令失败时什么也不改,调用方照常往下走:
  * 拿不到权限的读写会抛 SecurityException,工具如实报 permission_missing,原来经界面的路照样能用。
  */
 internal class ShellBroker(

@@ -91,7 +91,7 @@ data class ExportAsset(
 
 data class QuotedText(val from: QuoteSource, val text: String)
 
-enum class QuoteSource { User, Mika }
+enum class QuoteSource { User, JHA }
 
 data class PageRef(val url: String, val title: String, val selection: String?)
 

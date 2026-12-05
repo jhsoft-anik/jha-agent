@@ -190,7 +190,7 @@ class NoticeFeedDispatcherTest {
     }
 
     @Test fun pauseMidwayDoesNotWriteTheSameNoticeTwice() = runTest {
-        // 两个小应用都开着取件码：第一个写进去之后用户暂停了 Mika，第二个就不写了
+        // 两个小应用都开着取件码：第一个写进去之后用户暂停了 JHA，第二个就不写了
         val apps = listOf(parcelApp(), parcelApp())
         var pauseAfterFirstWrite = true
         val d = dispatcher(pausedNow = { pauseAfterFirstWrite && apps.any { parcels(it).isNotEmpty() } })

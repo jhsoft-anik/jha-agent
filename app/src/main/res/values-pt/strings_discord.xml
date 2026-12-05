@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Controle a Mika por DM privada com seu próprio bot</string>
-    <string name="discord_intro">Conecte seu bot pessoal do Discord para enviar tarefas e imagens à Mika por DM privada, sem servidores intermediários.</string>
+    <string name="discord_entry_subtitle">Controle a JHA por DM privada com seu próprio bot</string>
+    <string name="discord_intro">Conecte seu bot pessoal do Discord para enviar tarefas e imagens à JHA por DM privada, sem servidores intermediários.</string>
     <string name="discord_entry_unbound">Desconectado</string>
     <string name="discord_entry_paused">Pausado</string>
     <string name="discord_entry_connected">Conectado</string>
@@ -23,7 +23,7 @@
     <string name="discord_open_bot_dm">Abrir DM do bot</string>
     <string name="discord_waiting_pair">Aguardando sua DM de pareamento…</string>
     <string name="discord_change_token">Usar outro token</string>
-    <string name="discord_pair_confirmed_reply">Pareado com a Mika! Agora você pode enviar tarefas e imagens nesta DM.</string>
+    <string name="discord_pair_confirmed_reply">Pareado com a JHA! Agora você pode enviar tarefas e imagens nesta DM.</string>
     <string name="discord_pair_success">Bot do Discord pareado</string>
     <string name="discord_status_connected">Conectado</string>
     <string name="discord_status_connected_detail">Aguardando suas DMs privadas como %1$s.</string>
@@ -44,7 +44,7 @@
     <string name="discord_actions_section">Ações</string>
     <string name="discord_send_test">Enviar mensagem de teste</string>
     <string name="discord_sending_test">Enviando teste…</string>
-    <string name="discord_test_message">Olá da Mika! Seu canal do Discord está conectado e pronto.</string>
+    <string name="discord_test_message">Olá da JHA! Seu canal do Discord está conectado e pronto.</string>
     <string name="discord_test_sent">Mensagem de teste enviada</string>
     <string name="discord_test_failed">Falha ao enviar mensagem de teste</string>
     <string name="discord_unbind">Desvincular bot do Discord</string>

@@ -178,7 +178,7 @@ class MemoryViewModel(
      */
     fun approveSkill(draftId: String, edited: String? = null) {
         val p = skills ?: return
-        // 别家标准格式的导入技能原样保存,不按 Mika 的五小节校验(敏感内容导入时只提示)
+        // 别家标准格式的导入技能原样保存,不按 JHA 的五小节校验(敏感内容导入时只提示)
         val checked = if (p.drafts()[draftId]?.standardImport == true) null
             else edited ?: p.drafts()[draftId]?.takeIf { it.imported }?.markdown
         val problem = checked?.let { SkillDrafter.validate(it, toolNames, scriptTool, runnableScripts) }
@@ -294,7 +294,7 @@ class MemoryViewModel(
         fun sourceLine(s: MemorySource): String =
             if (s.type == "manual") tr(R.string.memory_manual)
             else SimpleDateFormat(tr(R.string.date_pattern_md), uiLocale()).format(Date(s.atMs)).let { day ->
-                // Mika 自己归纳出来的:引的是用户提出要求的那句话,不能说成「你说的」
+                // JHA 自己归纳出来的:引的是用户提出要求的那句话,不能说成「你说的」
                 if (s.type == com.wangzan101.mika.core.learn.memory.MemoryContext.INFERRED) tr(R.string.memory_inferred, day, s.quote.orEmpty())
                 else if (s.channel != null && s.channel != "Ui") tr(R.string.memory_said_via, day, s.channel, s.quote.orEmpty())
                 else tr(R.string.memory_said, day, s.quote.orEmpty())

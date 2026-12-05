@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Управление Mika через личные сообщения Slack (Socket Mode)</string>
+    <string name="slack_entry_subtitle">Управление JHA через личные сообщения Slack (Socket Mode)</string>
     <string name="slack_intro">Подключите личное приложение Slack через Socket Mode для отправки задач и изображений в ЛС без публичного сервера.</string>
     <string name="slack_entry_unbound">Не подключено</string>
     <string name="slack_entry_paused">Пауза</string>
@@ -27,7 +27,7 @@
     <string name="slack_open_bot_dm">Открыть ЛС бота</string>
     <string name="slack_waiting_pair">Ожидание вашего сообщения в ЛС…</string>
     <string name="slack_change_tokens">Другие токены</string>
-    <string name="slack_pair_confirmed_reply">Привязка к Mika выполнена! Теперь сюда можно отправлять задачи и изображения.</string>
+    <string name="slack_pair_confirmed_reply">Привязка к JHA выполнена! Теперь сюда можно отправлять задачи и изображения.</string>
     <string name="slack_pair_success">Приложение Slack привязано</string>
     <string name="slack_status_connected">Подключено</string>
     <string name="slack_status_connected_detail">Прослушивание личных сообщений в %1$s.</string>
@@ -49,7 +49,7 @@
     <string name="slack_actions_section">Действия</string>
     <string name="slack_send_test">Отправить тестовое сообщение</string>
     <string name="slack_sending_test">Отправка…</string>
-    <string name="slack_test_message">Привет от Mika! Канал Slack подключён и готов к работе.</string>
+    <string name="slack_test_message">Привет от JHA! Канал Slack подключён и готов к работе.</string>
     <string name="slack_test_sent">Тестовое сообщение отправлено</string>
     <string name="slack_test_failed">Не удалось отправить тест</string>
     <string name="slack_unbind">Отвязать приложение Slack</string>
@@ -75,7 +75,7 @@
     <string name="slack_tokens_label">Токены App и Bot</string>
     <string name="slack_pair_step1_title">1. Скопируйте код привязки</string>
     <string name="slack_pair_step2_title">2. Откройте ЛС в Slack и отправьте</string>
-    <string name="slack_pair_step2_sub">Код копируется автоматически. Вставьте и отправьте в ЛС приложения Mika.</string>
+    <string name="slack_pair_step2_sub">Код копируется автоматически. Вставьте и отправьте в ЛС приложения JHA.</string>
     <string name="slack_open_dm_short">Открыть ЛС</string>
     <string name="slack_cap_text">Текстовые сообщения и ответы</string>
     <string name="slack_cap_images">Изображения и файлы</string>

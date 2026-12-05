@@ -17,10 +17,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 
-// 任务服务:用户暂停了 Mika 时挡住新任务、停下手上的任务
+// 任务服务:用户暂停了 JHA 时挡住新任务、停下手上的任务
 
 /**
- * 用户暂停了 Mika([MikaPause]):不开始任何新任务,也不从排队里取。
+ * 用户暂停了 JHA([MikaPause]):不开始任何新任务,也不从排队里取。
  * 各入口在发请求前已经查过一次;这里是服务门口的第二道,挡住查过之后、到服务之前用户才暂停的那些。
  */
 internal fun TaskService.pausedBlocks(): Boolean = MikaPause.get(this).paused()
@@ -108,7 +108,7 @@ internal suspend fun replyStopped(outbox: Outbox, channel: Channel, peer: Channe
 }
 
 /**
- * 暂停期间渠道来的新消息(调用方已确认收到):尽力回一句「Mika 已暂停,这条没有开始办」。经可靠送达账本发,
+ * 暂停期间渠道来的新消息(调用方已确认收到):尽力回一句「JHA 已暂停,这条没有开始办」。经可靠送达账本发,
  * 同一条消息只回一次;发不出去就算了,不让它挡住确认、也不让渠道重交。
  */
 internal suspend fun replyPaused(outbox: Outbox, channel: Channel, peer: ChannelPeer, messageId: String) {

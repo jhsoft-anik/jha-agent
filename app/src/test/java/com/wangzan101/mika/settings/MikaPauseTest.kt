@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * 「暂停 Mika」:持久标记是唯一的真相来源,写盘成功才算数;恢复步骤按真实状态算。
+ * 「暂停 JHA」:持久标记是唯一的真相来源,写盘成功才算数;恢复步骤按真实状态算。
  * 暂停/恢复本身要读系统(无障碍列表、无线调试开关),不在 JVM 单测里跑;助手的投影由 core 的
  * BuiltinShellEnginePauseTest 覆盖。
  */

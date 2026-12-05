@@ -32,7 +32,7 @@ internal data class Idea(val task: RecommendedTask, val app: ImageBitmap?, val f
 /** 星云里的一个点:图标、从图标取的主色;[idea] 是它的门面示例,有的才会被光线打到,只做背景的为空。 */
 internal data class NebulaApp(val key: String, val icon: ImageBitmap, val tint: Color, val idea: Idea?)
 
-/** 推广:固定排在问候下面那条的最前面。[appKey] 是星云里对应的点,没有(比如「分享 Mika」)就不放光线。 */
+/** 推广:固定排在问候下面那条的最前面。[appKey] 是星云里对应的点,没有(比如「分享 JHA」)就不放光线。 */
 internal data class Promo(val id: String, val idea: Idea, val appKey: String?)
 
 /** 内置的灵感示例:文字 + 用哪类系统动作找到接它的 App。找不到 App 的不显示。 */
@@ -168,7 +168,7 @@ private fun renderIcon(d: android.graphics.drawable.Drawable): Bitmap {
     return bmp
 }
 
-/** Mika 自己(以及开发版、测试版)不进星云,中间已经是它了。 */
+/** JHA 自己(以及开发版、测试版)不进星云,中间已经是它了。 */
 private fun isOwn(context: Context, pkg: String) = pkg == context.packageName || pkg.startsWith("com.wangzan101.mika")
 
 /** 网站标志画成一块深色底的方图标,和 App 图标一起放进星云。 */

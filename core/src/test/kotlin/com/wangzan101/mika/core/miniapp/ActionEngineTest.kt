@@ -220,7 +220,7 @@ class ActionEngineTest {
     @Test fun undoKeepsLaterEditsToOtherFields() = open().use { db ->
         val e = db.engine()
         e.run("add", p("""{"amount": 35, "note": "午饭"}"""), "user")
-        // 批 2：Mika 改了 note 和 amount
+        // 批 2：JHA 改了 note 和 amount
         e.run("edit", p("""{"_id": 1, "note": "晚饭", "amount": 40}"""), "mika:r1")
         // 之后用户手动又改了 amount
         e.run("edit", p("""{"_id": 1, "amount": 45}"""), "user")

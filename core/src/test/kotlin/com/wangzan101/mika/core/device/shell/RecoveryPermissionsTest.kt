@@ -401,7 +401,7 @@ class RecoveryPermissionsTest {
 
     @Test
     fun pausingDuringTheRestartGapLeavesAccessibilityOff() = runTest {
-        // 去掉 Mika(前两条命令)之后、加回之前用户暂停了 Mika:不加回。
+        // 去掉 JHA(前两条命令)之后、加回之前用户暂停了 JHA:不加回。
         val shell = FakeShell(a11y = "$other:$mika")
         val p = RecoveryPermissions({ shell }, Store(), pkg, paused = { shell.ran.size >= 2 })
         assertTrue(p.restartAccessibility(gapMs = 1_000) is PermissionResult.Failed)

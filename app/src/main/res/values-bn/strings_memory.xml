@@ -10,7 +10,7 @@
     <string name="memory_procedures">কিভাবে-tos</string>
     <string name="memory_fact">তথ্য</string>
     <string name="search">অনুসন্ধান করুন</string>
-    <string name="memory_unreadable">আগের স্মৃতি পড়া যায় না; এটা সরাইয়া রাখা হয় এবং Mika নতুন শুরু.</string>
+    <string name="memory_unreadable">আগের স্মৃতি পড়া যায় না; এটা সরাইয়া রাখা হয় এবং JHA নতুন শুরু.</string>
     <string name="memory_pending_n">%1$d পর্যালোচনা করতে</string>
     <string name="memory_pending">পর্যালোচনা করতে</string>
     <string name="memory_memory">স্মৃতি</string>

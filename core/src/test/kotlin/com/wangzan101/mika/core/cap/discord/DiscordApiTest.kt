@@ -55,8 +55,8 @@ class DiscordApiTest {
         val server = MockWebServer()
         server.start()
         try {
-            server.enqueue(MockResponse().setBody("""{"id":"111","username":"mika_bot","global_name":"Mika","bot":true}"""))
-            server.enqueue(MockResponse().setBody("""{"id":"222","name":"Mika App","flags":524288}"""))
+            server.enqueue(MockResponse().setBody("""{"id":"111","username":"mika_bot","global_name":"JHA","bot":true}"""))
+            server.enqueue(MockResponse().setBody("""{"id":"222","name":"JHA App","flags":524288}"""))
             server.enqueue(MockResponse().setResponseCode(429).setBody("""{"retry_after":0.05}"""))
             server.enqueue(MockResponse().setBody("""{"id":"msg1"}"""))
 

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Socket Mode を使って Slack DM から Mika を操作</string>
+    <string name="slack_entry_subtitle">Socket Mode を使って Slack DM から JHA を操作</string>
     <string name="slack_intro">公開サーバー不要の Slack Socket Mode で個人用 Slack アプリを接続し、プライベート DM からタスクや画像を送信できます。</string>
     <string name="slack_entry_unbound">未接続</string>
     <string name="slack_entry_paused">一時停止</string>
@@ -27,7 +27,7 @@
     <string name="slack_open_bot_dm">ボットの DM を開く</string>
     <string name="slack_waiting_pair">ペアリング DM を待機中…</string>
     <string name="slack_change_tokens">別のトークンを使う</string>
-    <string name="slack_pair_confirmed_reply">Mika とのペアリングが完了しました！この Slack DM からタスクや画像を送信できます。</string>
+    <string name="slack_pair_confirmed_reply">JHA とのペアリングが完了しました！この Slack DM からタスクや画像を送信できます。</string>
     <string name="slack_pair_success">Slack アプリをペアリングしました</string>
     <string name="slack_status_connected">接続済み</string>
     <string name="slack_status_connected_detail">%1$s でプライベート DM を待機しています。</string>
@@ -49,7 +49,7 @@
     <string name="slack_actions_section">操作</string>
     <string name="slack_send_test">テストメッセージを送信</string>
     <string name="slack_sending_test">送信中…</string>
-    <string name="slack_test_message">Mika からのテストです。Slack チャンネルの準備が整いました。</string>
+    <string name="slack_test_message">JHA からのテストです。Slack チャンネルの準備が整いました。</string>
     <string name="slack_test_sent">テストメッセージを送信しました</string>
     <string name="slack_test_failed">テストメッセージの送信に失敗しました</string>
     <string name="slack_unbind">Slack アプリの連携を解除</string>
@@ -75,7 +75,7 @@
     <string name="slack_tokens_label">App・Bot トークン</string>
     <string name="slack_pair_step1_title">1. ペアリングコードをコピー</string>
     <string name="slack_pair_step2_title">2. Slack DM を開いて送信</string>
-    <string name="slack_pair_step2_sub">コードは自動コピーされます。Mika アプリの DM に貼り付けて送信。</string>
+    <string name="slack_pair_step2_sub">コードは自動コピーされます。JHA アプリの DM に貼り付けて送信。</string>
     <string name="slack_open_dm_short">DM を開く</string>
     <string name="slack_cap_text">テキストメッセージと返信</string>
     <string name="slack_cap_images">画像とファイル送信</string>

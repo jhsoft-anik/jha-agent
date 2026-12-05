@@ -6,7 +6,7 @@ on:
       update_snapshots:
         description: 'Regenerate loop-snapshots and upload artifact, skip APK build'
         required: false
-        default: 'false'
+        default: false
         type: boolean
   push:
     branches: [main, master]
@@ -49,7 +49,7 @@ jobs:
       # decodes it temporarily. Every build gets the same signature, so a new
       # APK can replace the old one on the phone and keep its data.
       - name: Decode signing keystore
-        if: inputs.update_snapshots != 'true'
+        if: ${{ !inputs.update_snapshots }}
         env:
           KEYSTORE_B64: ${{ secrets.JHA_KEYSTORE_B64 }}
         run: |
@@ -60,22 +60,26 @@ jobs:
       - name: Raise Gradle heap for CI
         run: |
           set -euo pipefail
-          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
-          sed -i 's/^kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx3g/' gradle.properties
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
+          sed -i 's/^kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx4g/' gradle.properties
           grep -E '^(org.gradle.jvmargs|kotlin.daemon.jvmargs)=' gradle.properties
 
-      - name: Unit tests and snapshot regeneration
-        if: inputs.update_snapshots == 'true'
+      - name: Core tests and snapshot regeneration
+        if: inputs.update_snapshots
         env:
           UPDATE_GOLDEN: "1"
-        run: ./gradlew :core:test :app:testDebugUnitTest -PupdateSnapshots --stacktrace
+        run: ./gradlew :core:test -PupdateSnapshots --stacktrace
 
-      - name: Unit tests (normal)
-        if: inputs.update_snapshots != 'true'
-        run: ./gradlew :core:test :app:testDebugUnitTest --stacktrace
+      - name: Core tests (normal)
+        if: ${{ !inputs.update_snapshots }}
+        run: ./gradlew :core:test --stacktrace
 
-      - name: Upload loop-snapshots artifact
-        if: always() && inputs.update_snapshots == 'true'
+      - name: App unit tests
+        if: ${{ !inputs.update_snapshots }}
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Upload regenerated goldens
+        if: always() && inputs.update_snapshots
         uses: actions/upload-artifact@v4
         with:
           name: loop-snapshots
@@ -91,14 +95,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: jha-agent-test-results
-          path: |
-            core/build/test-results/
-            app/build/test-results/
+          path: "**/build/test-results/**/*.xml"
           if-no-files-found: ignore
           retention-days: 7
 
       - name: Build signed debug APK
-        if: inputs.update_snapshots != 'true'
+        if: ${{ !inputs.update_snapshots }}
         env:
           ORG_GRADLE_PROJECT_jhaStoreFile: ${{ runner.temp }}/jha-release.p12
           ORG_GRADLE_PROJECT_jhaStorePassword: ${{ secrets.JHA_KEYSTORE_PASSWORD }}
@@ -107,17 +109,17 @@ jobs:
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Collect APK
-        if: inputs.update_snapshots != 'true'
+        if: ${{ !inputs.update_snapshots }}
         run: cp app/build/outputs/apk/debug/app-debug.apk jha-agent-debug.apk
 
       - name: Verify APK signature
-        if: inputs.update_snapshots != 'true'
+        if: ${{ !inputs.update_snapshots }}
         run: |
           set -euo pipefail
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs jha-agent-debug.apk
 
       - name: Upload APK
-        if: inputs.update_snapshots != 'true'
+        if: ${{ !inputs.update_snapshots }}
         uses: actions/upload-artifact@v4
         with:
           name: jha-agent-debug
@@ -125,7 +127,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish release with APK
-        if: inputs.update_snapshots != 'true'
+        if: ${{ !inputs.update_snapshots }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}

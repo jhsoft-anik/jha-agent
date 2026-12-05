@@ -136,7 +136,7 @@ class OutwardAskTest {
         val audit = sink.all.filterIsInstance<RunEvent.Approval>().single()
         assertEquals(listOf("model", "send", "External", "false", "required"),
             listOf(audit.source, audit.action, audit.risk, audit.payment.toString(), audit.decision))
-        assertTrue(sink.all.none { it is RunEvent.Confirmation })
+        assertEquals(listOf("required"), sink.all.filterIsInstance<RunEvent.Confirmation>().map { it.decision })
     }
 
     @Test fun approvedSendRunsOnce() = runTest {

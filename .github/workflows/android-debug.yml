@@ -19,7 +19,7 @@ on:
       - ".github/workflows/android-debug.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -45,7 +45,25 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
           restore-keys: gradle-${{ runner.os }}-
 
+      # Fixed signing: the key lives only in repository secrets; the runner
+      # decodes it temporarily. Every build gets the same signature, so a new
+      # APK can replace the old one on the phone and keep its data.
+      - name: Decode signing keystore
+        if: inputs.update_snapshots != 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.JHA_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/jha-release.p12"
+
       # gradle.properties is tuned for a 4 GB phone; CI has more headroom.
+      - name: Raise Gradle heap for CI
+        run: |
+          set -euo pipefail
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
+          sed -i 's/^kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx3g/' gradle.properties
+          grep -E '^(org.gradle.jvmargs|kotlin.daemon.jvmargs)=' gradle.properties
+
       - name: Unit tests and snapshot regeneration
         if: inputs.update_snapshots == 'true'
         run: ./gradlew :core:test :app:testDebugUnitTest -PupdateSnapshots --stacktrace
@@ -63,17 +81,38 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Build debug APK
+      - name: Build signed debug APK
         if: inputs.update_snapshots != 'true'
-        run: >
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace
-          -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
-          -Dkotlin.daemon.jvmargs="-Xmx4g"
+        env:
+          ORG_GRADLE_PROJECT_jhaStoreFile: ${{ runner.temp }}/jha-release.p12
+          ORG_GRADLE_PROJECT_jhaStorePassword: ${{ secrets.JHA_KEYSTORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_jhaKeyAlias: ${{ secrets.JHA_KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_jhaKeyPassword: ${{ secrets.JHA_KEY_PASSWORD }}
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Collect APK
+        if: inputs.update_snapshots != 'true'
+        run: cp app/build/outputs/apk/debug/app-debug.apk jha-agent-debug.apk
+
+      - name: Verify APK signature
+        if: inputs.update_snapshots != 'true'
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs jha-agent-debug.apk
 
       - name: Upload APK
         if: inputs.update_snapshots != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: jha-agent-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: jha-agent-debug.apk
           if-no-files-found: error
+
+      - name: Publish release with APK
+        if: inputs.update_snapshots != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: JHA Agent build ${{ github.run_number }}
+          prerelease: true
+          files: jha-agent-debug.apk

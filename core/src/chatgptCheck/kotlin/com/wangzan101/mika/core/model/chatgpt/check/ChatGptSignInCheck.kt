@@ -230,8 +230,8 @@ private class Check(private val timeoutSec: Long, private val modelArg: String?,
             println("    加密思考:${if (call.opaque != null) "有,下一轮原样回放(store:false)" else "没有(模型没给或不是推理模型)"}")
             println("    ${usage(first.usage)}")
             val now = OffsetDateTime.now().withNano(0).toString()
-            history += Message(Role.Assistant, first.parts, Author.Mika)
-            history += Message(Role.Tool, listOf(Part.ToolResult(call.id, """{"time":"$now"}""", isError = false)), Author.Mika)
+            history += Message(Role.Assistant, first.parts, Author.JHA)
+            history += Message(Role.Tool, listOf(Part.ToolResult(call.id, """{"time":"$now"}""", isError = false)), Author.JHA)
             val second = model.complete(system, history, listOf(tool))
             val text = second.text()
             val more = second.parts.any { it is Part.ToolCall }

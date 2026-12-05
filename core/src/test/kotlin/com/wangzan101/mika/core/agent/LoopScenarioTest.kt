@@ -412,7 +412,7 @@ class LoopScenarioTest {
 
     // 引了 JHA 之前的一段英文回答、再打一句短中文:按整句算会判成换了语言;引的那段不算用户的话,语言提示引打的字,中文回答不退回
     @Test fun quotedReplyFollowsTheUserWords() = runTest {
-        val goal = QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.Mika, ENGLISH_REPLY), "那哪个更值")
+        val goal = QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.JHA, ENGLISH_REPLY), "那哪个更值")
         assertNotNull(ReplyLanguage.mismatch(goal, HEADPHONES_ANSWER))
         val main = fakeModel("main") { answer(HEADPHONES_ANSWER) }
         val end = loop(main, toolDispatcher(FakeScreen())).run(goal)
@@ -424,7 +424,7 @@ class LoopScenarioTest {
 
     // 插话里引了那段英文回答:一样只看插话里打的字
     @Test fun quotedSteerFollowsTheUserWords() = runTest {
-        val steer = QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.Mika, ENGLISH_REPLY), "那哪个更值")
+        val steer = QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.JHA, ENGLISH_REPLY), "那哪个更值")
         assertNotNull(ReplyLanguage.mismatch(steer, HEADPHONES_ANSWER))
         val main = fakeModel("main") { answer(HEADPHONES_ANSWER) }
         val inbox = RunInbox().apply { send(RunInput.Steer("m1", steer)) }

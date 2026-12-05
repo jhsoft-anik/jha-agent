@@ -11,7 +11,7 @@ import org.junit.Test
 /** 用户一句话里他自己的话:这次打的字([UserWords.typed])和记忆、技能的引文认的那份([UserWords.said]),按对话页和浏览器页的拼法。 */
 class UserWordsTest {
     private val tools = toolDispatcher(FakeScreen(), web = FakeWebPort())
-    private val mika = QuoteMessage.Quote(QuoteMessage.From.Mika, "你常用的收货地址是幸福路 8 号")
+    private val mika = QuoteMessage.Quote(QuoteMessage.From.JHA, "你常用的收货地址是幸福路 8 号")
     private val own = QuoteMessage.Quote(QuoteMessage.From.You, "我家猫叫团子")
     private val pdf = listOf("/workspace/inbox/a.pdf" to "2 KB")
 

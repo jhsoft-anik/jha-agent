@@ -446,7 +446,7 @@ object TeachDraft {
     private suspend fun ask(model: ChatModel, session: TeachSession, route: TeachRoute): String? = try {
         val reply = model.complete(
             Prompts.role("teach_skill"),
-            listOf(Message(Role.User, listOf(Part.Text(request(session, route))), Author.Mika)),
+            listOf(Message(Role.User, listOf(Part.Text(request(session, route))), Author.JHA)),
             emptyList(),
         )
         reply.parts.filterIsInstance<Part.Text>().joinToString("") { it.text }.trim().takeIf { it.isNotEmpty() }

@@ -124,7 +124,7 @@ class FallbackChatModelTest {
     fun backupSeesStrippedHistoryAndStreamIsReset() = runBlocking {
         val history = listOf(
             Message(Role.User, listOf(Part.Text("hi")), Author.User),
-            Message(Role.Assistant, listOf(Part.Thinking("t", opaque = "sig"), Part.ToolCall("c1", "tool", "{}", opaque = "x")), Author.Mika),
+            Message(Role.Assistant, listOf(Part.Thinking("t", opaque = "sig"), Part.ToolCall("c1", "tool", "{}", opaque = "x")), Author.JHA),
         )
         var primarySaw: List<Message>? = null
         var backupSaw: List<Message>? = null

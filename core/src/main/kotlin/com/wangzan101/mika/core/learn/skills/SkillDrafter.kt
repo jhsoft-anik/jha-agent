@@ -193,7 +193,7 @@ class SkillDrafter(private val model: ChatModel) {
         // 已有技能的名字照原样给(换了数字就对不上了);它们是用户自己的技能,不是这一次的值
         val request = SkillRedactor.scrubNumbers(SkillRedactor.redact(request(input), literals), keepDigits) + "\n" + existingSkills(existing)
         val reply = try {
-            model.complete(PROMPT, listOf(Message(Role.User, listOf(Part.Text(request)), Author.Mika)), emptyList())
+            model.complete(PROMPT, listOf(Message(Role.User, listOf(Part.Text(request)), Author.JHA)), emptyList())
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

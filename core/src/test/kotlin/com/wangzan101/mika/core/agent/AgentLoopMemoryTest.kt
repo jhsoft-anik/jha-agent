@@ -359,7 +359,7 @@ class AgentLoopMemoryTest {
         val model = FakeModel(save, finishReply)
         runBlocking {
             AgentLoop(model, toolDispatcher(FakeScreen(), memory = s, utterances = said), "B", memory = s)
-                .run(QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.Mika, MIKA_ADDRESS), "这个地址对不对"))
+                .run(QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.JHA, MIKA_ADDRESS), "这个地址对不对"))
         }
         val result = model.requests[1].last { it.role == Role.Tool }.parts.filterIsInstance<Part.ToolResult>().single().content
         assertTrue(result, "quote_not_from_user" in result)
@@ -396,7 +396,7 @@ class AgentLoopMemoryTest {
     @Test fun quotedSteerAddsOnlyTheTypedWords() = runBlocking {
         val s = store()
         val said = UserUtterances()
-        val inbox = RunInbox().apply { send(RunInput.Steer("m1", QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.Mika, MIKA_ADDRESS), "换成这个"))) }
+        val inbox = RunInbox().apply { send(RunInput.Steer("m1", QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.JHA, MIKA_ADDRESS), "换成这个"))) }
         AgentLoop(FakeModel(finishReply), toolDispatcher(FakeScreen(), memory = s, utterances = said), "B", memory = s)
             .run(RunSpec(RunId("r1"), "帮我下单", "thread-1"), inbox)
         assertEquals(listOf("帮我下单", "换成这个"), said.all)
@@ -410,7 +410,7 @@ class AgentLoopMemoryTest {
         val loop = AgentLoop(FakeModel(ask, finishReply, finishReply), toolDispatcher(FakeScreen(), memory = s, utterances = said), "B", memory = s)
         val run = async { loop.run("帮我下单") }
         withTimeout(5_000) { loop.state.first { it is TaskState.WaitingInput } }
-        assertTrue(loop.answerInput(QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.Mika, MIKA_ADDRESS), "就这个")))
+        assertTrue(loop.answerInput(QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.JHA, MIKA_ADDRESS), "就这个")))
         run.await()
         assertEquals(listOf("帮我下单", "就这个"), said.all)
     }
@@ -563,11 +563,11 @@ class AgentLoopMemoryTest {
 
 class MemoryBlockCompressionTest {
     @Test fun memoryBlockSurvivesAggressiveCompression() {
-        val block = Message(Role.User, listOf(Part.Text("Memories about the user (things the user told you; may be out of date; when they conflict with what the user says now, follow what they say now):\n1. 用户点外卖不要香菜")), Author.Mika)
-        val history = mutableListOf(block, Message(Role.User, listOf(Part.Text("帮我点个外卖")), Author.Mika))
+        val block = Message(Role.User, listOf(Part.Text("Memories about the user (things the user told you; may be out of date; when they conflict with what the user says now, follow what they say now):\n1. 用户点外卖不要香菜")), Author.JHA)
+        val history = mutableListOf(block, Message(Role.User, listOf(Part.Text("帮我点个外卖")), Author.JHA))
         repeat(30) { i ->
-            history += Message(Role.Assistant, listOf(Part.ToolCall("c$i", "phone_observe", "{}")), Author.Mika)
-            history += Message(Role.Tool, listOf(Part.ToolResult("c$i", "{\"ok\":true,\"x\":\"" + "很".repeat(500) + "\"}", false)), Author.Mika)
+            history += Message(Role.Assistant, listOf(Part.ToolCall("c$i", "phone_observe", "{}")), Author.JHA)
+            history += Message(Role.Tool, listOf(Part.ToolResult("c$i", "{\"ok\":true,\"x\":\"" + "很".repeat(500) + "\"}", false)), Author.JHA)
         }
         val out = ContextCompressor(TOOLS).compress(history, contextTokens = 2_000, aggressive = true)
         assertTrue(out.foldedSteps > 0)

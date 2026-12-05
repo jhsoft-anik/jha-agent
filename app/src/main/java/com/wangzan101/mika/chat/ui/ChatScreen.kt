@@ -789,7 +789,7 @@ fun ChatScreen(
                 onSaveTask = if (recommendationStore != null && m.from == QuoteMessage.From.You && m.text.isNotBlank()) ({
                     closeMenu { saveTaskPrompt = m.text }
                 }) else null,
-                onSaveChecklist = if (checklistStore != null && m.from == QuoteMessage.From.Mika && m.text.isNotBlank() && ui.conversationId != null) ({
+                onSaveChecklist = if (checklistStore != null && m.from == QuoteMessage.From.JHA && m.text.isNotBlank() && ui.conversationId != null) ({
                     closeMenu {
                         checklistIncoming = ChecklistSource(ui.conversationId!!, m.key, m.text)
                         showChecklists = true

@@ -164,8 +164,8 @@ class PageValuesTest {
         val call = Part.ToolCall("c1", "t", "{}")
         val messages = listOf(
             Message(Role.User, listOf(Part.Text(asked)), Author.User),
-            Message(Role.Assistant, listOf(call), Author.Mika),
-            Message(Role.Tool, listOf(Part.ToolResult("c1", """{"said":"$asked"}""", false)), Author.Mika),
+            Message(Role.Assistant, listOf(call), Author.JHA),
+            Message(Role.Tool, listOf(Part.ToolResult("c1", """{"said":"$asked"}""", false)), Author.JHA),
         )
         (model as StreamingChatModel).completeStreaming("目标：$asked", messages, emptyList()) {}
         val wrapped = "查 " + Untrusted.wrap("牛奶", PageValues.SOURCE)

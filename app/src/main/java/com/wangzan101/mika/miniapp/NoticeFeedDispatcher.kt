@@ -309,7 +309,7 @@ class NoticeFeedDispatcher(
         private suspend fun extractWithLightModel(app: Context, prompt: String): String? {
             val providers = ProviderStore.get(app)
             val model = providers.modelFor(ModelRole.Light) ?: providers.modelFor(ModelRole.Main) ?: return null
-            val reply = model.complete("", listOf(Message(Role.User, listOf(Part.Text(prompt)), Author.Mika)), emptyList())
+            val reply = model.complete("", listOf(Message(Role.User, listOf(Part.Text(prompt)), Author.JHA)), emptyList())
             return reply.parts.filterIsInstance<Part.Text>().joinToString("") { it.text }
         }
     }

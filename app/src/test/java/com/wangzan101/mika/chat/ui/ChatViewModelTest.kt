@@ -213,7 +213,7 @@ class ChatViewModelTest {
         runCurrent()
         vm.openConversation("original")
         vm.input("draft to keep")
-        vm.quote(QuoteMessage.From.Mika, "quoted result")
+        vm.quote(QuoteMessage.From.JHA, "quoted result")
         active.value = listOf("step")
         emit(TaskState.Running(1, "working"))
         vm.openWorkflowConversation("step")
@@ -233,7 +233,7 @@ class ChatViewModelTest {
         runCurrent()
         vm.openConversation("a")
         vm.input("draft A")
-        vm.quote(QuoteMessage.From.Mika, "answer A")
+        vm.quote(QuoteMessage.From.JHA, "answer A")
         vm.attach(listOf("content://files/a.pdf"))
         runCurrent()
         vm.openConversation("b")
@@ -1467,7 +1467,7 @@ class ChatViewModelTest {
         val oldImage = SharedDraftAttachment("old.jpg", "old.jpg", 1)
         assertTrue(vm.openSharedDraft(SharedDraft("", "原有草稿", oldImage), inCurrentConversation = true))
         val currentId = vm.ui.value.conversationId!!
-        vm.quote(QuoteMessage.From.Mika, "被引用的回复")
+        vm.quote(QuoteMessage.From.JHA, "被引用的回复")
 
         // 已有草稿时收到后台分享:先挂入 pendingSharedDraft 等用户选择,原草稿不动。
         val cancelledImage = SharedDraftAttachment("cancelled.jpg", "cancelled.jpg", 1)
@@ -2606,7 +2606,7 @@ class ChatViewModelTest {
         val vm = vm()
         vm.send("当前任务", ok)
         emit(TaskState.Running(1, "在做"))
-        val quote = QuoteMessage.Quote(QuoteMessage.From.Mika, "明天有雨")
+        val quote = QuoteMessage.Quote(QuoteMessage.From.JHA, "明天有雨")
         steerFlow.value = listOf(SteerNote("s1", QuoteMessage.compose(quote, "改这句话"), SteerState.Pending))
         runCurrent()
         vm.quote(QuoteMessage.From.You, "正在写的引用")
@@ -2670,7 +2670,7 @@ class ChatViewModelTest {
         assertEquals(listOf(SteerState.Received, SteerState.Withdrawn), vm.ui.value.exchanges.single().steers.map { it.state })
         // 只有字和引用的照旧能编辑
         assertTrue(editableSteer("改这句话"))
-        assertTrue(editableSteer(QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.Mika, "明天有雨"), "改这句话")))
+        assertTrue(editableSteer(QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.JHA, "明天有雨"), "改这句话")))
     }
 
     // 任务在跑时别处插的话(悬浮胶囊等)挂在这一问一答下面;去向由服务报回来
@@ -2805,8 +2805,8 @@ class ChatViewModelTest {
     // 引用随下一句话发出去,发完就清掉;只有引用没写话时不发
     @Test fun quoteGoesWithTheNextMessage() = runTest {
         val vm = vm()
-        vm.quote(QuoteMessage.From.Mika, "  明天有小雨 ")
-        assertEquals(QuoteMessage.Quote(QuoteMessage.From.Mika, "明天有小雨"), vm.ui.value.quote)
+        vm.quote(QuoteMessage.From.JHA, "  明天有小雨 ")
+        assertEquals(QuoteMessage.Quote(QuoteMessage.From.JHA, "明天有小雨"), vm.ui.value.quote)
         assertFalse(vm.send("  ", ok))
         assertTrue(calls.isEmpty())
 
@@ -2818,7 +2818,7 @@ class ChatViewModelTest {
 
         // 去掉引用:照常只发话
         emit(TaskState.Succeeded("要带"))
-        vm.quote(QuoteMessage.From.Mika, "x")
+        vm.quote(QuoteMessage.From.JHA, "x")
         vm.clearQuote()
         vm.send("再快一点", ok)
         assertEquals("start:再快一点", calls.last())
@@ -2830,10 +2830,10 @@ class ChatViewModelTest {
         val id = store.newConversation()
         store.append(id, Turn("查天气", "晴", "succeeded"))
         val vm = vm(store)
-        vm.quote(QuoteMessage.From.Mika, "晴")
+        vm.quote(QuoteMessage.From.JHA, "晴")
         vm.openConversation(id)
         assertNull(vm.ui.value.quote)
-        vm.quote(QuoteMessage.From.Mika, "晴")
+        vm.quote(QuoteMessage.From.JHA, "晴")
         vm.newConversation()
         assertNull(vm.ui.value.quote)
     }
@@ -2842,7 +2842,7 @@ class ChatViewModelTest {
     @Test fun quotedTurnsSurviveReopening() = runTest {
         val store = ConversationStore(tmp.newFolder())
         val id = store.newConversation()
-        val quoted = QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.Mika, "晴"), "那后天呢")
+        val quoted = QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.JHA, "晴"), "那后天呢")
         store.append(id, Turn("查天气", "晴", "succeeded"))
         store.append(id, Turn(quoted, "多云", "succeeded", steers = listOf(QuoteMessage.compose(QuoteMessage.Quote(QuoteMessage.From.You, "查天气"), "顺便看风"))))
         val vm = vm(store)
@@ -2850,7 +2850,7 @@ class ChatViewModelTest {
         val (old, new) = vm.ui.value.exchanges
         assertNull(QuoteMessage.parse(old.goal).quote)
         assertEquals("查天气", QuoteMessage.parse(old.goal).words)
-        assertEquals(QuoteMessage.Quote(QuoteMessage.From.Mika, "晴"), QuoteMessage.parse(new.goal).quote)
+        assertEquals(QuoteMessage.Quote(QuoteMessage.From.JHA, "晴"), QuoteMessage.parse(new.goal).quote)
         assertEquals("那后天呢", QuoteMessage.parse(new.goal).words)
         assertEquals("顺便看风", QuoteMessage.parse(new.steers.single().text).words)
         assertEquals("查天气", ChatCopy.title(vm.ui.value.exchanges))

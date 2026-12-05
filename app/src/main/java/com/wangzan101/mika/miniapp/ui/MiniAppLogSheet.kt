@@ -69,7 +69,7 @@ enum class LogSource(@StringRes val label: Int?) {
 
 internal fun logSource(source: String): LogSource = when {
     source == "user" -> LogSource.You
-    source.startsWith("mika:") -> LogSource.Mika
+    source.startsWith("mika:") -> LogSource.JHA
     source == "mcp" -> LogSource.Computer
     source.startsWith("feed:") -> LogSource.Feed
     source.startsWith("script:") -> LogSource.Script

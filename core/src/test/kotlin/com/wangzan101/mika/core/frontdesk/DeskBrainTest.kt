@@ -61,7 +61,7 @@ class DeskBrainTest {
         LlmBrain(model, "rules", emptyList()).notice("Task A finished: booked", ctx)
         val last = model.seen.single().last()
         assertEquals(Role.User, last.role)
-        assertEquals(Author.Mika, last.author)
+        assertEquals(Author.JHA, last.author)
         assertTrue(last.text().startsWith("[update] "))
         assertEquals("[update] Task A finished: booked", last.text())
         assertEquals("订好了，七点。", ctx.said.toString())
@@ -179,7 +179,7 @@ class DeskBrainTest {
         model.seen.forEachIndexed { i, messages ->
             val last = messages.last()
             assertEquals(Role.User, last.role)
-            assertEquals(Author.Mika, last.author)
+            assertEquals(Author.JHA, last.author)
             assertTrue(last.uncached)
             assertTrue(last.text().startsWith(LlmBrain.BACKGROUND_PREFIX))
             assertTrue(last.text().endsWith("BOARD v${i + 1}"))

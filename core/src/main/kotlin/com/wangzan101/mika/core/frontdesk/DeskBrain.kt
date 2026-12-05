@@ -81,12 +81,12 @@ class LlmBrain(
     }
 
     override suspend fun lateResult(name: String, result: JsonObject, ctx: ReplyContext) {
-        addUser(lateResultNote(name, result.toString()), Author.Mika)
+        addUser(lateResultNote(name, result.toString()), Author.JHA)
         run(ctx)
     }
 
     override suspend fun notice(text: String, ctx: ReplyContext) {
-        addUser(UPDATE_PREFIX + text, Author.Mika)
+        addUser(UPDATE_PREFIX + text, Author.JHA)
         run(ctx)
     }
 
@@ -104,7 +104,7 @@ class LlmBrain(
                 if (turn.userText.isNotBlank()) seeded.addText(Role.User, turn.userText, Author.User)
                 // 写回会话的结果是完整原文:最近一条带全文(用户正看着它追问),更早的截短,只要知道办成了什么
                 val cap = if (i == latest) DESK_SEED_LATEST_MAX_CHARS else DESK_RESULT_MAX_CHARS
-                if (turn.outcome.isNotBlank() && seeded.isNotEmpty()) seeded.addText(Role.Assistant, turn.outcome.take(cap), Author.Mika)
+                if (turn.outcome.isNotBlank() && seeded.isNotEmpty()) seeded.addText(Role.Assistant, turn.outcome.take(cap), Author.JHA)
             }
             seeded.forEach(::add)
         }
@@ -124,7 +124,7 @@ class LlmBrain(
     override fun remember(assistantText: String) {
         synchronized(lock) {
             if (history.isEmpty()) opening.append(assistantText).append('\n')
-            else history += Message(Role.Assistant, listOf(Part.Text(assistantText)), Author.Mika)
+            else history += Message(Role.Assistant, listOf(Part.Text(assistantText)), Author.JHA)
         }
     }
 
@@ -132,7 +132,7 @@ class LlmBrain(
         repeat(maxToolRounds) { round ->
             val reply = complete(ctx, step = round + 1)
             val calls = reply.filterIsInstance<Part.ToolCall>()
-            add(Message(Role.Assistant, reply.filterNot { it is Part.Thinking }.ifEmpty { listOf(Part.Text("")) }, Author.Mika))
+            add(Message(Role.Assistant, reply.filterNot { it is Part.Thinking }.ifEmpty { listOf(Part.Text("")) }, Author.JHA))
             if (calls.isEmpty()) return
             val results = mutableListOf<Part>()
             try {
@@ -148,7 +148,7 @@ class LlmBrain(
                     calls.filter { it.id !in answered }.forEach {
                         results += Part.ToolResult(it.id, """{"status":"interrupted"}""", isError = true)
                     }
-                    add(Message(Role.Tool, results, Author.Mika))
+                    add(Message(Role.Tool, results, Author.JHA))
                 }
             }
         }
@@ -162,7 +162,7 @@ class LlmBrain(
         val messages = background?.let { source ->
             val lastUserText = past.lastOrNull { it.role == Role.User && it.author == Author.User }
                 ?.parts?.filterIsInstance<Part.Text>()?.joinToString("") { it.text }.orEmpty()
-            renderBackground(source, lastUserText)?.let { past + Message(Role.User, listOf(Part.Text(BACKGROUND_PREFIX + it)), Author.Mika, uncached = true) }
+            renderBackground(source, lastUserText)?.let { past + Message(Role.User, listOf(Part.Text(BACKGROUND_PREFIX + it)), Author.JHA, uncached = true) }
         } ?: past
         val requestContext: CoroutineContext =
             if (recordRequest && currentCoroutineContext()[ConversationMeter] != null) ConversationMeter.MainRequest(step)

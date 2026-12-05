@@ -44,7 +44,7 @@ class ProactiveRetryBudgetTest {
             beforeCall = { checks++; ProactiveBudget.check(0, limit, calls) },
             beforeRetry = { _, started -> retryChecks++; ProactiveBudget.check(0, limit, calls + started) },
         )
-        suspend fun ask() = model.complete("s", listOf(Message(Role.User, listOf(Part.Text("hi")), Author.Mika)), emptyList())
+        suspend fun ask() = model.complete("s", listOf(Message(Role.User, listOf(Part.Text("hi")), Author.JHA)), emptyList())
     }
 
     // 只剩最后一次额度:第一个请求发出去了,服务不认参数要再发一个——不发,次数停在上限上

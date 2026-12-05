@@ -14,7 +14,7 @@ import com.wangzan101.mika.chat.ui.ScreenCopy
 class QuoteMessageTest {
     @get:Rule val texts = ChineseTexts()
 
-    private val mika = QuoteMessage.Quote(QuoteMessage.From.Mika, "明天上午有小雨\n下午转晴")
+    private val mika = QuoteMessage.Quote(QuoteMessage.From.JHA, "明天上午有小雨\n下午转晴")
 
     // 引用加附件:附件行接在话后面,拆的时候各归各
     @Test fun quotesAndAttachmentsTogether() {

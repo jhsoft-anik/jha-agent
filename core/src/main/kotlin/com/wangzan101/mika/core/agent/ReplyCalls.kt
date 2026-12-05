@@ -38,7 +38,7 @@ internal class ReplyCalls(parts: List<Part>, accept: (CompletionPlanBlock.Extrac
                 put("message", Feedback["parallel_call_skipped"])
             }.toString(), isError = true)
         }
-        return Message(Role.Tool, results, Author.Mika)
+        return Message(Role.Tool, results, Author.JHA)
     }
 
     /** 回复被输出上限截断:参数可能只写了一半,一个调用也不执行,每个动作调用回一条截断错误让模型重来。 */
@@ -48,7 +48,7 @@ internal class ReplyCalls(parts: List<Part>, accept: (CompletionPlanBlock.Extrac
             put("error", TRUNCATED_CALL)
             put("message", Feedback["truncated_call"])
         }.toString(), isError = true)
-    }, Author.Mika)
+    }, Author.JHA)
 
     companion object {
         const val TRUNCATED_CALL = "truncated_tool_call"

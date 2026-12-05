@@ -31,9 +31,9 @@ class VoiceCallFeedTest {
         feed.onUser("天气", isFinal = true)
         feed.onAssistantDraft("好的,")
         feed.onAssistantDraft("好的,我看")
-        assertEquals(Triple(Speaker.Mika, "好的,我看", true), feed.said().last())
+        assertEquals(Triple(Speaker.JHA, "好的,我看", true), feed.said().last())
         feed.onAssistant("好的,我看", isFinal = false)
-        assertEquals(Triple(Speaker.Mika, "好的,我看", false), feed.said().last())
+        assertEquals(Triple(Speaker.JHA, "好的,我看", false), feed.said().last())
         feed.onAssistantDraft("明天多云")
         assertEquals("被打断后的新一段另起一条", 3, feed.items.value.size)
     }

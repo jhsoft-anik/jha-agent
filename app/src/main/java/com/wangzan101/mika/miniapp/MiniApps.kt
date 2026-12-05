@@ -229,7 +229,7 @@ class MiniApps private constructor(context: Context) {
         val prompt = Suggestions.prompt(store.manifest(id), port.card(id).orEmpty(), todo, userWords = "")
         val reply = withTimeoutOrNull(DRAFT_TIMEOUT_MS) {
             // 提示里已经把名片和用户的话包好了，整段当一条消息发
-            model.complete("", listOf(Message(Role.User, listOf(Part.Text(prompt)), Author.Mika)), emptyList())
+            model.complete("", listOf(Message(Role.User, listOf(Part.Text(prompt)), Author.JHA)), emptyList())
         } ?: run {
             Log.w(TAG, "drafting a suggestion for $id timed out")
             return

@@ -36,7 +36,7 @@ class MiniAppManageTest {
 
     @Test fun sourcesAreNamedByKind() {
         assertEquals(LogSource.You, logSource("user"))
-        assertEquals(LogSource.Mika, logSource("mika:run-1"))
+        assertEquals(LogSource.JHA, logSource("mika:run-1"))
         assertEquals(LogSource.Computer, logSource("mcp"))
         assertEquals(LogSource.Feed, logSource("feed:bank"))
         assertEquals(LogSource.Script, logSource("script:categorize"))

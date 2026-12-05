@@ -22,7 +22,7 @@ import org.junit.Test
 class ClientHeadersTest {
     private lateinit var server: MockWebServer
     private val caps = Capabilities(toolCalls = true, vision = false, contextTokens = 64_000, reasoning = false)
-    private val user = listOf(Message(Role.User, listOf(Part.Text("hi")), Author.Mika))
+    private val user = listOf(Message(Role.User, listOf(Part.Text("hi")), Author.JHA))
     private val session = ModelSession.of("conversation-1")
     private val headers = ClientHeaders.of("JHA/9.9.9", "x-test-session", session)
 

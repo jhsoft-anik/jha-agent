@@ -101,7 +101,7 @@ class ChatBranchTest {
     @Test fun editableMessagePartsRoundTripsMetadataWhenEditingWordsAndQuote() {
         val page = AttachedPage.Page("https://example.com/doc", "Docs", "selected")
         val quote = com.wangzan101.mika.core.agent.QuoteMessage.Quote(
-            com.wangzan101.mika.core.agent.QuoteMessage.From.Mika,
+            com.wangzan101.mika.core.agent.QuoteMessage.From.JHA,
             "earlier answer",
         )
         val inner = com.wangzan101.mika.core.agent.AttachmentLines.compose(

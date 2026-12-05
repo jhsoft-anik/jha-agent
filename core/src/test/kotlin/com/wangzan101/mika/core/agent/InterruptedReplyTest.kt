@@ -64,7 +64,7 @@ class InterruptedReplyTest {
     }
 
     private fun List<Message>.mikaTexts() =
-        filter { it.role == Role.Assistant && it.author == Author.Mika }.map { m -> m.parts.filterIsInstance<Part.Text>().joinToString("") { it.text } }
+        filter { it.role == Role.Assistant && it.author == Author.JHA }.map { m -> m.parts.filterIsInstance<Part.Text>().joinToString("") { it.text } }
 
     @Test fun keepsTheTextTheUserSawRightBeforeTheSteer() = runTest {
         val events = Events()

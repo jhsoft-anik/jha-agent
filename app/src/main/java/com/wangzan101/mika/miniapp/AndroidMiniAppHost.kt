@@ -44,7 +44,7 @@ class AndroidMiniAppHost(context: Context) : MiniAppHost {
     override suspend fun ai(appId: String, prompt: String): String {
         val reply = model().complete(
             Prompts.role("miniapp_ai"),
-            listOf(Message(Role.User, listOf(Part.Text(prompt)), Author.Mika)),
+            listOf(Message(Role.User, listOf(Part.Text(prompt)), Author.JHA)),
             emptyList(),
         )
         return reply.parts.filterIsInstance<Part.Text>().joinToString("") { it.text }.trim()

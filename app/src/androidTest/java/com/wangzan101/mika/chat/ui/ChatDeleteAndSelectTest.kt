@@ -129,7 +129,7 @@ class ChatDeleteAndSelectTest {
         show(vm, drawerOpen = false)
         compose.onNodeWithTag("composer-field").performTextReplacement("下周的安排")
         compose.runOnUiThread {
-            vm.quote(QuoteMessage.From.Mika, "晴")
+            vm.quote(QuoteMessage.From.JHA, "晴")
             vm.attach(listOf("content://test/plan.pdf"))
         }
         compose.waitForIdle()

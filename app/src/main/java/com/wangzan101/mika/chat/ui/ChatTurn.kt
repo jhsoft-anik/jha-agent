@@ -354,7 +354,7 @@ private fun SteerStepPill(text: String) {
 internal fun AnswerArea(key: String, answer: String, modifier: Modifier, content: @Composable () -> Unit) {
     val plain = remember(answer) { MarkdownModel.toPlainText(answer) }
     MessageArea(
-        key, QuoteMessage.From.Mika, plain, "selectable-answer", modifier,
+        key, QuoteMessage.From.JHA, plain, "selectable-answer", modifier,
         lifted = {
             LiftedMessage(MikaShapes.AnswerBubble, MikaTheme.colors.surface) {
                 MarkdownText(answer, AnswerText.copy(color = MikaTheme.colors.ink), Modifier.padding(horizontal = 14.dp, vertical = 12.dp), streaming = false)

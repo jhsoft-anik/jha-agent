@@ -45,7 +45,7 @@ class VisionService(
     /** 可信度随本次回答返回,并发或后续复看不能改变坐标所属模型的属性。 */
     suspend fun askWithGrounding(system: String, text: String, images: List<ByteArray>): Answer {
         val parts = listOf(Part.Text(text)) + images.map { ModelImage.part(it, ops) }
-        val messages = listOf(Message(Role.User, parts, Author.Mika))
+        val messages = listOf(Message(Role.User, parts, Author.JHA))
         var lastError: ModelError? = null
 
         for (i in chain.indices) {

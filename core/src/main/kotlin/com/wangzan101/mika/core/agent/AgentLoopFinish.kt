@@ -71,7 +71,7 @@ internal suspend fun AgentLoop.keepInterrupted(history: MutableList<Message>, in
     val partial = current?.takeIf { it.step == step }?.preview?.trim()
     if (current?.preview != null) _state.value = current.copy(preview = null)
     if (!partial.isNullOrEmpty() && steers.isNotEmpty()) {
-        history += Message(Role.Assistant, listOf(Part.Text(partial)), Author.Mika)
+        history += Message(Role.Assistant, listOf(Part.Text(partial)), Author.JHA)
         emit(RunEvent.State(now(), "reply_interrupted", RunEvent.clip(Redactor.text(partial))))
     }
     appendSteers(history, steers)
@@ -147,7 +147,7 @@ internal suspend fun AgentLoop.finalTurn(
         parsed.stage?.let { stages?.reported(it) }
         acceptProgress(parsed)
         val text = parsed.text
-        history += Message(Role.Assistant, cleanReplyParts(reply.parts, text), Author.Mika)
+        history += Message(Role.Assistant, cleanReplyParts(reply.parts, text), Author.JHA)
             .also { caller.noteReply(it, used, reply.usage) }
         val calls = ReplyCalls(reply.parts, ::acceptProgress)
         val call = calls.actions.firstOrNull { tools.verb(it.name) in TurnPolicy.FINAL_VERBS }

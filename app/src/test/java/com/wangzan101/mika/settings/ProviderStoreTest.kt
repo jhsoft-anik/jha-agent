@@ -272,7 +272,7 @@ class ProviderStoreTest {
             val pid = s.list().first { it.id == c.id }.providerId
             try {
                 val m = s.modelForConfig(c.id)!!
-                val reply = m.complete("s", listOf(Message(Role.User, listOf(Part.Text("hi")), Author.Mika)), emptyList())
+                val reply = m.complete("s", listOf(Message(Role.User, listOf(Part.Text("hi")), Author.JHA)), emptyList())
                 assertEquals("hi", reply.parts.filterIsInstance<Part.Text>().joinToString("") { it.text })
                 // 轮询位置跨注册保留(#757):先后两棒各用一把,不假设哪把先跑
                 val first = server.takeRequest().getHeader("Authorization")

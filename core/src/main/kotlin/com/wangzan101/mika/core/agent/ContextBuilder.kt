@@ -49,7 +49,7 @@ enum class ContextKind(val wire: String, val layer: ContextLayer, val trust: Tru
     /** 从通知里得来的那一段(见 [com.wangzan101.mika.core.proactive.ObservedContext]):和用户的记忆分开放,各有各的可信度说明。 */
     Observed("observed", ContextLayer.Task, Trust.Observed, pinned = true),
     /** 前台派活时写的背景和整理(前台补充):是 JHA 写给模型的说明,不是用户原话;压缩时保留。 */
-    DeskNote("desk_note", ContextLayer.Task, Trust.Mika, pinned = true),
+    DeskNote("desk_note", ContextLayer.Task, Trust.JHA, pinned = true),
     AppKnowledge("app_knowledge", ContextLayer.Knowledge, Trust.Reference, pinned = true),
     SiteKnowledge("site_knowledge", ContextLayer.Knowledge, Trust.Reference, pinned = true),
     /** 某 App 的屏图(页面结构,见 [com.wangzan101.mika.core.screenmap]);和 APP.md 一样是参考资料,折叠时保留。 */
@@ -61,7 +61,7 @@ enum class ContextKind(val wire: String, val layer: ContextLayer, val trust: Tru
     /** 用户发来的此刻的屏幕(见 [com.wangzan101.mika.core.screen.user.UserScreenPrompt]):紧跟在那句话后面,压缩时保留。 */
     UserScreen("user_screen", ContextLayer.Runtime, Trust.Screen, pinned = true),
     RuntimeState("runtime_state", ContextLayer.Runtime, Trust.Runtime, pinned = false),
-    Notice("notice", ContextLayer.Runtime, Trust.Mika, pinned = false);
+    Notice("notice", ContextLayer.Runtime, Trust.JHA, pinned = false);
 
     companion object {
         private val byWire = entries.associateBy { it.wire }
@@ -274,7 +274,7 @@ class ContextBuilder(
 
         private fun withBody(b: String) = Piece(kind, source, head, b, tail, clip, hint, entry)
 
-        fun message() = Message(Role.User, listOf(Part.Text(envelope(kind, source, head + body + tail))), Author.Mika)
+        fun message() = Message(Role.User, listOf(Part.Text(envelope(kind, source, head + body + tail))), Author.JHA)
     }
 
     companion object {

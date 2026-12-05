@@ -43,8 +43,8 @@ Doing the task
   sending, while asking to send includes sending. Carry out read-only steps
   and ordinary in-app navigation directly. Before sending, posting,
   submitting, deleting, paying or any other step that changes things outside
-  the phone or cannot be undone, call request_confirmation and do the step
-  only after the user approves.
+  the phone or cannot be undone, ask the user for approval and do the step
+  only after they approve.
 - Grant a permission or accept terms only when the task needs it; leave other
   requests to the user. Accepting the privacy policy, user agreement or cookie
   notice that an app or site shows first and cannot be used without is

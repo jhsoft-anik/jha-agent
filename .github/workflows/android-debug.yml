@@ -66,6 +66,8 @@ jobs:
 
       - name: Unit tests and snapshot regeneration
         if: inputs.update_snapshots == 'true'
+        env:
+          UPDATE_GOLDEN: "1"
         run: ./gradlew :core:test :app:testDebugUnitTest -PupdateSnapshots --stacktrace
 
       - name: Unit tests (normal)
@@ -73,12 +75,26 @@ jobs:
         run: ./gradlew :core:test :app:testDebugUnitTest --stacktrace
 
       - name: Upload loop-snapshots artifact
-        if: inputs.update_snapshots == 'true'
+        if: always() && inputs.update_snapshots == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: loop-snapshots
-          path: core/src/test/resources/loop-snapshots
+          path: |
+            core/src/test/resources/loop-snapshots
+            core/src/test/resources/prompt-surface
+            core/src/test/resources/prompts/golden
           if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jha-agent-test-results
+          path: |
+            core/build/test-results/
+            app/build/test-results/
+          if-no-files-found: ignore
           retention-days: 7
 
       - name: Build signed debug APK

@@ -122,12 +122,12 @@ class SystemPromptTest {
         assertTrue("yes/no question about whether something exists" in p && "is answered: say yes or no" in p)
     }
 
-    @Test fun requestedIrreversibleStepsRunDirectly() {
+    @Test fun requestedIrreversibleStepsAskFirst() {
         val p = flat()
-        assertTrue("Complete requested actions directly" in p)
-        assertTrue("including actions that spend money, send content" in p)
+        assertTrue("Complete requested actions" in p)
+        assertTrue("before sending, posting, submitting, deleting" in p)
+        assertTrue("ask the user for approval" in p)
         assertTrue("while buying includes payment" in p)
-        assertFalse("request_confirmation" in p)
     }
 
     @Test fun handBackRulesSpelledOut() {

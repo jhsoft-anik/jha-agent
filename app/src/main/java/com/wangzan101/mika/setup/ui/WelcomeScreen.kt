@@ -71,6 +71,10 @@ fun WelcomeScreen(onStart: () -> Unit) {
                     WelcomeCopy.NOTE, Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 12.dp, start = 16.dp, end = 16.dp),
                     style = MikaType.Hint, color = c.ink3, textAlign = TextAlign.Center,
                 )
+                Text(
+                    WelcomeCopy.AUTOMATION, Modifier.fillMaxWidth().padding(bottom = 12.dp, start = 16.dp, end = 16.dp),
+                    style = MikaType.Hint, color = c.ink3, textAlign = TextAlign.Center,
+                )
                 MikaButton(WelcomeCopy.START, onStart, Modifier.fillMaxWidth().testTag("welcome-start"))
             }
         }
@@ -99,6 +103,7 @@ object WelcomeCopy {
     val TITLE: String get() = tr(R.string.welcome_title)
     val LEAD: String get() = tr(R.string.welcome_lead)
     val NOTE: String get() = tr(R.string.welcome_note)
+    val AUTOMATION: String get() = tr(R.string.welcome_automation_note)
     val START: String get() = tr(R.string.welcome_start)
 
     data class Item(val icon: ImageVector, val title: String, val body: String)

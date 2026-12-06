@@ -3,6 +3,7 @@
     <string name="welcome_title">হাই, আমি মিকা</string>
     <string name="welcome_lead">আপনার ফোনে আপনার ব্যক্তিগত সহকারী।\nআমাকে বলুন কি করতে হবে এবং আমি এটি ব্যাকগ্রাউন্ডে সম্পন্ন করব।</string>
     <string name="welcome_note">আপনি শুরু করার আগে: একটি মডেল সেট আপ করুন এবং ফোন নিয়ন্ত্রণ চালু করুন। প্রায় 3 মিনিট।</string>
+    <string name="welcome_automation_note">যেখানে অনুমোদিত সেখানেই অটোমেশন ব্যবহার করুন: WhatsApp-এর মতো কিছু অ্যাপ বট ও অটোমেশন সীমিত করে।</string>
     <string name="welcome_start">শুরু করুন</string>
     <string name="welcome_apps">অ্যাপস ব্যবহার করুন</string>
     <string name="welcome_apps_body">একটি ব্যাকগ্রাউন্ড স্ক্রিনে ট্যাপ, প্রকার এবং স্ক্রোল, আপনারগুলি বিনামূল্যে রেখে৷</string>

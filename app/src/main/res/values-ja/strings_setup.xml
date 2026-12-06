@@ -3,6 +3,7 @@
     <string name="welcome_title">こんにちは、JHA です</string>
     <string name="welcome_lead">スマホの中のあなた専用アシスタントです。\nやってほしいことを伝えてください。バックグラウンドで片付けます。</string>
     <string name="welcome_note">はじめる前に: モデルを設定して、スマホの操作をオンにします。約 3 分かかります。</string>
+    <string name="welcome_automation_note">自動化は許可されている範囲でだけ使ってください。WhatsApp などのアプリはボットや自動化を制限しています。</string>
     <string name="welcome_start">はじめる</string>
     <string name="welcome_apps">アプリを使う</string>
     <string name="welcome_apps_body">バックグラウンドの画面でタップ、入力、スクロールをするので、あなたの画面は空いたままです</string>

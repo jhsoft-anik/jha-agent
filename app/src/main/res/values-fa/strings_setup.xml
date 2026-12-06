@@ -3,6 +3,7 @@
     <string name="welcome_title">سلام، من میکا هستم</string>
     <string name="welcome_lead">دستیار شخصی شما در گوشی.\nبگویید چه کاری انجام دهم تا آن را در پس‌زمینه انجام دهم.</string>
     <string name="welcome_note">پیش از شروع، یک مدل تنظیم کنید و کنترل گوشی را روشن کنید. حدود ۳ دقیقه طول می‌کشد.</string>
+    <string name="welcome_automation_note">فقط جایی خودکارسازی کنید که مجاز است: برخی برنامه‌ها مانند WhatsApp ربات‌ها و خودکارسازی را محدود می‌کنند.</string>
     <string name="welcome_start">شروع</string>
     <string name="welcome_apps">استفاده از برنامه‌ها</string>
     <string name="welcome_apps_body">لمس، تایپ و پیمایش در صفحه‌ای در پس‌زمینه، بدون اشغال صفحهٔ شما</string>

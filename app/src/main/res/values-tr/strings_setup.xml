@@ -3,6 +3,7 @@
     <string name="welcome_title">Merhaba, ben JHA</string>
     <string name="welcome_lead">Telefonunuzdaki kişisel asistanınız.\nBana ne yapacağımı söyleyin, arka planda halledeyim.</string>
     <string name="welcome_note">Başlamadan önce: bir model kurun ve telefon kontrolünü açın. Yaklaşık 3 dakika.</string>
+    <string name="welcome_automation_note">Yalnızca izin verilen yerlerde otomatikleştirin: WhatsApp gibi bazı uygulamalar botları ve otomasyonu kısıtlar.</string>
     <string name="welcome_start">Başlayın</string>
     <string name="welcome_apps">Uygulamaları kullan</string>
     <string name="welcome_apps_body">Arka plan ekranında dokunur, yazar ve kaydırır; sizinkini serbest bırakır</string>

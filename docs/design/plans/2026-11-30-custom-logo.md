@@ -4,7 +4,7 @@
 
 **Goal:** 用户在「语言与外观」里从相册选一张图，App 内和悬浮胶囊的 Mika 标志当场换成它，可恢复默认；关于页保持原 logo。
 
-**Architecture:** 照搬背景图片（`ui/theme/SkinImage.kt`）：图存 `files/logo/logo.webp`，`FeatureFlags` 存版本号并提供变化流；一个 `rememberMikaLogoPainter()` 按版本号读图，没有就用 `R.drawable.mika_launcher_art`，所有要跟着换的地方都用它。
+**Architecture:** 照搬背景图片（`ui/theme/SkinImage.kt`）：图存 `files/logo/logo.webp`，`FeatureFlags` 存版本号并提供变化流；一个 `rememberMikaLogoPainter()` 按版本号读图，没有就用 `R.drawable.jha_launcher_art`，所有要跟着换的地方都用它。
 
 **Tech Stack:** Kotlin、Jetpack Compose、`ImageDecoder`、SharedPreferences（`FeatureFlags`）、JUnit（app 单元测试用 `FeatureFlagsCapsuleTest.MemoryPrefs`）。
 
@@ -98,9 +98,9 @@ git commit -m "自定义 logo：存图与版本号"
 
 - [ ] **Step 1: 在 `Logo.kt` 加 `rememberMikaLogoPainter()`，`MikaLogo` 改用它**
 
-按版本号 `produceState` 在 IO 线程 `LogoImage.load`，拿到就 `BitmapPainter`，否则 `painterResource(R.drawable.mika_launcher_art)`。
+按版本号 `produceState` 在 IO 线程 `LogoImage.load`，拿到就 `BitmapPainter`，否则 `painterResource(R.drawable.jha_launcher_art)`。
 
-- [ ] **Step 2: `AppNebula.kt`、`WelcomeScreen.kt` 的 `painterResource(R.drawable.mika_launcher_art)` 换成 `rememberMikaLogoPainter()`**
+- [ ] **Step 2: `AppNebula.kt`、`WelcomeScreen.kt` 的 `painterResource(R.drawable.jha_launcher_art)` 换成 `rememberMikaLogoPainter()`**
 
 - [ ] **Step 3: 编译**
 

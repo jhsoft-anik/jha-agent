@@ -80,6 +80,7 @@ jobs:
 
       - name: Upload regenerated goldens
         if: always() && inputs.update_snapshots
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: loop-snapshots
@@ -92,6 +93,7 @@ jobs:
 
       - name: Upload test reports on failure
         if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: jha-agent-test-results
@@ -120,11 +122,13 @@ jobs:
 
       - name: Upload APK
         if: ${{ !inputs.update_snapshots }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: jha-agent-debug
           path: jha-agent-debug.apk
           if-no-files-found: error
+          retention-days: 3
 
       - name: Publish release with APK
         if: ${{ !inputs.update_snapshots }}

@@ -102,6 +102,7 @@ jobs:
             echo "snapshots unchanged"
           else
             git commit -m "Regenerate prompt snapshots after the JHA/Junior rename"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
 

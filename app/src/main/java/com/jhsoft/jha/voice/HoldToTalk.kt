@@ -210,7 +210,7 @@ class HoldToTalk(private val clock: () -> Long, private val maxMs: Long = 60_000
         }
 
         private val wakeNames = listOf("junior", "juniyor", "জুনিয়র")
-        private val wakeSeparators = charArrayOf(',', '，', '、', ':', '：', '!', '！', '.', '。', '-', '—')
+        private val wakeSeparators = charArrayOf(',', '，', '、', ':', '：', '!', '！', '.', '。', '-', '—', '।', '॥', '۔', '،')
 
         private fun isCjk(ch: Char): Boolean {
             val block = Character.UnicodeBlock.of(ch)

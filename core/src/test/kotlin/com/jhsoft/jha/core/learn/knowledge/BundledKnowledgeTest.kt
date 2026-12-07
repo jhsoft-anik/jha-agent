@@ -92,7 +92,16 @@ class BundledKnowledgeTest {
         assertTrue(hits.any { it.kind == "skill" && it.name == "messaging" })
         assertTrue(catalog.find("微信", kind = "app").all { it.kind == "app" })
         assertTrue("wechat" in catalog.items.single { it.kind == "skill" && it.name == "messaging" }.apps)
+        assertTrue("whatsapp" in catalog.items.single { it.kind == "skill" && it.name == "messaging" }.apps)
+        assertTrue(catalog.find("হোয়াটসঅ্যাপে মেসেজ পাঠাও").any { it.kind == "skill" && it.name == "messaging" })
         assertTrue("zhihu.com" in catalog.items.single { it.kind == "skill" && it.name == "info-research" }.sites)
+    }
+
+    @Test fun whatsappKnowledgeCoversBothApps() {
+        val wa = catalog.rows.single { it.kind == "app" && it.name == "whatsapp" }
+        assertEquals(listOf("com.whatsapp", "com.whatsapp.w4b"), wa.packages)
+        assertTrue(wa.aliases.any { it == "হোয়াটসঅ্যাপ" })
+        assertEquals("com.whatsapp", KnowledgeStore(bundled).packageFor("WhatsApp"))
     }
 
     @Test fun skillViewReturnsAttachment() {

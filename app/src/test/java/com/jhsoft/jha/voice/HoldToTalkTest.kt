@@ -313,6 +313,7 @@ class HoldToTalkTest {
         assertEquals("open WhatsApp", HoldToTalk.join("", "junior open WhatsApp"))
         assertEquals("open WhatsApp", HoldToTalk.join("", "JUNIOR: open WhatsApp"))
         assertEquals("হোয়াটসঅ্যাপ খোলো", HoldToTalk.join("", "জুনিয়র, হোয়াটসঅ্যাপ খোলো"))
+        assertEquals("হোয়াটসঅ্যাপ খোলো", HoldToTalk.join("", "জুনিয়র। হোয়াটসঅ্যাপ খোলো"))
         assertEquals("", HoldToTalk.join("", "Junior"))
         assertEquals("Juniority is not the wake name", HoldToTalk.join("", "Juniority is not the wake name"))
         assertEquals("জুনিয়রকে বলো", HoldToTalk.join("", "জুনিয়রকে বলো"))

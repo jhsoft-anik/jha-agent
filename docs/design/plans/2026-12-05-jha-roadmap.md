@@ -37,7 +37,7 @@ Next:
   - exam countdown and study tracker
 - Point the app's market setting at the catalog and document the Bengali authoring
   guide so others can contribute.
-- On-demand apps: "Mika/JHA, make me an app for X" via `miniapp_save`; verify the loop
+- On-demand apps: "Junior, make me an app for X" via `miniapp_save`; verify the loop
   end to end on the phone.
 
 ## 3. Messaging channels
@@ -45,12 +45,16 @@ Next:
 What exists upstream: Telegram, Discord, Slack, WeChat bots as private channels.
 
 Next:
-- **WhatsApp via UI automation (possible now)**: the app knowledge for `com.whatsapp`
-  exists, so the agent can open a chat, type and send through accessibility. Sending
-  goes through the approval card (outward-action policy).
+- **WhatsApp via UI automation (possible now)**: the app knowledge for
+  `com.whatsapp` and `com.whatsapp.w4b` is updated (Bengali labels, send/verify
+  steps, confirmation rule), and the messaging skill now lists WhatsApp. Sending
+  goes through the approval card (outward-action policy). Device verification is
+  still pending because ADB was unavailable.
 - **WhatsApp Business Cloud API (later)**: a real channel needs a Meta business
-  account, a phone number, an access token and a webhook. Treat it as a separate
-  project with its own design doc before any code.
+  account, a phone number, an access token and a public webhook. Architecture,
+  security and phases are in
+  [2026-12-07-whatsapp-cloud-api.md](2026-12-07-whatsapp-cloud-api.md); the
+  connector will submit tasks to the phone's task API like `mika-feishu`.
 - A mini app action that hands a message to WhatsApp is a cheap intermediate step.
 
 ## 4. Branding and distribution

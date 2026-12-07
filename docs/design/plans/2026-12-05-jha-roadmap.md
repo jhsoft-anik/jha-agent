@@ -1,8 +1,8 @@
 # JHA roadmap: from Mika fork to Bangla-first agent platform
 
 > Status: living document. Product name: **JHA** (full name: **JHA - Junior Harness Agent**).
-> Package id stays `com.jha2.app`; code namespace stays `com.wangzan101.mika` (technical
-> identifiers are not renamed). Written 2026-12-05.
+> Application id and code namespace are `com.jhsoft.jha` (package refactor
+> completed in 0.4.0). Assistant name: **Junior**. Written 2026-12-05.
 
 সংক্ষেপে: বাংলা-প্রথম ভয়েস এজেন্ট → মিনি অ্যাপ ইকোসিস্টেম → চ্যানেল ইন্টিগ্রেশন (WhatsApp সহ)।
 
@@ -55,9 +55,12 @@ Next:
 
 ## 4. Branding and distribution
 
-- Rename all user-facing strings from Mika to JHA (English and Bengali), keep
-  technical identifiers (`mika.local` hosts, `mika_*` tools, `mikaapp` packages).
+- All user-facing strings say JHA (app) or Junior (assistant), in every
+  language; protocol identifiers keep their upstream spelling where changing
+  them would break existing data.
 - Launcher label: JHA. Full name shown in About: JHA - Junior Harness Agent.
+  The assistant introduces itself as Junior; the default persona nickname is
+  Junior.
 - Stable release signing in `jha-ci`/`jha-agent` secrets; every build publishes a
   prerelease with the APK so updating keeps app data.
 - Sideload distribution only; no Play Store for an accessibility-driven agent.
@@ -73,12 +76,15 @@ Two separate phases, because they carry very different risk:
   `app/build.gradle.kts` (keep the Kotlin namespace for now). It installs as a
   NEW app next to `com.jha2.app`: the old data does not carry over, so back up
   and restore through the app's backup/restore (settings, chats, mini apps).
-- Phase B - full package refactor (large, mechanical): Kotlin namespace
-  `com.wangzan101.mika` -> `com.jhsoft.jha` across ~1,670 source files,
-  ~3,075 files referencing the package, the AIDL interface
-  (`IMikaShell.aidl`), the C runtime (`cpp/mikarun`), manifests and tests.
-  Do it as one dedicated branch with a full CI pass, never mixed with feature
-  work.
+- Phase B - full package refactor (DONE in 0.4.0): Kotlin namespace
+  `com.wangzan101.mika` -> `com.jhsoft.jha` across ~1,670 source files and
+  ~3,075 files referencing the package, including the AIDL package, manifests,
+  resources, baseline profile and tests. Remaining `mika` spellings are
+  protocol identifiers that would break existing data if changed: `mika.local`
+  hosts, `mika_*` tool names, `.mikaapp`, `MIKA_*` variables, the `IMikaShell`
+  interface name and the `mikarun` binary. The upstream voice-model download
+  URL still points at the upstream release because JHA does not mirror the
+  ~100 MB packs yet.
 
 ## 4c. WhatsApp Cloud API integration
 
@@ -107,6 +113,17 @@ Two independent paths:
   - Webhook requests must be verified with `X-Hub-Signature-256` (HMAC-SHA256
     with `META_APP_SECRET`); the dashboard needs real auth.
 
+
+### Wake word
+
+- Entry points today: hold-to-talk in the chat and capsule, and the Android
+  default-assistant role (long-press). With the assistant named Junior, saying
+  "Junior, ..." at any of those entry points addresses it by name.
+- Always-on "Junior" detection is not implemented. It needs a foreground
+  microphone service, an on-device keyword spotter (the bundled sherpa-onnx
+  stack can host one), battery/doze exemptions and a clear privacy switch.
+  This is a P2 item; do not fake it with a background recognizer that drains
+  the battery.
 
 ## 5. Testing and hardware
 

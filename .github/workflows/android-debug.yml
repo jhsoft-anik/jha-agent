@@ -91,6 +91,20 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+      - name: Commit regenerated goldens
+        if: success() && inputs.update_snapshots
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add core/src/test/resources/loop-snapshots core/src/test/resources/prompt-surface core/src/test/resources/prompts/golden
+          if git diff --cached --quiet; then
+            echo "snapshots unchanged"
+          else
+            git commit -m "Regenerate prompt snapshots after the JHA/Junior rename"
+            git push
+          fi
+
       - name: Upload test reports on failure
         if: failure()
         continue-on-error: true

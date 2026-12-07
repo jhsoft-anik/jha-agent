@@ -6,9 +6,12 @@ The goal is a Maya-style assistant that can actually operate the phone — with
 a visible plan, a confirmation before sensitive actions, and an audit trail.
 
 The product name is **JHA** (short) and **JHA - Junior Harness Agent** (full).
-Technical identifiers keep the upstream `mika` spelling (`com.wangzan101.mika`,
-`mika.local` page hosts, `mika_*` tool names, `.mikaapp` packages) so upstream
-merges and existing data keep working.
+The assistant calls itself **Junior**. The installed package and the Kotlin
+namespace are both `com.jhsoft.jha` (Phase B refactor, 0.4.0). A few protocol
+identifiers keep the upstream `mika` spelling because changing them would break
+existing packages or the bundled runtime: `mika.local` page hosts, `mika_*`
+tool names, `.mikaapp` packages, `MIKA_*` sandbox variables, the `IMikaShell`
+AIDL interface name and the `mikarun` helper binary.
 
 **Status: Phase 0 spike.** This is not a finished product. The first job is to
 prove the upstream build runs on the target phone and that the core phone-control
@@ -27,17 +30,19 @@ loop is reliable enough to justify an MVP.
 
 | Area | Change |
 |---|---|
-| App identity | Launcher label `JHA`; `applicationId` `com.jhsoft.jha` (new identity since 0.3.0 - installs beside the old `com.jha2.app`, data moves via backup/restore). Kotlin namespace stays `com.wangzan101.mika` for now; the full package refactor is tracked in the roadmap. |
+| App identity | Launcher label `JHA`; `applicationId` and Kotlin namespace `com.jhsoft.jha`. The new identity installs beside the old `com.jha2.app`; move data with the app's backup/restore. The full package refactor landed in 0.4.0. Assistant name: **Junior**. |
 | Build | `tools/phone-build-wrappers.sh` runs the x86-64 `aapt`/`aidl`/`zipalign` through `qemu-x86_64`; `core/build.gradle.kts` uses the container's arm64 `/usr/bin/protoc`; Gradle heap and workers reduced for a 4 GB phone. |
 | Safety | `ApprovalPolicy` asks for every `External`, `Irreversible`, and `Unknown` action, not just payment; unattended or off-phone runs deny those actions. `ApprovalPolicyTest` and the MCP unattended-call test lock this in. |
 | Docs | `FORK.md` (this file) and the Phase 0 plan in `../JHA 2/docs/maya-spike-plan.md`. |
 
 ## Known gaps
 
-- No wake word: Mika ships hold-to-talk. Wake-word detection is a P1 feature.
-- No Bengali UI yet. Bangla STT can be tested by setting the phone's system
-  language to Bengali; Bangla TTS needs a speech-language setting or a Bengali
-  UI, because the TTS locale follows the app language.
+- No always-on wake word yet: the app ships hold-to-talk, the Android
+  assistant role and the floating capsule. Saying "Junior, ..." works once one
+  of those entry points is open; a background hotword listener is a P2 feature.
+- Bengali UI is machine translated (`values-bn`) and needs native review.
+  Bangla STT works through the Dolphin on-device pack or a provider; Bangla
+  TTS needs a voice that supports `bn`.
 - Mika's autonomous mode is an explicit opt-in that bypasses confirmations.
   Ask mode is the default; the autonomous mode needs a product/safety decision
   before release.

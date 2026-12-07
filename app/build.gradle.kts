@@ -14,10 +14,9 @@ val gitHash: String = runCatching {
 }.getOrNull()?.takeIf { it.isNotEmpty() } ?: "dev"
 
 android {
-    // JHA Agent spike: keep Mika's Kotlin namespace so upstream source stays a
-    // clean merge; only the installed identity changes. Rename the packages
-    // after the go decision.
-    namespace = "com.wangzan101.mika"
+    // JHA's own Kotlin namespace. The package refactor (Phase B) moved every
+    // source file from the upstream namespace to this one.
+    namespace = "com.jhsoft.jha"
     compileSdk = 36
 
     defaultConfig {

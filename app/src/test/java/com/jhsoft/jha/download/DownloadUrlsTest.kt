@@ -43,6 +43,11 @@ class DownloadUrlsTest {
         DownloadUrls.requireTrusted(release, release, mirrors, null)
         DownloadUrls.requireTrusted("https://ghfast.top/$release", release, mirrors, null)
         DownloadUrls.requireTrusted(upstream, upstream, mirrors, null)
+        // JHA 还没镜像语音包,清单指向上游 Mika 的发布附件:语音包可以,更新包不行。
+        val legacy = "https://github.com/wangzan101/Mika/releases/download/voice-models-v1/sensevoice-small-int8--tokens.txt"
+        DownloadUrls.requireTrusted(legacy, legacy, mirrors, null)
+        DownloadUrls.requireTrusted("https://ghfast.top/$legacy", legacy, mirrors, null)
+        rejects { DownloadUrls.requireTrusted(legacy, legacy, mirrors, ".apk") }
     }
 
     /** 随 APK 带的清单里每个文件的 Release、镜像和上游地址都能过。 */

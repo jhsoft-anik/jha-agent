@@ -27,7 +27,7 @@ loop is reliable enough to justify an MVP.
 
 | Area | Change |
 |---|---|
-| App identity | Launcher label `JHA`; `applicationId` `com.jha2.app`. Kotlin namespace stays `com.wangzan101.mika` for a clean upstream merge. |
+| App identity | Launcher label `JHA`; `applicationId` `com.jhsoft.jha` (new identity since 0.3.0 - installs beside the old `com.jha2.app`, data moves via backup/restore). Kotlin namespace stays `com.wangzan101.mika` for now; the full package refactor is tracked in the roadmap. |
 | Build | `tools/phone-build-wrappers.sh` runs the x86-64 `aapt`/`aidl`/`zipalign` through `qemu-x86_64`; `core/build.gradle.kts` uses the container's arm64 `/usr/bin/protoc`; Gradle heap and workers reduced for a 4 GB phone. |
 | Safety | `ApprovalPolicy` asks for every `External`, `Irreversible`, and `Unknown` action, not just payment; unattended or off-phone runs deny those actions. `ApprovalPolicyTest` and the MCP unattended-call test lock this in. |
 | Docs | `FORK.md` (this file) and the Phase 0 plan in `../JHA 2/docs/maya-spike-plan.md`. |

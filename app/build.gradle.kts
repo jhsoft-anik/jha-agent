@@ -21,11 +21,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.jha2.app"
+        applicationId = "com.jhsoft.jha"
         minSdk = 29
         targetSdk = 35
-        versionCode = 57
-        versionName = "0.2.0"
+        versionCode = 58
+        versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
         // 关于页版本号后的 Beta 标记;出正式版时改成 false

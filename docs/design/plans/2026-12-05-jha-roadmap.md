@@ -69,7 +69,7 @@ blueprint draft said `com.jsoft.jceagent`; the user's later choice wins.
 
 Two separate phases, because they carry very different risk:
 
-- Phase A - applicationId only (small): change `applicationId` in
+- Phase A - applicationId only (small, DONE in 0.3.0: `com.jhsoft.jha`): change `applicationId` in
   `app/build.gradle.kts` (keep the Kotlin namespace for now). It installs as a
   NEW app next to `com.jha2.app`: the old data does not carry over, so back up
   and restore through the app's backup/restore (settings, chats, mini apps).

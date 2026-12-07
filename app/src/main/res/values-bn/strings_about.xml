@@ -34,7 +34,7 @@
     <string name="about_guide_sub">শুরু করা; কোডিং ছাড়াই অ্যাপ জ্ঞান যোগ করুন</string>
     <string name="about_data_note">আপনি মিকাকে যা পাঠান — বার্তা, স্ক্রিন সামগ্রী এবং স্ক্রিনশট — শুধুমাত্র আপনার সেট আপ করা মডেল প্রদানকারীর কাছে যায়৷ JHA এর নিজস্ব কোন সার্ভার নেই এবং আপনার কোন তথ্য সংগ্রহ করে না; আপডেট চেক যোগাযোগ GitHub বা আপনার সক্ষম আয়না.</string>
     <string name="about_license_link">Apache-2.0 লাইসেন্স</string>
-    <string name="about_author">Wang Zan · © 2026 দ্বারা তৈরি</string>
+    <string name="about_author">JH Soft Corporation · © 2026</string>
     <string name="about_license_title">Apache-2.0 লাইসেন্স</string>
     <string name="about_update_download">GitHub থেকে ডাউনলোড করুন</string>
     <string name="about_update_download_in_app">আপডেট ডাউনলোড করুন</string>

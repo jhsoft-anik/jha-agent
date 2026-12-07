@@ -41,7 +41,7 @@ fun rememberMikaLogoPainter(): Painter {
     val image by produceState(LogoImage.cachedFor(version), version) {
         value = withContext(Dispatchers.IO) { LogoImage.load(context, version) }
     }
-    val fallback = painterResource(R.drawable.mika_launcher_art)
+    val fallback = painterResource(R.drawable.jha_launcher_art)
     val custom = image ?: return fallback
     return remember(custom) { BitmapPainter(custom) }
 }

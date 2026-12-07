@@ -225,7 +225,7 @@ private fun Hero(versionName: String, build: String, beta: Boolean) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Image(
-            painterResource(R.drawable.mika_launcher_art), contentDescription = null,
+            painterResource(R.drawable.jha_launcher_art), contentDescription = null,
             Modifier.size(72.dp).clip(RoundedCornerShape(MikaRadius.Bubble)),
         )
         Text("JHA", Modifier.padding(top = 12.dp), style = MikaType.Title, fontWeight = FontWeight.Bold, color = c.ink)

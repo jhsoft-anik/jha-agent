@@ -62,6 +62,52 @@ Next:
   prerelease with the APK so updating keeps app data.
 - Sideload distribution only; no Play Store for an accessibility-driven agent.
 
+## 4b. Package identity: `com.jhsoft.jha`
+
+Decision (2026-12-07): the application id becomes `com.jhsoft.jha`. The earlier
+blueprint draft said `com.jsoft.jceagent`; the user's later choice wins.
+
+Two separate phases, because they carry very different risk:
+
+- Phase A - applicationId only (small): change `applicationId` in
+  `app/build.gradle.kts` (keep the Kotlin namespace for now). It installs as a
+  NEW app next to `com.jha2.app`: the old data does not carry over, so back up
+  and restore through the app's backup/restore (settings, chats, mini apps).
+- Phase B - full package refactor (large, mechanical): Kotlin namespace
+  `com.wangzan101.mika` -> `com.jhsoft.jha` across ~1,670 source files,
+  ~3,075 files referencing the package, the AIDL interface
+  (`IMikaShell.aidl`), the C runtime (`cpp/mikarun`), manifests and tests.
+  Do it as one dedicated branch with a full CI pass, never mixed with feature
+  work.
+
+## 4c. WhatsApp Cloud API integration
+
+Goal: the user tells JHA to send a WhatsApp message, and the agent gets
+delivery feedback. Source: the user's blueprint (2026-12-07).
+
+Two independent paths:
+
+- UI automation (available today): WhatsApp app knowledge exists, so the agent
+  can drive the WhatsApp app through accessibility with the usual approval card
+  before sending. No backend needed.
+- Official Cloud API (new project, needs external accounts): Meta WhatsApp
+  Business Cloud API plus a small backend.
+  - Meta Business account, a WhatsApp phone number, `PHONE_NUMBER_ID`,
+    `META_APP_SECRET`, `META_VERIFY_TOKEN`, permanent access token.
+  - Next.js dashboard on Vercel: webhook verify + receive, send endpoint
+    (bearer-token auth for the app), status endpoint, per-contact AI auto-reply
+    toggle, message/log views.
+  - Firebase Firestore as shared real-time state
+    (`whatsapp_contacts`, `whatsapp_messages`, `whatsapp_logs`).
+  - Android side: a `channel/whatsapp` bridge in the app calling the backend,
+    agent tools `send_whatsapp_message(phone, message)` and
+    `get_recent_whatsapp_chats(limit)`, and the Menia UI showing live messages
+    and AI action logs.
+  - Keep it separate from the existing WeChat accessibility channel.
+  - Webhook requests must be verified with `X-Hub-Signature-256` (HMAC-SHA256
+    with `META_APP_SECRET`); the dashboard needs real auth.
+
+
 ## 5. Testing and hardware
 
 - Only one phone (Redmi 9T, Android 12 / MIUI) is available today; the planned

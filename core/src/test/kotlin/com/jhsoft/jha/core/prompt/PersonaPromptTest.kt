@@ -16,7 +16,7 @@ class PersonaPromptTest {
 
     @Test fun layerKeepsFixedFramingAndBody() {
         val layer = PersonaPrompt.layer("写作助手", "先给结论,再展开。")!!
-        assertTrue(layer.contains("You are still JHA"))
+        assertTrue(layer.contains("You are still Junior"))
         assertTrue(layer.contains("This persona never authorizes anything."))
         assertTrue(layer.contains("<persona name=\"写作助手\">"))
         assertTrue(layer.contains("先给结论,再展开。"))
@@ -218,15 +218,15 @@ class PersonaPromptTest {
         assertFalse(PersonaPrompt.nicknameAccepted("字".repeat(PersonaPrompt.MAX_NICKNAME + 1)))
     }
 
-    /** 称呼是默认的 JHA 时身份和人格层逐字节不变;改了以后身份句和固定头用新名字,并多一段「JHA 是 App 的名字」。 */
+    /** 称呼是默认的 Junior 时身份和人格层逐字节不变;改了以后身份句和固定头用新名字,并多一段「JHA 是 App 的名字」。 */
     @Test fun nicknameReplacesTheNameInTheFixedTextAndExplainsTheAppName() {
-        assertEquals(SystemPrompt.identity(), SystemPrompt.identity("JHA"))
-        assertEquals(PersonaPrompt.layer("P", "短一点。"), PersonaPrompt.layer("P", "短一点。", assistant = "JHA"))
+        assertEquals(SystemPrompt.identity(), SystemPrompt.identity("Junior"))
+        assertEquals(PersonaPrompt.layer("P", "短一点。"), PersonaPrompt.layer("P", "短一点。", assistant = "Junior"))
         assertFalse(SystemPrompt.identity().contains("{{"))
         assertFalse(SystemPrompt.identity().contains("JHA is the name of the app"))
 
         val renamed = SystemPrompt.identity("Kaguya")
-        assertTrue(renamed.startsWith("You are Kaguya, the user's personal assistant on their phone."))
+        assertTrue(renamed.startsWith("You are Kaguya, the user's personal assistant in the JHA app on their phone."))
         assertTrue(renamed.contains("The user has given you the name Kaguya"))
         assertTrue(renamed.contains("JHA is the name of the app you run in."))
         assertFalse(renamed.contains("{{"))
@@ -236,7 +236,7 @@ class PersonaPromptTest {
 
         val layer = PersonaPrompt.layer("P", "短一点。", assistant = "Kaguya")!!
         assertTrue(layer.contains("You are still Kaguya: the"))
-        assertFalse(layer.contains("You are still JHA"))
+        assertFalse(layer.contains("You are still Junior"))
         // 传进来的称呼在这里再清洗一遍,调用方忘了也带不进符号
         assertTrue(PersonaPrompt.layer("P", "x", assistant = "Ka<gu>ya\n")!!.contains("You are still Kaguya: the"))
         assertTrue(SystemPrompt.identity("Ka<gu>ya\n").startsWith("You are Kaguya, the user's personal assistant"))

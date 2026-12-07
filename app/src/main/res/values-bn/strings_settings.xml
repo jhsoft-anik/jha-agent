@@ -31,7 +31,7 @@
     <string name="settings_recovery">পুনরুদ্ধার এবং মেরামত</string>
     <string name="settings_developer_group">বিকাশকারী</string>
     <string name="settings_developer">বিকাশকারী বিকল্প</string>
-    <string name="settings_about">জুনিয়র সম্পর্কে</string>
+    <string name="settings_about">JHA সম্পর্কে</string>
     <string name="pill_unsupported">সমর্থিত নয়</string>
     <string name="pill_available">প্রস্তুত</string>
     <string name="pill_needs_attention">মনোযোগ প্রয়োজন</string>
@@ -252,9 +252,9 @@
     <string name="mcp_custom_preview">ফলাফল পূর্বরূপ দৈর্ঘ্য</string>
     <string name="mcp_custom_budget">প্রতি টাস্ক খরচ বাজেট</string>
     <string name="settings_show_task_cost">টাস্ক খরচ দেখান</string>
-    <string name="quit_title">জুনিয়রকে পুরোপুরি ত্যাগ করুন</string>
+    <string name="quit_title">JHA সম্পূর্ণভাবে বন্ধ করুন</string>
     <string name="quit_row_sub">ব্যাকগ্রাউন্ডের কাজ বন্ধ করে এবং ভাসমান ক্যাপসুল লুকিয়ে রাখে</string>
-    <string name="quit_confirm_body">যে কাজগুলি চলছে তা বন্ধ হয়ে যাবে এবং ভাসমান ক্যাপসুল এবং বিজ্ঞপ্তিগুলি চলে যাবে৷ আবার জুনিয়র খুলুন এবং সবকিছু ফিরে আসে।</string>
+    <string name="quit_confirm_body">চলমান কাজগুলি বন্ধ হয়ে যাবে, ভাসমান ক্যাপসুল ও বিজ্ঞপ্তিগুলি চলে যাবে। আবার JHA খুললে সবকিছু ফিরে আসবে।</string>
     <string name="quit_confirm_action">প্রস্থান করুন</string>
     <string name="settings_task_token_budget">টাস্ক প্রতি টোকেন বাজেট</string>
     <string name="settings_task_token_budget_sub">শুধুমাত্র প্রদানকারী-প্রতিবেদিত ইনপুট এবং আউটপুট টোকেন গণনা। একবার বাজেট পৌঁছে গেলে, আর কোন অনুরোধ করা হয় না। একটি ইন-ফ্লাইট অনুরোধ বাজেট অতিক্রম করতে পারে; রিপোর্ট ব্যবহার ছাড়া কল 0 হিসাবে গণনা.</string>

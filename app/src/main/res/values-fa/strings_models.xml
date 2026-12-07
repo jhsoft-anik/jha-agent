@@ -122,7 +122,7 @@
     <string name="chatgpt_fail_id_token">تأیید حساب ChatGPT ممکن نشد. لطفاً دوباره تلاش کنید.</string>
     <string name="chatgpt_fail_no_plan">به جونیور اجازهٔ استفاده از اشتراک ChatGPT داده نشد. دوباره وارد شوید و اجازهٔ استفاده از اشتراک را بدهید (به Plus یا Pro نیاز دارد).</string>
     <string name="chatgpt_fail_network">اتصال به ChatGPT ممکن نشد. شبکه را بررسی کنید و دوباره تلاش کنید.</string>
-    <string name="chatgpt_page_title">جونیور</string>
+    <string name="chatgpt_page_title">JHA</string>
     <string name="chatgpt_page_done">وارد شدید. به جونیور برگردید.</string>
     <string name="chatgpt_signin_notif_title">در حال ورود به ChatGPT</string>
     <string name="chatgpt_signin_notif_body">در انتظار ورود شما به ChatGPT در مرورگر</string>

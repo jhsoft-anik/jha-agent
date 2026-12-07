@@ -97,7 +97,7 @@
     <string name="phone_reconnect">পুনরায় সংযোগ করুন</string>
     <string name="phone_row_sub">ভার্চুয়াল স্ক্রিনে অ্যাপগুলি নিয়ন্ত্রণ করতে ওয়্যারলেস ডিবাগিং ব্যবহার করে</string>
     <string name="phone_usage_note">একবার পেয়ার করার পরে, JHA-এর অন্তর্নির্মিত সাহায্যকারী ব্যাকগ্রাউন্ডে থাকে এবং Wi-Fi ছাড়াই কাজ করে। \"ইউএসবি ডিবাগিং\" (ডেভেলপার বিকল্পগুলিতে) চালু রাখুন; এটি বন্ধ করা ফোন নিয়ন্ত্রণ বন্ধ করে দেয়। পুনঃসূচনা করার পরে, Wi-Fi-এ যোগ দিন এবং \"ওয়্যারলেস ডিবাগিং\" চালু করুন এবং জুনিয়র নিজে থেকে পুনরায় সংযোগ করে — কোন নতুন কোডের প্রয়োজন নেই৷</string>
-    <string name="phone_usage_summary">USB ডিবাগিং চালু রাখুন; রিস্টার্ট করার পর জুনিয়র নিজে থেকে আবার সংযোগ করে।</string>
+    <string name="phone_usage_summary">USB ডিবাগিং চালু রাখুন; রিস্টার্টের পর JHA নিজে থেকে আবার সংযোগ করে।</string>
     <string name="phone_wireless_off">ওয়্যারলেস ডিবাগিং বন্ধ</string>
     <string name="phone_connecting">সংযোগ করা হচ্ছে</string>
     <string name="phone_error">ত্রুটি</string>

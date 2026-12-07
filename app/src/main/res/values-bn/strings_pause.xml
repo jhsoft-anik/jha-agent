@@ -35,7 +35,7 @@
     <string name="pause_reconnect">এখন সাহায্যকারী পুনরায় সংযোগ করুন</string>
     <string name="pause_blocked_task">জুনিয়র থামানো হয়েছে, তাই এই টাস্ক শুরু হয়নি। প্রথমে সেটিংসে জুনিয়র পুনরায় চালু করুন।</string>
     <string name="pause_blocked_plan">জুনিয়র থামানো হয়েছে, তাই এই পরিকল্পনা চালানো হয়নি.</string>
-    <string name="pause_blocked_workflow">JHA বিরাম দেওয়া হয়েছে, তাই এই কর্মপ্রবাহ চালানো হয়নি. প্রথমে সেটিংসে জুনিয়র পুনরায় চালু করুন।</string>
+    <string name="pause_blocked_workflow">JHA বিরাম দেওয়া হয়েছে, তাই এই কর্মপ্রবাহ চালানো হয়নি। প্রথমে সেটিংসে JHA পুনরায় চালু করুন।</string>
     <string name="pause_channel_reply">জুনিয়র ফোনে বিরতি দেওয়া হয়েছে, তাই এটি এই কাজটি শুরু করেনি। জুনিয়র আবার চালু হওয়ার পর আবার পাঠান।</string>
     <string name="plans_skipped_paused">জুনিয়রকে থামানোর সময় এড়িয়ে যান</string>
     <string name="workflow_stopped_paused">থামানো হয়েছে কারণ জুনিয়রকে থামানো হয়েছে</string>

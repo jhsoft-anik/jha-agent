@@ -185,12 +185,32 @@ class HoldToTalk(private val clock: () -> Long, private val maxMs: Long = 60_000
          * 否则中间加一个空格(已有的字以空白结尾时不再加)。
          */
         fun join(existing: String, spoken: String): String {
-            if (existing.isEmpty()) return spoken
+            if (existing.isEmpty()) return withoutWakeName(spoken)
             if (spoken.isEmpty()) return existing
             val left = existing.last()
             if (left.isWhitespace()) return existing + spoken
             return if (isCjk(left) && isCjk(spoken.first())) existing + spoken else "$existing $spoken"
         }
+
+        /**
+         * 语音开头叫一声助手名字不算指令:输入框为空时去掉「Junior,」或「জুনিয়র,」。
+         * 名字后面必须紧跟分隔符或空白,「Juniority」「জুনিয়রকে」这类词不动。
+         */
+        private fun withoutWakeName(spoken: String): String {
+            val text = spoken.trimStart()
+            val lower = text.lowercase()
+            for (name in wakeNames) {
+                if (!lower.startsWith(name)) continue
+                val rest = text.substring(name.length)
+                if (rest.isEmpty()) return ""
+                if (!rest.first().isWhitespace() && rest.first() !in wakeSeparators) continue
+                return rest.trimStart { it.isWhitespace() || it in wakeSeparators }
+            }
+            return spoken
+        }
+
+        private val wakeNames = listOf("junior", "juniyor", "জুনিয়র")
+        private val wakeSeparators = charArrayOf(',', '，', '、', ':', '：', '!', '！', '.', '。', '-', '—')
 
         private fun isCjk(ch: Char): Boolean {
             val block = Character.UnicodeBlock.of(ch)

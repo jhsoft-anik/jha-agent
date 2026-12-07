@@ -126,7 +126,7 @@
     <string name="chatgpt_fail_id_token">আপনার ChatGPT অ্যাকাউন্ট যাচাই করা যায়নি। আবার চেষ্টা করুন.</string>
     <string name="chatgpt_fail_no_plan">জুনিয়রকে আপনার ChatGPT প্ল্যান ব্যবহার করার অনুমতি দেওয়া হয়নি। আবার সাইন ইন করুন এবং প্ল্যান ব্যবহারের অনুমতি দিন (প্লাস বা প্রো প্রয়োজন)।</string>
     <string name="chatgpt_fail_network">ChatGPT-এ পৌঁছানো যায়নি। আপনার নেটওয়ার্ক পরীক্ষা করুন এবং আবার চেষ্টা করুন.</string>
-    <string name="chatgpt_page_title">জুনিয়র</string>
+    <string name="chatgpt_page_title">JHA</string>
     <string name="chatgpt_page_done">সাইন ইন করেছেন। জুনিয়রে ফিরে যান।</string>
     <string name="chatgpt_signin_notif_title">ChatGPT এ সাইন ইন করা হচ্ছে</string>
     <string name="chatgpt_signin_notif_body">আপনার ব্রাউজারে ChatGPT-এ সাইন ইন করার জন্য অপেক্ষা করা হচ্ছে</string>

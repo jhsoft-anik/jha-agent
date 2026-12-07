@@ -17,7 +17,7 @@
     <string name="calls_summary_pending">মুলতুবি</string>
     <string name="calls_summary_done">সম্পন্ন</string>
     <string name="calls_summary_unknown">অজানা</string>
-    <string name="a11y_service_description">এই সিস্টেমের অনুমতি জুনিয়রকে যেকোনো স্ক্রিনে যা আছে তা পড়তে এবং পরিচালনা করতে দেয়। জুনিয়র এটিকে শুধুমাত্র নিজের ভার্চুয়াল স্ক্রিনে ব্যবহার করে আপনার দেওয়া কাজগুলি করার জন্য এবং আপনার প্রধান স্ক্রিনে কাজ করে যখন আপনি সেখানে একটি টাস্ক দেন।</string>
+    <string name="a11y_service_description">এই সিস্টেম অনুমতি JHA-কে যেকোনো স্ক্রিনে যা আছে তা পড়তে ও পরিচালনা করতে দেয়। JHA এটি শুধু নিজের ভার্চুয়াল স্ক্রিনে আপনার দেওয়া কাজ করতে ব্যবহার করে, এবং আপনার মূল স্ক্রিনে কিছু করে না।</string>
     <string name="channel_attention">তোমাকে দরকার</string>
     <string name="takeover_title">আপনার প্রয়োজন</string>
     <string name="takeover_title_reason">আপনার প্রয়োজন: %1$s</string>

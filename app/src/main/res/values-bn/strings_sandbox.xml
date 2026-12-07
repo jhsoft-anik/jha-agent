@@ -6,7 +6,7 @@
     <string name="install_skills">দক্ষতার স্ক্রিপ্ট সিঙ্ক করা হচ্ছে</string>
     <string name="install_interrupted">সেটআপ ব্যাহত হয়েছে; আপনি পুনরায় চেষ্টা করতে পারেন</string>
     <string name="install_checksum">ফাইল চেকসাম অমিল</string>
-    <string name="install_unpack_failed">পরিবেশ আনপ্যাক করতে পারেনি; অনুগ্রহ করে জুনিয়র পুনরায় ইনস্টল করুন: %1$s</string>
+    <string name="install_unpack_failed">পরিবেশ আনপ্যাক করা যায়নি; অনুগ্রহ করে JHA পুনরায় ইনস্টল করুন: %1$s</string>
     <string name="install_unsupported">এই ডিভাইসে সমর্থিত নয় (আর্ম 64 প্রয়োজন)</string>
     <string name="install_no_space">পর্যাপ্ত স্থান নেই: %1$d MB প্রয়োজন (%2$d MB বিনামূল্যে)</string>
     <string name="install_cannot_start">পরিবেশ শুরু হবে না: %1$s</string>

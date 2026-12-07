@@ -306,6 +306,19 @@ class HoldToTalkTest {
         assertEquals("book a", HoldToTalk.join("book ", "a"))
     }
 
+    /** 叫一声名字再说话,名字不算指令;输入框里已经有字时不猜。 */
+    @Test
+    fun wakeNameIsDroppedFromVoiceOnly() {
+        assertEquals("open WhatsApp", HoldToTalk.join("", "Junior, open WhatsApp"))
+        assertEquals("open WhatsApp", HoldToTalk.join("", "junior open WhatsApp"))
+        assertEquals("open WhatsApp", HoldToTalk.join("", "JUNIOR: open WhatsApp"))
+        assertEquals("হোয়াটসঅ্যাপ খোলো", HoldToTalk.join("", "জুনিয়র, হোয়াটসঅ্যাপ খোলো"))
+        assertEquals("", HoldToTalk.join("", "Junior"))
+        assertEquals("Juniority is not the wake name", HoldToTalk.join("", "Juniority is not the wake name"))
+        assertEquals("জুনিয়রকে বলো", HoldToTalk.join("", "জুনিয়রকে বলো"))
+        assertEquals("hello Junior, open WhatsApp", HoldToTalk.join("hello", "Junior, open WhatsApp"))
+    }
+
     @Test
     fun sendArmedGivesDoneToSend() {
         val session = pressed()

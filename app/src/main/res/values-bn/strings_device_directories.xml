@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">ফোল্ডার ইঙ্গিত</string>
     <string name="device_dirs_source_preset">প্রিসেট</string>
     <string name="device_dirs_source_user">আপনার দ্বারা সম্পাদিত</string>
-    <string name="device_dirs_source_mika">জুনিয়র দ্বারা সম্পাদিত</string>
+    <string name="device_dirs_source_mika">JHA দ্বারা সম্পাদিত</string>
 </resources>

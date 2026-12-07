@@ -19,7 +19,7 @@
     <string name="miniapp_ui_undo">এটি পূর্বাবস্থায় ফেরান</string>
     <string name="miniapp_ui_undone">পূর্বাবস্থা</string>
     <string name="miniapp_ui_empty">এখনো কোনো তথ্য নেই</string>
-    <string name="miniapp_ui_by_mika">জুনিয়র যোগ করেছেন</string>
+    <string name="miniapp_ui_by_mika">JHA যোগ করেছে</string>
     <string name="miniapp_ui_auto">স্বয়ংক্রিয়ভাবে যোগ করা হয়েছে</string>
     <string name="miniapp_ui_imported">আমদানিকৃত</string>
     <string name="miniapp_ui_asked">জুনিয়রের কাছে পাঠানো হয়েছে</string>
@@ -96,7 +96,7 @@
     <string name="miniapp_log_empty">কোন পরিবর্তন এখনও রেকর্ড করা.</string>
     <string name="miniapp_log_note">সর্বশেষ 100টি পরিবর্তন; লগ 30 দিন রাখে।</string>
     <string name="miniapp_log_by_you">আপনি</string>
-    <string name="miniapp_log_by_mika">জুনিয়র</string>
+    <string name="miniapp_log_by_mika">JHA</string>
     <string name="miniapp_log_by_computer">কম্পিউটার</string>
     <string name="miniapp_log_by_feed">তথ্য উৎস</string>
     <string name="miniapp_log_by_script">স্ক্রিপ্ট</string>

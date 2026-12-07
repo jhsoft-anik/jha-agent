@@ -97,7 +97,7 @@
     <string name="phone_reconnect">اتصال دوباره</string>
     <string name="phone_row_sub">برای کنترل برنامه‌ها در صفحهٔ مجازی از اشکال‌زدایی بی‌سیم استفاده می‌کند</string>
     <string name="phone_usage_note">پس از یک بار جفت‌سازی، برنامهٔ کمکی داخلی جونیور در پس‌زمینه می‌ماند و حتی بدون Wi-Fi به کار ادامه می‌دهد. «اشکال‌زدایی USB» را در گزینه‌های توسعه‌دهنده روشن نگه دارید؛ خاموش کردن آن کنترل گوشی را متوقف می‌کند. پس از راه‌اندازی مجدد، به Wi-Fi متصل شوید و «اشکال‌زدایی بی‌سیم» را روشن کنید تا جونیور بدون کد جدید خودکار وصل شود.</string>
-    <string name="phone_usage_summary">اشکال‌زدایی USB را روشن نگه دارید؛ پس از راه‌اندازی مجدد، جونیور خودش وصل می‌شود.</string>
+    <string name="phone_usage_summary">اشکال‌زدایی USB را روشن نگه دارید؛ پس از راه‌اندازی مجدد، JHA خودش وصل می‌شود.</string>
     <string name="phone_wireless_off">اشکال‌زدایی بی‌سیم خاموش است</string>
     <string name="phone_connecting">در حال اتصال</string>
     <string name="phone_error">خطا</string>

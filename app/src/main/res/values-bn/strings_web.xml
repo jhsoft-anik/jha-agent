@@ -11,7 +11,7 @@
     <string name="web_manage">পরিচালনা করুন</string>
     <string name="web_logout_all_title">সব থেকে সাইন আউট করুন এবং ওয়েব ডেটা সাফ করুন</string>
     <string name="web_you_signed_in">আপনি JHA-এর মধ্যে এই সাইটে সাইন ইন করেছেন৷</string>
-    <string name="web_mika_visited">জুনিয়র এই সাইট পরিদর্শন করেছেন.</string>
+    <string name="web_mika_visited">JHA এই সাইটটি দেখেছে।</string>
     <string name="web_open_login">সাইন-ইন খুলুন</string>
     <string name="web_cleared">%1$s এর জন্য কুকিজ এবং ওয়েব স্টোরেজ সাফ করা হয়েছে; আপনাকে আবার সাইন ইন করতে হবে। কিছু তথ্য থাকতে পারে; সবকিছু পরিষ্কার করতে \"সকল থেকে সাইন আউট\" ব্যবহার করুন।</string>
     <string name="web_signed_out">%1$s থেকে সাইন আউট হয়েছে৷ %2$s</string>
@@ -38,7 +38,7 @@
     <string name="kept_reason_crashed">পাতা ক্র্যাশ</string>
     <string name="kept_reason_user">আপনি এটা বন্ধ</string>
     <string name="kept_reason_replaced">আরেকটি পৃষ্ঠা রাখা হয়েছিল</string>
-    <string name="kept_reason_app_exit">জুনিয়র ছেড়ে দিল</string>
+    <string name="kept_reason_app_exit">JHA বন্ধ হয়েছে</string>
     <string name="kept_chat_sub">পটভূমিতে 1টি ওয়েব পৃষ্ঠা চলছে৷</string>
     <string name="kept_capsule">ব্যাকগ্রাউন্ড পেজ চলছে</string>
     <string name="kept_card_title">পটভূমি পাতা</string>

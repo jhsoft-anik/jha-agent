@@ -64,7 +64,7 @@
     <string name="calls_only_list">তালিকায় শুধুমাত্র সংখ্যা</string>
     <string name="calls_original_transcript">প্রতিলিপি কল</string>
     <string name="calls_rules">উত্তর দেওয়ার নিয়ম</string>
-    <string name="calls_setup_shell">প্রথমে অন্তর্নির্মিত জুনিয়র সহকারীকে সংযুক্ত করুন।</string>
+    <string name="calls_setup_shell">প্রথমে অন্তর্নির্মিত JHA সহকারীকে সংযুক্ত করুন।</string>
     <string name="calls_sim_preferred">পছন্দের সিম: %1$s</string>
     <string name="calls_sim_unavailable">পছন্দের সিম অনুপলব্ধ. অন্য সিম বেছে নিন।</string>
     <string name="calls_system_active">সিস্টেম কল চলছে</string>

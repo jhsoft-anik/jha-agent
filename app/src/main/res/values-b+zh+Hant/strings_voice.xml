@@ -46,7 +46,7 @@
     <!-- 懸浮膠囊:長按說話 -->
     <string name="capsule_voice_talk">說話</string>
     <string name="capsule_voice_send">發出</string>
-    <string name="capsule_voice_answer_title">回答 JHA</string>
+    <string name="capsule_voice_answer_title">回答 Junior</string>
     <string name="capsule_voice_continue_title">接著「%1$s」說</string>
     <string name="capsule_voice_cancel">取消</string>
     <string name="capsule_voice_edit">改一改</string>

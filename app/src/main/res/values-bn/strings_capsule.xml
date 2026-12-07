@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="card_approve_once">শুধু একবার এই অনুমোদন</string>
-    <string name="card_see_process">সম্পূর্ণ প্রক্রিয়ার জন্য মিকায় ফিরে যান</string>
-    <string name="card_back_to_mika">মিকা-এ ফেরত যান</string>
+    <string name="card_see_process">সম্পূর্ণ প্রক্রিয়ার জন্য জুনিয়রে ফিরে যান</string>
+    <string name="card_back_to_mika">জুনিয়র-এ ফেরত যান</string>
     <string name="card_continue_last">শেষ চ্যাট চালিয়ে যান</string>
     <string name="card_screen">ব্যাকগ্রাউন্ড স্ক্রীন, বড় করতে আলতো চাপুন</string>
     <string name="card_screen_label">পটভূমি</string>
@@ -10,7 +10,7 @@
     <string name="card_zoom_hint">JHA ব্যাকগ্রাউন্ডে কাজ করছে · বন্ধ করতে আলতো চাপুন</string>
     <string name="card_continuing">“%1$s” চালিয়ে যান</string>
     <string name="card_queued_ahead">আগে অন্য টেকওভার শেষ করুন, তারপর এটি</string>
-    <string name="card_hint_answer">মিকাকে উত্তর দাও...</string>
+    <string name="card_hint_answer">জুনিয়রকে উত্তর দাও...</string>
     <string name="card_hint_continue">কথা বলতে থাকুন…</string>
     <plurals name="capsule_behind">
         <item quantity="one">এর পরে, আরও %1$d আপনার জন্য অপেক্ষা করছে৷</item>
@@ -24,11 +24,11 @@
     <string name="capsule_stopped">থেমে গেল</string>
     <string name="capsule_stop">এটা করা বন্ধ করুন</string>
     <string name="capsule_expand">এই কাজটি প্রসারিত করুন</string>
-    <string name="capsule_talk">মিকার সাথে কথা বলুন</string>
+    <string name="capsule_talk">জুনিয়রের সাথে কথা বলুন</string>
     <string name="capsule_swap_side">অন্য দিকে সরান</string>
     <string name="capsule_desc_needs">%1$s, পরিচালনা করতে আলতো চাপুন</string>
     <string name="capsule_desc_running">JHA কাজ করছে: %1$s, বিশদ বিবরণের জন্য আলতো চাপুন</string>
-    <string name="capsule_desc_other">মিকা: %1$s, বিশদ বিবরণের জন্য আলতো চাপুন</string>
+    <string name="capsule_desc_other">জুনিয়র: %1$s, বিশদ বিবরণের জন্য আলতো চাপুন</string>
     <string name="capsule_then_tap_right">হয়ে গেলে ডান দিকে ট্যাপ করুন</string>
     <string name="capsule_need_of_total">%1$d কে আপনার প্রয়োজন · মোট %2$d</string>
     <string name="capsule_of_total">মোট %1$s · %2$d</string>
@@ -37,7 +37,7 @@
     <string name="capsule_needs_you">আপনার প্রয়োজন: %1$s</string>
     <string name="capsule_handle_it">একবার দেখে নিন</string>
     <string name="capsule_needs_ok">আপনার ঠিক আছে: %1$s</string>
-    <string name="capsule_asks">মিকা জিজ্ঞেস করে: %1$s</string>
+    <string name="capsule_asks">জুনিয়র জিজ্ঞেস করে: %1$s</string>
     <string name="capsule_hold_why">হোল্ডে আছে: %1$s</string>
     <string name="capsule_you_handle">তোমার পালা</string>
     <string name="capsule_thinking">পরবর্তী পদক্ষেপের কথা ভাবছেন</string>

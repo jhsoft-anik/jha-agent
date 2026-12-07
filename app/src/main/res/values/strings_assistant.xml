@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- JHA as the default digital assistant: the panel a long press opens, and the row in capsule settings. -->
-    <string name="assistant_hint">Ask JHA…</string>
+    <string name="assistant_hint">Ask Junior…</string>
     <string name="assistant_this_screen">this screen</string>
     <string name="assistant_screen_reading">Reading the screen…</string>
     <string name="assistant_screen_of">The %1$s screen will be sent</string>

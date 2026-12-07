@@ -17,7 +17,7 @@
     <string name="backup_replace">সব প্রতিস্থাপন করুন</string>
     <string name="backup_imported_title">ব্যাকআপ পুনরুদ্ধার করা হয়েছে</string>
     <string name="backup_imported_body">%1$dটি ফাইল পুনরুদ্ধার করা হয়েছে।</string>
-    <string name="backup_after_import_body">মিকা বন্ধ করুন এবং পুনরুদ্ধার করা ডেটা ব্যবহার করতে এটি আবার খুলুন। তারপর ওয়্যারলেস ডিবাগিং পুনরায় জোড়া করুন, Android সেটিংসে অ্যাক্সেসিবিলিটি পরিষেবাটি আবার চালু করুন এবং ব্যাকআপ ZIP ফাইলটি মুছুন৷</string>
-    <string name="backup_close_app">মিকা বন্ধ করুন</string>
+    <string name="backup_after_import_body">JHA বন্ধ করুন এবং পুনরুদ্ধার করা ডেটা ব্যবহার করতে এটি আবার খুলুন। তারপর ওয়্যারলেস ডিবাগিং পুনরায় জোড়া করুন, Android সেটিংসে অ্যাক্সেসিবিলিটি পরিষেবাটি আবার চালু করুন এবং ব্যাকআপ ZIP ফাইলটি মুছুন৷</string>
+    <string name="backup_close_app">JHA বন্ধ করুন</string>
     <string name="backup_restart_note">আপনি কিছু আনইনস্টল করার আগে প্রথমে রপ্তানি করুন: শুধুমাত্র এই ইনস্টলটি আপনার ডেটা ডিক্রিপ্ট করতে পারে।</string>
 </resources>

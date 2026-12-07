@@ -7,8 +7,8 @@
     <string name="chat_greeting_afternoon">下午好</string>
     <string name="chat_greeting_evening">晚上好</string>
     <string name="chat_greeting_night">夜深了</string>
-    <string name="chat_empty_prompt">想讓 JHA 做什麼？</string>
-    <string name="chat_example_github_star">開啟網頁 https://github.com/wangzan101/mika，給這個專案點 star</string>
+    <string name="chat_empty_prompt">想讓 Junior 做什麼？</string>
+    <string name="chat_example_github_star">開啟網頁 https://github.com/reviewtopperjhanik-a11y/jha-agent，給這個專案點 star</string>
     <string name="chat_example_follow">開啟小紅書，搜尋博主「王赞不赞」，點擊關注，然後加入群聊</string>
     <string name="chat_example_group_summary">幫我總結微信群聊，JHA內測體驗群今天都聊了些啥</string>
     <string name="chat_example_alarms">幫我訂明天早上9:40、9:50、10:00 的鬧鐘</string>
@@ -51,7 +51,7 @@
     </plurals>
     <string name="chat_background_note">在背景進行，可以繼續用手機。點小畫面可以放大看。</string>
     <string name="chat_placeholder_busy">補充或改要求…</string>
-    <string name="chat_placeholder_answer">回答 JHA 的問題</string>
+    <string name="chat_placeholder_answer">回答 Junior 的問題</string>
     <string name="chat_placeholder_more">繼續說點什麼…</string>
     <string name="chat_cannot_start">還不能開始任務</string>
     <string name="chat_missing">還缺:%1$s</string>
@@ -233,7 +233,7 @@
     <string name="chat_retry_failed">%1$s：複製失敗</string>
     <string name="chat_select_hint">長按文字就能選取</string>
     <string name="chat_quote_remove">移除引用</string>
-    <string name="chat_quoting_mika">引用 JHA:%1$s</string>
+    <string name="chat_quoting_mika">引用 Junior:%1$s</string>
     <string name="chat_quoting_you">引用你的話:%1$s</string>
     <string name="chat_edit_message">編輯訊息</string>
     <string name="chat_withdraw_message">收回訊息</string>
@@ -312,7 +312,7 @@
     <string name="chat_example_group_summary_blurb">一句話看完內測群今天聊了啥</string>
     <string name="chat_example_share_title">把 JHA 分享給朋友</string>
     <string name="chat_example_share_blurb">推薦給用得上的朋友</string>
-    <string name="chat_example_share">把 JHA 的專案連結 https://github.com/wangzan101/mika 分享給一位朋友，告訴他 JHA 能幫人操作手機</string>
+    <string name="chat_example_share">把 JHA 的專案連結 https://github.com/reviewtopperjhanik-a11y/jha-agent 分享給一位朋友，告訴他 JHA 能幫人操作手機</string>
     <string name="chat_video">影片</string>
     <string name="chat_video_play">播放</string>
     <string name="chat_editing_message">正在編輯訊息</string>

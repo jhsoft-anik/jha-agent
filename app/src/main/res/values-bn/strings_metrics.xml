@@ -6,8 +6,8 @@
     <string name="metrics_other">অন্যান্য (অপেক্ষা, পুনরায় চেষ্টা)</string>
     <string name="metrics_title">পরিসংখ্যান চালান</string>
     <string name="metrics_sub">সময়, মডেল রাউন্ড ট্রিপ এবং সাম্প্রতিক রানের টোকেন</string>
-    <string name="metrics_empty">এখনও কোন রান পরিসংখ্যান. মিকাকে কিছু করতে বলুন এবং এটি এখানে রেকর্ড করা হবে।</string>
-    <string name="metrics_note">এই ফোনে শুধুমাত্র শেষ %1$d রান গণনা করা হয়েছে। সময় শুরু হয় যখন মিকা কাজ শুরু করে; প্রথম প্রতিক্রিয়া হল যখন আপনি প্রথম দেখেন এটি কি করছে।</string>
+    <string name="metrics_empty">এখনও কোন রান পরিসংখ্যান. জুনিয়রকে কিছু করতে বলুন এবং এটি এখানে রেকর্ড করা হবে।</string>
+    <string name="metrics_note">এই ফোনে শুধুমাত্র শেষ %1$d রান গণনা করা হয়েছে। সময় শুরু হয় যখন জুনিয়র কাজ শুরু করে; প্রথম প্রতিক্রিয়া হল যখন আপনি প্রথম দেখেন এটি কি করছে।</string>
     <string name="metrics_copy">JSON কপি করুন</string>
     <string name="metrics_share">JSON শেয়ার করুন</string>
     <string name="metrics_last_10">শেষ ১০</string>

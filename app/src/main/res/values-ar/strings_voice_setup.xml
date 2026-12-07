@@ -23,7 +23,7 @@
     <string name="voice_try_stt">قل جملة</string>
     <string name="voice_try_tts">استماع</string>
     <string name="voice_try_realtime">اتصال</string>
-    <string name="voice_try_sample">مرحبًا، أنا JHA. هذا اختبار للصوت.</string>
+    <string name="voice_try_sample">مرحبًا، أنا Junior. هذا اختبار للصوت.</string>
     <string name="voice_choices_label">اختيار</string>
     <string name="voice_more_label">خيارات أخرى</string>
     <string name="voice_more_services">ربط خدمة صوت أخرى</string>

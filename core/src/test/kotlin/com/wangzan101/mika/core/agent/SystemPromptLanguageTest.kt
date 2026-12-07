@@ -62,9 +62,9 @@ class SystemPromptLanguageTest {
 
     @Test
     fun testWithLanguageAppendsToPrompt() {
-        val base = "You are JHA."
+        val base = "You are Junior."
         val withEn = SystemPrompt.withLanguage(base, "en")
-        assertTrue(withEn.startsWith("You are JHA."))
+        assertTrue(withEn.startsWith("You are Junior."))
         assertTrue(withEn.contains("Communication & Reasoning Language"))
     }
 }

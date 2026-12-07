@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">JHA\'ya göndermek için bir düğmeye dokunun</string>
     <string name="miniapp_ui_busy">Önceki işlem hâlâ sürüyor, birazdan tekrar deneyin</string>
     <string name="miniapp_ui_ai_timeout">Zamanında yanıt gelmedi, tekrar deneyin</string>
-    <string name="miniapp_ask_mika">JHA\'ya sor</string>
+    <string name="miniapp_ask_mika">Junior\'ya sor</string>
     <string name="miniapp_edit">Düzenle</string>
     <string name="miniapp_ask_about">"%1$s hakkında: "</string>
     <string name="miniapp_suggestion">JHA öneriyor: %1$s</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">Pergunte ao JHA…</string>
+    <string name="assistant_hint">Pergunte ao Junior…</string>
     <string name="assistant_this_screen">esta tela</string>
     <string name="assistant_screen_reading">Lendo a tela…</string>
     <string name="assistant_screen_of">A tela de %1$s será enviada</string>

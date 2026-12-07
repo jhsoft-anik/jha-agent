@@ -54,6 +54,6 @@
     <string name="persona_discard_body">As alterações ainda não foram salvas.</string>
     <string name="persona_keep_editing">Continuar editando</string>
     <string name="persona_nickname">Apelido</string>
-    <string name="persona_nickname_about">O nome que JHA usa ao falar de si. Deixe vazio para JHA. O app continua se chamando JHA.</string>
+    <string name="persona_nickname_about">O nome que Junior usa ao falar de si. Deixe vazio para Junior. O app continua se chamando JHA.</string>
     <string name="persona_nickname_invalid">Até %1$d caracteres: apenas letras, números e espaços.</string>
 </resources>

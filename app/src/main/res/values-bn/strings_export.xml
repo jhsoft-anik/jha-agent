@@ -29,9 +29,9 @@
     <string name="export_failed">রপ্তানি ব্যর্থ হয়েছে: %1$s৷</string>
     <string name="export_no_messages">রপ্তানির কিছুই নেই</string>
     <string name="export_warnings">%1$dটি আইটেম অন্তর্ভুক্ত করা যায়নি।</string>
-    <string name="export_filename_fallback">মিকার কথোপকথন</string>
+    <string name="export_filename_fallback">জুনিয়রের কথোপকথন</string>
     <string name="export_label_user">ব্যবহারকারী</string>
-    <string name="export_label_mika">মিকা</string>
+    <string name="export_label_mika">জুনিয়র</string>
     <string name="export_label_steer">কাজের সময় বার্তা</string>
     <string name="export_label_answer">উত্তর</string>
     <string name="export_label_tool_steps">টুল পদক্ষেপ</string>

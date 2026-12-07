@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">হাই, আমি মিকা</string>
+    <string name="welcome_title">হাই, আমি জুনিয়র</string>
     <string name="welcome_lead">আপনার ফোনে আপনার ব্যক্তিগত সহকারী।\nআমাকে বলুন কি করতে হবে এবং আমি এটি ব্যাকগ্রাউন্ডে সম্পন্ন করব।</string>
     <string name="welcome_note">আপনি শুরু করার আগে: একটি মডেল সেট আপ করুন এবং ফোন নিয়ন্ত্রণ চালু করুন। প্রায় 3 মিনিট।</string>
     <string name="welcome_automation_note">যেখানে অনুমোদিত সেখানেই অটোমেশন ব্যবহার করুন: WhatsApp-এর মতো কিছু অ্যাপ বট ও অটোমেশন সীমিত করে।</string>
@@ -17,7 +17,7 @@
     <string name="hide">লুকান</string>
     <string name="show">দেখান</string>
     <string name="model_setup_title">একটি মডেল সেট আপ করুন</string>
-    <string name="model_setup_lead">মিকা আপনার নিজের মডেল সেবা সঙ্গে চিন্তা. প্রথমে একজন প্রদানকারীকে সংযুক্ত করুন, তারপর প্রতিটি কাজের জন্য একটি মডেল বেছে নিন।</string>
+    <string name="model_setup_lead">জুনিয়র আপনার নিজের মডেল সেবা সঙ্গে চিন্তা. প্রথমে একজন প্রদানকারীকে সংযুক্ত করুন, তারপর প্রতিটি কাজের জন্য একটি মডেল বেছে নিন।</string>
     <string name="model_setup_onboarding_note">শুধুমাত্র প্রধান মডেল প্রয়োজন; বাকি দুইজন অপেক্ষা করতে পারেন।</string>
     <string name="model_kind">API প্রকার</string>
     <string name="model_base_url">বেস ইউআরএল</string>
@@ -75,7 +75,7 @@
     <string name="model_example_compat">যেমন গভীর অনুসন্ধান-চ্যাট</string>
     <string name="model_example_grok">যেমন grok-4</string>
     <string name="model_probe_not_found">মডেল \"%1$s\" বিদ্যমান নেই৷ প্রদানকারীর ডক্স (%2$s) থেকে সম্পূর্ণ মডেল আইডি লিখুন।</string>
-    <string name="model_probe_no_tools_pick">%1$s টুলটিকে কল করেনি। মিকার এমন একটি মডেল প্রয়োজন যা কাজগুলি সম্পন্ন করার জন্য সরঞ্জামগুলিকে কল করতে পারে; অন্য প্রধান মডেল চয়ন করুন।</string>
+    <string name="model_probe_no_tools_pick">%1$s টুলটিকে কল করেনি। জুনিয়রের এমন একটি মডেল প্রয়োজন যা কাজগুলি সম্পন্ন করার জন্য সরঞ্জামগুলিকে কল করতে পারে; অন্য প্রধান মডেল চয়ন করুন।</string>
     <string name="model_preset_match">এটি %1$s এর অফিসিয়াল ঠিকানা। এর প্রিসেট আপনার জন্য ঠিকানা এবং ইন্টারফেসের ধরন পূরণ করে।</string>
     <string name="model_preset_kind_mismatch">ইন্টারফেসের ধরনটিও মেলে না: %1$s %2$s ইন্টারফেস ব্যবহার করে, কিন্তু %3$s নির্বাচন করা হয়েছে।</string>
     <string name="model_use_preset">%1$s প্রিসেট ব্যবহার করুন</string>

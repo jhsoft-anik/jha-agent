@@ -122,11 +122,11 @@
     <string name="browser_remove_site">إزالة %1$s</string>
     <string name="browser_add_favorite">إضافة إلى المفضلة</string>
     <string name="browser_no_recent">لم تُفتح أي صفحات بعد</string>
-    <string name="browser_ask_hint">اسأل JHA أو اطلب منه تنفيذ إجراء على هذه الصفحة…</string>
+    <string name="browser_ask_hint">اسأل Junior أو اطلب منه تنفيذ إجراء على هذه الصفحة…</string>
     <string name="browser_ask_from_page">من هذه الصفحة</string>
     <string name="browser_ask_open_chat">الفتح في المحادثة</string>
     <string name="browser_ask_continuing">متابعة «%1$s»</string>
-    <string name="browser_ask_menu">اسأل JHA</string>
+    <string name="browser_ask_menu">اسأل Junior</string>
     <string name="browser_ask_selection">النص المحدد</string>
     <string name="browser_ask_drop_selection">عدم تضمين النص المحدد</string>
     <string name="browser_ask_paused">أنت تستخدم الصفحة، لذا أوقف JHA عمله مؤقتًا</string>

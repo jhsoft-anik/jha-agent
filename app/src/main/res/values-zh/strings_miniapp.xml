@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">点一下按钮才能交给 JHA</string>
     <string name="miniapp_ui_busy">上一个还在处理，稍后再试</string>
     <string name="miniapp_ui_ai_timeout">等了太久没有回应，请再试一次</string>
-    <string name="miniapp_ask_mika">问 JHA</string>
+    <string name="miniapp_ask_mika">问 Junior</string>
     <string name="miniapp_edit">改一改</string>
     <string name="miniapp_ask_about">关于%1$s：</string>
     <string name="miniapp_suggestion">JHA 建议：%1$s</string>

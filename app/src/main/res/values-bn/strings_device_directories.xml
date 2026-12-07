@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="device_dirs_title">ডিভাইস ফোল্ডার</string>
-    <string name="device_dirs_explanation">ফোল্ডার ইঙ্গিত মিকা ফাইল খুঁজে পেতে সাহায্য করে. একটি ইঙ্গিত যোগ করা প্রবেশাধিকার দেয় না; প্রতিটি সংরক্ষিত ফোল্ডার আলাদাভাবে অনুমোদন করুন।</string>
+    <string name="device_dirs_explanation">ফোল্ডার ইঙ্গিত জুনিয়র ফাইল খুঁজে পেতে সাহায্য করে. একটি ইঙ্গিত যোগ করা প্রবেশাধিকার দেয় না; প্রতিটি সংরক্ষিত ফোল্ডার আলাদাভাবে অনুমোদন করুন।</string>
     <string name="device_dirs_authorize">এই ডিরেক্টরি পড়ার অনুমতি দিন</string>
     <string name="device_dirs_recursive">সাবফোল্ডার অন্তর্ভুক্ত করুন</string>
     <string name="device_dirs_not_synced">অনুমোদন সিঙ্ক করা হয়নি</string>
@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">ফোল্ডার ইঙ্গিত</string>
     <string name="device_dirs_source_preset">প্রিসেট</string>
     <string name="device_dirs_source_user">আপনার দ্বারা সম্পাদিত</string>
-    <string name="device_dirs_source_mika">মিকা দ্বারা সম্পাদিত</string>
+    <string name="device_dirs_source_mika">জুনিয়র দ্বারা সম্পাদিত</string>
 </resources>

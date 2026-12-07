@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="notif_channel_prepare">পটভূমি সেটআপ</string>
-    <string name="notif_preparing">মিকা প্রস্তুত হচ্ছে</string>
-    <string name="notif_result_title">মিকা টাস্ক ফলাফল</string>
+    <string name="notif_preparing">জুনিয়র প্রস্তুত হচ্ছে</string>
+    <string name="notif_result_title">জুনিয়র টাস্ক ফলাফল</string>
     <string name="parallel_needs_14">একবারে একাধিক কাজের জন্য ফোন অপারেটিং করার জন্য Android 14 বা তার পরের সংস্করণ প্রয়োজন</string>
     <string name="parallel_low_ram">এই ফোনের মেমরি কম, তাই এটি একবারে একটি অ্যাপ পরিচালনা করে</string>
     <string name="skill_suspended">এই দক্ষতাটি ইদানীং কাজ করছে না, তাই এটি বিরাম দেওয়া হয়েছে: %1$s৷</string>
     <string name="skill_verified">দক্ষতা কাজ করেছে, এখন নিয়মিত ব্যবহার করা হচ্ছে: %1$s</string>
-    <string name="skill_learned">মিকা একটি দক্ষতা শিখেছে: %1$s</string>
-    <string name="skill_app_draft">মিকা আপনার পর্যালোচনা করার জন্য %1$s সম্পর্কে কয়েকটি তথ্য উল্লেখ করেছে</string>
+    <string name="skill_learned">জুনিয়র একটি দক্ষতা শিখেছে: %1$s</string>
+    <string name="skill_app_draft">জুনিয়র আপনার পর্যালোচনা করার জন্য %1$s সম্পর্কে কয়েকটি তথ্য উল্লেখ করেছে</string>
     <string name="skill_app_revised">আপনার পর্যালোচনা করার জন্য JHA %1$s-এ তার নোটগুলি সংশোধন করেছে৷</string>
     <string name="recovered_result">পুনরুদ্ধার করা টাস্ক ফলাফল</string>
     <string name="recover_delivery_failed">শেষ কাজ শেষ হয়েছে, কিন্তু ফলাফল বিজ্ঞপ্তি ব্যর্থ হয়েছে. চ্যাট চেক করুন.</string>
@@ -21,7 +21,7 @@
     <string name="gate_finish_unknown">এইমাত্র খোলা অ্যাপটির স্ক্রিনে আপনার প্রয়োজন। হয়ে গেলে চালিয়ে যান আলতো চাপুন</string>
     <string name="gate_moved_away">আপনি এই অ্যাপটি খুলেছেন। আপনার হয়ে গেলে চালিয়ে যান আলতো চাপুন</string>
     <string name="gate_moved_away_gave_up">আপনি এই অ্যাপটি খুলেছেন। কেউ %1$d মিনিটের জন্য চালিয়ে যান ট্যাপ করেনি, তাই কাজটি বন্ধ হয়ে গেছে।</string>
-    <string name="gate_move_back_failed">অ্যাপটিকে মিকার স্ক্রিনে ফিরিয়ে আনা যায়নি। পুনরায় চেষ্টা করতে অবিরত আলতো চাপুন</string>
+    <string name="gate_move_back_failed">অ্যাপটিকে জুনিয়রের স্ক্রিনে ফিরিয়ে আনা যায়নি। পুনরায় চেষ্টা করতে অবিরত আলতো চাপুন</string>
     <string name="gate_shell_down">ফোন নিয়ন্ত্রণ সংযোগ বিচ্ছিন্ন করা হয়েছে। এটি পুনরায় সংযোগ করা হলে অবিরত আলতো চাপুন (বা সেটিংসে এটি ঠিক করুন)</string>
     <plurals name="queue_ahead">
         <item quantity="one">সারিবদ্ধ: %1$d টাস্ক সামনে</item>
@@ -35,17 +35,17 @@
     <string name="task_waiting_seat_other">ফোন দিয়ে অন্য কাজ শেষ করার জন্য অপেক্ষা করছি</string>
     <string name="task_no_phone_helper">ফোন নিয়ন্ত্রণ প্রস্তুত নয়। JHA-এ \"ফোন নিয়ন্ত্রণ সেট আপ\" শেষ করুন। ওয়েব এবং ফাইল কাজ প্রভাবিত হয় না.</string>
     <string name="task_no_a11y">JHA এর অ্যাক্সেসিবিলিটি পরিষেবা বন্ধ আছে। সিস্টেম সেটিংসে অ্যাক্সেসিবিলিটির অধীনে JHA চালু করুন।</string>
-    <string name="task_a11y_not_running">JHA এর অ্যাক্সেসিবিলিটি পরিষেবা সক্ষম করা হয়েছে, কিন্তু Android এটি সংযুক্ত করেনি। সিস্টেম সেটিংসে অ্যাক্সেসযোগ্যতার অধীনে JHA বন্ধ করুন এবং আবার চালু করুন। যদি অ্যান্ড্রয়েড এটি ব্লক করে, তাহলে প্রথমে মিকার অ্যাপের তথ্যে সীমাবদ্ধ সেটিংসের অনুমতি দিন।</string>
+    <string name="task_a11y_not_running">JHA এর অ্যাক্সেসিবিলিটি পরিষেবা সক্ষম করা হয়েছে, কিন্তু Android এটি সংযুক্ত করেনি। সিস্টেম সেটিংসে অ্যাক্সেসযোগ্যতার অধীনে JHA বন্ধ করুন এবং আবার চালু করুন। যদি অ্যান্ড্রয়েড এটি ব্লক করে, তাহলে প্রথমে জুনিয়রের অ্যাপের তথ্যে সীমাবদ্ধ সেটিংসের অনুমতি দিন।</string>
     <string name="task_error">টাস্ক ত্রুটি: %1$s৷</string>
     <string name="task_app_blocked">\"%1$s\" অক্ষম আছে, তাই JHA এটি পড়তে বা পরিচালনা করতে পারে না৷ সেটিংস › অ্যাপ অ্যাক্সেসের অনুমতি দিন এবং আবার চেষ্টা করুন।</string>
     <string name="task_app_this_app">এই অ্যাপ</string>
     <string name="task_app_access_unavailable">অ্যাপ্লিকেশন অ্যাক্সেস সেটিংস পড়া যাবে না. সেটিংস › অ্যাপ অ্যাক্সেসে সেগুলি রিসেট করুন এবং আবার চেষ্টা করুন৷</string>
-    <string name="task_app_protected">এই পর্দা আপনি নিজেই এটি পরিচালনা করতে হবে; মিকা এটি স্বয়ংক্রিয় করতে পারে না।</string>
+    <string name="task_app_protected">এই পর্দা আপনি নিজেই এটি পরিচালনা করতে হবে; জুনিয়র এটি স্বয়ংক্রিয় করতে পারে না।</string>
     <string name="task_app_unverified">সামনে কোন অ্যাপ আছে তা নিশ্চিত করা যায়নি, তাই আর কিছুই করা হয়নি। আবার চেষ্টা করুন, অথবা প্রথমে টার্গেট অ্যাপ খুলুন।</string>
     <string name="task_condition_interrupted">কন্ডিশন চেক ব্যাহত</string>
     <string name="task_check_unfinished">নির্ধারিত চেক শেষ হয়নি: %1$s</string>
     <string name="task_may_make_sound">এই অ্যাপ্লিকেশন শব্দ করতে পারে</string>
-    <string name="task_notif_title">মিকা: %1$s</string>
+    <string name="task_notif_title">জুনিয়র: %1$s</string>
     <plurals name="task_active">
         <item quantity="one">%1$d টাস্ক চলছে</item>
         <item quantity="other">%1$dটি কাজ চলছে</item>
@@ -70,8 +70,8 @@
     <string name="task_not_done">কাজ শেষ হয়নি</string>
     <string name="task_stopped">কাজ বন্ধ</string>
     <string name="task_stopped_body">আপনি এই কাজ বন্ধ</string>
-    <string name="gate_user_on_page">আপনি পৃষ্ঠাটি ব্যবহার করছেন, তাই মিকা বিরতি দিয়েছেন</string>
-    <string name="task_no_phone_helper_usb">ফোন হেল্পার বন্ধ হয়ে গেছে (সাধারণত ফোন রিস্টার্টের পর)। মিকা খুলুন এবং আবার USB স্টার্ট কমান্ড চালান; আপনি এটি \"ফোন নিয়ন্ত্রণ সেট আপ করুন\" এ অনুলিপি করতে পারেন। ওয়েব এবং ফাইল কাজ প্রভাবিত হয় না.</string>
+    <string name="gate_user_on_page">আপনি পৃষ্ঠাটি ব্যবহার করছেন, তাই জুনিয়র বিরতি দিয়েছেন</string>
+    <string name="task_no_phone_helper_usb">ফোন হেল্পার বন্ধ হয়ে গেছে (সাধারণত ফোন রিস্টার্টের পর)। জুনিয়র খুলুন এবং আবার USB স্টার্ট কমান্ড চালান; আপনি এটি \"ফোন নিয়ন্ত্রণ সেট আপ করুন\" এ অনুলিপি করতে পারেন। ওয়েব এবং ফাইল কাজ প্রভাবিত হয় না.</string>
     <string name="drawer_screens">পটভূমি পর্দা</string>
     <string name="screens_title">পটভূমি পর্দা</string>
     <string name="screens_empty">এখন কোনো কাজ চলছে না।</string>

@@ -118,11 +118,11 @@
     <string name="browser_remove_site">%1$s kaldır</string>
     <string name="browser_add_favorite">Sık kullanılan ekle</string>
     <string name="browser_no_recent">Henüz açılan sayfa yok</string>
-    <string name="browser_ask_hint">JHA\'ya sor veya ona bu sayfada bir şey yaptır…</string>
+    <string name="browser_ask_hint">Junior\'ya sor veya ona bu sayfada bir şey yaptır…</string>
     <string name="browser_ask_from_page">Bu sayfadan</string>
     <string name="browser_ask_open_chat">Sohbette aç</string>
     <string name="browser_ask_continuing">\“%1$s\” devam ediyor</string>
-    <string name="browser_ask_menu">JHA\'ya sor</string>
+    <string name="browser_ask_menu">Junior\'ya sor</string>
     <string name="browser_ask_selection">Seçili metin</string>
     <string name="browser_ask_drop_selection">Seçili metni dahil etme</string>
     <string name="browser_ask_paused">Sayfayı siz kullanıyorsunuz, bu yüzden JHA durakladı</string>

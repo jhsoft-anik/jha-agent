@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="teach_title">মিকা শেখান</string>
-    <string name="teach_menu">মিকা শেখান</string>
+    <string name="teach_title">জুনিয়র শেখান</string>
+    <string name="teach_menu">জুনিয়র শেখান</string>
     <string name="teach_goal_label">কি শিখতে হবে</string>
     <string name="teach_goal_hint">যেমন প্রতিদিন সকালে উপস্থিতি অ্যাপে ঘড়ি দিন</string>
     <string name="teach_disclosure">ধাপগুলি এই ফোনে থাকবে, এবং আপনি প্রদর্শন শুরু করুন আলতো চাপার পরেই। যদি একটি মডেল সেট আপ করা হয়, একটি দক্ষতা তৈরি করা সেই মডেলের লক্ষ্য এবং পদক্ষেপগুলির একটি সংশোধিত সারাংশ পাঠায়। পাসওয়ার্ড, যাচাইকরণ কোড এবং অর্থপ্রদানের বিশদ বাদ দেওয়া হয়েছে। যদি কোন মডেল সেট আপ না করা হয়, এই ফোনে খসড়া লেখা থাকে এবং কিছুই আপলোড করা হয় না। আপনি এটি গ্রহণ না করা পর্যন্ত খসড়াটি ব্যবহার করা হয় না এবং এটি ট্রায়াল-রান করা হয়নি।</string>
@@ -13,28 +13,28 @@
     <string name="teach_end">প্রদর্শন শেষ করুন</string>
     <string name="teach_discard">বাতিল করুন</string>
     <string name="teach_busy">একটি কাজ চলছে। পড়া শেষ না হওয়া পর্যন্ত অপেক্ষা করুন।</string>
-    <string name="teach_need_a11y">প্রদর্শনের আগে অ্যাক্সেসযোগ্যতা চালু করুন। মিকা এটি ছাড়া ট্যাপ দেখতে পারে না।</string>
+    <string name="teach_need_a11y">প্রদর্শনের আগে অ্যাক্সেসযোগ্যতা চালু করুন। জুনিয়র এটি ছাড়া ট্যাপ দেখতে পারে না।</string>
     <string name="teach_interrupted">অ্যাপ রিস্টার্ট বা অ্যাক্সেসিবিলিটি বন্ধ হওয়ার কারণে ডেমোনস্ট্রেশন বন্ধ হয়ে গেছে। আপনি রিজুমে ট্যাপ না করা পর্যন্ত কিছুই রেকর্ড করা হয় না।</string>
     <string name="teach_need_goal">প্রথমে একটি লক্ষ্য লিখুন।</string>
     <string name="teach_secret_goal">সেই লক্ষ্যটি দেখতে একটি পাসওয়ার্ড বা কোডের মতো, তাই এটি সংরক্ষণ করা হয়নি।</string>
     <string name="teach_draft_failed">খসড়া লিখতে পারিনি। পদক্ষেপ এখনও এখানে আছে.</string>
     <string name="teach_no_steps">কোনো পদক্ষেপ রাখা হয়নি।</string>
-    <string name="teach_blocked_task">মিকা আপনার কাছ থেকে শিখছে, তাই এই কাজ শুরু করা হয়নি.</string>
+    <string name="teach_blocked_task">জুনিয়র আপনার কাছ থেকে শিখছে, তাই এই কাজ শুরু করা হয়নি.</string>
     <string name="teach_channel">শিক্ষাদান</string>
     <string name="teach_sensitive_note">সংবেদনশীল ইনপুট বাদ ছিল.</string>
-    <string name="teach_notification">মিকা ফোন চালাচ্ছে না।</string>
+    <string name="teach_notification">জুনিয়র ফোন চালাচ্ছে না।</string>
     <string name="teach_no_visible">লার্নিং বার দেখানো যায়নি, তাই রেকর্ডিং শুরু হয়নি। বিজ্ঞপ্তি অনুমতি প্রয়োজন হয় না. অ্যাক্সেসিবিলিটি ওভারলেটি দৃশ্যমান হতে হবে, এটিতে বিরতি এবং সমাপ্তি সহ।</string>
     <string name="teach_watch_lost">লার্নিং বার অদৃশ্য হয়ে গেছে, তাই বিক্ষোভ বন্ধ হয়ে গেছে। আর কিছুই রেকর্ড করা হচ্ছে না।</string>
-    <string name="teach_shelf_expand">মিকা শেখান দেখান</string>
-    <string name="teach_shelf_collapse">হাইড টিচ মিকা</string>
+    <string name="teach_shelf_expand">জুনিয়র শেখান দেখান</string>
+    <string name="teach_shelf_collapse">হাইড টিচ জুনিয়র</string>
     <string name="teach_summarizing">এটিকে একটি দক্ষতায় লেখা…</string>
     <string name="teach_accept">এই দক্ষতা বজায় রাখুন</string>
     <string name="teach_retry">আবার লেখার চেষ্টা করুন</string>
     <string name="teach_intro_title">আমাকে একবার শেখান</string>
-    <string name="teach_intro_body">এটি একবার করুন এবং মিকা দেখে এবং শিখে, তাই পরের বার আপনি এটি হস্তান্তর করতে পারেন</string>
+    <string name="teach_intro_body">এটি একবার করুন এবং জুনিয়র দেখে এবং শিখে, তাই পরের বার আপনি এটি হস্তান্তর করতে পারেন</string>
     <string name="teach_disclosure_short">শুধু এই ফোনে যা হয় তা পড়া হয়। পাসওয়ার্ড, যাচাইকরণ কোড এবং অর্থপ্রদানের বিবরণ রেকর্ড করা হয় না।</string>
     <string name="teach_summary_ready">প্রস্তুত</string>
-    <string name="teach_summary_head">মিকা যেভাবে এটি করবে তা লিখেছেন, আপনার ট্যাপের রিপ্লে নয়।</string>
+    <string name="teach_summary_head">জুনিয়র যেভাবে এটি করবে তা লিখেছেন, আপনার ট্যাপের রিপ্লে নয়।</string>
     <string name="teach_folded_n">%1$dটি ম্যানুয়াল ধাপ ভাঁজ করা হয়েছে</string>
     <string name="teach_basic_note">কোন মডেল সেট আপ করা হয়নি, তাই এটি স্থানীয় নিয়ম দ্বারা লেখা হয়েছিল। একটি মডেল আরো বিস্তারিতভাবে রুট পড়তে পারেন.</string>
     <string name="teach_accepted_title">শিখেছে</string>
@@ -48,6 +48,6 @@
     <string name="teach_step2">যথারীতি একবার করুন</string>
     <string name="teach_step2_note">একটি \"শিক্ষা\" বার শীর্ষে থাকে; যে কোন সময় বিরতি বা শেষ করুন</string>
     <string name="teach_step3">এটা গ্রহণ করুন</string>
-    <string name="teach_step3_note">মিকা এটি তৈরি করা দক্ষতা দেখায়; এটা শুধুমাত্র আপনি গ্রহণ করার পরে ব্যবহার করা হয়</string>
+    <string name="teach_step3_note">জুনিয়র এটি তৈরি করা দক্ষতা দেখায়; এটা শুধুমাত্র আপনি গ্রহণ করার পরে ব্যবহার করা হয়</string>
     <string name="teach_good_for">শিক্ষার যোগ্য: আপনার নিজের কাজ করার পদ্ধতি, একটি অ্যাপে গভীরভাবে সমাহিত এন্ট্রি এবং প্রতিবার বেশ কয়েকটি ট্যাপ নেওয়ার কাজ</string>
 </resources>

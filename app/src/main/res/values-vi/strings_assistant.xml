@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">Hỏi JHA…</string>
+    <string name="assistant_hint">Hỏi Junior…</string>
     <string name="assistant_this_screen">màn hình này</string>
     <string name="assistant_screen_reading">Đang đọc màn hình…</string>
     <string name="assistant_screen_of">Sẽ gửi màn hình %1$s</string>

@@ -7,8 +7,8 @@
     <string name="chat_greeting_afternoon">Добрый день</string>
     <string name="chat_greeting_evening">Добрый вечер</string>
     <string name="chat_greeting_night">Не спится?</string>
-    <string name="chat_empty_prompt">Что поручить JHA?</string>
-    <string name="chat_example_github_star">Открой https://github.com/wangzan101/mika и поставь звезду этому проекту.</string>
+    <string name="chat_empty_prompt">Что поручить Junior?</string>
+    <string name="chat_example_github_star">Открой https://github.com/reviewtopperjhanik-a11y/jha-agent и поставь звезду этому проекту.</string>
     <string name="chat_example_follow">Открой X, найди Wang Zan (@wangzan101) и подпишись на этот аккаунт.</string>
     <string name="chat_example_group_summary">Открой WhatsApp и кратко перескажи сегодняшние непрочитанные сообщения, отметив те, на которые нужно ответить.</string>
     <string name="chat_example_alarms">Поставь будильники на завтра на 9:40, 9:50 и 10:00 утра.</string>
@@ -54,7 +54,7 @@
     </plurals>
     <string name="chat_background_note">Работает в фоне: пользуйтесь телефоном как обычно. Нажмите на маленькое окно, чтобы увеличить его.</string>
     <string name="chat_placeholder_busy">Дополните или измените детали…</string>
-    <string name="chat_placeholder_answer">Ответьте на вопрос JHA</string>
+    <string name="chat_placeholder_answer">Ответьте на вопрос Junior</string>
     <string name="chat_placeholder_more">Добавьте что-нибудь…</string>
     <string name="chat_cannot_start">Пока нельзя запускать задачи</string>
     <string name="chat_missing">Не хватает: %1$s</string>
@@ -272,7 +272,7 @@
     <string name="chat_retry_failed">%1$s: не удалось скопировать</string>
     <string name="chat_select_hint">Нажмите на текст и удерживайте, чтобы выделить его</string>
     <string name="chat_quote_remove">Убрать цитату</string>
-    <string name="chat_quoting_mika">Цитата JHA: %1$s</string>
+    <string name="chat_quoting_mika">Цитата Junior: %1$s</string>
     <string name="chat_quoting_you">Ваша цитата: %1$s</string>
     <string name="chat_edit_message">Изменить сообщение</string>
     <string name="chat_withdraw_message">Отозвать сообщение</string>
@@ -357,7 +357,7 @@
     <string name="chat_example_group_summary_blurb">Непрочитанное за сегодня в одной строке</string>
     <string name="chat_example_share_title">Поделиться JHA с другом</string>
     <string name="chat_example_share_blurb">Посоветуйте тому, кому пригодится</string>
-    <string name="chat_example_share">Поделись ссылкой на проект JHA https://github.com/wangzan101/mika с другом и расскажи, что он умеет управлять телефоном.</string>
+    <string name="chat_example_share">Поделись ссылкой на проект JHA https://github.com/reviewtopperjhanik-a11y/jha-agent с другом и расскажи, что он умеет управлять телефоном.</string>
     <string name="chat_video">Видео</string>
     <string name="chat_video_play">Воспроизвести</string>
     <string name="chat_editing_message">Редактирование сообщения</string>

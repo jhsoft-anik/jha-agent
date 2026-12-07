@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">JHA에게 묻기…</string>
+    <string name="assistant_hint">Junior에게 묻기…</string>
     <string name="assistant_this_screen">이 화면</string>
     <string name="assistant_screen_reading">화면을 읽는 중…</string>
     <string name="assistant_screen_of">%1$s 화면을 함께 보냅니다</string>

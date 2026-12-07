@@ -23,7 +23,7 @@
     <string name="voice_try_stt">Di una frase</string>
     <string name="voice_try_tts">Escuchar</string>
     <string name="voice_try_realtime">Conectar</string>
-    <string name="voice_try_sample">Hola, soy JHA. Esto es una prueba de voz.</string>
+    <string name="voice_try_sample">Hola, soy Junior. Esto es una prueba de voz.</string>
     <string name="voice_choices_label">Elegir</string>
     <string name="voice_more_label">Más opciones</string>
     <string name="voice_more_services">Conectar otro servicio de voz</string>

@@ -17,7 +17,7 @@
     <string name="calls_summary_pending">মুলতুবি</string>
     <string name="calls_summary_done">সম্পন্ন</string>
     <string name="calls_summary_unknown">অজানা</string>
-    <string name="a11y_service_description">এই সিস্টেমের অনুমতি মিকাকে যেকোনো স্ক্রিনে যা আছে তা পড়তে এবং পরিচালনা করতে দেয়। মিকা এটিকে শুধুমাত্র নিজের ভার্চুয়াল স্ক্রিনে ব্যবহার করে আপনার দেওয়া কাজগুলি করার জন্য এবং আপনার প্রধান স্ক্রিনে কাজ করে যখন আপনি সেখানে একটি টাস্ক দেন।</string>
+    <string name="a11y_service_description">এই সিস্টেমের অনুমতি জুনিয়রকে যেকোনো স্ক্রিনে যা আছে তা পড়তে এবং পরিচালনা করতে দেয়। জুনিয়র এটিকে শুধুমাত্র নিজের ভার্চুয়াল স্ক্রিনে ব্যবহার করে আপনার দেওয়া কাজগুলি করার জন্য এবং আপনার প্রধান স্ক্রিনে কাজ করে যখন আপনি সেখানে একটি টাস্ক দেন।</string>
     <string name="channel_attention">তোমাকে দরকার</string>
     <string name="takeover_title">আপনার প্রয়োজন</string>
     <string name="takeover_title_reason">আপনার প্রয়োজন: %1$s</string>
@@ -29,7 +29,7 @@
     <string name="takeover_handed_over_hint">অ্যাপটি এখন আপনার প্রধান স্ক্রিনে রয়েছে। আপনার কাজ শেষ হলে \"সম্পন্ন\" এ আলতো চাপুন; আপনি যদি ইতিমধ্যে পুরো জিনিসটি নিজেই করে থাকেন তবে \"আমি নিজেই এটি করেছি\" এ আলতো চাপুন।</string>
     <string name="takeover_web_busy">সেটিংসে একটি ওয়েবসাইট সাইন-ইন খোলা আছে। সেখানে প্রথমে \"হয়ে গেছে\" এ আলতো চাপুন, তারপরে \"আমি এটি পরিচালনা করব\" এ আলতো চাপুন।</string>
     <string name="takeover_move_to_main_failed">অ্যাপটিকে মূল স্ক্রিনে সরানো যায়নি। আবার চেষ্টা করতে \"আমি এটি পরিচালনা করব\" এ আলতো চাপুন।</string>
-    <string name="takeover_move_back_failed">অ্যাপটিকে মিকার স্ক্রিনে ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন</string>
+    <string name="takeover_move_back_failed">অ্যাপটিকে জুনিয়রের স্ক্রিনে ফিরিয়ে আনা যায়নি। আবার চেষ্টা করুন</string>
     <string name="action_take_over">আমি এটি পরিচালনা করব</string>
     <string name="action_hand_back">সম্পন্ন</string>
     <string name="action_finished_myself">আমি নিজেই করেছি</string>
@@ -37,7 +37,7 @@
     <string name="action_cancel_task">টাস্ক বাতিল করুন</string>
     <string name="input_title">আপনার উত্তর প্রয়োজন</string>
     <string name="no_answer_note">যদি %1$d মিনিটের মধ্যে কোনো উত্তর না পাওয়া যায়, JHA একটি ছাড়াই চলবে।</string>
-    <string name="input_too_late">অনেক দেরি হয়েছে: %1$d মিনিট পরে মিকা কোনো উত্তর ছাড়াই চলে গেল।</string>
+    <string name="input_too_late">অনেক দেরি হয়েছে: %1$d মিনিট পরে জুনিয়র কোনো উত্তর ছাড়াই চলে গেল।</string>
     <string name="action_approve">অনুমোদন করুন</string>
     <string name="action_decline">প্রত্যাখ্যান করুন</string>
     <string name="confirmation_locked_hint">প্রাপক এবং বিষয়বস্তু দেখতে আনলক করুন</string>
@@ -144,7 +144,7 @@
     <string name="terminal_close_confirm">বন্ধ</string>
     <string name="terminal_retry">আবার খুলুন</string>
     <string name="terminal_stop">থামো</string>
-    <string name="terminal_task_running">মিকা এই কর্মক্ষেত্রেও কাজ করছেন; উভয় পক্ষের পরিবর্তন হস্তক্ষেপ করতে পারে।</string>
+    <string name="terminal_task_running">জুনিয়র এই কর্মক্ষেত্রেও কাজ করছেন; উভয় পক্ষের পরিবর্তন হস্তক্ষেপ করতে পারে।</string>
     <string name="terminal_copy_all">সব কপি করুন</string>
     <string name="terminal_copied">কপি করা হয়েছে</string>
     <string name="personal_replay_title">ফোনের পর্দা</string>

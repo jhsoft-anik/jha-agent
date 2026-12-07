@@ -9,7 +9,7 @@
     <string name="calls_sim_ask_each_time">কোন পছন্দের সিম নেই</string>
     <string name="calls_task_back_to_edit">সম্পাদনায় ফিরে যান</string>
     <string name="calls_task_confirm_dial">নিশ্চিত করুন এবং ডায়াল করুন</string>
-    <string name="calls_task_confirm_note">মিকা এই কলের জন্য এই সংক্ষিপ্ত ব্যবহার করে। ডায়াল করা নির্বাচিত সিম ব্যবহার করে এবং ক্যারিয়ার এবং রিয়েলটাইম ভয়েস চার্জ বহন করতে পারে।</string>
+    <string name="calls_task_confirm_note">জুনিয়র এই কলের জন্য এই সংক্ষিপ্ত ব্যবহার করে। ডায়াল করা নির্বাচিত সিম ব্যবহার করে এবং ক্যারিয়ার এবং রিয়েলটাইম ভয়েস চার্জ বহন করতে পারে।</string>
     <string name="calls_task_constraints">কি প্রতিশ্রুতি করা উচিত নয়</string>
     <string name="calls_task_context">অতিরিক্ত প্রসঙ্গ</string>
     <string name="calls_task_goal">এই কল কি অর্জন করা উচিত? (প্রয়োজনীয়)</string>
@@ -30,7 +30,7 @@
     <string name="calls_contacts_tab">পরিচিতি</string>
     <string name="calls_manual_tab">ম্যানুয়াল এন্ট্রি</string>
     <string name="calls_contacts_search">নাম বা নম্বর দ্বারা অনুসন্ধান করুন</string>
-    <string name="calls_contacts_permission">মিকাকে তাদের নম্বর নির্বাচন করতে পরিচিতিগুলি পড়ার অনুমতি দিন। আপনি নিজেও নম্বর লিখতে পারেন।</string>
+    <string name="calls_contacts_permission">জুনিয়রকে তাদের নম্বর নির্বাচন করতে পরিচিতিগুলি পড়ার অনুমতি দিন। আপনি নিজেও নম্বর লিখতে পারেন।</string>
     <string name="calls_contacts_empty">একটি ব্যবহারযোগ্য ফোন নম্বর সঙ্গে কোন পরিচিতি.</string>
     <string name="calls_contacts_failed">পরিচিতি লোড করা যায়নি।</string>
 </resources>

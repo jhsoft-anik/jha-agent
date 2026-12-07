@@ -75,8 +75,8 @@
     <string name="tool_tap">টোকা</string>
     <string name="tool_type">টেক্সট টাইপ করুন</string>
     <string name="tool_clear">পরিষ্কার ক্ষেত্র</string>
-    <string name="tool_mika_status">মিকার অবস্থা দেখুন</string>
-    <string name="tool_mika_open_screen">একটি মিকা পৃষ্ঠা খুলুন</string>
+    <string name="tool_mika_status">জুনিয়রের অবস্থা দেখুন</string>
+    <string name="tool_mika_open_screen">একটি জুনিয়র পৃষ্ঠা খুলুন</string>
     <string name="tool_mika_open_file">একটি ফাইল খুলুন</string>
     <string name="tool_mika_notify">একটি বিজ্ঞপ্তি পাঠান</string>
     <string name="tool_mika_copy">পাঠ্য অনুলিপি করুন</string>

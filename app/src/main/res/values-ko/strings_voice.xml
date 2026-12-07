@@ -45,7 +45,7 @@
     <string name="voice_permission_open">설정 열기</string>
     <string name="capsule_voice_talk">말하기</string>
     <string name="capsule_voice_send">보내기</string>
-    <string name="capsule_voice_answer_title">JHA에게 답하는 중</string>
+    <string name="capsule_voice_answer_title">Junior에게 답하는 중</string>
     <string name="capsule_voice_continue_title">“%1$s” 이어가는 중</string>
     <string name="capsule_voice_cancel">취소</string>
     <string name="capsule_voice_edit">수정</string>

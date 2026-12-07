@@ -47,7 +47,7 @@
     <!-- Floating capsule: long press to talk -->
     <string name="capsule_voice_talk">話す</string>
     <string name="capsule_voice_send">送信</string>
-    <string name="capsule_voice_answer_title">JHA に答える</string>
+    <string name="capsule_voice_answer_title">Junior に答える</string>
     <string name="capsule_voice_continue_title">「%1$s」の続き</string>
     <string name="capsule_voice_cancel">キャンセル</string>
     <string name="capsule_voice_edit">編集</string>

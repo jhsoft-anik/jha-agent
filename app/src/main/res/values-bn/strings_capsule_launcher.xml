@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">শর্টকাট খুলুন</string>
     <string name="capsule_arc_new_chat">নতুন আড্ডা</string>
     <string name="capsule_arc_voice_call">ভয়েস কল</string>
-    <string name="capsule_arc_teach">মিকা শেখান</string>
-    <string name="capsule_arc_open_mika">মিকা খুলুন</string>
+    <string name="capsule_arc_teach">জুনিয়র শেখান</string>
+    <string name="capsule_arc_open_mika">জুনিয়র খুলুন</string>
     <string name="capsule_arc_progress">অগ্রগতি দেখুন · %1$s</string>
     <string name="capsule_arc_result">ফলাফল দেখুন · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">অগ্রগতি দেখুন</string>
@@ -21,14 +21,14 @@
     <string name="capsule_arc_saved_send">এখন পাঠান</string>
     <string name="capsule_arc_saved_fill">প্রথমে পূরণ করুন</string>
     <string name="capsule_arc_saved_empty">এখনও কোন সংরক্ষিত কাজ</string>
-    <string name="capsule_arc_saved_add">মিকায় কিছু যোগ করুন</string>
+    <string name="capsule_arc_saved_add">জুনিয়রে কিছু যোগ করুন</string>
     <string name="capsule_arc_talk_foot">আপনি যখন কথা বলা বন্ধ করেন তখন পাঠায় · এখন পাঠাতে ক্যাপসুল আলতো চাপুন</string>
     <string name="capsule_entries_title">ক্যাপসুল শর্টকাট</string>
     <string name="capsule_entries_auto">আপনা থেকেই দেখায়</string>
     <string name="capsule_entries_status">অগ্রগতি দেখুন / ফলাফল দেখুন</string>
     <string name="capsule_entries_status_detail">একটি টাস্ক চলমান বা সবেমাত্র সমাপ্ত হওয়ার সময় শীর্ষে</string>
     <string name="capsule_entries_hide_detail">সর্বদা নীচে</string>
-    <string name="capsule_entries_auto_foot">মিকা নিজেই এই দুটিকে স্থান দেয়। তারা অদলবদল বা অপসারণ করা যাবে না.</string>
+    <string name="capsule_entries_auto_foot">জুনিয়র নিজেই এই দুটিকে স্থান দেয়। তারা অদলবদল বা অপসারণ করা যাবে না.</string>
     <string name="capsule_entries_fixed">আপনার চারটি শর্টকাট</string>
     <string name="capsule_entries_fixed_foot">অন্য শর্টকাটের জন্য এটি অদলবদল করতে একটি সারিতে আলতো চাপুন৷ পুনরায় সাজাতে হ্যান্ডেলটি টেনে আনুন।</string>
     <string name="capsule_entries_swap">\"%1$s\" এর সাথে প্রতিস্থাপন করুন</string>

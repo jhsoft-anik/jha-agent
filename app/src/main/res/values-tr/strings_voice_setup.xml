@@ -23,7 +23,7 @@
     <string name="voice_try_stt">Bir cümle söyleyin</string>
     <string name="voice_try_tts">Dinle</string>
     <string name="voice_try_realtime">Bağlan</string>
-    <string name="voice_try_sample">Merhaba, ben JHA. Bu bir ses testidir.</string>
+    <string name="voice_try_sample">Merhaba, ben Junior. Bu bir ses testidir.</string>
     <string name="voice_choices_label">Seç</string>
     <string name="voice_more_label">Diğer seçenekler</string>
     <string name="voice_more_services">Başka bir ses hizmeti bağla</string>

@@ -454,7 +454,7 @@ class CascadeVoiceSessionTest {
         }.metered(UsageSource("p1", "Provider", "voice-main", UsagePurpose.Main), UsageSink { _, _ -> })
         val dispatcher = StandardTestDispatcher(testScheduler)
         val session = CascadeVoiceSession(
-            brain = LlmBrain(model, "You are JHA", emptyList()),
+            brain = LlmBrain(model, "You are Junior", emptyList()),
             listen = FakeListen("hello"),
             speak = { CascadeVoiceSession.PcmAudioOut(ByteArray(16_000 * 2), 16_000) },
             silenceMs = 500,

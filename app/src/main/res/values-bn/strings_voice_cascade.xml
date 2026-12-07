@@ -21,7 +21,7 @@
     <string name="call_mode_silence">যখন তারা সম্পন্ন হয়</string>
     <string name="call_mode_silence_sub">%1$s নীরবতা তাদের পালা শেষ করে</string>
     <string name="call_mode_barge">তারা কথা বললে থামুন</string>
-    <string name="call_mode_barge_sub">মিকা কথা বলার সময় তারা কথা বললে, মিকা থামে এবং শোনে</string>
+    <string name="call_mode_barge_sub">জুনিয়র কথা বলার সময় তারা কথা বললে, জুনিয়র থামে এবং শোনে</string>
     <string name="call_mode_realtime_model">রিয়েলটাইম মডেল</string>
     <string name="call_mode_realtime_note">রিয়েলটাইম মোডে এই একটি মডেল শোনে, চিন্তা করে এবং কথা বলে।</string>
     <string name="voice_vendors_lead">পরিষেবা প্রতি একবার একটি কী লিখুন, এবং এর সমস্ত শুনুন, কথা বলুন এবং রিয়েলটাইম মডেলগুলি উপলব্ধ হবে৷</string>
@@ -53,14 +53,14 @@
     <string name="calls_voice_own_settings_sub">উদাহরণস্বরূপ একটি 8 kHz ফোন শনাক্তকরণ মডেল বা একটি শান্ত ভয়েস৷</string>
     <string name="calls_voice_device_warn">ডিভাইস শনাক্তকরণ কলের অন্য দিকটি শুনতে পায় না। কলের জন্য একটি অনলাইন শনাক্তকরণ মডেল বেছে নিন।</string>
     <string name="calls_voice_for_calls">শুধু ফোন কলের জন্য</string>
-    <string name="voicecall_standard_title">মিকা কীভাবে শোনে এবং কথা বলে তা চয়ন করুন</string>
+    <string name="voicecall_standard_title">জুনিয়র কীভাবে শোনে এবং কথা বলে তা চয়ন করুন</string>
     <string name="voicecall_standard_body">ভয়েস কলগুলি শুনুন → চিন্তা করুন → কথা বলুন: একটি পরিষেবার স্বীকৃতি মডেল আপনাকে শোনে, আপনার চ্যাট মডেল উত্তর দেয় এবং একটি স্পিচ মডেল উচ্চস্বরে উত্তরটি পড়ে৷</string>
     <string name="call_mode_idle">অটো হ্যাং আপ</string>
     <string name="call_mode_idle_minutes">%1$d মিনিট</string>
     <string name="call_mode_idle_custom">কাস্টম</string>
     <string name="call_mode_idle_custom_sub">%1$d মিনিট শান্ত থাকার পর</string>
     <string name="call_mode_idle_never">কখনই না</string>
-    <string name="call_mode_idle_note">এই দীর্ঘ সময়ের জন্য কলে নতুন কিছু না ঘটলে বন্ধ হয়ে যায়: কেউ কথা বলে না বা টাইপ করে না এবং কোনও কাজ এগিয়ে যায় না। মিকা জিজ্ঞাসা করে যে আপনি এখনও 30 সেকেন্ড আগে সেখানে আছেন কিনা।</string>
+    <string name="call_mode_idle_note">এই দীর্ঘ সময়ের জন্য কলে নতুন কিছু না ঘটলে বন্ধ হয়ে যায়: কেউ কথা বলে না বা টাইপ করে না এবং কোনও কাজ এগিয়ে যায় না। জুনিয়র জিজ্ঞাসা করে যে আপনি এখনও 30 সেকেন্ড আগে সেখানে আছেন কিনা।</string>
     <string name="call_mode_idle_dialog_title">পরে বন্ধ</string>
     <string name="call_mode_idle_dialog_hint">1 থেকে 120 মিনিট</string>
     <string name="call_think_backups_badge">+%1$d ব্যাকআপ</string>

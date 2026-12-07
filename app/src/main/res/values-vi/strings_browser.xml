@@ -117,11 +117,11 @@
     <string name="browser_remove_site">Xóa %1$s</string>
     <string name="browser_add_favorite">Thêm mục yêu thích</string>
     <string name="browser_no_recent">Chưa mở trang nào</string>
-    <string name="browser_ask_hint">Hỏi JHA, hoặc nhờ JHA làm gì đó trên trang này…</string>
+    <string name="browser_ask_hint">Hỏi Junior, hoặc nhờ Junior làm gì đó trên trang này…</string>
     <string name="browser_ask_from_page">Từ trang này</string>
     <string name="browser_ask_open_chat">Mở trong trò chuyện</string>
     <string name="browser_ask_continuing">Đang tiếp tục “%1$s”</string>
-    <string name="browser_ask_menu">Hỏi JHA</string>
+    <string name="browser_ask_menu">Hỏi Junior</string>
     <string name="browser_ask_selection">Văn bản đã chọn</string>
     <string name="browser_ask_drop_selection">Không kèm văn bản đã chọn</string>
     <string name="browser_ask_paused">Bạn đang dùng trang này nên JHA đã tạm dừng</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">JHA に聞く…</string>
+    <string name="assistant_hint">Junior に聞く…</string>
     <string name="assistant_this_screen">この画面</string>
     <string name="assistant_screen_reading">画面を読み取り中…</string>
     <string name="assistant_screen_of">%1$s の画面を送ります</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">از JHA بپرسید…</string>
+    <string name="assistant_hint">از Junior بپرسید…</string>
     <string name="assistant_this_screen">این صفحه</string>
     <string name="assistant_screen_reading">در حال خواندن صفحه…</string>
     <string name="assistant_screen_of">صفحهٔ %1$s فرستاده می‌شود</string>

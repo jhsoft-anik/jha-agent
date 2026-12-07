@@ -7,8 +7,8 @@
     <string name="chat_greeting_afternoon">Selamat sore</string>
     <string name="chat_greeting_evening">Selamat malam</string>
     <string name="chat_greeting_night">Belum tidur?</string>
-    <string name="chat_empty_prompt">Apa yang harus dikerjakan JHA?</string>
-    <string name="chat_example_github_star">Buka https://github.com/wangzan101/mika dan beri bintang pada proyek ini.</string>
+    <string name="chat_empty_prompt">Apa yang harus dikerjakan Junior?</string>
+    <string name="chat_example_github_star">Buka https://github.com/reviewtopperjhanik-a11y/jha-agent dan beri bintang pada proyek ini.</string>
     <string name="chat_example_follow">Buka X, cari Wang Zan (@wangzan101), lalu ikuti akun tersebut.</string>
     <string name="chat_example_group_summary">Buka WhatsApp dan rangkum pesan yang belum dibaca hari ini, dengan menandai semua yang perlu saya balas.</string>
     <string name="chat_example_alarms">Pasang alarm pukul 9.40, 9.50, dan 10.00 besok pagi.</string>
@@ -51,7 +51,7 @@
     </plurals>
     <string name="chat_background_note">Berjalan di latar belakang — silakan lanjut memakai ponsel. Ketuk tampilan kecil untuk memperbesarnya.</string>
     <string name="chat_placeholder_busy">Tambah atau ubah detail…</string>
-    <string name="chat_placeholder_answer">Jawab pertanyaan JHA</string>
+    <string name="chat_placeholder_answer">Jawab pertanyaan Junior</string>
     <string name="chat_placeholder_more">Tambahkan sesuatu…</string>
     <string name="chat_cannot_start">Belum bisa memulai tugas</string>
     <string name="chat_missing">Kurang: %1$s</string>
@@ -233,7 +233,7 @@
     <string name="chat_retry_failed">%1$s: tidak dapat disalin</string>
     <string name="chat_select_hint">Tekan lama teks untuk memilihnya</string>
     <string name="chat_quote_remove">Hapus kutipan</string>
-    <string name="chat_quoting_mika">Mengutip JHA: %1$s</string>
+    <string name="chat_quoting_mika">Mengutip Junior: %1$s</string>
     <string name="chat_quoting_you">Mengutip Anda: %1$s</string>
     <string name="chat_edit_message">Ubah pesan</string>
     <string name="chat_withdraw_message">Tarik pesan</string>
@@ -312,7 +312,7 @@
     <string name="chat_example_group_summary_blurb">Ringkas pesan belum dibaca hari ini</string>
     <string name="chat_example_share_title">Bagikan JHA ke teman</string>
     <string name="chat_example_share_blurb">Rekomendasikan ke yang butuh</string>
-    <string name="chat_example_share">Bagikan tautan proyek JHA https://github.com/wangzan101/mika ke seorang teman, dan bilang JHA bisa mengoperasikan ponsel untuknya.</string>
+    <string name="chat_example_share">Bagikan tautan proyek JHA https://github.com/reviewtopperjhanik-a11y/jha-agent ke seorang teman, dan bilang JHA bisa mengoperasikan ponsel untuknya.</string>
     <string name="chat_video">Video</string>
     <string name="chat_video_play">Putar</string>
     <string name="chat_editing_message">Mengedit pesan</string>

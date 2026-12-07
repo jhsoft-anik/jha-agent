@@ -23,7 +23,7 @@
     <string name="voice_try_stt">Nói một câu</string>
     <string name="voice_try_tts">Nghe</string>
     <string name="voice_try_realtime">Kết nối</string>
-    <string name="voice_try_sample">Xin chào, tôi là JHA. Đây là bản kiểm tra giọng nói.</string>
+    <string name="voice_try_sample">Xin chào, tôi là Junior. Đây là bản kiểm tra giọng nói.</string>
     <string name="voice_choices_label">Chọn</string>
     <string name="voice_more_label">Thêm tùy chọn</string>
     <string name="voice_more_services">Kết nối dịch vụ giọng nói khác</string>

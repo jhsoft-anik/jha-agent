@@ -119,11 +119,11 @@
     <string name="browser_remove_site">Remover %1$s</string>
     <string name="browser_add_favorite">Adicionar favorito</string>
     <string name="browser_no_recent">Nenhuma página aberta ainda</string>
-    <string name="browser_ask_hint">Pergunte ao JHA ou peça para ele fazer algo nesta página…</string>
+    <string name="browser_ask_hint">Pergunte ao Junior ou peça para ele fazer algo nesta página…</string>
     <string name="browser_ask_from_page">Desta página</string>
     <string name="browser_ask_open_chat">Abrir na conversa</string>
     <string name="browser_ask_continuing">Continuando “%1$s”</string>
-    <string name="browser_ask_menu">Perguntar ao JHA</string>
+    <string name="browser_ask_menu">Perguntar ao Junior</string>
     <string name="browser_ask_selection">Texto selecionado</string>
     <string name="browser_ask_drop_selection">Não incluir o texto selecionado</string>
     <string name="browser_ask_paused">Você está usando a página, então o JHA pausou</string>

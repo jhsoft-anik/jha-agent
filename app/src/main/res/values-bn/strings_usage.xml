@@ -8,7 +8,7 @@
     <string name="usage_title">টোকেন ব্যবহার</string>
     <string name="usage_none">এখনো কোনোটিই নয়</string>
     <string name="usage_empty_title">এই সময়ের মধ্যে কোন ব্যবহার</string>
-    <string name="usage_empty_body">মিকাকে কিছু করতে বলুন এবং ব্যবহৃত টোকেনগুলি এখানে রেকর্ড করা হবে৷</string>
+    <string name="usage_empty_body">জুনিয়রকে কিছু করতে বলুন এবং ব্যবহৃত টোকেনগুলি এখানে রেকর্ড করা হবে৷</string>
     <string name="usage_note">নম্বরগুলি আপনার প্রদানকারীর দ্বারা রিপোর্ট করা হয়েছে এবং শুধুমাত্র এই ফোনেই থাকুন৷</string>
     <string name="usage_total">মোট</string>
     <string name="usage_trend">প্রবণতা</string>

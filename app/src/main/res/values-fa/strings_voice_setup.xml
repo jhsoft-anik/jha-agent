@@ -23,7 +23,7 @@
     <string name="voice_try_stt">یک جمله بگویید</string>
     <string name="voice_try_tts">شنیدن</string>
     <string name="voice_try_realtime">اتصال</string>
-    <string name="voice_try_sample">سلام، من JHA هستم. این یک آزمایش صداست.</string>
+    <string name="voice_try_sample">سلام، من Junior هستم. این یک آزمایش صداست.</string>
     <string name="voice_choices_label">انتخاب</string>
     <string name="voice_more_label">گزینه‌های بیشتر</string>
     <string name="voice_more_services">اتصال سرویس صوتی دیگر</string>

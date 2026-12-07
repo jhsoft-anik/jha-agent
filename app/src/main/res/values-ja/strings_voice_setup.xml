@@ -23,7 +23,7 @@
     <string name="voice_try_stt">一言話してみる</string>
     <string name="voice_try_tts">試聴</string>
     <string name="voice_try_realtime">接続テスト</string>
-    <string name="voice_try_sample">こんにちは、JHA です。これは音声テストです。</string>
+    <string name="voice_try_sample">こんにちは、Junior です。これは音声テストです。</string>
     <string name="voice_choices_label">選択</string>
     <string name="voice_more_label">その他の選択肢</string>
     <string name="voice_more_services">別の音声サービスを接続</string>

@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">Chạm vào nút để giao việc này cho JHA</string>
     <string name="miniapp_ui_busy">Yêu cầu trước vẫn đang xử lý, hãy thử lại sau giây lát</string>
     <string name="miniapp_ui_ai_timeout">Không có phản hồi kịp thời, hãy thử lại</string>
-    <string name="miniapp_ask_mika">Hỏi JHA</string>
+    <string name="miniapp_ask_mika">Hỏi Junior</string>
     <string name="miniapp_edit">Sửa</string>
     <string name="miniapp_ask_about">"Về %1$s: "</string>
     <string name="miniapp_suggestion">JHA gợi ý: %1$s</string>

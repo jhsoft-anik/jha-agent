@@ -47,7 +47,7 @@
     <!-- Floating capsule: long press to talk -->
     <string name="capsule_voice_talk">Nói</string>
     <string name="capsule_voice_send">Gửi</string>
-    <string name="capsule_voice_answer_title">Đang trả lời JHA</string>
+    <string name="capsule_voice_answer_title">Đang trả lời Junior</string>
     <string name="capsule_voice_continue_title">Đang tiếp tục “%1$s”</string>
     <string name="capsule_voice_cancel">Hủy</string>
     <string name="capsule_voice_edit">Sửa</string>

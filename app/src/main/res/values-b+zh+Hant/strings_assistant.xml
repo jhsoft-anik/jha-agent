@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">問問 JHA…</string>
+    <string name="assistant_hint">問問 Junior…</string>
     <string name="assistant_this_screen">這一屏</string>
     <string name="assistant_screen_reading">正在讀取螢幕…</string>
     <string name="assistant_screen_of">會帶上 %1$s 這一屏</string>

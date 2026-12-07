@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="slack_title">স্ল্যাক</string>
-    <string name="slack_entry_subtitle">সকেট মোড ব্যবহার করে ব্যক্তিগত স্ল্যাক ডিএম-এর মাধ্যমে মিকা নিয়ন্ত্রণ করুন</string>
+    <string name="slack_entry_subtitle">সকেট মোড ব্যবহার করে ব্যক্তিগত স্ল্যাক ডিএম-এর মাধ্যমে জুনিয়র নিয়ন্ত্রণ করুন</string>
     <string name="slack_intro">আপনার ব্যক্তিগত স্ল্যাক অ্যাপটিকে সকেট মোডের মাধ্যমে সংযুক্ত করুন যাতে আপনি শূন্য পাবলিক সার্ভারের প্রয়োজনে একটি ব্যক্তিগত ডিএম-এ কাজ এবং ছবি পাঠাতে পারেন।</string>
     <string name="slack_entry_unbound">সংযুক্ত নয়</string>
     <string name="slack_entry_paused">বিরতি দেওয়া হয়েছে</string>
@@ -27,7 +27,7 @@
     <string name="slack_open_bot_dm">বট ডিএম খুলুন</string>
     <string name="slack_waiting_pair">আপনার পেয়ারিং DM এর জন্য অপেক্ষা করা হচ্ছে...</string>
     <string name="slack_change_tokens">বিভিন্ন টোকেন ব্যবহার করুন</string>
-    <string name="slack_pair_confirmed_reply">মিকার সঙ্গে জুটি বেঁধেছেন! আপনি এখন এই স্ল্যাক ডিএম-এ কাজ এবং ছবি পাঠাতে পারেন।</string>
+    <string name="slack_pair_confirmed_reply">জুনিয়রের সঙ্গে জুটি বেঁধেছেন! আপনি এখন এই স্ল্যাক ডিএম-এ কাজ এবং ছবি পাঠাতে পারেন।</string>
     <string name="slack_pair_success">স্ল্যাক অ্যাপ পেয়ার করা হয়েছে</string>
     <string name="slack_status_connected">সংযুক্ত</string>
     <string name="slack_status_connected_detail">%1$s-এ আপনার ব্যক্তিগত DM-এর জন্য শুনছি।</string>
@@ -49,7 +49,7 @@
     <string name="slack_actions_section">কর্ম</string>
     <string name="slack_send_test">পরীক্ষার বার্তা পাঠান</string>
     <string name="slack_sending_test">পরীক্ষা পাঠানো হচ্ছে...</string>
-    <string name="slack_test_message">মিকা থেকে হ্যালো! আপনার স্ল্যাক চ্যানেল সংযুক্ত এবং প্রস্তুত।</string>
+    <string name="slack_test_message">জুনিয়র থেকে হ্যালো! আপনার স্ল্যাক চ্যানেল সংযুক্ত এবং প্রস্তুত।</string>
     <string name="slack_test_sent">পরীক্ষার বার্তা পাঠানো হয়েছে</string>
     <string name="slack_test_failed">পরীক্ষার বার্তা পাঠাতে ব্যর্থ হয়েছে৷</string>
     <string name="slack_unbind">আনবাইন্ড স্ল্যাক অ্যাপ</string>

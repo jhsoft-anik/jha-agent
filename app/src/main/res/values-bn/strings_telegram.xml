@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="telegram_title">টেলিগ্রাম</string>
-    <string name="telegram_intro">আপনার নিজের ব্যক্তিগত বট ব্যবহার করে একটি ব্যক্তিগত টেলিগ্রাম চ্যাট থেকে মিকাকে বার্তা পাঠান। কোন রিলে সার্ভার প্রয়োজন হয় না.</string>
+    <string name="telegram_intro">আপনার নিজের ব্যক্তিগত বট ব্যবহার করে একটি ব্যক্তিগত টেলিগ্রাম চ্যাট থেকে জুনিয়রকে বার্তা পাঠান। কোন রিলে সার্ভার প্রয়োজন হয় না.</string>
     <string name="telegram_status_connected">সংযুক্ত</string>
     <string name="telegram_status_connecting">সংযোগ করা হচ্ছে</string>
     <string name="telegram_status_paused">বিরতি দেওয়া হয়েছে</string>
@@ -36,7 +36,7 @@
     <string name="telegram_open_in_telegram">টেলিগ্রামে খুলুন</string>
     <string name="telegram_copy_pair_link">লিঙ্ক কপি করুন</string>
     <string name="telegram_pair_failed">পেয়ারিং ব্যর্থ হয়েছে বা সময় শেষ হয়েছে৷ আবার চেষ্টা করুন.</string>
-    <string name="telegram_pair_welcome">মিকার সাথে সংযুক্ত! এখানে যেকোন টাস্ক, প্রশ্ন বা ছবি পাঠান।</string>
+    <string name="telegram_pair_welcome">জুনিয়রের সাথে সংযুক্ত! এখানে যেকোন টাস্ক, প্রশ্ন বা ছবি পাঠান।</string>
     <string name="telegram_connection">সংযোগ</string>
     <string name="telegram_receive">টেলিগ্রাম বার্তা গ্রহণ করুন</string>
     <string name="telegram_allow_unlock">রিমোট আনলক করার অনুমতি দিন</string>
@@ -46,7 +46,7 @@
     <string name="telegram_owner_label">জোড়া মালিক</string>
     <string name="telegram_test_send">পরীক্ষা পাঠান</string>
     <string name="telegram_open_bot_chat">খোলা চ্যাট</string>
-    <string name="telegram_test_message">মিকা থেকে হ্যালো! টেলিগ্রাম ডেলিভারি কাজ করছে।</string>
+    <string name="telegram_test_message">জুনিয়র থেকে হ্যালো! টেলিগ্রাম ডেলিভারি কাজ করছে।</string>
     <string name="telegram_test_ok">টেলিগ্রামে পরীক্ষার বার্তা পাঠানো হয়েছে</string>
     <string name="telegram_unbind">বট বন্ধ করুন</string>
     <string name="telegram_unbind_confirm">সংরক্ষিত বট টোকেনটি সরান এবং আপনার টেলিগ্রাম অ্যাকাউন্টটি আনপেয়ার করবেন? আপনি যে কোনো সময় পুনরায় জোড়া করতে পারেন।</string>
@@ -58,7 +58,7 @@
     <string name="telegram_cap_long_replies">স্বয়ংক্রিয়ভাবে বিভক্ত দীর্ঘ উত্তর (4096+ অক্ষর)</string>
     <string name="telegram_cap_phone">ফোন অটোমেশন এবং রিমোট আনলক</string>
     <string name="telegram_footer">আপনার পেয়ার করা টেলিগ্রাম ব্যবহারকারী আইডি থেকে শুধুমাত্র ব্যক্তিগত 1-অন-1 বার্তাগুলি গ্রহণ করা হয়; গ্রুপ চ্যাট এবং অন্যান্য ব্যবহারকারীদের উপেক্ষা করা হয়.</string>
-    <string name="telegram_notif_title">মিকা টেলিগ্রাম সক্রিয়</string>
+    <string name="telegram_notif_title">জুনিয়র টেলিগ্রাম সক্রিয়</string>
     <string name="telegram_notif_body">আপনার পেয়ার করা টেলিগ্রাম অ্যাকাউন্ট থেকে ব্যক্তিগত কমান্ডের জন্য শোনা</string>
     <string name="telegram_turn_off">বন্ধ করুন</string>
     <string name="telegram_image_receive_failed">ছবি পাওয়া যায়নি. কোনো কাজ শুরু হয়নি। অনুগ্রহ করে কম বা ছোট ছবি পুনরায় পাঠান।</string>

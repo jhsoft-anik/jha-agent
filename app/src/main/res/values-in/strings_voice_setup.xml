@@ -23,7 +23,7 @@
     <string name="voice_try_stt">Ucapkan satu kalimat</string>
     <string name="voice_try_tts">Dengarkan</string>
     <string name="voice_try_realtime">Hubungkan</string>
-    <string name="voice_try_sample">Halo, saya JHA. Ini tes suara.</string>
+    <string name="voice_try_sample">Halo, saya Junior. Ini tes suara.</string>
     <string name="voice_choices_label">Pilih</string>
     <string name="voice_more_label">Opsi lainnya</string>
     <string name="voice_more_services">Hubungkan layanan suara lain</string>

@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">Ketuk tombol untuk menyerahkan ini ke JHA</string>
     <string name="miniapp_ui_busy">Permintaan sebelumnya masih diproses, coba lagi sebentar lagi</string>
     <string name="miniapp_ui_ai_timeout">Tidak ada jawaban tepat waktu, coba lagi</string>
-    <string name="miniapp_ask_mika">Tanya JHA</string>
+    <string name="miniapp_ask_mika">Tanya Junior</string>
     <string name="miniapp_edit">Ubah</string>
     <string name="miniapp_ask_about">"Tentang %1$s: "</string>
     <string name="miniapp_suggestion">Saran JHA: %1$s</string>

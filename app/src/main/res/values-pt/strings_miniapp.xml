@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">Toque em um botão para enviar ao JHA</string>
     <string name="miniapp_ui_busy">Ainda processando o anterior; tente novamente em instantes</string>
     <string name="miniapp_ui_ai_timeout">Sem resposta a tempo; tente novamente</string>
-    <string name="miniapp_ask_mika">Perguntar ao JHA</string>
+    <string name="miniapp_ask_mika">Perguntar ao Junior</string>
     <string name="miniapp_edit">Modificar</string>
     <string name="miniapp_ask_about">"Sobre %1$s: "</string>
     <string name="miniapp_suggestion">O JHA sugere: %1$s</string>

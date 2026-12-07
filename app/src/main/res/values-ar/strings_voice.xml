@@ -47,7 +47,7 @@
     <!-- Floating capsule: long press to talk -->
     <string name="capsule_voice_talk">تحدث</string>
     <string name="capsule_voice_send">إرسال</string>
-    <string name="capsule_voice_answer_title">الإجابة على JHA</string>
+    <string name="capsule_voice_answer_title">الإجابة على Junior</string>
     <string name="capsule_voice_continue_title">متابعة «%1$s»</string>
     <string name="capsule_voice_cancel">إلغاء</string>
     <string name="capsule_voice_edit">تعديل</string>

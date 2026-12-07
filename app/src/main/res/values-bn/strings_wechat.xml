@@ -14,7 +14,7 @@
     <string name="wechat_status_preparing">প্রস্তুতি নিচ্ছে</string>
     <string name="wechat_state_disconnected_detail">WeChat থেকে সরাসরি JHA টাস্ক অ্যাসাইন করতে সংযোগ করুন</string>
     <string name="wechat_state_connecting_detail">WeChat এর সাথে সংযুক্ত হচ্ছে...</string>
-    <string name="wechat_state_connected_detail">WeChat প্রাইভেট চ্যাট এখন মিকাকে কার্য বরাদ্দ করতে পারে</string>
+    <string name="wechat_state_connected_detail">WeChat প্রাইভেট চ্যাট এখন জুনিয়রকে কার্য বরাদ্দ করতে পারে</string>
     <string name="wechat_state_paused_detail">নতুন WeChat বার্তা পাওয়া এবং WeChat কার্যগুলির জন্য স্বয়ংক্রিয়ভাবে আনলক করা বিরাম দেওয়া হয়েছে৷</string>
     <string name="wechat_state_failed_detail">এই মুহূর্তে নতুন বার্তা গ্রহণ করতে পারবেন না; JHA স্বয়ংক্রিয়ভাবে পুনরায় চেষ্টা করবে</string>
     <string name="wechat_state_rebind_detail">এই লগইন আর বৈধ নয়. পুনরায় সংযোগ করতে একটি নতুন QR কোড স্ক্যান করুন</string>
@@ -45,12 +45,12 @@
     <string name="wechat_unbind_body">JHA নতুন WeChat মেসেজ পাওয়া বন্ধ করবে, এই ফোন থেকে সংরক্ষিত বাইন্ডিং সরিয়ে ফেলবে এবং WeChat কাজগুলিকে স্বয়ংক্রিয়ভাবে আনলক করার অনুমতি প্রত্যাহার করবে৷</string>
     <string name="wechat_capabilities">প্রথম সংস্করণ</string>
     <string name="wechat_capability_text">ব্যক্তিগত টেক্সট, ছবি এবং বাস্তব কাজ</string>
-    <string name="wechat_capability_replies">মিকার প্রশ্ন, ফলাফল এবং বিজ্ঞপ্তি</string>
+    <string name="wechat_capability_replies">জুনিয়রের প্রশ্ন, ফলাফল এবং বিজ্ঞপ্তি</string>
     <string name="wechat_capability_phone">পেমেন্ট নিশ্চিতকরণ এবং ফোন টেকওভার</string>
     <string name="wechat_capability_later">ভয়েস, ফাইল, গ্রুপ এবং একাধিক অ্যাকাউন্ট</string>
     <string name="wechat_supported">সমর্থিত</string>
     <string name="wechat_phone_only">ফোন</string>
     <string name="wechat_later">পরে</string>
     <string name="wechat_footer">JHA কোন রিলে সার্ভার নেই, কিন্তু একটি ইন্টারনেট সংযোগ প্রয়োজন. বার্তা এখনও WeChat মাধ্যমে পাস; ক্লাউড মডেল বিদ্যমান নেটওয়ার্ক সেটিংস ব্যবহার করে। বট শংসাপত্রগুলি অ্যান্ড্রয়েড কীস্টোরের সাথে এনক্রিপ্ট করা হয়েছে এবং শুধুমাত্র এই ফোনে সংরক্ষণ করা হয়েছে৷</string>
-    <string name="wechat_image_receive_failed">মিকা ছবিগুলি গ্রহণ করতে পারেনি, তাই এই বার্তাটি একটি টাস্কে পাঠানো হয়নি৷ সংযোগ পরীক্ষা করুন এবং 8টি পর্যন্ত ছবি পুনরায় পাঠান, প্রতিটিতে সর্বাধিক 10 MiB।</string>
+    <string name="wechat_image_receive_failed">জুনিয়র ছবিগুলি গ্রহণ করতে পারেনি, তাই এই বার্তাটি একটি টাস্কে পাঠানো হয়নি৷ সংযোগ পরীক্ষা করুন এবং 8টি পর্যন্ত ছবি পুনরায় পাঠান, প্রতিটিতে সর্বাধিক 10 MiB।</string>
 </resources>

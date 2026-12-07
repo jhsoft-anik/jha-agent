@@ -7,8 +7,8 @@
     <string name="chat_greeting_afternoon">শুভ বিকাল</string>
     <string name="chat_greeting_evening">শুভ সন্ধ্যা</string>
     <string name="chat_greeting_night">দেরী করে উঠলাম</string>
-    <string name="chat_empty_prompt">মিকার কি করা উচিত?</string>
-    <string name="chat_example_github_star">https://github.com/wangzan101/mika খুলুন এবং প্রকল্পটি তারকাখচিত করুন।</string>
+    <string name="chat_empty_prompt">জুনিয়রের কি করা উচিত?</string>
+    <string name="chat_example_github_star">https://github.com/reviewtopperjhanik-a11y/jha-agent খুলুন এবং প্রকল্পটি তারকাখচিত করুন।</string>
     <string name="chat_example_follow">X খুলুন, Wang Zan (@wangzan101) অনুসন্ধান করুন এবং অ্যাকাউন্ট অনুসরণ করুন।</string>
     <string name="chat_example_group_summary">হোয়াটসঅ্যাপ খুলুন এবং আজকের অপঠিত বার্তাগুলিকে সংক্ষিপ্ত করুন, আমার উত্তরের প্রয়োজন এমন কিছু হাইলাইট করুন৷</string>
     <string name="chat_example_alarms">আগামীকাল সকালে 9:40, 9:50 এবং 10:00 এর জন্য অ্যালার্ম সেট করুন।</string>
@@ -52,7 +52,7 @@
     </plurals>
     <string name="chat_background_note">ব্যাকগ্রাউন্ডে চলছে — আপনার ফোন ব্যবহার করতে থাকুন। এটিকে বড় করতে ছোট ভিউটিতে আলতো চাপুন৷</string>
     <string name="chat_placeholder_busy">বিবরণ যোগ করুন বা পরিবর্তন করুন...</string>
-    <string name="chat_placeholder_answer">মিকার প্রশ্নের উত্তর দিন</string>
+    <string name="chat_placeholder_answer">জুনিয়রের প্রশ্নের উত্তর দিন</string>
     <string name="chat_placeholder_more">আরো কিছু বলুন...</string>
     <string name="chat_cannot_start">এখনো কাজ শুরু করতে পারিনি</string>
     <string name="chat_missing">অনুপস্থিত: %1$s</string>
@@ -176,7 +176,7 @@
     <string name="step_declined_not_said">লেখা নয়: আপনার নিজের কথা নয়</string>
     <string name="step_declined_sensitive">লিখিত নয়: সংবেদনশীল তথ্য</string>
     <string name="step_declined_not_asked">পরিবর্তিত হয়নি: আপনি এটি চাননি</string>
-    <string name="step_declined_not_requested">লেখা নয়: এই বার্তাটি মিকাকে মনে রাখতে বলেনি</string>
+    <string name="step_declined_not_requested">লেখা নয়: এই বার্তাটি জুনিয়রকে মনে রাখতে বলেনি</string>
     <string name="step_number">ধাপ %1$d</string>
     <string name="source_label">উৎস</string>
     <plurals name="screenshots">
@@ -189,12 +189,12 @@
     <string name="attach_album">ফটো</string>
     <string name="attach_files">ফাইল</string>
     <string name="attach_recent">সাম্প্রতিক ছবি</string>
-    <string name="attach_recent_partial">যে ফটোগুলি আপনি মিকাকে অ্যাক্সেস করতে দেন৷</string>
+    <string name="attach_recent_partial">যে ফটোগুলি আপনি জুনিয়রকে অ্যাক্সেস করতে দেন৷</string>
     <string name="attach_all">সমস্ত ফটো</string>
     <string name="attach_more">আরও</string>
     <string name="attach_change">অ্যাক্সেস পরিবর্তন করুন</string>
     <string name="attach_no_photos">এখনো কোনো ফটো নেই</string>
-    <string name="attach_need_access">এখানে ফটো বাছাই করতে, মিকাকে আপনার ফটোগুলি অ্যাক্সেস করার অনুমতি দিন</string>
+    <string name="attach_need_access">এখানে ফটো বাছাই করতে, জুনিয়রকে আপনার ফটোগুলি অ্যাক্সেস করার অনুমতি দিন</string>
     <string name="attach_grant">ফটো অ্যাক্সেসের অনুমতি দিন</string>
     <string name="attach_grant_hint">সিস্টেম ফটো পিকার ব্যবহার করতে আপনি উপরে \"ফটো\" ট্যাপ করতে পারেন</string>
     <string name="attach_full">একবারে %1$dটি পর্যন্ত সংযুক্তি</string>
@@ -215,10 +215,10 @@
     <string name="attach_file_and_more">%1$s এবং %2$dটি আরও ফাইল৷</string>
     <string name="screen_tag">এই মুহূর্তে আপনার পর্দা</string>
     <string name="screen_blocked">ক্যাপচার করা যায়নি: এই পৃষ্ঠাটি স্ক্রিনশট নেওয়ার অনুমতি দেয় না</string>
-    <string name="screen_camera">মিকার জন্য এই স্ক্রিনটি ক্যাপচার করুন</string>
+    <string name="screen_camera">জুনিয়রের জন্য এই স্ক্রিনটি ক্যাপচার করুন</string>
     <string name="screen_remove">এই স্ক্রিনশট সরান</string>
     <string name="screen_send">আপনার বর্তমান স্ক্রীনটি JHA এ পাঠান</string>
-    <string name="pip_screen">মিকার ভার্চুয়াল স্ক্রিন</string>
+    <string name="pip_screen">জুনিয়রের ভার্চুয়াল স্ক্রিন</string>
     <string name="collapse">সঙ্কুচিত</string>
     <string name="no_app_for_link">কোনো অ্যাপ এই লিঙ্ক খুলতে পারবে না</string>
     <string name="source_none">এই উত্তরের জন্য কোনো উৎস সংরক্ষণ করা হয়নি</string>
@@ -246,7 +246,7 @@
     <string name="chat_retry_failed">%1$s: কপি করা যায়নি</string>
     <string name="chat_select_hint">এটি নির্বাচন করতে পাঠ্য টিপুন এবং ধরে রাখুন</string>
     <string name="chat_quote_remove">উদ্ধৃতি সরান</string>
-    <string name="chat_quoting_mika">উদ্ধৃতি মিকা: %1$s</string>
+    <string name="chat_quoting_mika">উদ্ধৃতি জুনিয়র: %1$s</string>
     <string name="chat_quoting_you">আপনাকে উদ্ধৃত করছি: %1$s</string>
     <string name="chat_edit_message">বার্তা সম্পাদনা করুন</string>
     <string name="chat_withdraw_message">বার্তা প্রত্যাহার করুন</string>
@@ -291,7 +291,7 @@
     <string name="chat_example_schedule_title">একটি দৈনিক অনুস্মারক সেট করুন</string>
     <string name="chat_example_pdf">একটি সংক্ষিপ্ত ডাইজেস্টে আপনি যে PDF পাঠান তার সারসংক্ষেপ করুন।</string>
     <string name="chat_example_schedule">প্রতিদিন সকাল ৮টায়, আমাকে আবহাওয়া পরীক্ষা করতে মনে করিয়ে দিন।</string>
-    <string name="chat_empty_value">শুধু এটি বলুন, এবং মিকা এটি সম্পন্ন করে</string>
+    <string name="chat_empty_value">শুধু এটি বলুন, এবং জুনিয়র এটি সম্পন্ন করে</string>
     <string name="saved_task_save">টাস্ক হিসাবে সংরক্ষণ করুন</string>
     <string name="task_field_add">একটি ফিল-ইন ক্ষেত্র যোগ করুন</string>
     <string name="task_field_name">ক্ষেত্রের নাম</string>
@@ -303,8 +303,8 @@
     <string name="chat_audio_play">খেলা</string>
     <string name="chat_audio_stop">থামো</string>
     <string name="plus_clipboard">ক্লিপবোর্ড</string>
-    <string name="plus_sub_teach">একবার দেখান এবং মিকা শিখে যায়</string>
-    <string name="plus_skills_empty">এখনো কোনো ব্যক্তিগত দক্ষতা নেই। মিকা সমাপ্ত কাজগুলি থেকে যে দক্ষতাগুলি শিখে তা এখানে প্রদর্শিত হবে৷</string>
+    <string name="plus_sub_teach">একবার দেখান এবং জুনিয়র শিখে যায়</string>
+    <string name="plus_skills_empty">এখনো কোনো ব্যক্তিগত দক্ষতা নেই। জুনিয়র সমাপ্ত কাজগুলি থেকে যে দক্ষতাগুলি শিখে তা এখানে প্রদর্শিত হবে৷</string>
     <string name="plus_clipboard_empty">ক্লিপবোর্ড থেকে পেস্ট করার মতো কিছুই নেই</string>
     <string name="plus_skill_directive">\"%1$s\" দক্ষতা ব্যবহার করুন:</string>
     <string name="plus_reuse">সংরক্ষিত</string>
@@ -320,12 +320,12 @@
     <string name="chat_idea_email">আমার সাম্প্রতিক ইমেলগুলি কী বলে?</string>
     <string name="chat_idea_screenshot">আমার সবচেয়ে সাম্প্রতিক স্ক্রিনশট খুঁজুন</string>
     <string name="chat_idea_meeting">আগামীকাল বিকেল ৩টায় একটি মিটিং যোগ করুন</string>
-    <string name="chat_example_github_star_blurb">ওপেন সোর্স মিকা প্রকল্পকে সমর্থন করুন</string>
+    <string name="chat_example_github_star_blurb">ওপেন সোর্স জুনিয়র প্রকল্পকে সমর্থন করুন</string>
     <string name="chat_example_follow_blurb">লেখককে অনুসরণ করুন এবং চ্যাটে যোগ দিন</string>
     <string name="chat_example_group_summary_blurb">আজকের অপঠিত এক লাইনে ধরুন</string>
     <string name="chat_example_share_title">একটি বন্ধুর সাথে JHA শেয়ার করুন</string>
     <string name="chat_example_share_blurb">একজন বন্ধুকে বলুন যে এটি ব্যবহার করতে পারে</string>
-    <string name="chat_example_share">JHA প্রোজেক্ট লিঙ্ক https://github.com/wangzan101/mika বন্ধুর সাথে শেয়ার করুন এবং তাদের বলুন এটি তাদের জন্য ফোন অপারেট করতে পারে।</string>
+    <string name="chat_example_share">JHA প্রোজেক্ট লিঙ্ক https://github.com/reviewtopperjhanik-a11y/jha-agent বন্ধুর সাথে শেয়ার করুন এবং তাদের বলুন এটি তাদের জন্য ফোন অপারেট করতে পারে।</string>
     <string name="chat_video">ভিডিও</string>
     <string name="chat_video_play">খেলা</string>
     <string name="chat_editing_message">বার্তা সম্পাদনা করা হচ্ছে</string>

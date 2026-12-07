@@ -4,7 +4,7 @@
     <string name="plugins_install">প্লাগইন ইনস্টল করুন</string>
     <string name="plugins_installing">ইনস্টল করা হচ্ছে...</string>
     <string name="plugins_empty">এখনো কোনো প্লাগইন নেই</string>
-    <string name="plugins_empty_sub">মিকা পড়তে পারে এমন দক্ষতা যোগ করতে একটি প্লাগইন জিপ ইনস্টল করুন। একটি প্লাগইন অ্যাপ সেটিংস পরিবর্তন করতে বা আপনার অন্যান্য ডেটা পড়তে পারে না।</string>
+    <string name="plugins_empty_sub">জুনিয়র পড়তে পারে এমন দক্ষতা যোগ করতে একটি প্লাগইন জিপ ইনস্টল করুন। একটি প্লাগইন অ্যাপ সেটিংস পরিবর্তন করতে বা আপনার অন্যান্য ডেটা পড়তে পারে না।</string>
     <string name="plugins_enabled">সক্রিয়</string>
     <string name="plugins_skills">দক্ষতা</string>
     <string name="plugins_no_skills">কোন দক্ষতা নেই</string>

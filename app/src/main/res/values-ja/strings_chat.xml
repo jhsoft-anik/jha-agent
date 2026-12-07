@@ -7,8 +7,8 @@
     <string name="chat_greeting_afternoon">こんにちは</string>
     <string name="chat_greeting_evening">こんばんは</string>
     <string name="chat_greeting_night">夜更かしですね</string>
-    <string name="chat_empty_prompt">JHA に何をお願いしますか？</string>
-    <string name="chat_example_github_star">https://github.com/wangzan101/mika を開いて、このプロジェクトにスターを付けて</string>
+    <string name="chat_empty_prompt">Junior に何をお願いしますか？</string>
+    <string name="chat_example_github_star">https://github.com/reviewtopperjhanik-a11y/jha-agent を開いて、このプロジェクトにスターを付けて</string>
     <string name="chat_example_follow">X を開いて Wang Zan（@wangzan101）を検索し、アカウントをフォローして</string>
     <string name="chat_example_group_summary">WhatsApp を開いて今日の未読メッセージをまとめ、返信が必要なものを拾って</string>
     <string name="chat_example_alarms">明日の朝 9:40、9:50、10:00 にアラームをセットして</string>
@@ -51,7 +51,7 @@
     </plurals>
     <string name="chat_background_note">バックグラウンドで実行中です。そのままスマホを使えます。小さな表示をタップすると拡大します。</string>
     <string name="chat_placeholder_busy">補足や変更を入力…</string>
-    <string name="chat_placeholder_answer">JHA の質問に答える</string>
+    <string name="chat_placeholder_answer">Junior の質問に答える</string>
     <string name="chat_placeholder_more">さらにひとこと…</string>
     <string name="chat_cannot_start">まだタスクを開始できません</string>
     <string name="chat_missing">不足: %1$s</string>
@@ -233,7 +233,7 @@
     <string name="chat_retry_failed">%1$s: コピーできませんでした</string>
     <string name="chat_select_hint">テキストを長押しして選択します</string>
     <string name="chat_quote_remove">引用を削除</string>
-    <string name="chat_quoting_mika">JHA を引用: %1$s</string>
+    <string name="chat_quoting_mika">Junior を引用: %1$s</string>
     <string name="chat_quoting_you">自分を引用: %1$s</string>
     <string name="chat_edit_message">メッセージを編集</string>
     <string name="chat_withdraw_message">メッセージを取り消す</string>
@@ -312,7 +312,7 @@
     <string name="chat_example_group_summary_blurb">今日の未読をひとことでまとめる</string>
     <string name="chat_example_share_title">JHA を友だちにシェア</string>
     <string name="chat_example_share_blurb">役立ちそうな友だちに紹介</string>
-    <string name="chat_example_share">JHA のプロジェクトリンク https://github.com/wangzan101/mika を友だちにシェアして、スマホを代わりに操作してくれると伝えて</string>
+    <string name="chat_example_share">JHA のプロジェクトリンク https://github.com/reviewtopperjhanik-a11y/jha-agent を友だちにシェアして、スマホを代わりに操作してくれると伝えて</string>
     <string name="chat_video">動画</string>
     <string name="chat_video_play">再生</string>
     <string name="chat_editing_message">メッセージを編集中</string>

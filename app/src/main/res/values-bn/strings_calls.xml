@@ -64,7 +64,7 @@
     <string name="calls_only_list">তালিকায় শুধুমাত্র সংখ্যা</string>
     <string name="calls_original_transcript">প্রতিলিপি কল</string>
     <string name="calls_rules">উত্তর দেওয়ার নিয়ম</string>
-    <string name="calls_setup_shell">প্রথমে অন্তর্নির্মিত মিকা সহকারীকে সংযুক্ত করুন।</string>
+    <string name="calls_setup_shell">প্রথমে অন্তর্নির্মিত জুনিয়র সহকারীকে সংযুক্ত করুন।</string>
     <string name="calls_sim_preferred">পছন্দের সিম: %1$s</string>
     <string name="calls_sim_unavailable">পছন্দের সিম অনুপলব্ধ. অন্য সিম বেছে নিন।</string>
     <string name="calls_system_active">সিস্টেম কল চলছে</string>
@@ -127,14 +127,14 @@
     <string name="calls_type_business">ব্যবসা এবং গ্রাহক সেবা</string>
     <string name="calls_type_transport">ট্যাক্সি এবং রাইড পরিষেবা</string>
     <string name="calls_only_strangers">পরিচিতির বাইরে শুধুমাত্র নম্বর</string>
-    <string name="calls_strangers_note">মিকাকে পরিচিতি পড়ার অনুমতি দিন। AI শুধুমাত্র তখনই উত্তর দেয় যখন নম্বরটি চেক করা যায় এবং সেভ করা হয় না। লুকানো সংখ্যা এবং ব্যর্থ লুকআপ আপনার জন্য বাকি আছে.</string>
+    <string name="calls_strangers_note">জুনিয়রকে পরিচিতি পড়ার অনুমতি দিন। AI শুধুমাত্র তখনই উত্তর দেয় যখন নম্বরটি চেক করা যায় এবং সেভ করা হয় না। লুকানো সংখ্যা এবং ব্যর্থ লুকআপ আপনার জন্য বাকি আছে.</string>
     <string name="calls_show_dialpad">ডায়াল প্যাড দেখান</string>
     <string name="calls_hide_dialpad">ডায়াল প্যাড লুকান</string>
     <string name="calls_delete_digit">মুছুন</string>
     <string name="calls_clear_draft">খসড়া পরিষ্কার করুন</string>
     <string name="calls_reset_history_filters">ফিল্টার রিসেট করুন</string>
-    <string name="calls_default_greeting">হ্যালো, আমি মিকা, একজন এআই ফোন সহকারী। এমন কিছু আছে যা তুমি আমাকে দিয়ে যেতে চাও?</string>
-    <string name="calls_task_greeting">হ্যালো, আমি মিকা, একজন এআই ফোন সহকারী। এখন কি কথা বলার উপযুক্ত সময়?</string>
+    <string name="calls_default_greeting">হ্যালো, আমি জুনিয়র, একজন এআই ফোন সহকারী। এমন কিছু আছে যা তুমি আমাকে দিয়ে যেতে চাও?</string>
+    <string name="calls_task_greeting">হ্যালো, আমি জুনিয়র, একজন এআই ফোন সহকারী। এখন কি কথা বলার উপযুক্ত সময়?</string>
     <string name="calls_closing_line">আমাদের সময় প্রায় শেষ, চলুন এখানেই শেষ করি। বিদায়।</string>
     <string name="calls_audio_probe_ready">অডিও পাথ প্রস্তুত, কিন্তু দ্বিমুখী অডিওর জন্য এখনও একটি লাইভ টেস্ট কল প্রয়োজন৷</string>
     <string name="calls_audio_probe_unavailable">অন্তর্নির্মিত সাহায্যকারী ফোন অডিও সনাক্ত করতে পারেনি</string>

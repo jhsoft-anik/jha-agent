@@ -23,7 +23,7 @@
     <string name="voice_try_stt">Скажите фразу</string>
     <string name="voice_try_tts">Прослушать</string>
     <string name="voice_try_realtime">Подключить</string>
-    <string name="voice_try_sample">Привет, я JHA. Это проверка голоса.</string>
+    <string name="voice_try_sample">Привет, я Junior. Это проверка голоса.</string>
     <string name="voice_choices_label">Выбор</string>
     <string name="voice_more_label">Другие варианты</string>
     <string name="voice_more_services">Подключить другой голосовой сервис</string>

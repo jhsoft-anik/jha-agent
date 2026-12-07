@@ -23,7 +23,7 @@
     <string name="voice_try_stt">说一句试试</string>
     <string name="voice_try_tts">听一下</string>
     <string name="voice_try_realtime">连一下</string>
-    <string name="voice_try_sample">你好，我是 JHA。这是一段声音测试。</string>
+    <string name="voice_try_sample">你好，我是 Junior。这是一段声音测试。</string>
     <string name="voice_choices_label">选择</string>
     <string name="voice_more_label">更多选择</string>
     <string name="voice_more_services">接入其他语音服务</string>

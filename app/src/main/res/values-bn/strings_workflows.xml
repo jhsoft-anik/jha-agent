@@ -33,7 +33,7 @@
     <string name="workflow_delete_template">এই টাস্ক টেমপ্লেট মুছবেন?</string>
     <string name="workflow_step_number">ধাপ %1$d</string>
     <string name="workflow_step_name">ধাপের নাম</string>
-    <string name="workflow_instruction">মিকার কি করা উচিত?</string>
+    <string name="workflow_instruction">জুনিয়রের কি করা উচিত?</string>
     <string name="workflow_move_up">উপরে সরান</string>
     <string name="workflow_move_down">নিচে সরান</string>
     <string name="workflow_add_step">ধাপ যোগ করুন</string>

@@ -188,11 +188,11 @@ class PersonaPromptTest {
         PersonaStyle.Level.entries.forEach { assertEquals(it.wire, level.getElementName(it.ordinal)) }
     }
 
-    /** 称呼进围栏外的身份句,只留名字里该有的字符;空的、清洗后空的都是默认的 JHA。 */
+    /** 称呼进围栏外的身份句,只留名字里该有的字符;空的、清洗后空的都是默认的 Junior。 */
     @Test fun nicknameKeepsOnlyNameCharacters() {
-        assertEquals("JHA", PersonaPrompt.nickname(null))
-        assertEquals("JHA", PersonaPrompt.nickname("   "))
-        assertEquals("JHA", PersonaPrompt.nickname("<>{}\"&"))
+        assertEquals("Junior", PersonaPrompt.nickname(null))
+        assertEquals("Junior", PersonaPrompt.nickname("   "))
+        assertEquals("Junior", PersonaPrompt.nickname("<>{}\"&"))
         assertEquals("Kaguya", PersonaPrompt.nickname("  Kaguya \n"))
         assertEquals("辉夜", PersonaPrompt.nickname("辉夜"))
         assertEquals("小 管家", PersonaPrompt.nickname("小\t\n 管家"))

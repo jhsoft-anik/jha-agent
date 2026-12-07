@@ -2,6 +2,6 @@
 <resources>
     <string name="calls_task_dial_now">এখন ডায়াল করুন</string>
     <string name="calls_task_dial_locked">লক করার পর ডায়াল করুন</string>
-    <string name="calls_task_dial_locked_note">45 সেকেন্ডের মধ্যে এই ফোনটি লক করুন। মিকা এই নম্বর, সিম এবং টাস্ক দিয়ে একটি চেষ্টা করবে। আপনি বিজ্ঞপ্তি থেকে বাতিল করতে পারেন. আসলে ফোন লক না করে স্ক্রিন বন্ধ করলে ডায়াল হবে না।</string>
+    <string name="calls_task_dial_locked_note">45 সেকেন্ডের মধ্যে এই ফোনটি লক করুন। জুনিয়র এই নম্বর, সিম এবং টাস্ক দিয়ে একটি চেষ্টা করবে। আপনি বিজ্ঞপ্তি থেকে বাতিল করতে পারেন. আসলে ফোন লক না করে স্ক্রিন বন্ধ করলে ডায়াল হবে না।</string>
     <string name="calls_task_dial_locked_confirm">নিশ্চিত করুন এবং লকের জন্য অপেক্ষা করুন</string>
 </resources>

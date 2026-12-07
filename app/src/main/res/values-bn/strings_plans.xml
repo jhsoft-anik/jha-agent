@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">মিকা অনুস্মারক</string>
+    <string name="trigger_reminder">জুনিয়র অনুস্মারক</string>
     <string name="trigger_not_started_body">একটি নির্ধারিত কাজ শুরু করা যায়নি। নির্ধারিত কার্য পৃষ্ঠায় এটি পরীক্ষা করুন এবং এটি আবার চালান৷</string>
     <string name="trigger_start_failed">শুরু করতে ব্যর্থ</string>
     <string name="trigger_not_started">নির্ধারিত কাজ শুরু হয়নি</string>
-    <string name="trigger_interrupted_body">একটি নির্ধারিত কাজ বাধাগ্রস্ত হয়েছে এবং এর ফলাফল নিশ্চিত করা যাবে না। আগে আসলে কি ঘটেছে তা পরীক্ষা করুন; মিকা স্বয়ংক্রিয়ভাবে এটি পুনরাবৃত্তি করবে না।</string>
+    <string name="trigger_interrupted_body">একটি নির্ধারিত কাজ বাধাগ্রস্ত হয়েছে এবং এর ফলাফল নিশ্চিত করা যাবে না। আগে আসলে কি ঘটেছে তা পরীক্ষা করুন; জুনিয়র স্বয়ংক্রিয়ভাবে এটি পুনরাবৃত্তি করবে না।</string>
     <string name="trigger_unconfirmed">নির্ধারিত টাস্ক ফলাফল চেক করা প্রয়োজন</string>
     <string name="trigger_unlock_failed">নির্ধারিত কাজটি ফোনটিকে জাগাতে বা আনলক করতে পারেনি। পরবর্তী রানের আগে এটি আনলক করুন, অথবা \"অ্যালো রিমোট ওয়েক এবং আনলক করুন\" এবং সেটিংস › অ্যাডভান্সড › একটি কম্পিউটার কানেক্ট করুন এর অধীনে সংরক্ষিত স্ক্রিন-লক শংসাপত্রটি চেক করুন৷</string>
     <string name="trigger_alarm_title">নির্ধারিত কাজগুলির জন্য \"অ্যালার্ম এবং অনুস্মারক\" অনুমতি প্রয়োজন৷</string>
@@ -13,7 +13,7 @@
     <string name="plans_alarm_body">এই অনুমতি ছাড়া, নির্ধারিত কাজগুলি দেরিতে চলতে পারে বা একেবারেই নাও হতে পারে। আপনি শুধুমাত্র একবার এটি চালু করতে হবে.</string>
     <string name="plans_running_n">সক্রিয় %1$d</string>
     <string name="plans_stopped_n">%1$d ছাড়</string>
-    <string name="plans_empty">এখনো কোনো নির্ধারিত কাজ নেই\nএকটি তৈরি করতে + আলতো চাপুন, অথবা মিকাকে একটি চ্যাটে বলুন কখন আপনাকে স্মরণ করিয়ে দিতে বা আপনার জন্য কিছু করতে হবে৷</string>
+    <string name="plans_empty">এখনো কোনো নির্ধারিত কাজ নেই\nএকটি তৈরি করতে + আলতো চাপুন, অথবা জুনিয়রকে একটি চ্যাটে বলুন কখন আপনাকে স্মরণ করিয়ে দিতে বা আপনার জন্য কিছু করতে হবে৷</string>
     <string name="plans_none_running">কোনো সক্রিয় নির্ধারিত কাজ নেই</string>
     <string name="plans_none_stopped">কোনো নির্ধারিত কাজ বন্ধ নেই</string>
     <string name="plans_footer">নিজে একটি টাস্ক তৈরি করতে + ব্যবহার করুন, অথবা চ্যাটে \"প্রতিদিন 8 টায়...\" বা \"দাম কমলে আমাকে বলুন\" বলুন; ফলাফল যে চ্যাট ফিরে যান. সময়মত রান ব্যাটারি সাশ্রয় দ্বারা প্রভাবিত হতে পারে; বন্ধ করা বা মুছে ফেলা শুধুমাত্র ভবিষ্যতের রানকে প্রভাবিত করে।</string>
@@ -27,7 +27,7 @@
     <string name="plans_add">নতুন নির্ধারিত কাজ</string>
     <string name="plans_task_mode">একটি টাস্ক চালান</string>
     <string name="plans_reminder_mode">শুধুমাত্র অনুস্মারক</string>
-    <string name="plans_content_task">মিকার কি করা উচিত?</string>
+    <string name="plans_content_task">জুনিয়রের কি করা উচিত?</string>
     <string name="plans_content_reminder">অনুস্মারক পাঠ্য</string>
     <string name="plans_repeat_interval">ব্যবধান</string>
     <string name="plans_repeat_weekly">সাপ্তাহিক</string>
@@ -40,7 +40,7 @@
     <string name="plans_notify_change">পরিবর্তনের উপর</string>
     <string name="plans_notify_each">প্রতিবার</string>
     <string name="plans_cooldown_minutes">রানের মধ্যে ন্যূনতম মিনিট (ঐচ্ছিক)</string>
-    <string name="plans_when_idle">মিকা মুক্ত না হওয়া পর্যন্ত অপেক্ষা করুন</string>
+    <string name="plans_when_idle">জুনিয়র মুক্ত না হওয়া পর্যন্ত অপেক্ষা করুন</string>
     <string name="plans_execution_window">এক্সিকিউশন উইন্ডো</string>
     <string name="plans_window_anytime">যেকোনো সময়</string>
     <string name="plans_window_off_peak">অফ-পিক</string>
@@ -126,7 +126,7 @@
     <string name="plans_screen_off_unlock">ফোনের ধাপগুলির জন্য আনলক করুন</string>
     <string name="plans_screen_off_fix">ঠিক করুন</string>
     <string name="plans_screen_off_foot">অনুস্মারক, ওয়েব এবং স্যান্ডবক্সের ধাপগুলি আনলক না করেই স্ক্রীন বন্ধ রেখে চলে। প্যাটার্ন লক স্বয়ংক্রিয়ভাবে আনলক করা যাবে না.</string>
-    <string name="plans_screen_off_open_failed">সেটিংস পৃষ্ঠাটি খুলতে পারেনি৷ সিস্টেম সেটিংসে মিকা খুঁজুন।</string>
+    <string name="plans_screen_off_open_failed">সেটিংস পৃষ্ঠাটি খুলতে পারেনি৷ সিস্টেম সেটিংসে জুনিয়র খুঁজুন।</string>
     <string name="plans_preauth_call_title">AI কল প্রাক-অনুমোদিত করুন</string>
     <string name="plans_preauth_call_sub">এই নির্ধারিত কাজটিকে লাইভ নিশ্চিতকরণ ছাড়াই একটি সঠিক নম্বর ডায়াল করার অনুমতি দিন</string>
     <string name="plans_preauth_call_number">অনুমোদিত নম্বর</string>
@@ -135,6 +135,6 @@
     <string name="plans_preauth_call_invalid">একটি ফোন নম্বর লিখুন: 7-15 সংখ্যা, ঐচ্ছিকভাবে + দিয়ে শুরু</string>
     <string name="plans_completed_n">%1$d হয়েছে</string>
     <string name="plans_none_completed">এখনও পর্যন্ত কোনো একক কাজ সম্পন্ন হয়নি</string>
-    <string name="plans_exit_after_title">নির্ধারিত কাজ শেষ হওয়ার পর মিকা ছেড়ে দিন</string>
-    <string name="plans_exit_after_sub">যখন একটি নির্ধারিত কাজ শেষ হয়ে যায় এবং অন্য কিছুই চলছে না, তখন JHA কম্পিউটার সংযোগ এবং WeChat সহ তার ব্যাকগ্রাউন্ড পরিষেবাগুলি ছেড়ে দেয় এবং বন্ধ করে দেয়। পরবর্তী নির্ধারিত কাজ এখনও সময়মত চলে; সবকিছু ফিরিয়ে আনতে মিকা খুলুন।</string>
+    <string name="plans_exit_after_title">নির্ধারিত কাজ শেষ হওয়ার পর জুনিয়র ছেড়ে দিন</string>
+    <string name="plans_exit_after_sub">যখন একটি নির্ধারিত কাজ শেষ হয়ে যায় এবং অন্য কিছুই চলছে না, তখন JHA কম্পিউটার সংযোগ এবং WeChat সহ তার ব্যাকগ্রাউন্ড পরিষেবাগুলি ছেড়ে দেয় এবং বন্ধ করে দেয়। পরবর্তী নির্ধারিত কাজ এখনও সময়মত চলে; সবকিছু ফিরিয়ে আনতে জুনিয়র খুলুন।</string>
 </resources>

@@ -133,8 +133,8 @@
     <string name="calls_delete_digit">Sil</string>
     <string name="calls_clear_draft">Taslağı temizle</string>
     <string name="calls_reset_history_filters">Filtreleri sıfırla</string>
-    <string name="calls_default_greeting">Merhaba, ben yapay zeka telefon asistanı JHA. İletmemi istediğiniz bir şey var mı?</string>
-    <string name="calls_task_greeting">Merhaba, ben yapay zeka telefon asistanı JHA. Şimdi konuşmak için uygun bir zaman mı?</string>
+    <string name="calls_default_greeting">Merhaba, ben yapay zeka telefon asistanı Junior. İletmemi istediğiniz bir şey var mı?</string>
+    <string name="calls_task_greeting">Merhaba, ben yapay zeka telefon asistanı Junior. Şimdi konuşmak için uygun bir zaman mı?</string>
     <string name="calls_closing_line">Süremiz neredeyse doldu, burada bitirelim. Hoşça kalın.</string>
     <string name="calls_audio_probe_ready">Ses yolu hazır ancak çift yönlü ses için yine de canlı bir test araması gerekiyor</string>
     <string name="calls_audio_probe_unavailable">Yerleşik yardımcı arama sesini algılayamadı</string>

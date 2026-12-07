@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">انقر على زر لإرسال هذا إلى JHA</string>
     <string name="miniapp_ui_busy">لا يزال الطلب السابق قيد المعالجة، حاول مرة أخرى بعد قليل</string>
     <string name="miniapp_ui_ai_timeout">لم يصل رد في الوقت المناسب، حاول مرة أخرى</string>
-    <string name="miniapp_ask_mika">اسأل JHA</string>
+    <string name="miniapp_ask_mika">اسأل Junior</string>
     <string name="miniapp_edit">تعديل</string>
     <string name="miniapp_ask_about">"بخصوص %1$s: "</string>
     <string name="miniapp_suggestion">يقترح JHA: %1$s</string>

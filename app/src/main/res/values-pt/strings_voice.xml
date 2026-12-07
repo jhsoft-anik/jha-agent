@@ -45,7 +45,7 @@
     <string name="voice_permission_open">Abrir configurações</string>
     <string name="capsule_voice_talk">Falar</string>
     <string name="capsule_voice_send">Enviar</string>
-    <string name="capsule_voice_answer_title">Respondendo ao JHA</string>
+    <string name="capsule_voice_answer_title">Respondendo ao Junior</string>
     <string name="capsule_voice_continue_title">Continuando “%1$s”</string>
     <string name="capsule_voice_cancel">Cancelar</string>
     <string name="capsule_voice_edit">Editar</string>

@@ -23,7 +23,7 @@
     <string name="voice_try_stt">한 문장 말해 보기</string>
     <string name="voice_try_tts">들어 보기</string>
     <string name="voice_try_realtime">연결 테스트</string>
-    <string name="voice_try_sample">안녕하세요, JHA입니다. 음성 테스트입니다.</string>
+    <string name="voice_try_sample">안녕하세요, Junior입니다. 음성 테스트입니다.</string>
     <string name="voice_choices_label">선택</string>
     <string name="voice_more_label">더 보기</string>
     <string name="voice_more_services">다른 음성 서비스 연결</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">JHA’ya sor…</string>
+    <string name="assistant_hint">Junior’ya sor…</string>
     <string name="assistant_this_screen">bu ekran</string>
     <string name="assistant_screen_reading">Ekran okunuyor…</string>
     <string name="assistant_screen_of">%1$s ekranı gönderilecek</string>

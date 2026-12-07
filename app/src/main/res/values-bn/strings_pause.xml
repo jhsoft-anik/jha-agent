@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pause_title">মিকা থামান</string>
-    <string name="pause_row_sub_active">আপনি পুনরায় শুরু না হওয়া পর্যন্ত মিকার সমস্ত কাজ বন্ধ করুন</string>
+    <string name="pause_title">জুনিয়র থামান</string>
+    <string name="pause_row_sub_active">আপনি পুনরায় শুরু না হওয়া পর্যন্ত জুনিয়রের সমস্ত কাজ বন্ধ করুন</string>
     <string name="pause_row_sub_paused">বিরাম দেওয়া হয়েছে: কোনো কাজ বা পরিকল্পনা চালানো হয় না</string>
     <string name="pause_state_active">চালু</string>
-    <string name="pause_explain">পজ করা প্রতিটি চলমান এবং সারিবদ্ধ কাজকে থামিয়ে দেয়, নির্ধারিত পরিকল্পনাগুলি এড়িয়ে যায় এবং আপনি পুনরায় শুরু না হওয়া পর্যন্ত চ্যাট, কম্পিউটার এবং বার্তা চ্যানেলগুলি থেকে নতুন কাজগুলি ফিরিয়ে দেয়৷ এটি মিকার অ্যাক্সেসিবিলিটি পরিষেবা এবং ওয়্যারলেস ডিবাগিং বন্ধ করে এবং ফোন সহায়ককে বন্ধ করে। কিছুই আনইনস্টল বা মুছে ফেলা হয় না, এবং ওয়্যারলেস-ডিবাগিং পেয়ারিং সংরক্ষিত থাকে।</string>
-    <string name="pause_paused_title">মিকা থমকে আছে</string>
+    <string name="pause_explain">পজ করা প্রতিটি চলমান এবং সারিবদ্ধ কাজকে থামিয়ে দেয়, নির্ধারিত পরিকল্পনাগুলি এড়িয়ে যায় এবং আপনি পুনরায় শুরু না হওয়া পর্যন্ত চ্যাট, কম্পিউটার এবং বার্তা চ্যানেলগুলি থেকে নতুন কাজগুলি ফিরিয়ে দেয়৷ এটি জুনিয়রের অ্যাক্সেসিবিলিটি পরিষেবা এবং ওয়্যারলেস ডিবাগিং বন্ধ করে এবং ফোন সহায়ককে বন্ধ করে। কিছুই আনইনস্টল বা মুছে ফেলা হয় না, এবং ওয়্যারলেস-ডিবাগিং পেয়ারিং সংরক্ষিত থাকে।</string>
+    <string name="pause_paused_title">জুনিয়র থমকে আছে</string>
     <string name="pause_paused_body">কোনো কাজ চালানো হয় না, পরিকল্পনা এড়িয়ে যায়, এবং আপনি পুনরায় শুরু না হওয়া পর্যন্ত ফোন সহায়ক বন্ধ করা হয়।</string>
-    <string name="pause_active_title">মিকা চালু আছে</string>
-    <string name="pause_active_body">আপনি যখন এটিকে কিছুক্ষণের জন্য পুরোপুরি বন্ধ করতে চান তখন মিকাকে বিরাম দিন।</string>
+    <string name="pause_active_title">জুনিয়র চালু আছে</string>
+    <string name="pause_active_body">আপনি যখন এটিকে কিছুক্ষণের জন্য পুরোপুরি বন্ধ করতে চান তখন জুনিয়রকে বিরাম দিন।</string>
     <string name="pause_status_label">কি বিরতি বন্ধ হয়</string>
-    <string name="pause_action">মিকা থামান</string>
+    <string name="pause_action">জুনিয়র থামান</string>
     <string name="pause_action_sub">কাজগুলি বন্ধ করুন, অ্যাক্সেসযোগ্যতা এবং ওয়্যারলেস ডিবাগিং বন্ধ করুন, সাহায্যকারী বন্ধ করুন</string>
-    <string name="pause_resume">মিকা পুনরায় শুরু করুন</string>
+    <string name="pause_resume">জুনিয়র পুনরায় শুরু করুন</string>
     <string name="pause_resume_sub">সংরক্ষিত জোড়া ব্যবহার করে সাহায্যকারীকে পুনরায় সংযোগ করুন৷</string>
-    <string name="pause_resumed">মিকা ফিরে এসেছে।</string>
-    <string name="pause_resume_note">মিকা নিজে থেকে সবকিছু চালু করতে পারেনি। নিচের ধাপগুলো শেষ করুন।</string>
+    <string name="pause_resumed">জুনিয়র ফিরে এসেছে।</string>
+    <string name="pause_resume_note">জুনিয়র নিজে থেকে সবকিছু চালু করতে পারেনি। নিচের ধাপগুলো শেষ করুন।</string>
     <string name="pause_a11y_restoring">JHA এর অ্যাক্সেসিবিলিটি পরিষেবা আবার চালু করা হচ্ছে...</string>
     <string name="pause_a11y_label">অ্যাক্সেসিবিলিটি পরিষেবা</string>
     <string name="pause_wireless_label">ওয়্যারলেস ডিবাগিং</string>
@@ -33,12 +33,12 @@
     <string name="pause_step_wireless">বিকাশকারী বিকল্পগুলিতে ওয়্যারলেস ডিবাগিং আবার চালু করুন</string>
     <string name="pause_step_repair">আবার ফোন হেল্পার পেয়ার করুন</string>
     <string name="pause_reconnect">এখন সাহায্যকারী পুনরায় সংযোগ করুন</string>
-    <string name="pause_blocked_task">মিকা থামানো হয়েছে, তাই এই টাস্ক শুরু হয়নি। প্রথমে সেটিংসে মিকা পুনরায় চালু করুন।</string>
-    <string name="pause_blocked_plan">মিকা থামানো হয়েছে, তাই এই পরিকল্পনা চালানো হয়নি.</string>
-    <string name="pause_blocked_workflow">JHA বিরাম দেওয়া হয়েছে, তাই এই কর্মপ্রবাহ চালানো হয়নি. প্রথমে সেটিংসে মিকা পুনরায় চালু করুন।</string>
-    <string name="pause_channel_reply">মিকা ফোনে বিরতি দেওয়া হয়েছে, তাই এটি এই কাজটি শুরু করেনি। মিকা আবার চালু হওয়ার পর আবার পাঠান।</string>
-    <string name="plans_skipped_paused">মিকাকে থামানোর সময় এড়িয়ে যান</string>
-    <string name="workflow_stopped_paused">থামানো হয়েছে কারণ মিকাকে থামানো হয়েছে</string>
+    <string name="pause_blocked_task">জুনিয়র থামানো হয়েছে, তাই এই টাস্ক শুরু হয়নি। প্রথমে সেটিংসে জুনিয়র পুনরায় চালু করুন।</string>
+    <string name="pause_blocked_plan">জুনিয়র থামানো হয়েছে, তাই এই পরিকল্পনা চালানো হয়নি.</string>
+    <string name="pause_blocked_workflow">JHA বিরাম দেওয়া হয়েছে, তাই এই কর্মপ্রবাহ চালানো হয়নি. প্রথমে সেটিংসে জুনিয়র পুনরায় চালু করুন।</string>
+    <string name="pause_channel_reply">জুনিয়র ফোনে বিরতি দেওয়া হয়েছে, তাই এটি এই কাজটি শুরু করেনি। জুনিয়র আবার চালু হওয়ার পর আবার পাঠান।</string>
+    <string name="plans_skipped_paused">জুনিয়রকে থামানোর সময় এড়িয়ে যান</string>
+    <string name="workflow_stopped_paused">থামানো হয়েছে কারণ জুনিয়রকে থামানো হয়েছে</string>
     <string name="channel_stop_reply">এই চ্যাটে %1$dটি কাজ(গুলি) থামানো হয়েছে৷</string>
     <string name="channel_stop_none">এই চ্যাটে কোনো কাজ চলছে বা সারিবদ্ধ নেই।</string>
 </resources>

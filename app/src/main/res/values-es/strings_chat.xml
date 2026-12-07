@@ -7,8 +7,8 @@
     <string name="chat_greeting_afternoon">Buenas tardes</string>
     <string name="chat_greeting_evening">Buenas noches</string>
     <string name="chat_greeting_night">Despierto hasta tarde</string>
-    <string name="chat_empty_prompt">¿Qué debería hacer JHA?</string>
-    <string name="chat_example_github_star">Abre https://github.com/wangzan101/mika y dale una estrella al proyecto.</string>
+    <string name="chat_empty_prompt">¿Qué debería hacer Junior?</string>
+    <string name="chat_example_github_star">Abre https://github.com/reviewtopperjhanik-a11y/jha-agent y dale una estrella al proyecto.</string>
     <string name="chat_example_follow">Abre X, busca a Wang Zan (@wangzan101) y sigue la cuenta.</string>
     <string name="chat_example_group_summary">Abre WhatsApp y resume los mensajes no leídos de hoy, destacando todo lo que necesite mi respuesta.</string>
     <string name="chat_example_alarms">Pon alarmas mañana por la mañana a las 9:40, 9:50 y 10:00.</string>
@@ -53,7 +53,7 @@
     </plurals>
     <string name="chat_background_note">Se ejecuta en segundo plano: sigue usando tu teléfono. Toca la vista pequeña para ampliarla.</string>
     <string name="chat_placeholder_busy">Añade o cambia detalles…</string>
-    <string name="chat_placeholder_answer">Responde a la pregunta de JHA</string>
+    <string name="chat_placeholder_answer">Responde a la pregunta de Junior</string>
     <string name="chat_placeholder_more">Di algo más…</string>
     <string name="chat_cannot_start">Aún no se pueden iniciar tareas</string>
     <string name="chat_missing">Falta: %1$s</string>
@@ -259,7 +259,7 @@
     <string name="chat_retry_failed">%1$s: no se pudo copiar</string>
     <string name="chat_select_hint">Mantén pulsado el texto para seleccionarlo</string>
     <string name="chat_quote_remove">Quitar cita</string>
-    <string name="chat_quoting_mika">Citando a JHA: %1$s</string>
+    <string name="chat_quoting_mika">Citando a Junior: %1$s</string>
     <string name="chat_quoting_you">Citándote a ti: %1$s</string>
     <string name="chat_edit_message">Editar mensaje</string>
     <string name="chat_withdraw_message">Retirar mensaje</string>
@@ -342,7 +342,7 @@
     <string name="chat_example_group_summary_blurb">Ponte al día con los mensajes de hoy</string>
     <string name="chat_example_share_title">Comparte JHA con un amigo</string>
     <string name="chat_example_share_blurb">Recomiéndalo a quien le sirva</string>
-    <string name="chat_example_share">Comparte el enlace del proyecto JHA https://github.com/wangzan101/mika con un amigo y cuéntale que puede manejar el teléfono por él.</string>
+    <string name="chat_example_share">Comparte el enlace del proyecto JHA https://github.com/reviewtopperjhanik-a11y/jha-agent con un amigo y cuéntale que puede manejar el teléfono por él.</string>
     <string name="chat_video">Vídeo</string>
     <string name="chat_video_play">Reproducir</string>
     <string name="chat_editing_message">Editando mensaje</string>

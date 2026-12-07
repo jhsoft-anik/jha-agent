@@ -33,19 +33,19 @@
     <string name="voice_unavailable_system_silent">ফোনের বিল্ট-ইন স্পিচ রিকগনিশন সাড়া দেয়নি, তাই কোনো শব্দ আসেনি। সেটিংস › মডেল › ভয়েস ইনপুটে একটি প্রদানকারীর বক্তৃতা মডেল চয়ন করুন এবং এটি কাজ করবে।</string>
     <string name="voice_unavailable_system_failed">ফোনের বিল্ট-ইন স্পিচ রিকগনিশন শুরু করা যায়নি। আবার চেষ্টা করুন, অথবা সেটিংস › মডেল › ভয়েস ইনপুটে অন্য একটি শনাক্তকরণ পদ্ধতি বেছে নিন।</string>
     <string name="voice_service_permission_title">ফোনের স্পিচ রিকগনিশন এখনও রেকর্ড করতে পারে না</string>
-    <string name="voice_service_permission_body">\"%1$s\" হল সেই অ্যাপ যা এই ফোনে স্পিচ রিকগনিশন করে এবং এটিকে অডিও রেকর্ড করার অনুমতি দেওয়া হয়নি, তাই এটি আপনাকে শুনতে পাচ্ছে না। মিকার নিজের মাইক্রোফোনের অনুমতি ঠিক আছে। এর অনুমতি পৃষ্ঠা খুলুন এবং মাইক্রোফোন চালু করুন, তারপরে ফিরে আসুন এবং আবার কথা বলতে ধরে রাখুন। এছাড়াও আপনি সেটিংস › মডেল › ভয়েস ইনপুটে অন্য একটি স্বীকৃতি পদ্ধতি বেছে নিতে পারেন।</string>
+    <string name="voice_service_permission_body">\"%1$s\" হল সেই অ্যাপ যা এই ফোনে স্পিচ রিকগনিশন করে এবং এটিকে অডিও রেকর্ড করার অনুমতি দেওয়া হয়নি, তাই এটি আপনাকে শুনতে পাচ্ছে না। জুনিয়রের নিজের মাইক্রোফোনের অনুমতি ঠিক আছে। এর অনুমতি পৃষ্ঠা খুলুন এবং মাইক্রোফোন চালু করুন, তারপরে ফিরে আসুন এবং আবার কথা বলতে ধরে রাখুন। এছাড়াও আপনি সেটিংস › মডেল › ভয়েস ইনপুটে অন্য একটি স্বীকৃতি পদ্ধতি বেছে নিতে পারেন।</string>
     <string name="voice_service_settings_failed">\"%1$s\" এর জন্য সেটিংস পৃষ্ঠা খুলতে পারেনি৷ সিস্টেমের অ্যাপ তালিকায় এটি খুঁজুন এবং মাইক্রোফোন চালু করুন।</string>
     <string name="voice_unavailable_provider_gone">নির্বাচিত বক্তৃতা মডেলের প্রদানকারীকে সরানো হয়েছে৷ সেটিংস › মডেল › ভয়েস ইনপুটে আরেকটি বেছে নিন।</string>
     <string name="voice_unavailable_off">বক্তৃতা থেকে টেক্সট বন্ধ করা হয়েছে। সেটিংস › মডেল › ভয়েস ইনপুট থেকে একটি বেছে নিন।</string>
     <string name="voice_unavailable_pack_missing">ভয়েস প্যাক ডাউনলোড করতে হবে। আপনার বেছে নেওয়া অফলাইন ভয়েস প্যাকটি এই ফোনে নেই; সেটিংস › মডেল › ভয়েস ইনপুট থেকে এটি ডাউনলোড করুন এবং এটি এখনই কাজ করে, এটিকে আবার বাছাই করার দরকার নেই৷</string>
     <string name="voice_unavailable_on_device_unsupported">এই ডিভাইসটি অফলাইন স্বীকৃতি সমর্থন করে না। সেটিংস › মডেল › ভয়েস ইনপুটে আরেকটি স্বীকৃতি পদ্ধতি বেছে নিন।</string>
     <string name="voice_go_pick">একটি বেছে নিন</string>
-    <string name="voice_permission_title">মিকার মাইক্রোফোন দরকার</string>
-    <string name="voice_permission_body">কথা বলার সময় আপনাকে শুনতে, মিকাকে অডিও রেকর্ড করতে হবে। এটি আগে অস্বীকার করা হয়েছিল, তাই ফোনটি আর জিজ্ঞাসা করবে না। সিস্টেম সেটিংসে JHA এর অনুমতি পৃষ্ঠায় মাইক্রোফোন চালু করুন।</string>
+    <string name="voice_permission_title">জুনিয়রের মাইক্রোফোন দরকার</string>
+    <string name="voice_permission_body">কথা বলার সময় আপনাকে শুনতে, জুনিয়রকে অডিও রেকর্ড করতে হবে। এটি আগে অস্বীকার করা হয়েছিল, তাই ফোনটি আর জিজ্ঞাসা করবে না। সিস্টেম সেটিংসে JHA এর অনুমতি পৃষ্ঠায় মাইক্রোফোন চালু করুন।</string>
     <string name="voice_permission_open">সেটিংস খুলুন</string>
     <string name="capsule_voice_talk">কথা</string>
     <string name="capsule_voice_send">পাঠান</string>
-    <string name="capsule_voice_answer_title">উত্তর দিচ্ছেন মিকা</string>
+    <string name="capsule_voice_answer_title">উত্তর দিচ্ছেন জুনিয়র</string>
     <string name="capsule_voice_continue_title">\"%1$s\" চালিয়ে যাচ্ছে</string>
     <string name="capsule_voice_cancel">বাতিল করুন</string>
     <string name="capsule_voice_edit">সম্পাদনা করুন</string>
@@ -62,5 +62,5 @@
     <string name="capsule_voice_need_mic">JHA-এ মাইকের অনুমতি দিতে আলতো চাপুন</string>
     <string name="capsule_voice_not_ready">ভয়েস ইনপুট প্রস্তুত নয় · আলতো চাপুন</string>
     <string name="capsule_voice_service_need_mic">বক্তৃতা শনাক্তকরণ এখনও রেকর্ড করা যাবে না · আলতো চাপুন</string>
-    <string name="capsule_voice_open">মিকা খুলুন</string>
+    <string name="capsule_voice_open">জুনিয়র খুলুন</string>
 </resources>

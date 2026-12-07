@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">Tanya JHA…</string>
+    <string name="assistant_hint">Tanya Junior…</string>
     <string name="assistant_this_screen">layar ini</string>
     <string name="assistant_screen_reading">Membaca layar…</string>
     <string name="assistant_screen_of">Layar %1$s akan dikirim</string>

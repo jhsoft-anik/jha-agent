@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="discord_title">বিরোধ</string>
-    <string name="discord_entry_subtitle">আপনার নিজের বট দিয়ে ব্যক্তিগত ডিসকর্ড ডিএম-এর মাধ্যমে মিকা নিয়ন্ত্রণ করুন</string>
+    <string name="discord_entry_subtitle">আপনার নিজের বট দিয়ে ব্যক্তিগত ডিসকর্ড ডিএম-এর মাধ্যমে জুনিয়র নিয়ন্ত্রণ করুন</string>
     <string name="discord_intro">আপনার ব্যক্তিগত ডিসকর্ড বটকে সংযুক্ত করুন যাতে আপনি শূন্য তৃতীয় পক্ষের রিলে সার্ভার সহ একটি ব্যক্তিগত DM-তে JHA-কে কাজ এবং ছবি পাঠাতে পারেন।</string>
     <string name="discord_entry_unbound">সংযুক্ত নয়</string>
     <string name="discord_entry_paused">বিরতি দেওয়া হয়েছে</string>
@@ -23,7 +23,7 @@
     <string name="discord_open_bot_dm">বট ডিএম খুলুন</string>
     <string name="discord_waiting_pair">আপনার পেয়ারিং DM এর জন্য অপেক্ষা করা হচ্ছে...</string>
     <string name="discord_change_token">একটি ভিন্ন টোকেন ব্যবহার করুন</string>
-    <string name="discord_pair_confirmed_reply">মিকার সঙ্গে জুটি বেঁধেছেন! আপনি এখন এই ডিএম-এ কাজ এবং ছবি পাঠাতে পারেন।</string>
+    <string name="discord_pair_confirmed_reply">জুনিয়রের সঙ্গে জুটি বেঁধেছেন! আপনি এখন এই ডিএম-এ কাজ এবং ছবি পাঠাতে পারেন।</string>
     <string name="discord_pair_success">ডিসকর্ড বট পেয়ার করা হয়েছে</string>
     <string name="discord_status_connected">সংযুক্ত</string>
     <string name="discord_status_connected_detail">%1$s হিসাবে আপনার ব্যক্তিগত DM-এর জন্য শুনছেন৷</string>
@@ -44,7 +44,7 @@
     <string name="discord_actions_section">কর্ম</string>
     <string name="discord_send_test">পরীক্ষার বার্তা পাঠান</string>
     <string name="discord_sending_test">পরীক্ষা পাঠানো হচ্ছে...</string>
-    <string name="discord_test_message">মিকা থেকে হ্যালো! আপনার ডিসকর্ড চ্যানেল সংযুক্ত এবং প্রস্তুত।</string>
+    <string name="discord_test_message">জুনিয়র থেকে হ্যালো! আপনার ডিসকর্ড চ্যানেল সংযুক্ত এবং প্রস্তুত।</string>
     <string name="discord_test_sent">পরীক্ষার বার্তা পাঠানো হয়েছে</string>
     <string name="discord_test_failed">পরীক্ষার বার্তা পাঠাতে ব্যর্থ হয়েছে৷</string>
     <string name="discord_unbind">ডিসকর্ড বট আনবাইন্ড করুন</string>

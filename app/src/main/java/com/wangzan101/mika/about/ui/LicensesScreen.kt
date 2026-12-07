@@ -34,12 +34,12 @@ object Licenses {
 
     const val GPL_SOURCE_OFFER =
         "PRoot(GPL-2.0-or-later)与 talloc(LGPL-3.0-or-later)以独立程序的形式随 JHA 安装包发布,JHA 不链接它们。" +
-            "它们的完整源码、JHA 打的补丁和编译脚本随每个版本放在 JHA 的发布页,文件名 mika-<版本>-gpl-sources.tar.gz;" +
+            "它们的完整源码、JHA 打的补丁和编译脚本随每个版本放在 JHA 的发布页,文件名 jha-<版本>-gpl-sources.tar.gz;" +
             "源码仓库的 tools/sandbox/ 里也有源码地址、校验值、补丁与编译脚本,可以自己重新编译。"
 
     const val RUNTIME_NOTE =
         "运行 Python、Node 等程序用的系统随 JHA 安装包发布,来自 Alpine Linux 3.22,下面逐个列出其中的软件包与许可证。" +
-            "其中 GPL、LGPL、MPL 软件包的源码(Alpine 的构建配方与上游源码)同样放在 mika-<版本>-gpl-sources.tar.gz 里。"
+            "其中 GPL、LGPL、MPL 软件包的源码(Alpine 的构建配方与上游源码)同样放在 jha-<版本>-gpl-sources.tar.gz 里。"
 
     /** 自带运行环境里的软件包(assets/runtime/packages.json,由 tools/sandbox/build-runtime.py 生成)。 */
     fun runtimePackages(json: String): List<Entry> =

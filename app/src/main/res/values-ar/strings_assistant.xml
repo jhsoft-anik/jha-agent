@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="assistant_hint">اسأل JHA…</string>
+    <string name="assistant_hint">اسأل Junior…</string>
     <string name="assistant_this_screen">هذه الشاشة</string>
     <string name="assistant_screen_reading">جارٍ قراءة الشاشة…</string>
     <string name="assistant_screen_of">سيتم إرسال شاشة %1$s</string>

@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">برای سپردن این به JHA روی یک دکمه بزنید</string>
     <string name="miniapp_ui_busy">درخواست قبلی هنوز در حال انجام است، کمی بعد دوباره امتحان کنید</string>
     <string name="miniapp_ui_ai_timeout">پاسخی به‌موقع نرسید، دوباره امتحان کنید</string>
-    <string name="miniapp_ask_mika">از JHA بپرس</string>
+    <string name="miniapp_ask_mika">از Junior بپرس</string>
     <string name="miniapp_edit">تغییر بده</string>
     <string name="miniapp_ask_about">"درباره‌ی %1$s: "</string>
     <string name="miniapp_suggestion">پیشنهاد JHA: %1$s</string>

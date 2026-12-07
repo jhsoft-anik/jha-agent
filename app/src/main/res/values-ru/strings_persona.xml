@@ -54,6 +54,6 @@
     <string name="persona_discard_body">Изменения ещё не сохранены.</string>
     <string name="persona_keep_editing">Продолжить</string>
     <string name="persona_nickname">Прозвище</string>
-    <string name="persona_nickname_about">Имя, которым JHA называет себя. Оставьте пустым — будет JHA. Приложение по-прежнему называется JHA.</string>
+    <string name="persona_nickname_about">Имя, которым Junior называет себя. Оставьте пустым — будет Junior. Приложение по-прежнему называется JHA.</string>
     <string name="persona_nickname_invalid">До %1$d символов: только буквы, цифры и пробелы.</string>
 </resources>

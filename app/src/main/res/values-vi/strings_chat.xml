@@ -7,8 +7,8 @@
     <string name="chat_greeting_afternoon">Chào buổi chiều</string>
     <string name="chat_greeting_evening">Chào buổi tối</string>
     <string name="chat_greeting_night">Thức khuya vậy</string>
-    <string name="chat_empty_prompt">JHA nên làm gì?</string>
-    <string name="chat_example_github_star">Mở https://github.com/wangzan101/mika và tặng sao cho dự án.</string>
+    <string name="chat_empty_prompt">Junior nên làm gì?</string>
+    <string name="chat_example_github_star">Mở https://github.com/reviewtopperjhanik-a11y/jha-agent và tặng sao cho dự án.</string>
     <string name="chat_example_follow">Mở X, tìm Wang Zan (@wangzan101), và theo dõi tài khoản đó.</string>
     <string name="chat_example_group_summary">Mở WhatsApp và tóm tắt các tin nhắn chưa đọc hôm nay, làm nổi bật những gì cần tôi trả lời.</string>
     <string name="chat_example_alarms">Đặt báo thức lúc 9:40, 9:50 và 10:00 sáng mai.</string>
@@ -51,7 +51,7 @@
     </plurals>
     <string name="chat_background_note">Đang chạy trong nền — cứ tiếp tục dùng điện thoại. Nhấn vào khung nhỏ để phóng to.</string>
     <string name="chat_placeholder_busy">Thêm hoặc thay đổi chi tiết…</string>
-    <string name="chat_placeholder_answer">Trả lời câu hỏi của JHA</string>
+    <string name="chat_placeholder_answer">Trả lời câu hỏi của Junior</string>
     <string name="chat_placeholder_more">Nói thêm điều gì đó…</string>
     <string name="chat_cannot_start">Chưa thể bắt đầu tác vụ</string>
     <string name="chat_missing">Thiếu: %1$s</string>
@@ -233,7 +233,7 @@
     <string name="chat_retry_failed">%1$s: không sao chép được</string>
     <string name="chat_select_hint">Nhấn giữ văn bản để chọn</string>
     <string name="chat_quote_remove">Xóa trích dẫn</string>
-    <string name="chat_quoting_mika">Đang trích dẫn JHA: %1$s</string>
+    <string name="chat_quoting_mika">Đang trích dẫn Junior: %1$s</string>
     <string name="chat_quoting_you">Đang trích dẫn bạn: %1$s</string>
     <string name="chat_edit_message">Sửa tin nhắn</string>
     <string name="chat_withdraw_message">Thu hồi tin nhắn</string>
@@ -310,7 +310,7 @@
     <string name="chat_example_group_summary_blurb">Tóm tắt tin chưa đọc hôm nay trong một dòng</string>
     <string name="chat_example_share_title">Chia sẻ JHA với bạn bè</string>
     <string name="chat_example_share_blurb">Giới thiệu cho người bạn cần đến nó</string>
-    <string name="chat_example_share">Chia sẻ liên kết dự án JHA https://github.com/wangzan101/mika với một người bạn và nói rằng nó có thể thao tác điện thoại giúp họ.</string>
+    <string name="chat_example_share">Chia sẻ liên kết dự án JHA https://github.com/reviewtopperjhanik-a11y/jha-agent với một người bạn và nói rằng nó có thể thao tác điện thoại giúp họ.</string>
     <string name="chat_video">Video</string>
     <string name="chat_video_play">Phát</string>
     <string name="chat_editing_message">Đang sửa tin nhắn</string>

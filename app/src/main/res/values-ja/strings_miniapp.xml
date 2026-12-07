@@ -34,7 +34,7 @@
     <string name="miniapp_ui_needs_tap">ボタンをタップすると JHA に任せられます</string>
     <string name="miniapp_ui_busy">前の処理がまだ終わっていません。少ししてからもう一度お試しください</string>
     <string name="miniapp_ui_ai_timeout">時間内に応答がありませんでした。もう一度お試しください</string>
-    <string name="miniapp_ask_mika">JHA に聞く</string>
+    <string name="miniapp_ask_mika">Junior に聞く</string>
     <string name="miniapp_edit">手直し</string>
     <string name="miniapp_ask_about">%1$s について：</string>
     <string name="miniapp_suggestion">JHA の提案：%1$s</string>

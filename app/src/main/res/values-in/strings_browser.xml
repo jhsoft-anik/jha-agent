@@ -117,11 +117,11 @@
     <string name="browser_remove_site">Hapus %1$s</string>
     <string name="browser_add_favorite">Tambah favorit</string>
     <string name="browser_no_recent">Belum ada halaman yang dibuka</string>
-    <string name="browser_ask_hint">Tanya JHA, atau minta ia mengerjakan sesuatu di halaman ini…</string>
+    <string name="browser_ask_hint">Tanya Junior, atau minta ia mengerjakan sesuatu di halaman ini…</string>
     <string name="browser_ask_from_page">Dari halaman ini</string>
     <string name="browser_ask_open_chat">Buka di obrolan</string>
     <string name="browser_ask_continuing">Melanjutkan “%1$s”</string>
-    <string name="browser_ask_menu">Tanya JHA</string>
+    <string name="browser_ask_menu">Tanya Junior</string>
     <string name="browser_ask_selection">Teks yang dipilih</string>
     <string name="browser_ask_drop_selection">Jangan sertakan teks yang dipilih</string>
     <string name="browser_ask_paused">Anda sedang memakai halaman, jadi JHA berhenti sejenak</string>

@@ -47,7 +47,7 @@
     <!-- Floating capsule: long press to talk -->
     <string name="capsule_voice_talk">Konuş</string>
     <string name="capsule_voice_send">Gönder</string>
-    <string name="capsule_voice_answer_title">JHA\'yı yanıtlama</string>
+    <string name="capsule_voice_answer_title">Junior\'yı yanıtlama</string>
     <string name="capsule_voice_continue_title">\“%1$s\” devam ediyor</string>
     <string name="capsule_voice_cancel">İptal</string>
     <string name="capsule_voice_edit">Düzenle</string>

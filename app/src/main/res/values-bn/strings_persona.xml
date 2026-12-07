@@ -2,9 +2,9 @@
 <resources>
     <string name="persona_title">ব্যক্তিত্ব</string>
     <string name="persona_default">ডিফল্ট</string>
-    <string name="persona_default_sub">মিকার স্বাভাবিক কণ্ঠ</string>
+    <string name="persona_default_sub">জুনিয়রের স্বাভাবিক কণ্ঠ</string>
     <string name="persona_empty">এখনও কোন ব্যক্তিত্ব</string>
-    <string name="persona_empty_sub">মিকা কীভাবে কথা বলে একজন ব্যক্তিত্ব পরিবর্তন করে, মিকা যা করতে পারে তা নয়।</string>
+    <string name="persona_empty_sub">জুনিয়র কীভাবে কথা বলে একজন ব্যক্তিত্ব পরিবর্তন করে, জুনিয়র যা করতে পারে তা নয়।</string>
     <string name="persona_new">নতুন ব্যক্তিত্ব</string>
     <string name="persona_name">নাম</string>
     <string name="persona_prompt">নির্দেশনা</string>
@@ -14,7 +14,7 @@
     <string name="persona_preview_note">ধূসর নিয়ম স্থির করা হয়. একটি ব্যক্তিত্ব সুর এবং শব্দ পরিবর্তন করতে পারে, কখনও নিরাপত্তা, অনুমতি, বা JHA যা রিপোর্ট করে।</string>
     <string name="persona_manage">ব্যক্তিত্ব পরিচালনা করুন</string>
     <string name="persona_delete_title">\"%1$s\" মুছবেন?</string>
-    <string name="persona_delete_body">এটি পূর্বাবস্থায় ফেরানো যাবে না। যদি এটি ব্যবহার করা হয়, মিকা কথা বলার স্বাভাবিক পদ্ধতিতে ফিরে যায়।</string>
+    <string name="persona_delete_body">এটি পূর্বাবস্থায় ফেরানো যাবে না। যদি এটি ব্যবহার করা হয়, জুনিয়র কথা বলার স্বাভাবিক পদ্ধতিতে ফিরে যায়।</string>
     <string name="persona_copy">ডুপ্লিকেট</string>
     <string name="persona_name_required">একটি নাম লিখুন.</string>
     <string name="persona_name_too_long">নামটি অনেক বড়।</string>
@@ -54,6 +54,6 @@
     <string name="persona_discard_body">আপনার পরিবর্তন সংরক্ষিত হয়নি.</string>
     <string name="persona_keep_editing">সম্পাদনা করতে থাকুন</string>
     <string name="persona_nickname">ডাকনাম</string>
-    <string name="persona_nickname_about">মিকা নামটি নিজের জন্য ব্যবহার করে। মিকার জন্য খালি রাখুন। অ্যাপটিকে এখনও মিকা বলা হয়।</string>
+    <string name="persona_nickname_about">সহকারী নিজের জন্য যে নাম ব্যবহার করে। খালি রাখলে জুনিয়র। অ্যাপটির নাম এখনও JHA।</string>
     <string name="persona_nickname_invalid">%1$dটি অক্ষর পর্যন্ত: শুধুমাত্র অক্ষর, সংখ্যা এবং স্পেস।</string>
 </resources>

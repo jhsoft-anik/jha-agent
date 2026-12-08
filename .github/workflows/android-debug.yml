@@ -146,6 +146,27 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+      # 「What's changed」给 App 里的更新弹窗看:列出上一个 build 标签以来到这次提交的标题。
+      - name: Build release notes
+        if: ${{ !inputs.update_snapshots }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prev=$(gh api "repos/${{ github.repository }}/tags?per_page=100" --jq '[.[].name | select(startswith("build-"))] | first // ""')
+          {
+            echo "What's changed in build ${{ github.run_number }}:"
+            echo
+            if [ -n "$prev" ]; then
+              gh api "repos/${{ github.repository }}/compare/$prev...${{ github.sha }}" --jq '.commits[].commit.message | split("\n")[0] | "- " + .' | head -40
+              echo
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...build-${{ github.run_number }}"
+            else
+              git log -30 --pretty=format:'- %s'
+            fi
+          } > release-notes.md
+          cat release-notes.md
+
       - name: Publish release with APK
         if: ${{ !inputs.update_snapshots }}
         uses: softprops/action-gh-release@v2
@@ -153,5 +174,5 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: JHA build ${{ github.run_number }}
           prerelease: true
-          generate_release_notes: true
+          body_path: release-notes.md
           files: jha-agent-debug.apk

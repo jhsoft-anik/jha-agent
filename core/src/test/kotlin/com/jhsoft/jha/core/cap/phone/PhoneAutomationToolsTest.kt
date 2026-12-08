@@ -232,6 +232,28 @@ class PhoneAutomationToolsTest {
         assertEquals(1, calls.count { it == "phone_tap" })
     }
 
+    @Test fun runSkipsFinalReadWhenLastStepAlreadyReturnedTheScreen() = runTest {
+        val dispatcher = toolDispatcher(FakeScreen())
+        val calls = mutableListOf<String>()
+        dispatcher.ctx.sub = SubActions { call ->
+            calls += call.name
+            when (call.name) {
+                "phone_tap" -> ToolExecution(buildJsonObject {
+                    put("ok", true)
+                    put("screen", buildJsonObject { put("ok", true); put("snapshotId", "p1") })
+                })
+                "phone_list_elements" -> ToolExecution(buildJsonObject { put("ok", true); put("snapshotId", "p-final") })
+                else -> ToolExecution(buildJsonObject { put("ok", true) })
+            }
+        }
+        val json = """{"commands":[{"op":"tap","ref":"@e1","snapshotId":"p1"}]}"""
+        val result = PhoneRun.execute(Args(PhoneRun.def, Json.parseToJsonElement(json).jsonObject), dispatcher.ctx).content
+        assertEquals("true", result["ok"]!!.jsonPrimitive.content)
+        // 最后一步的结果里已经带着当前屏,结尾不再多读一屏
+        assertEquals(0, calls.count { it == "phone_list_elements" })
+        assertEquals("p1", result["screen"]!!.jsonObject["snapshotId"]!!.jsonPrimitive.content)
+    }
+
     @Test fun doEachResolvesItemToDirectRef() = runTest {
         val screen = object : ScreenPort by FakeScreen() {
             override suspend fun snapshot(): ScreenSnapshot =

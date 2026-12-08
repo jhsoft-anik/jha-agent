@@ -40,6 +40,21 @@ WhatsApp Business 是 `com.whatsapp.w4b`,界面相近但账号和会话是分开
    Document/নথি 等;附件同样先让用户确认。语音消息不要替用户按住录音;
    需要发语音时把手机交给用户。
 
+## 快一点(收件人和正文都已确定)
+把搜索、选人、输入放进**一次** `phone_run`,用 `wait` 等每一屏出现,不要一步一轮:
+
+1. `{"op":"tap","targetText":"<屏幕上的搜索/New chat>"}`,
+   `{"op":"type","text":"<名字或号码>"}`;
+2. `{"op":"wait","targetText":"<名字>","timeoutMs":4000}`,
+   `{"op":"tap","targetText":"<名字>"}`;
+3. 会话打开后 `{"op":"tap","resourceId":"com.whatsapp:id/entry"}`,
+   `{"op":"type","text":"<正文>"}`。
+
+发送单独一步:`{"op":"tap","resourceId":"com.whatsapp:id/send"}`。JHA 的确认卡会
+停在这一步,核对 App、收件人和正文后再同意。`com.whatsapp:id/entry` / `send`
+在商家版通常相同;找不到时 `phone_run` 会停下,照当时的屏幕改用文字或坐标,
+不要连续重试。发出后只看一次底部的新气泡。
+
 ## 读消息
 打开会话读正文、时间和发送人;往上滚看更早的记录。未读以列表里的绿点/
 数字为准。群聊里核对发言人和引用的是哪条消息;看不清成员时就说不知道,

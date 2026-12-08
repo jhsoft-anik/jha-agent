@@ -60,6 +60,8 @@ internal object PhoneRun : PhoneTool {
         val steps = mutableListOf<JsonObject>()
         var stop: String? = null
         var finalScreen: JsonObject? = null
+        // 最后一步是不是已经把当前屏带回来了(带回来就不用结尾再读一屏)
+        var endedOnScreen = false
         for ((index, raw) in commands.withIndex()) {
             val command = raw as? JsonObject ?: throw ArgError("commands[$index]", "must be an object")
             val op = command.string("op") ?: throw ArgError("commands[$index].op", "required")
@@ -142,10 +144,14 @@ internal object PhoneRun : PhoneTool {
             val screen = content["screen"] as? JsonObject
             if (content["captureError"] != null || screen?.get("captureError") != null) { stop = "display_capture_unavailable"; break }
             if (screen?.get("imageReason") != null) { stop = "screen_needs_review"; break }
+            endedOnScreen = screen != null || op == "observe"
         }
-        val last = run(sub, ctx, commands.size, "phone_list_elements", JsonObject(emptyMap()))
-        if (last.content["ok"] == JsonPrimitive(true)) finalScreen = last.content
-        else if (stop == null) stop = "final_read_failed"
+        // 最后一步已经带回当前屏就不再白读一屏;停下或最后一步没带屏时照旧读一次,让模型看到停下的页面
+        if (stop != null || !endedOnScreen) {
+            val last = run(sub, ctx, commands.size, "phone_list_elements", JsonObject(emptyMap()))
+            if (last.content["ok"] == JsonPrimitive(true)) finalScreen = last.content
+            else if (stop == null) stop = "final_read_failed"
+        }
         return ToolExecution(buildJsonObject {
             put("ok", stop == null)
             stop?.let { put("error", "phone_run_stopped"); put("reason", it); put("recoverable", true) }

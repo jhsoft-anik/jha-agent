@@ -123,6 +123,7 @@ jobs:
           ORG_GRADLE_PROJECT_jhaStorePassword: ${{ secrets.JHA_KEYSTORE_PASSWORD }}
           ORG_GRADLE_PROJECT_jhaKeyAlias: ${{ secrets.JHA_KEY_ALIAS }}
           ORG_GRADLE_PROJECT_jhaKeyPassword: ${{ secrets.JHA_KEY_PASSWORD }}
+          JHA_BUILD_NUMBER: ${{ github.run_number }}
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Collect APK

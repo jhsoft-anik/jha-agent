@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">표준 · 듣기 → 생각 → 말하기</string>
     <string name="voice_call_mode_realtime_line">실시간 · %1$s</string>
     <string name="call_mode_lead">음성 통화와 AI 전화의 대화 방식입니다.</string>
+    <string name="call_mode_language">통화 언어</string>
+    <string name="call_mode_language_follow">앱과 동일</string>
     <string name="call_mode_standard">표준</string>
     <string name="call_mode_standard_sub">듣기 → 생각 → 말하기. 선택한 음성 인식, 채팅, 음성 합성 모델을 씁니다. 답마다 몇 초 걸립니다.</string>
     <string name="call_mode_recommended">추천</string>

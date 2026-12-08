@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">Стандартный · слушать → думать → говорить</string>
     <string name="voice_call_mode_realtime_line">В реальном времени · %1$s</string>
     <string name="call_mode_lead">Как говорят голосовые звонки и звонки по телефону с ИИ.</string>
+    <string name="call_mode_language">Язык звонка</string>
+    <string name="call_mode_language_follow">Как в приложении</string>
     <string name="call_mode_standard">Стандартный</string>
     <string name="call_mode_standard_sub">Слушать → думать → говорить: выбранные модели распознавания, чата и синтеза речи. Каждый ответ занимает несколько секунд.</string>
     <string name="call_mode_recommended">Рекомендуется</string>

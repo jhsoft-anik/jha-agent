@@ -10,8 +10,8 @@ import com.jhsoft.jha.core.model.ToolSpec
 import com.jhsoft.jha.core.model.TtsCapabilities
 import com.jhsoft.jha.core.model.TtsRequest
 import com.jhsoft.jha.core.model.usage.ConversationMeter
+import com.jhsoft.jha.calls.CallLanguage
 import com.jhsoft.jha.frontdesk.deskModel
-import com.jhsoft.jha.i18n.AppLanguage
 import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.voice.Pcm16
 import com.jhsoft.jha.voice.model.CallEngine
@@ -25,6 +25,7 @@ import com.jhsoft.jha.voice.model.VoiceSelections
 import com.jhsoft.jha.voice.model.adapters.SttHooks
 import com.jhsoft.jha.voice.ondevice.OnDeviceAuto
 import com.jhsoft.jha.voice.ondevice.OnDeviceCatalog
+import java.util.Locale
 
 /** Which call is asking: the in-app voice call or an AI phone call (which may have its own models). */
 enum class CallUse { InApp, Phone }
@@ -39,8 +40,8 @@ enum class StandardBlocker { NoListenModel, ListenNotConfigured, NoSpeakModel, S
 class CascadeEngine(
     private val context: Context,
     private val environment: VoiceModelEnvironment = VoiceModelEnvironment.get(context),
-    /** 没给识别语言时按哪种语言挑离线语音包(界面语言);测试里可换成固定值。 */
-    private val preferredSpeechTag: () -> String? = { AppLanguage.resolved(context).speechTag },
+    /** 没给识别语言时按哪种语言挑离线语音包(通话语言,没单独选时跟界面语言);测试里可换成固定值。 */
+    private val preferredSpeechTag: () -> String? = { CallLanguage.speechTag(context) },
 ) {
     private val selections: VoiceSelections get() = environment.catalog.state.value.selections
 
@@ -129,7 +130,14 @@ class CascadeEngine(
         val voice = voice(use)
         val speed = VoiceSettings.get(context).state.value.speed.takeIf { it > 0f && it != 1f }
         // 口语说明只放一次:前台的口语提示词自己已经带着。
-        val system = if (instructions.startsWith(LlmBrain.SPOKEN_STYLE)) instructions else LlmBrain.SPOKEN_STYLE + "\n\n" + instructions
+        val spokenStyle = if (instructions.startsWith(LlmBrain.SPOKEN_STYLE)) instructions else LlmBrain.SPOKEN_STYLE + "\n\n" + instructions
+        // 通话语言和界面语言可以不同;明确告诉模型用哪一种,否则它会跟着界面提示词的语言走。
+        val languageName = language?.takeIf { it.isNotBlank() }?.let {
+            Locale.forLanguageTag(it).getDisplayLanguage(Locale.ENGLISH).takeIf(String::isNotBlank)
+        }
+        val system = if (languageName != null) {
+            spokenStyle + "\n\nSpeak and reply in $languageName unless the user explicitly asks for another language."
+        } else spokenStyle
         val brain = LlmBrain(think, system, tools, background = background, log = { Log.w(TAG, it) }, recordRequest = use == CallUse.InApp)
         brain.seed(prior)
         val s = selections

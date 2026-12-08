@@ -453,10 +453,10 @@ class CallRuntime(internal val app: MikaApp) {
     internal enum class MediaStage { PREFLIGHT, VOLC_CONNECT, TELECOM_CONNECT, MUTE_ACQUIRE, SHELL_OPEN, PCM_BRIDGE, RELEASE }
 
     /**
-     * 这通电话用的语言:跟 App 界面语言一致(开场白、到时道别取的是界面语言的资源,提示、摘要也要同一种)。
-     * 跟随系统时按系统语言映射到支持的一项,见 [AppLanguage.resolved]。
+     * 这通电话用的语言:设置里单独选的通话语言,没选时跟 App 界面语言(开场白、到时道别、提示、摘要同一种)。
+     * 跟随系统时按系统语言映射到支持的一项,见 [AppLanguage.resolved] 和 [CallLanguage]。
      */
-    internal fun callLanguageTag(): String = AppLanguage.resolved(app).tag ?: AppLanguage.English.tag!!
+    internal fun callLanguageTag(): String = CallLanguage.tag(app)
 
     internal class Work(
         val direction: CallDirection,

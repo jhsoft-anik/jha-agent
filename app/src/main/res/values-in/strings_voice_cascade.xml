@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">Standar · dengar → pikir → bicara</string>
     <string name="voice_call_mode_realtime_line">Waktu nyata · %1$s</string>
     <string name="call_mode_lead">Cara panggilan suara dan panggilan telepon AI berbicara.</string>
+    <string name="call_mode_language">Bahasa panggilan</string>
+    <string name="call_mode_language_follow">Sama dengan aplikasi</string>
     <string name="call_mode_standard">Standar</string>
     <string name="call_mode_standard_sub">Dengar → pikir → bicara, dengan model pengenalan, obrolan, dan suara yang kamu pilih. Tiap balasan perlu beberapa detik.</string>
     <string name="call_mode_recommended">Disarankan</string>

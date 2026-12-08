@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">استاندارد · شنیدن ← فکر ← گفتن</string>
     <string name="voice_call_mode_realtime_line">بی‌درنگ · %1$s</string>
     <string name="call_mode_lead">تماس صوتی و تماس تلفنی هوش مصنوعی چطور صحبت کنند.</string>
+    <string name="call_mode_language">زبان تماس</string>
+    <string name="call_mode_language_follow">همان زبان برنامه</string>
     <string name="call_mode_standard">استاندارد</string>
     <string name="call_mode_standard_sub">شنیدن ← فکر ← گفتن، با مدل‌های تشخیص گفتار، گفتگو و تبدیل متن به گفتار که انتخاب کرده‌اید. هر پاسخ چند ثانیه طول می‌کشد.</string>
     <string name="call_mode_recommended">پیشنهادی</string>

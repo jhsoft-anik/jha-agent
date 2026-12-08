@@ -13,6 +13,13 @@ val gitHash: String = runCatching {
     providers.exec { commandLine("git", "rev-parse", "--short=7", "HEAD") }.standardOutput.asText.get().trim()
 }.getOrNull()?.takeIf { it.isNotEmpty() } ?: "dev"
 
+// 版本号随 CI 的构建序号走。旧包把 versionCode 固定在 59,每个新包都显示同一个 0.4.0,
+// 用户看不出更新是否真的装上。CI 传入 run number 后,versionCode 从 60 起递增,
+// versionName 也带上构建号(本地没有这个变量时仍是一个可用、更高的固定版本)。
+val buildNumber: Int = providers.environmentVariable("JHA_BUILD_NUMBER").orNull?.toIntOrNull()?.takeIf { it > 0 } ?: 0
+val jhaVersionCode: Int = 60 + buildNumber
+val jhaVersionName: String = if (buildNumber > 0) "0.5.0-build.$buildNumber" else "0.5.0"
+
 android {
     // JHA's own Kotlin namespace. The package refactor (Phase B) moved every
     // source file from the upstream namespace to this one.
@@ -23,8 +30,8 @@ android {
         applicationId = "com.jhsoft.jha"
         minSdk = 29
         targetSdk = 35
-        versionCode = 59
-        versionName = "0.4.0"
+        versionCode = jhaVersionCode
+        versionName = jhaVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
         // 关于页版本号后的 Beta 标记;出正式版时改成 false

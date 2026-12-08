@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">標準 · 聞く → 考える → 話す</string>
     <string name="voice_call_mode_realtime_line">リアルタイム · %1$s</string>
     <string name="call_mode_lead">音声通話と AI 電話の話し方を選びます。</string>
+    <string name="call_mode_language">通話の言語</string>
+    <string name="call_mode_language_follow">アプリと同じ</string>
     <string name="call_mode_standard">標準</string>
     <string name="call_mode_standard_sub">聞く → 考える → 話す。選んだ音声認識・チャット・音声合成モデルを使います。返答ごとに数秒かかります。</string>
     <string name="call_mode_recommended">おすすめ</string>

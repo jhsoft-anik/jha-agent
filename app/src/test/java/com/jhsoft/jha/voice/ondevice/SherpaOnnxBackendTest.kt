@@ -55,6 +55,15 @@ class SherpaOnnxBackendTest {
     }
 
     @Test
+    fun nemoCtcMapsModel() {
+        val m = SherpaOnnxBackend.modelConfig(installed("bengali-fastconformer-ctc-int8"), EngineOptions(4))
+        assertEquals("/packs/bengali-fastconformer-ctc-int8/1/model.int8.onnx", m.nemo.model)
+        assertEquals("/packs/bengali-fastconformer-ctc-int8/1/tokens.txt", m.tokens)
+        assertEquals("", m.senseVoice.model)
+        assertEquals("", m.dolphin.model)
+    }
+
+    @Test
     fun unknownFamilyIsUnsupported() {
         val p = installed("dolphin-base-ctc-int8")
         try {

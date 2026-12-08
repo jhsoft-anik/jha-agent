@@ -45,6 +45,8 @@ class OnDeviceLanguageTest {
     fun explicitAppLanguageWins() {
         assertEquals("whisper-base-int8", OnDeviceLanguage.recommended(catalog, AppLanguage.Turkish, Locale("vi", "VN"))?.id)
         assertEquals("dolphin-base-ctc-int8", OnDeviceLanguage.recommended(catalog, AppLanguage.Persian)?.id)
+        // Bengali has its own dedicated pack, ahead of the multilingual Dolphin one.
+        assertEquals("bengali-fastconformer-ctc-int8", OnDeviceLanguage.recommended(catalog, AppLanguage.Bengali)?.id)
     }
 
     @Test

@@ -39,13 +39,51 @@
       "note": "HF repo's own LICENSE (71 bytes) is only a pointer to FunASR; full text taken from modelscope/FunASR MODEL_LICENSE (the license_link in FunAudioLLM/SenseVoiceSmall model card). Not under `upstream`."
     },
     {
+      "id": "bengali-fastconformer-ctc-int8",
+      "version": 1,
+      "backend": "sherpa-onnx",
+      "family": "nemo_ctc",
+      "displayName": "Bengali FastConformer",
+      "languages": ["bn"],
+      "recommendedFor": ["bn"],
+      "hfRepo": "Sporer/sherpa-onnx-nemo-fastconformer-ctc-bn-int8",
+      "commit": "336395654289ad90945ea2273327802aa1c3e0e9",
+      "files": [
+        {
+          "name": "model.int8.onnx",
+          "role": "model",
+          "size": 138068943,
+          "sha256": "f2edfde36279e8bc7a37e11440a88272d09cc7912ed211b93784a75cf05db4cc"
+        },
+        {
+          "name": "tokens.txt",
+          "role": "tokens",
+          "size": 15835,
+          "sha256": "b0acf5fa08b62a2874aed9420d2d404190bb52e0568f616deeae12aa736c5ba6"
+        },
+        {
+          "name": "LICENSE",
+          "role": "license",
+          "size": 18657,
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt"
+        }
+      ],
+      "license": {
+        "name": "CC BY 4.0",
+        "file": "LICENSE",
+        "attribution": "Bengali FastConformer CTC by SayedShaun (SayedShaun/stt_bn_fastconformer_ctc_large), CC BY 4.0; ONNX int8 export by Sporer, https://huggingface.co/Sporer/sherpa-onnx-nemo-fastconformer-ctc-bn-int8"
+      },
+      "note": "Dedicated Bengali model (not multilingual). sherpa-onnx FLEURS bn test: 14.3% WER, 3.6% CER, RTF 0.10 on 4 CPU threads (int8). The ONNX export is a modified CC BY 4.0 work; license text is the CC BY 4.0 legal code. Recommended over the multilingual Dolphin pack for bn; output has no punctuation."
+    },
+    {
       "id": "dolphin-base-ctc-int8",
       "version": 1,
       "backend": "sherpa-onnx",
       "family": "dolphin",
       "displayName": "Dolphin Base",
       "languages": ["zh", "ja", "th", "ru", "ko", "id", "vi", "yue", "hi", "ur", "ms", "uz", "ar", "fa", "bn", "ta", "te", "ug", "gu", "my", "tl", "kk", "or", "ne", "mn", "km", "jv", "lo", "si", "fil", "ps", "pa", "kab", "ba", "ks", "tg", "su", "mr", "ky", "az"],
-      "recommendedFor": ["vi", "fa", "bn"],
+      "recommendedFor": ["vi", "fa"],
       "hfRepo": "csukuangfj/sherpa-onnx-dolphin-base-ctc-multi-lang-int8-2025-04-02",
       "commit": "1f3a53d0ecf658f8b0974e2cfde368eee40732fa",
       "files": [

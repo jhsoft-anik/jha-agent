@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">মানক · শুনুন → চিন্তা করুন → কথা বলুন</string>
     <string name="voice_call_mode_realtime_line">রিয়েলটাইম · %1$s</string>
     <string name="call_mode_lead">ভয়েস কল এবং এআই ফোন কলগুলি কীভাবে কথা বলে।</string>
+    <string name="call_mode_language">কলের ভাষা</string>
+    <string name="call_mode_language_follow">অ্যাপের ভাষার মতো</string>
     <string name="call_mode_standard">স্ট্যান্ডার্ড</string>
     <string name="call_mode_standard_sub">আপনার বেছে নেওয়া স্পিচ-টু-টেক্সট, চ্যাট এবং স্পিচ মডেলগুলির সাথে শুনুন → চিন্তা করুন → কথা বলুন। প্রতিটি উত্তর কয়েক সেকেন্ড সময় নেয়।</string>
     <string name="call_mode_recommended">প্রস্তাবিত</string>

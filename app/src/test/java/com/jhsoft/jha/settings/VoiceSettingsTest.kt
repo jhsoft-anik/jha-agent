@@ -106,6 +106,19 @@ class VoiceSettingsTest {
         assertFalse(restarted.enabled)
     }
 
+    @Test fun callLanguageSurvivesARestartAndCanBeCleared() {
+        val prefs = MemoryPrefs()
+        val settings = VoiceSettings(prefs)
+        assertNull(settings.state.value.callLanguage)
+        settings.setCallLanguage("bn")
+        assertEquals("bn", VoiceSettings(prefs).state.value.callLanguage)
+        settings.setCallLanguage(null)
+        assertNull(VoiceSettings(prefs).state.value.callLanguage)
+        // 老存档里没有这个字段时仍是 null(=跟 App 界面语言),不炸。
+        prefs.edit().putString("voice_settings", """{"enabled":true}""").commit()
+        assertNull(VoiceSettings(prefs).state.value.callLanguage)
+    }
+
     @Test fun badJsonFallsBackToDefaults() {
         val prefs = MemoryPrefs()
         prefs.edit().putString("voice_settings", "not json").commit()

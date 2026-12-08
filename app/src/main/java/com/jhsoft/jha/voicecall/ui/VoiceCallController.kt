@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.jhsoft.jha.R
+import com.jhsoft.jha.calls.CallLanguage
 import com.jhsoft.jha.calls.CallRealtimeSession
 import com.jhsoft.jha.calls.CallVoiceProfile
 import com.jhsoft.jha.calls.CallVoiceProtocol
@@ -310,7 +311,7 @@ class VoiceCallController(
                             CallUse.InApp,
                             DeskPrompt.user(spoken = true, persona = deps.persona()),
                             DeskTools.specs(DeskToolSet.User).map(LlmBrain::toolSpec),
-                            language = null,
+                            language = CallLanguage.speechTag(deps.context),
                             prior = deps.turns(conversation),
                             background = deps.desks.background(conversation),
                             meter = deps.meter(conversation),

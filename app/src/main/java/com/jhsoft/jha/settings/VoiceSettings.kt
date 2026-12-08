@@ -65,6 +65,8 @@ data class VoiceSettingsState(
     /** 每次保存前是否问用户;默认问。 */
     val askBeforeSave: Boolean = true,
     val maxCharsPerSpeak: Int = DEFAULT_MAX_CHARS,
+    /** 通话语言(BCP-47 标签,对应 [com.jhsoft.jha.i18n.AppLanguage]);null 表示跟 App 界面语言。 */
+    val callLanguage: String? = null,
 ) {
     companion object {
         const val DEFAULT_MAX_CHARS = 2000
@@ -131,6 +133,9 @@ class VoiceSettings(private val prefs: SharedPreferences) {
 
     fun setMaxChars(n: Int) = update { copy(maxCharsPerSpeak = n.coerceIn(1, VoiceSettingsState.MAX_CHARS_LIMIT)) }
 
+    /** 通话语言;null 表示跟 App 界面语言。 */
+    fun setCallLanguage(tag: String?) = update { copy(callLanguage = tag?.trim()?.takeIf { it.isNotEmpty() }) }
+
     /** 按当前协议给的能力。音色不限制（由服务商校验）；OpenAI 支持多种容器，Gemini 这里统一回到 WAV。 */
     fun capabilities(): TtsCapabilities? {
         val choice = _state.value.choice ?: return null
@@ -177,6 +182,7 @@ class VoiceSettings(private val prefs: SharedPreferences) {
         put("voice", state.voice)
         put("speed", state.speed)
         put("streaming", state.streaming)
+        state.callLanguage?.let { put("callLanguage", it) }
         state.choice?.let { c ->
             put("providerId", c.providerId)
             put("model", c.model)
@@ -213,6 +219,7 @@ class VoiceSettings(private val prefs: SharedPreferences) {
             askBeforeSave = bool("askBeforeSave", true),
             maxCharsPerSpeak = ((obj["maxCharsPerSpeak"] as? JsonPrimitive)?.intOrNull ?: VoiceSettingsState.DEFAULT_MAX_CHARS)
                 .coerceIn(1, VoiceSettingsState.MAX_CHARS_LIMIT),
+            callLanguage = (obj["callLanguage"] as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() },
         )
     }
 

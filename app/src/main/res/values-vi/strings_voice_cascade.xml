@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">Tiêu chuẩn · nghe → nghĩ → nói</string>
     <string name="voice_call_mode_realtime_line">Thời gian thực · %1$s</string>
     <string name="call_mode_lead">Cách cuộc gọi thoại và cuộc gọi điện thoại AI nói chuyện.</string>
+    <string name="call_mode_language">Ngôn ngữ cuộc gọi</string>
+    <string name="call_mode_language_follow">Giống ứng dụng</string>
     <string name="call_mode_standard">Tiêu chuẩn</string>
     <string name="call_mode_standard_sub">Nghe → nghĩ → nói, với các mô hình chuyển lời nói thành văn bản, trò chuyện và chuyển văn bản thành lời nói bạn đã chọn. Mỗi câu trả lời mất vài giây.</string>
     <string name="call_mode_recommended">Khuyến nghị</string>

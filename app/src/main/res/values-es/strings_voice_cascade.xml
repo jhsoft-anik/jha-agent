@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">Estándar · escuchar → pensar → hablar</string>
     <string name="voice_call_mode_realtime_line">Tiempo real · %1$s</string>
     <string name="call_mode_lead">Cómo hablan las llamadas de voz y las llamadas telefónicas con IA.</string>
+    <string name="call_mode_language">Idioma de la llamada</string>
+    <string name="call_mode_language_follow">Igual que la app</string>
     <string name="call_mode_standard">Estándar</string>
     <string name="call_mode_standard_sub">Escuchar → pensar → hablar, con los modelos de reconocimiento, chat y voz que elegiste. Cada respuesta tarda unos segundos.</string>
     <string name="call_mode_recommended">Recomendado</string>

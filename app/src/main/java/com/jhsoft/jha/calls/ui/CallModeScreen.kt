@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.jhsoft.jha.R
+import com.jhsoft.jha.calls.CallLanguage
 import com.jhsoft.jha.i18n.AppLanguage
 import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.ui.components.FooterNote
@@ -50,15 +51,16 @@ import com.jhsoft.jha.voice.model.VoiceSelections
 import com.jhsoft.jha.voice.model.VoiceVoices
 import com.jhsoft.jha.voice.model.VoiceCapability
 import com.jhsoft.jha.voice.model.VoiceModelRef
-import com.jhsoft.jha.voice.ondevice.OnDeviceAuto
 import com.jhsoft.jha.voice.ondevice.OnDeviceCatalog
 import com.jhsoft.jha.voice.ui.VoiceOption
+import com.jhsoft.jha.voice.ui.rememberInstalledListenRef
 import com.jhsoft.jha.voice.ui.voiceOptions
 import com.jhsoft.jha.settings.Provider
 import com.jhsoft.jha.settings.ProviderStore
 import com.jhsoft.jha.settings.fallbackChain
 import com.jhsoft.jha.settings.ui.models.ModelsCopy
 import com.jhsoft.jha.core.model.ModelRole
+import com.jhsoft.jha.settings.ui.languageLabel
 import java.util.Locale
 import kotlin.math.roundToInt
 import com.jhsoft.jha.settings.ui.models.Page
@@ -157,7 +159,8 @@ fun CallModeScreen(
     val voiceModels = remember { VoiceModelEnvironment.get(context) }
     val catalog = voiceModels.catalog
     val snapshot by catalog.state.collectAsState()
-    val voice by remember { VoiceSettings.get(context) }.state.collectAsState()
+    val voiceSettings = remember { VoiceSettings.get(context) }
+    val voice by voiceSettings.state.collectAsState()
     val store = remember { ProviderStore.get(context) }
     val configs by store.configs.collectAsState()
     val roles by store.roles.collectAsState()
@@ -182,9 +185,9 @@ fun CallModeScreen(
         }
         if (engine == CallEngine.Standard) {
             // 「自动」和「手机自带」在通话里落到装好的离线包:这一步显示真正会用的那个
-            val installedListen = remember(s.stt, snapshot.models) {
-                OnDeviceAuto.installedPack(voiceModels, AppLanguage.resolved(context).speechTag)?.let(OnDeviceCatalog::ref)
-            }
+            val installedListen = rememberInstalledListenRef(
+                CallLanguage.speechTag(context), listOf(s.stt, snapshot.models),
+            )
             val listenBad = s.listenUnusableForCalls(installedListen)
             val listenName = when (val stt = s.stt) {
                 is SttSelection.Model ->
@@ -265,8 +268,53 @@ fun CallModeScreen(
                 }
             }
         }
+        GroupLabel(stringResource(R.string.call_mode_language))
+        GroupCard {
+            var choosingLanguage by rememberSaveable { mutableStateOf(false) }
+            ListRow(
+                null, stringResource(R.string.language_title), languageLabel(CallLanguage.resolved(context)),
+                first = true, onClick = { choosingLanguage = true },
+                modifier = Modifier.testTag("call-mode-language"),
+            ) { RowChevron() }
+            if (choosingLanguage) {
+                CallLanguageDialog(
+                    selected = voice.callLanguage,
+                    onDismiss = { choosingLanguage = false },
+                    onPick = {
+                        voiceSettings.setCallLanguage(it)
+                        choosingLanguage = false
+                    },
+                )
+            }
+        }
         IdleHangup(s.idleMinutes) { catalog.setCallStyle(idleMinutes = it) }
     }
+}
+
+/** 通话语言:跟 App 一样,或单独选一种。选完立即生效,下一通电话就用它。 */
+@Composable
+private fun CallLanguageDialog(selected: String?, onDismiss: () -> Unit, onPick: (String?) -> Unit) {
+    MikaDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.call_mode_language)) },
+        text = {
+            Column {
+                RadioRow(
+                    stringResource(R.string.call_mode_language_follow), selected == null,
+                    onClick = { onPick(null) }, first = true,
+                    modifier = Modifier.testTag("call-language-follow"),
+                )
+                AppLanguage.entries.filter { it != AppLanguage.System }.forEach { language ->
+                    RadioRow(
+                        languageLabel(language), selected == language.tag,
+                        onClick = { onPick(language.tag) },
+                        modifier = Modifier.testTag("call-language-${language.name.lowercase()}"),
+                    )
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.done)) } },
+    )
 }
 
 /** 「自动挂断」里选中的是哪一行:现成的分钟数、自定义、或不自动挂。 */

@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">Standart · dinle → düşün → konuş</string>
     <string name="voice_call_mode_realtime_line">Gerçek zamanlı · %1$s</string>
     <string name="call_mode_lead">Sesli aramaların ve yapay zekâ telefon aramalarının nasıl konuşacağı.</string>
+    <string name="call_mode_language">Arama dili</string>
+    <string name="call_mode_language_follow">Uygulamayla aynı</string>
     <string name="call_mode_standard">Standart</string>
     <string name="call_mode_standard_sub">Dinle → düşün → konuş; seçtiğin tanıma, sohbet ve ses modelleriyle. Her yanıt birkaç saniye sürer.</string>
     <string name="call_mode_recommended">Önerilen</string>

@@ -4,6 +4,7 @@ import android.os.Build
 import com.k2fsa.sherpa.onnx.FeatureConfig
 import com.k2fsa.sherpa.onnx.OfflineDolphinModelConfig
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
+import com.k2fsa.sherpa.onnx.OfflineNemoEncDecCtcModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
 import com.k2fsa.sherpa.onnx.OfflineSenseVoiceModelConfig
@@ -87,7 +88,8 @@ class SherpaOnnxBackend : OnDeviceSttBackend {
         private const val SENSE_VOICE = "sense_voice"
         private const val WHISPER = "whisper"
         private const val DOLPHIN = "dolphin"
-        private val FAMILIES = setOf(SENSE_VOICE, WHISPER, DOLPHIN)
+        private const val NEMO_CTC = "nemo_ctc"
+        private val FAMILIES = setOf(SENSE_VOICE, WHISPER, DOLPHIN, NEMO_CTC)
 
         /** 按 family 把包里的文件(按 role)填进模型配置;语言先留空(自动),每次识别再指定。 */
         internal fun modelConfig(pack: InstalledVoicePack, options: EngineOptions): OfflineModelConfig {
@@ -97,6 +99,7 @@ class SherpaOnnxBackend : OnDeviceSttBackend {
                 SENSE_VOICE -> m.senseVoice = OfflineSenseVoiceModelConfig(model = path("model"), language = "")
                 WHISPER -> m.whisper = OfflineWhisperModelConfig(encoder = path("encoder"), decoder = path("decoder"), language = "", task = "transcribe")
                 DOLPHIN -> m.dolphin = OfflineDolphinModelConfig(model = path("model"))
+                NEMO_CTC -> m.nemo = OfflineNemoEncDecCtcModelConfig(model = path("model"))
                 else -> throw OnDeviceSttException(OnDeviceSttException.Kind.Unsupported, "sherpa-onnx family ${pack.entry.family}")
             }
             return m

@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">قياسي · استماع ← تفكير ← كلام</string>
     <string name="voice_call_mode_realtime_line">فوري · %1$s</string>
     <string name="call_mode_lead">كيف تتحدث المكالمات الصوتية ومكالمات الهاتف بالذكاء الاصطناعي.</string>
+    <string name="call_mode_language">لغة المكالمة</string>
+    <string name="call_mode_language_follow">نفس لغة التطبيق</string>
     <string name="call_mode_standard">قياسي</string>
     <string name="call_mode_standard_sub">استماع ← تفكير ← كلام، باستخدام نماذج التعرف والدردشة والنطق التي اخترتها. يستغرق كل رد بضع ثوانٍ.</string>
     <string name="call_mode_recommended">موصى به</string>

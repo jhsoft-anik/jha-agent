@@ -4,6 +4,8 @@
     <string name="voice_call_mode_standard_line">Standard · listen → think → speak</string>
     <string name="voice_call_mode_realtime_line">Realtime · %1$s</string>
     <string name="call_mode_lead">How voice calls and AI phone calls talk.</string>
+    <string name="call_mode_language">Call language</string>
+    <string name="call_mode_language_follow">Same as app</string>
     <string name="call_mode_standard">Standard</string>
     <string name="call_mode_standard_sub">Listen → think → speak, with the speech-to-text, chat and speech models you chose. Each reply takes a few seconds.</string>
     <string name="call_mode_recommended">Recommended</string>

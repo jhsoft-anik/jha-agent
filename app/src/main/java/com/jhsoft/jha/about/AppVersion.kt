@@ -9,6 +9,14 @@ object AppVersion {
     fun normalize(v: String): String = v.trim().removePrefix("v").removePrefix("V").trim()
 
     fun compare(a: String, b: String): Int {
+        // CI 发布标签是 build-<序号>,装机版本是 <主.次.修订>-build.<序号>:两边都有构建序号就只比序号,
+        // 只有标签一边有序号时标签算更新(它就是比已装版本晚出的那次构建)。否则 build-35 会被当成
+        // 版本 0 比 0.5.0 小,永远查不到更新。
+        val buildA = ciBuildNumber(a)
+        val buildB = ciBuildNumber(b)
+        if (buildA != null && buildB != null) return buildA.compareTo(buildB)
+        if (isCiTag(a) && buildB == null) return 1
+        if (isCiTag(b) && buildA == null) return -1
         val (coreA, preA) = split(a)
         val (coreB, preB) = split(b)
         for (i in 0 until maxOf(coreA.size, coreB.size)) {
@@ -25,6 +33,19 @@ object AppVersion {
 
     /** [candidate] 比 [current] 新。 */
     fun isNewer(candidate: String, current: String): Boolean = compare(candidate, current) > 0
+
+    /** 这串是不是 CI 发布标签(build-<序号>)本身。 */
+    private fun isCiTag(v: String): Boolean = CI_TAG.matches(normalize(v))
+
+    /** 标签 build-<序号> 或版本名 <x.y.z>-build.<序号> 里的 CI 序号;都没有为 null。 */
+    private fun ciBuildNumber(v: String): Int? {
+        val s = normalize(v).substringBefore('+')
+        CI_TAG.matchEntire(s)?.let { return it.groupValues[1].toIntOrNull() }
+        return VERSION_BUILD.find(s)?.groupValues?.get(1)?.toIntOrNull()
+    }
+
+    private val CI_TAG = Regex("build-(\\d+)")
+    private val VERSION_BUILD = Regex("-build\\.(\\d+)$")
 
     private fun split(v: String): Pair<List<Int>, String?> {
         val s = normalize(v).substringBefore('+')

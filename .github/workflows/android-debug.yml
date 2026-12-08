@@ -153,4 +153,5 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: JHA build ${{ github.run_number }}
           prerelease: true
+          generate_release_notes: true
           files: jha-agent-debug.apk

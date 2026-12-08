@@ -866,6 +866,23 @@ private fun MikaRoot(
                         UpdateSheet(release, BuildConfig.VERSION_NAME, BuildConfig.BETA,
                             onOpenUrl = { openInBrowser(context, it) }, onDismiss = { installUpdate = null })
                     }
+                    // 有比当前新的版本就弹出来说一声(带更新说明和下载/安装):关掉一次,这个版本不再弹;
+                    // 自动下载已就绪时走上面的胶囊,不重复弹。
+                    var dismissedUpdateVersion by remember {
+                        mutableStateOf(context.getSharedPreferences("update-alert", android.content.Context.MODE_PRIVATE).getString("dismissedVersion", null))
+                    }
+                    val popupRelease = updateState.update?.takeIf {
+                        it.version != dismissedUpdateVersion && readyRelease == null && installUpdate == null
+                    }
+                    popupRelease?.let { release ->
+                        UpdateSheet(release, BuildConfig.VERSION_NAME, BuildConfig.BETA,
+                            onOpenUrl = { openInBrowser(context, it) },
+                            onDismiss = {
+                                context.getSharedPreferences("update-alert", android.content.Context.MODE_PRIVATE)
+                                    .edit().putString("dismissedVersion", release.version).apply()
+                                dismissedUpdateVersion = release.version
+                            })
+                    }
                 }
         }
         Route.Settings -> {

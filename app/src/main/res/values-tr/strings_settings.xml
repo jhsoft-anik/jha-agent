@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">Dil</string>
     <string name="chat_language">Sohbet dili</string>
-    <string name="chat_language_sub">Junior'ın sohbette yanıt verdiği dil. Aramaların kendi dil ayarı vardır.</string>
+    <string name="chat_language_sub">Junior\'ın sohbette yanıt verdiği dil. Aramaların kendi dil ayarı vardır.</string>
     <string name="github_title">GitHub</string>
     <string name="github_connected">Bağlı</string>
     <string name="github_connect">Bağlan</string>
@@ -12,7 +12,7 @@
     <string name="github_token_hint">ghp_… or github_pat_…</string>
     <string name="github_token_sub">Bu telefonda şifreli saklanır. Hesabını doğrulamak için kullanılır ve arka plan görevlerine GH_TOKEN olarak verilir.</string>
     <string name="github_error_bad_token">GitHub bu belirteci reddetti. Kontrol edip tekrar dene.</string>
-    <string name="github_error_network">Şu anda GitHub'a ulaşılamıyor. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="github_error_network">Şu anda GitHub\'a ulaşılamıyor. Bağlantını kontrol edip tekrar dene.</string>
     <string name="github_error_unexpected">GitHub beklenmedik şekilde yanıt verdi. Tekrar dene.</string>
     <string name="github_create_token">GitHub üzerinde belirteç oluştur</string>
     <string name="github_note">Bağlandığında arka plan görevleri her seferinde sormadan git ve GitHub API kullanabilir. Belirteci kaldırmak için istediğin an bağlantıyı kes.</string>

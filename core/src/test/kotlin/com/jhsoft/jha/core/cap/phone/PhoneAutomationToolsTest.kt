@@ -218,6 +218,57 @@ class PhoneAutomationToolsTest {
         assertEquals(3, calls.count { it == "phone_query" })
     }
 
+    @Test fun runPrefersExactResourceIdOverSubstringMatches() = runTest {
+        // WhatsApp 输入栏:查 .../id/send 时「包含」匹配会带出表情按钮 send_emoticon_button,
+        // 以前两个都可点就停在 ambiguous_target,发送永远到不了。
+        val dispatcher = toolDispatcher(FakeScreen())
+        val taps = mutableListOf<String>()
+        dispatcher.ctx.sub = SubActions { call ->
+            when (call.name) {
+                "phone_query" -> ToolExecution(buildJsonObject {
+                    put("ok", true); put("snapshotId", "p1")
+                    put("matches", JsonArray(listOf(
+                        buildJsonObject { put("ref", "@emoji"); put("actionRef", "@emoji"); put("resourceId", "com.whatsapp:id/send_emoticon_button"); put("clickable", true); put("name", "Emoji") },
+                        buildJsonObject { put("ref", "@send"); put("actionRef", "@send"); put("resourceId", "com.whatsapp:id/send"); put("clickable", true); put("name", "Send") },
+                    )))
+                })
+                "phone_tap" -> { taps += call.argsJson; ToolExecution(buildJsonObject { put("ok", true) }) }
+                "phone_list_elements" -> ToolExecution(buildJsonObject { put("ok", true); put("snapshotId", "p-final") })
+                else -> ToolExecution(buildJsonObject { put("ok", true) })
+            }
+        }
+        val json = """{"commands":[{"op":"tap","resourceId":"com.whatsapp:id/send"}]}"""
+        val result = PhoneRun.execute(Args(PhoneRun.def, Json.parseToJsonElement(json).jsonObject), dispatcher.ctx).content
+        assertEquals("true", result["ok"]!!.jsonPrimitive.content)
+        assertEquals(1, taps.size)
+        assertEquals("@send", Json.parseToJsonElement(taps.single()).jsonObject["ref"]!!.jsonPrimitive.content)
+    }
+
+    @Test fun runTapsByCoordinatesWhenTargetHasNoClickAction() = runTest {
+        // 目标找到了,但它和祖先都不给 ACTION_CLICK(只有 bounds):按中心点坐标点,别报 target_not_found。
+        val dispatcher = toolDispatcher(FakeScreen())
+        val taps = mutableListOf<String>()
+        dispatcher.ctx.sub = SubActions { call ->
+            when (call.name) {
+                "phone_query" -> ToolExecution(buildJsonObject {
+                    put("ok", true); put("snapshotId", "p1")
+                    put("matches", JsonArray(listOf(
+                        buildJsonObject { put("resourceId", "com.whatsapp:id/send"); put("bounds", JsonArray(listOf(900, 900, 990, 990).map(::JsonPrimitive))) },
+                    )))
+                })
+                "phone_tap" -> { taps += call.argsJson; ToolExecution(buildJsonObject { put("ok", true) }) }
+                "phone_list_elements" -> ToolExecution(buildJsonObject { put("ok", true); put("snapshotId", "p-final") })
+                else -> ToolExecution(buildJsonObject { put("ok", true) })
+            }
+        }
+        val json = """{"commands":[{"op":"tap","resourceId":"com.whatsapp:id/send"}]}"""
+        val result = PhoneRun.execute(Args(PhoneRun.def, Json.parseToJsonElement(json).jsonObject), dispatcher.ctx).content
+        assertEquals("true", result["ok"]!!.jsonPrimitive.content)
+        val args = Json.parseToJsonElement(taps.single()).jsonObject
+        assertEquals(945, args["x"]!!.jsonPrimitive.content.toInt())
+        assertEquals(945, args["y"]!!.jsonPrimitive.content.toInt())
+    }
+
     @Test fun runTapsDirectRefWithoutQuery() = runTest {
         val dispatcher = toolDispatcher(FakeScreen())
         val calls = mutableListOf<String>()

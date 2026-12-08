@@ -88,7 +88,7 @@ internal object PhoneRun : PhoneTool {
                     val args = if (op == "tap") buildJsonObject {
                         target.ref?.let { put("ref", it); put("snapshotId", target.snapshotId!!) }
                         if (target.ref == null) {
-                            put("x", command.integer("x")!!); put("y", command.integer("y")!!)
+                            put("x", target.x ?: command.integer("x")!!); put("y", target.y ?: command.integer("y")!!)
                             command.string("targetText")?.let { put("target", it) }
                         }
                     } else buildJsonObject {
@@ -162,7 +162,7 @@ internal object PhoneRun : PhoneTool {
         })
     }
 
-    private data class Target(val ref: String? = null, val snapshotId: String? = null, val error: String? = null)
+    private data class Target(val ref: String? = null, val snapshotId: String? = null, val error: String? = null, val x: Int? = null, val y: Int? = null)
 
     private suspend fun select(sub: SubActions, ctx: ToolContext, index: Int, command: JsonObject, editable: Boolean): Target {
         // 复合工具(do_each 的 @item)直接给 ref + snapshotId:跳过按字重找,原样点。
@@ -184,15 +184,36 @@ internal object PhoneRun : PhoneTool {
         if (query.content["truncated"] == JsonPrimitive(true)) return Target(error = "ambiguous_target")
         val sid = (query.content["snapshotId"] as? JsonPrimitive)?.contentOrNull ?: return Target(error = "no_snapshot")
         val refKey = if (editable) "editRef" else "actionRef"
-        val all = (query.content["matches"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }
-            .filter { (it[refKey] ?: it["ref"]) is JsonPrimitive && it["enabled"] != JsonPrimitive(false) }
+        val matched = (query.content["matches"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }
+            .filter { it["enabled"] != JsonPrimitive(false) }
+        // 查询是「包含」匹配:找 .../id/send 会带出 .../id/send_emoticon_button(WhatsApp 输入栏的表情按钮),
+        // 不收窄的话不是点错就是 ambiguous_target。有人把整串 ID 给全了,就只认整串对上的。
+        val byId = id?.let { wanted -> matched.filter { (it["resourceId"] as? JsonPrimitive)?.contentOrNull?.equals(wanted, true) == true } }.orEmpty()
+        val pool = byId.takeIf { it.isNotEmpty() } ?: matched
+        val all = pool.filter { (it[refKey] ?: it["ref"]) is JsonPrimitive }
         val exact = text?.let { t -> all.filter { (it["name"] as? JsonPrimitive)?.contentOrNull?.equals(t, true) == true } }.orEmpty()
         val candidates = (exact.takeIf { it.isNotEmpty() } ?: all).let { items ->
             val preferred = items.filter { it[if (editable) "editable" else "clickable"] == JsonPrimitive(true) }
             preferred.takeIf { it.isNotEmpty() } ?: items
         }
-        if (candidates.size != 1) return Target(error = if (candidates.isEmpty()) "target_not_found" else "ambiguous_target")
+        if (candidates.isEmpty()) {
+            // 找到目标但它(和祖先)都不给点按动作:按它在屏上的位置点坐标,别直接报 target_not_found。
+            // 只对点按这么做;打字没有坐标这回事,仍按没找到报。
+            if (!editable && pool.size == 1) {
+                val center = coordinateCenter(pool.single())
+                if (center != null) return Target(x = center.first, y = center.second)
+            }
+            return Target(error = "target_not_found")
+        }
+        if (candidates.size != 1) return Target(error = "ambiguous_target")
         return Target(((candidates.single()[refKey] ?: candidates.single()["ref"]) as JsonPrimitive).content, sid)
+    }
+
+    /** 匹配项在屏上的中心坐标(0-999);bounds 不是四个 0-999 的数就为 null。 */
+    private fun coordinateCenter(match: JsonObject): Pair<Int, Int>? {
+        val bounds = (match["bounds"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.intOrNull } ?: return null
+        if (bounds.size != 4 || bounds.any { it !in 0..999 } || bounds[2] <= bounds[0] || bounds[3] <= bounds[1]) return null
+        return (bounds[0] + bounds[2]) / 2 to (bounds[1] + bounds[3]) / 2
     }
 
     private suspend fun run(sub: SubActions, ctx: ToolContext, index: Int, name: String, args: JsonObject): ToolExecution =

@@ -51,7 +51,11 @@ WhatsApp Business 是 `com.whatsapp.w4b`,界面相近但账号和会话是分开
    `{"op":"type","text":"<正文>"}`。
 
 发送单独一步:`{"op":"tap","resourceId":"com.whatsapp:id/send"}`。JHA 的确认卡会
-停在这一步,核对 App、收件人和正文后再同意。`com.whatsapp:id/entry` / `send`
+停在这一步,核对 App、收件人和正文后再同意。注意发送键的资源 ID 是完整的
+`com.whatsapp:id/send`,不要只写 `send`(会带出表情按钮
+`com.whatsapp:id/send_emoticon_button`)。这一步报 target_not_found 时,先看当前屏:
+正文还在输入框、发送键已出现,就改用 `{"op":"tap","targetText":"Send"}`
+(孟加拉语界面用「পাঠান」)再试一次,不要连点。`com.whatsapp:id/entry` / `send`
 在商家版通常相同;找不到时 `phone_run` 会停下,照当时的屏幕改用文字或坐标,
 不要连续重试。发出后只看一次底部的新气泡。
 

@@ -85,16 +85,6 @@ val knowledgeIndex by tasks.registering(JavaExec::class) {
 }
 sourceSets.main { resources.srcDir(knowledgeIndex) }
 
-// README 里会变的清单(内置知识、服务商预设)从源头重新生成,见 testFixtures 里的 ReadmeSections;ReadmeSectionsTest 守着两边一致
-val updateReadme by tasks.registering(JavaExec::class) {
-    group = "documentation"
-    description = "重新生成 README.md、docs/readme/README.zh-CN.md 里 generated 标记之间的段落"
-    classpath = sourceSets["testFixtures"].runtimeClasspath
-    mainClass.set("com.jhsoft.jha.core.docs.ReadmeSections")
-    args(rootProject.projectDir.absolutePath)
-    outputs.upToDateWhen { false }
-}
-
 // 桌面上对着 OpenAI 真实服务走一遍「用 ChatGPT 登录」(登录、列模型、Responses、工具调用、换新令牌),见 docs/dev/chatgpt-signin-check.md。
 // 单独的源码集:不进 core 的产物,也不进 app
 val chatgptCheck by sourceSets.creating {
@@ -121,8 +111,6 @@ val chatgptSignInCheck by tasks.registering(JavaExec::class) {
 // 只改 app 或文档时 core 的其余测试保持 UP-TO-DATE,不必整套重跑。test 依赖它,./gradlew :core:test 照样全跑。
 val repoTestClasses = listOf(
     "**/core/DocsConsistencyTest*",
-    "**/docs/ReadmeSectionsTest*",
-    "**/docs/ReadmeTranslationsTest*",
     "**/capability/PackageDependencyTest*",
     "**/action/SingleEntryTest*",
     "**/prompt/RegexPortabilityTest*",
@@ -140,12 +128,10 @@ val repoTest by tasks.registering(Test::class) {
     include(repoTestClasses)
     // TaskSetTest 读仓库根目录的评测任务集
     inputs.dir(rootProject.file("eval")).withPropertyName("evalTasks")
-    // DocsConsistencyTest、ReadmeTranslationsTest 读仓库的文档(根目录 README.md,docs/readme/ 下各语言的译文在 docs 里),并对照 app 的源码;文档或 app 源码变了要重跑
+    // DocsConsistencyTest 读仓库的文档(根目录 README.md 和 docs/),并对照 app 的源码;文档或 app 源码变了要重跑
     inputs.files(rootProject.file("README.md"), rootProject.file("tools/sandbox/README.md")).withPropertyName("docsFiles")
     inputs.dir(rootProject.file("docs")).withPropertyName("docsDir")
     inputs.dir(rootProject.file("app/src")).withPropertyName("appSources")
-    // updateReadme 先改写 README,同一次构建里测试要读改写后的
-    mustRunAfter(updateReadme)
 }
 
 tasks.test {
@@ -158,8 +144,6 @@ tasks.test {
     dependsOn(repoTest)
     // testFixtures 会把 core 的 jar 放到测试类路径前面;让目录排在前面,按目录读资源的测试才找得到文件
     classpath = sourceSets.main.get().output + classpath
-    // updateReadme 先改写 README,同一次构建里测试要读改写后的
-    mustRunAfter(updateReadme)
     // 循环场景的消息序列金样;-PupdateSnapshots 时重新生成(见 LoopSnapshot)
     systemProperty("mika.snapshotDir", file("src/test/resources/loop-snapshots").absolutePath)
     // 提示词表面(系统提示词、工具定义、反馈文字)的金样;同样用 -PupdateSnapshots 重新生成(见 PromptSurface)

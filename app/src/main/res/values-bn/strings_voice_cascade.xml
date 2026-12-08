@@ -16,7 +16,8 @@
     <string name="call_mode_think_light">হালকা মডেল</string>
     <string name="call_mode_think_main">প্রধান মডেল</string>
     <string name="call_mode_think_light_note">তাড়াতাড়ি উত্তর দেয়; প্রধান মডেল ব্যবহার করে যখন কোন আলো মডেল সেট করা হয় না</string>
-    <string name="call_mode_listen_device">ডিভাইস শনাক্তকরণ কল অডিও শুনতে পারে না। শুনতে একটি পরিষেবা মডেল চয়ন করুন.</string>
+    <string name="call_mode_listen_device">ফোনের নিজের শনাক্তকরণ কলের শব্দ শুনতে পারে না। একটি পরিষেবা মডেল বেছে নিন বা একটি অফলাইন ভয়েস প্যাক ডাউনলোড করুন।</string>
+    <string name="call_mode_listen_offline">অফলাইন ভয়েস প্যাক: অ্যাপের কলে কাজ করে, তবে প্রতিটি উত্তরে একটু বেশি সময় লাগতে পারে।</string>
     <string name="call_mode_rhythm">নেওয়ার পালা</string>
     <string name="call_mode_silence">যখন তারা সম্পন্ন হয়</string>
     <string name="call_mode_silence_sub">%1$s নীরবতা তাদের পালা শেষ করে</string>
@@ -54,7 +55,7 @@
     <string name="calls_voice_device_warn">ডিভাইস শনাক্তকরণ কলের অন্য দিকটি শুনতে পায় না। কলের জন্য একটি অনলাইন শনাক্তকরণ মডেল বেছে নিন।</string>
     <string name="calls_voice_for_calls">শুধু ফোন কলের জন্য</string>
     <string name="voicecall_standard_title">জুনিয়র কীভাবে শোনে এবং কথা বলে তা চয়ন করুন</string>
-    <string name="voicecall_standard_body">ভয়েস কলগুলি শুনুন → চিন্তা করুন → কথা বলুন: একটি পরিষেবার স্বীকৃতি মডেল আপনাকে শোনে, আপনার চ্যাট মডেল উত্তর দেয় এবং একটি স্পিচ মডেল উচ্চস্বরে উত্তরটি পড়ে৷</string>
+    <string name="voicecall_standard_body">ভয়েস কলগুলি শুনুন → চিন্তা করুন → কথা বলুন: একটি পরিষেবার স্বীকৃতি মডেল বা ইনস্টল করা অফলাইন ভয়েস প্যাক আপনাকে শোনে, আপনার চ্যাট মডেল উত্তর দেয় এবং একটি স্পিচ মডেল উচ্চস্বরে উত্তরটি পড়ে।</string>
     <string name="call_mode_idle">অটো হ্যাং আপ</string>
     <string name="call_mode_idle_minutes">%1$d মিনিট</string>
     <string name="call_mode_idle_custom">কাস্টম</string>

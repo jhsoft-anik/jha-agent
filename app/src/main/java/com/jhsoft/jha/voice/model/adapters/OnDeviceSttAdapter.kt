@@ -1,11 +1,9 @@
 package com.jhsoft.jha.voice.model.adapters
 
 import android.content.Context
-import com.jhsoft.jha.voice.FailedSession
 import com.jhsoft.jha.voice.PcmRecorder
 import com.jhsoft.jha.voice.ProviderSpeech
 import com.jhsoft.jha.voice.SpeechEngineSpec
-import com.jhsoft.jha.voice.SpeechFailure
 import com.jhsoft.jha.voice.SpeechSession
 import com.jhsoft.jha.voice.Wav
 import com.jhsoft.jha.voice.model.ResolvedVoiceModel
@@ -55,11 +53,14 @@ class OnDeviceSttAdapter(
 
     override fun start(context: Context, model: ResolvedVoiceModel, language: String?, hooks: SttHooks): SpeechSession {
         spec(model)
-        // 通话的声音从外面送进来;第一版通话不用本机语音包(出字太慢)
-        if (hooks.recorder != null) return FailedSession(SpeechFailure.Unavailable(SpeechEngineSpec.Why.OnDeviceUnsupported))
         prewarm(model)
         val transcribe = utterance(context, model, languageTag(context, language))
+        // 通话的声音从外面送进来:用调用方给的录音器,松手后整段在本机转写。
         // 转写的上限由 utterance 自己按录音长短算,不套整段上传那 30 秒(到点会被当成「连不上」)
+        val recorder = hooks.recorder
+        if (recorder != null) {
+            return categorizedSession { ProviderSpeech(recorder, transcribe, timeoutMs = Long.MAX_VALUE) }
+        }
         return categorizedSession { ProviderSpeech(PcmRecorder(), transcribe, timeoutMs = Long.MAX_VALUE) }
     }
 

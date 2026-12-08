@@ -208,10 +208,15 @@ class VoiceCallController(
         }
     }
 
-    /** 回到前台时重查:在设置里开了权限就直接开。 */
+    /** 回到前台时重查:权限给了、或在设置里把缺的模型配好了,就直接开;还缺就换成当下的门禁。 */
     fun onResume() {
-        val current = stage
-        if (current is VoiceCallStage.Gate && (current.stage == VoiceCallGateStage.NeedPermission || current.stage == VoiceCallGateStage.PermissionDenied) && micGranted()) openCall()
+        val current = stage as? VoiceCallStage.Gate ?: return
+        when (current.stage) {
+            VoiceCallGateStage.NeedPermission, VoiceCallGateStage.PermissionDenied ->
+                if (micGranted()) openCall()
+            // 从「通话方式」/语音设置返回:重新看一遍,齐了就直接开,不再让用户看着旧门禁再点一次
+            else -> start()
+        }
     }
 
     /** 收起:通话页退出页面栈。通话还活着就接着通(前台服务保活);失败不重试的落 Ended 收场;已结束的直接拆掉。 */

@@ -18,7 +18,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** 通话的听写只用云端:手机自带识别和本机语音包都不出现在通话的选择列表里,也不算通话能用的听写。 */
+/** AI phone calls only offer cloud speech-to-text; in-app calls may fall back to an installed offline voice pack. */
 class CallListenOptionsTest {
     private val pack = VoiceModel(OnDeviceCatalog.SERVICE_ID, "sense", "SenseVoice Small", stt = SttBinding(SttProtocol.OnDevice, endpoint = "sense"))
     private val cloud = VoiceModel("stt-doubao", "doubao", "Doubao", stt = SttBinding(SttProtocol.DoubaoStreaming))
@@ -34,8 +34,11 @@ class CallListenOptionsTest {
         assertEquals(listOf("doubao"), callListenOptions(snapshot, emptyList()).map { it.ref.modelId })
     }
 
-    @Test fun voicePackSelectionIsNotACallListenModel() {
-        assertTrue(VoiceSelections(stt = SttSelection.Model(OnDeviceCatalog.ref("sense"))).listenUnusableForCalls())
+    @Test fun inAppCallsCanUseAnOfflineVoicePack() {
+        val pack = OnDeviceCatalog.ref("sense")
+        assertFalse(VoiceSelections(stt = SttSelection.Model(pack)).listenUnusableForCalls())
+        assertFalse(VoiceSelections(stt = SttSelection.Auto).listenUnusableForCalls(installedPack = pack))
+        assertTrue(VoiceSelections(stt = SttSelection.Auto).listenUnusableForCalls(installedPack = null))
         assertFalse(VoiceSelections(stt = SttSelection.Model(cloud.let { com.jhsoft.jha.voice.model.VoiceModelRef(it.serviceId, it.id, VoiceCapability.STT) })).listenUnusableForCalls())
     }
 

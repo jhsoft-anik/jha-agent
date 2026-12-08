@@ -16,7 +16,8 @@
     <string name="call_mode_think_light">Light model</string>
     <string name="call_mode_think_main">Main model</string>
     <string name="call_mode_think_light_note">Replies sooner; uses the main model when no light model is set</string>
-    <string name="call_mode_listen_device">Device recognition can\'t hear call audio. Pick a service model to listen.</string>
+    <string name="call_mode_listen_device">The phone\'s own recognition can\'t hear a call. Pick a service model or download an offline voice pack.</string>
+    <string name="call_mode_listen_offline">Offline voice pack: works in app calls, but each reply may take a little longer.</string>
     <string name="call_mode_rhythm">Turn taking</string>
     <string name="call_mode_silence">When they\'re done</string>
     <string name="call_mode_silence_sub">%1$s s of silence ends their turn</string>
@@ -54,7 +55,7 @@
     <string name="calls_voice_device_warn">Device recognition can\'t hear the other side of a call. Choose an online recognition model for calls.</string>
     <string name="calls_voice_for_calls">Just for phone calls</string>
     <string name="voicecall_standard_title">Choose how JHA listens and speaks</string>
-    <string name="voicecall_standard_body">Voice calls listen → think → speak: a service\'s recognition model hears you, your chat model answers, and a speech model reads the answer aloud.</string>
+    <string name="voicecall_standard_body">Voice calls listen → think → speak: a service\'s recognition model or an installed offline voice pack hears you, your chat model answers, and a speech model reads the answer aloud.</string>
     <string name="call_mode_idle">Auto hang-up</string>
     <string name="call_mode_idle_minutes">%1$d min</string>
     <string name="call_mode_idle_custom">Custom</string>

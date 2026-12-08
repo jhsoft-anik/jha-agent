@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.jhsoft.jha.R
+import com.jhsoft.jha.i18n.AppLanguage
 import com.jhsoft.jha.settings.Provider
 import com.jhsoft.jha.settings.ProviderStore
 import com.jhsoft.jha.settings.VoiceSettings
@@ -66,6 +67,8 @@ import com.jhsoft.jha.voice.model.VoiceModelError
 import com.jhsoft.jha.voice.model.VoiceModelProbe
 import com.jhsoft.jha.voice.model.VoiceModelRef
 import com.jhsoft.jha.voice.model.VoiceVoices
+import com.jhsoft.jha.voice.ondevice.OnDeviceAuto
+import com.jhsoft.jha.voice.ondevice.OnDeviceCatalog
 import com.jhsoft.jha.core.model.TtsRequest
 import com.jhsoft.jha.calls.ui.callModeLine
 import com.jhsoft.jha.calls.ui.listenUnusableForCalls
@@ -357,6 +360,12 @@ internal fun VoiceHubSection(
     onServices: () -> Unit,
 ) {
     val selections = snapshot.selections
+    // 「自动」和「手机自带」在应用内通话里落到装好的离线包:它在,通话就不用再设置听写
+    val context = LocalContext.current
+    val installedListen = remember(selections.stt, snapshot.models) {
+        OnDeviceAuto.installedPack(VoiceModelEnvironment.get(context), AppLanguage.resolved(context).speechTag)
+            ?.let(OnDeviceCatalog::ref)
+    }
     val sttLine = when (val stt = selections.stt) {
         SttSelection.Off -> stringResource(R.string.voice_hub_off)
         SttSelection.Auto -> stringResource(R.string.voice_source_device)
@@ -373,7 +382,7 @@ internal fun VoiceHubSection(
             onClick = onTts, modifier = Modifier.testTag("voice-hub-tts")) { RowChevron() }
         val engine = selections.resolvedEngine
         val needsSetup = when (engine) {
-            CallEngine.Standard -> selections.listenUnusableForCalls() || selections.tts == null
+            CallEngine.Standard -> selections.listenUnusableForCalls(installedListen) || selections.tts == null
             CallEngine.Realtime -> realtimeName == null
         }
         ListRow(MikaIcons.Handset, stringResource(R.string.voice_hub_call_mode), callModeLine(snapshot, engine),

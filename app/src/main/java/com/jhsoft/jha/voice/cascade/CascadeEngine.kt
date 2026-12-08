@@ -11,6 +11,7 @@ import com.jhsoft.jha.core.model.TtsCapabilities
 import com.jhsoft.jha.core.model.TtsRequest
 import com.jhsoft.jha.core.model.usage.ConversationMeter
 import com.jhsoft.jha.frontdesk.deskModel
+import com.jhsoft.jha.i18n.AppLanguage
 import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.voice.Pcm16
 import com.jhsoft.jha.voice.model.CallEngine
@@ -22,6 +23,7 @@ import com.jhsoft.jha.voice.model.VoiceModelError
 import com.jhsoft.jha.voice.model.VoiceModelRef
 import com.jhsoft.jha.voice.model.VoiceSelections
 import com.jhsoft.jha.voice.model.adapters.SttHooks
+import com.jhsoft.jha.voice.ondevice.OnDeviceAuto
 import com.jhsoft.jha.voice.ondevice.OnDeviceCatalog
 
 /** Which call is asking: the in-app voice call or an AI phone call (which may have its own models). */
@@ -43,16 +45,25 @@ class CascadeEngine(private val context: Context, private val environment: Voice
     }
 
     /**
-     * 通话听写用哪个模型。手机自带识别听不到通话的声音;本机语音包第一版也不用(出字太慢,
-     * 比如 Whisper 5 秒语音要 4 秒左右),只有它们时得到 [StandardBlocker.NoListenModel]。
+     * 通话听写用哪个模型。AI 电话只能听云端:手机自带识别和本机语音包都处理不了电话那一路音频。
+     * 应用内通话的声音由 App 自己录、自己送进识别,所以能用装好的本机语音包(松手后整段转写,会慢一点);
+     * 「自动」和「手机自带」没有别的选择时落到装好的离线包,一个都没装才得到 [StandardBlocker.NoListenModel]。
      */
     fun listenRef(use: CallUse): VoiceModelRef? {
-        val shared = (selections.stt as? SttSelection.Model)?.ref
-            ?.takeIf { it != SttSelectionController.SYSTEM_STT_REF && !OnDeviceCatalog.isOnDevice(it) }
+        val selected = (selections.stt as? SttSelection.Model)?.ref
+        // 没给识别语言时按界面语言挑包(孟加拉语界面优先孟加拉语包),别落到系统语言
+        val installedPack = {
+            OnDeviceAuto.installedPack(environment, AppLanguage.resolved(context).speechTag)?.let(OnDeviceCatalog::ref)
+        }
         return when (use) {
-            CallUse.InApp -> shared
+            CallUse.InApp -> when (val stt = selections.stt) {
+                is SttSelection.Model ->
+                    stt.ref.takeUnless { it == SttSelectionController.SYSTEM_STT_REF } ?: installedPack()
+                SttSelection.Auto -> installedPack()
+                SttSelection.Off -> null
+            }
             CallUse.Phone -> when (val own = selections.callStt) {
-                null -> shared
+                null -> selected?.takeIf { it != SttSelectionController.SYSTEM_STT_REF && !OnDeviceCatalog.isOnDevice(it) }
                 // AI 电话自己选的是语音包:照实说没有可用的,不悄悄改用语音输入那一个
                 else -> own.takeUnless(OnDeviceCatalog::isOnDevice)
             }

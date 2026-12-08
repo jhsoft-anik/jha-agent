@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.jhsoft.jha.R
+import com.jhsoft.jha.i18n.AppLanguage
 import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.ui.components.FooterNote
 import com.jhsoft.jha.ui.components.GroupCard
@@ -49,6 +50,7 @@ import com.jhsoft.jha.voice.model.VoiceSelections
 import com.jhsoft.jha.voice.model.VoiceVoices
 import com.jhsoft.jha.voice.model.VoiceCapability
 import com.jhsoft.jha.voice.model.VoiceModelRef
+import com.jhsoft.jha.voice.ondevice.OnDeviceAuto
 import com.jhsoft.jha.voice.ondevice.OnDeviceCatalog
 import com.jhsoft.jha.voice.ui.VoiceOption
 import com.jhsoft.jha.voice.ui.voiceOptions
@@ -64,18 +66,22 @@ import com.jhsoft.jha.settings.ui.models.use
 import com.jhsoft.jha.voice.ui.nameOf
 
 /**
- * True when a call could not hear with this listen choice: device recognition only hears the microphone, and
- * offline voice packs are too slow for a call (calls use cloud speech-to-text only).
+ * True when an in-app call could not hear with this listen choice. Device recognition only hears the microphone, so
+ * the call falls back to an installed offline voice pack when [installedPack] is there; otherwise it needs a model.
  */
-internal fun VoiceSelections.listenUnusableForCalls(): Boolean = when (val s = stt) {
-    is SttSelection.Model -> !s.ref.usableForCalls()
-    else -> true
+internal fun VoiceSelections.listenUnusableForCalls(installedPack: VoiceModelRef? = null): Boolean = when (val s = stt) {
+    is SttSelection.Model -> !s.ref.usableForInAppCalls() && installedPack == null
+    SttSelection.Auto -> installedPack == null
+    SttSelection.Off -> true
 }
 
-/** A listen model a call can use: not the phone's own recognition and not an offline voice pack. */
+/** An in-app call can use anything but the phone's own recognition; offline voice packs are fed the call's audio. */
+internal fun VoiceModelRef.usableForInAppCalls(): Boolean = this != SttSelectionController.SYSTEM_STT_REF
+
+/** A phone call's listen model must be a service: it cannot feed the call's audio to device recognition or a pack. */
 internal fun VoiceModelRef.usableForCalls(): Boolean = this != SttSelectionController.SYSTEM_STT_REF && !OnDeviceCatalog.isOnDevice(this)
 
-/** The listen choices a call picker offers: cloud speech-to-text only. */
+/** The listen choices a phone call picker offers: cloud speech-to-text only. */
 internal fun callListenOptions(snapshot: VoiceCatalogSnapshot, providers: List<Provider>): List<VoiceOption> =
     voiceOptions(VoiceCapability.STT, snapshot, providers).filter { it.ref.usableForCalls() }
 
@@ -175,14 +181,33 @@ fun CallModeScreen(
             )
         }
         if (engine == CallEngine.Standard) {
-            val listenBad = s.listenUnusableForCalls()
+            // 「自动」和「手机自带」在通话里落到装好的离线包:这一步显示真正会用的那个
+            val installedListen = remember(s.stt, snapshot.models) {
+                OnDeviceAuto.installedPack(voiceModels, AppLanguage.resolved(context).speechTag)?.let(OnDeviceCatalog::ref)
+            }
+            val listenBad = s.listenUnusableForCalls(installedListen)
+            val listenName = when (val stt = s.stt) {
+                is SttSelection.Model ->
+                    if (stt.ref == SttSelectionController.SYSTEM_STT_REF) installedListen?.let { snapshot.nameOf(it) } else snapshot.nameOf(stt.ref)
+                SttSelection.Auto -> installedListen?.let { snapshot.nameOf(it) } ?: stringResource(R.string.voice_source_device)
+                SttSelection.Off -> stringResource(R.string.voice_hub_off)
+            } ?: stringResource(R.string.voice_hub_none)
+            val listenOffline = when (val stt = s.stt) {
+                is SttSelection.Model -> OnDeviceCatalog.isOnDevice(stt.ref) || (stt.ref == SttSelectionController.SYSTEM_STT_REF && installedListen != null)
+                SttSelection.Auto -> installedListen != null
+                SttSelection.Off -> false
+            }
             GroupLabel(stringResource(R.string.call_mode_steps))
             GroupCard {
                 ListRow(
-                    MikaIcons.Mic, stringResource(R.string.call_mode_listen),
-                    (s.stt as? SttSelection.Model)?.let { snapshot.nameOf(it.ref) } ?: stringResource(R.string.voice_source_device),
+                    MikaIcons.Mic, stringResource(R.string.call_mode_listen), listenName,
                     first = true, onClick = onOpenStt,
-                    detail = if (listenBad) stringResource(R.string.call_mode_listen_device) else null, detailColor = c.warn,
+                    detail = when {
+                        listenBad -> stringResource(R.string.call_mode_listen_device)
+                        listenOffline -> stringResource(R.string.call_mode_listen_offline)
+                        else -> null
+                    },
+                    detailColor = if (listenBad) c.warn else c.ink3,
                     modifier = Modifier.testTag("call-mode-listen"),
                 ) { RowChevron() }
                 val thinkSummary = callThinkSummary(store, configs, roles, s)

@@ -4,7 +4,6 @@ import android.content.ContextWrapper
 import com.jhsoft.jha.core.model.ModelError
 import com.jhsoft.jha.voice.SpeechEngineSpec
 import com.jhsoft.jha.voice.SpeechEvent
-import com.jhsoft.jha.voice.SpeechFailure
 import com.jhsoft.jha.voice.StreamingRecorder
 import com.jhsoft.jha.voice.Wav
 import com.jhsoft.jha.voice.model.MemoryVoiceCatalogBackend
@@ -43,7 +42,7 @@ import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -194,25 +193,27 @@ class OnDeviceSttAdapterTest {
         assertTrue(currentTime - start >= loadMs)
     }
 
-    @Test fun externalRecorderRefused() = runBlocking {
+    @Test fun externalRecorderTranscribesTheFedAudio() = runBlocking {
         val entry = testPackEntry()
         installTestPack(root, entry)
-        val adapter = testOnDeviceAdapter(root, FakeOnDeviceBackend(), entry)
+        val backend = FakeOnDeviceBackend()
+        val adapter = testOnDeviceAdapter(root, backend, entry)
         val model = resolved(adapter, entry)
+        val audio = ShortArray(Wav.RATE)
         val feed = object : StreamingRecorder {
             override val chunks: ReceiveChannel<ShortArray> = Channel()
             override val level: StateFlow<Float> = MutableStateFlow(0f)
             override fun start() = true
-            override fun stop() = ShortArray(0)
+            override fun stop() = audio
             override fun cancel() {}
         }
 
         val session = adapter.start(context, model, "zh-CN", SttHooks(recorder = feed))
+        session.release()
 
-        assertEquals(
-            SpeechEvent.Failed(SpeechFailure.Unavailable(SpeechEngineSpec.Why.OnDeviceUnsupported)),
-            session.events.first(),
-        )
+        // 通话送进来的这段录音整段交给本机模型,转写结果照常发出来
+        assertEquals(SpeechEvent.Final("离线识别"), session.events.last())
+        assertEquals(listOf(audio.size), backend.calls)
     }
 
     @Test fun unsupportedAbiThrowsUnsupported() {

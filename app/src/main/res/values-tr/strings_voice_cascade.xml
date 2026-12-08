@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">Ana model</string>
     <string name="call_mode_think_light_note">Daha hızlı yanıtlar; hafif model yoksa ana model</string>
     <string name="call_mode_listen_device">Cihazın tanıması arama sesini duyamaz. Dinlemek için bir servis modeli seç.</string>
+    <string name="call_mode_listen_offline">Çevrimdışı ses paketi: uygulama aramalarında çalışır, ancak her yanıt biraz daha uzun sürebilir.</string>
     <string name="call_mode_rhythm">Konuşma sırası</string>
     <string name="call_mode_silence">Ne zaman bitti</string>
     <string name="call_mode_silence_sub">%1$s sn sessizlik sırasını bitirir</string>

@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">Model utama</string>
     <string name="call_mode_think_light_note">Lebih cepat; pakai model utama bila model ringan belum diatur</string>
     <string name="call_mode_listen_device">Pengenalan bawaan ponsel tidak bisa mendengar audio panggilan. Pilih model layanan untuk mendengar.</string>
+    <string name="call_mode_listen_offline">Paket suara offline: berfungsi dalam panggilan aplikasi, tetapi setiap balasan mungkin sedikit lebih lama.</string>
     <string name="call_mode_rhythm">Giliran bicara</string>
     <string name="call_mode_silence">Kapan selesai bicara</string>
     <string name="call_mode_silence_sub">Diam %1$s dtk berarti selesai</string>

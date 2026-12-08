@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">Mô hình chính</string>
     <string name="call_mode_think_light_note">Trả lời nhanh hơn; dùng mô hình chính khi chưa đặt mô hình nhẹ</string>
     <string name="call_mode_listen_device">Nhận dạng trên thiết bị không nghe được âm thanh cuộc gọi. Hãy chọn một mô hình dịch vụ để nghe.</string>
+    <string name="call_mode_listen_offline">Gói giọng nói ngoại tuyến: hoạt động trong cuộc gọi trong ứng dụng, nhưng mỗi câu trả lời có thể lâu hơn một chút.</string>
     <string name="call_mode_rhythm">Luân phiên lượt nói</string>
     <string name="call_mode_silence">Khi họ nói xong</string>
     <string name="call_mode_silence_sub">%1$s giây im lặng kết thúc lượt của họ</string>

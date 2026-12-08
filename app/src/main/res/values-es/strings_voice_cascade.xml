@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">Modelo principal</string>
     <string name="call_mode_think_light_note">Responde antes; usa el principal si no hay modelo ligero</string>
     <string name="call_mode_listen_device">El reconocimiento del teléfono no oye el audio de la llamada. Elige un modelo de un servicio para escuchar.</string>
+    <string name="call_mode_listen_offline">Paquete de voz sin conexión: funciona en las llamadas de la app, pero cada respuesta puede tardar un poco más.</string>
     <string name="call_mode_rhythm">Turnos de palabra</string>
     <string name="call_mode_silence">Cuándo terminó de hablar</string>
     <string name="call_mode_silence_sub">%1$s s de silencio cierran su turno</string>

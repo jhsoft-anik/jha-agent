@@ -9,6 +9,9 @@ import com.jhsoft.jha.voice.model.adapters.DoubaoSttAdapter
 import com.jhsoft.jha.voice.model.adapters.FunAsrSttAdapter
 import com.jhsoft.jha.voice.model.adapters.SttHooks
 import com.jhsoft.jha.voice.model.adapters.ProviderSttAdapter
+import com.jhsoft.jha.voice.ondevice.OnDeviceBackends
+import com.jhsoft.jha.voice.ondevice.VoicePackCatalog
+import com.jhsoft.jha.voice.ondevice.VoicePackStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -64,11 +67,17 @@ internal fun voiceTestEnvironment(
     providers: VoiceProviderAccountSource = FakeVoiceProviderAccountSource(),
     owned: VoiceOwnedAccountSource = FakeVoiceOwnedAccountSource(),
     registry: VoiceAdapterRegistry = VoiceAdapterRegistry(),
+    voicePacks: VoicePackStore? = null,
+    voicePackCatalog: (() -> VoicePackCatalog)? = null,
+    voicePackBackends: OnDeviceBackends? = null,
 ) = VoiceModelEnvironment(
     catalog = catalog,
     accountResolver = VoiceAccountResolver(providers, owned),
     registry = registry,
     credentials = owned,
+    voicePacks = voicePacks,
+    voicePackCatalog = voicePackCatalog,
+    voicePackBackends = voicePackBackends,
 )
 
 internal fun voiceTestProvider(

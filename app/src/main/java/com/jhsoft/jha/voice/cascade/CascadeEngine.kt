@@ -33,10 +33,15 @@ enum class CallUse { InApp, Phone }
 enum class StandardBlocker { NoListenModel, ListenNotConfigured, NoSpeakModel, SpeakNotConfigured, NoThinkModel }
 
 /**
- * Builds standard (listen → think → speak) calls from the voice selections. Device speech recognition cannot hear
- * a call's audio, so listening always uses a service model.
+ * Builds standard (listen → think → speak) calls from the voice selections. An in-app call feeds its own audio, so it
+ * can listen with an installed on-device voice pack; an AI phone call cannot, and listens with a service model.
  */
-class CascadeEngine(private val context: Context, private val environment: VoiceModelEnvironment = VoiceModelEnvironment.get(context)) {
+class CascadeEngine(
+    private val context: Context,
+    private val environment: VoiceModelEnvironment = VoiceModelEnvironment.get(context),
+    /** 没给识别语言时按哪种语言挑离线语音包(界面语言);测试里可换成固定值。 */
+    private val preferredSpeechTag: () -> String? = { AppLanguage.resolved(context).speechTag },
+) {
     private val selections: VoiceSelections get() = environment.catalog.state.value.selections
 
     fun engine(use: CallUse): CallEngine = when (use) {
@@ -52,9 +57,7 @@ class CascadeEngine(private val context: Context, private val environment: Voice
     fun listenRef(use: CallUse): VoiceModelRef? {
         val selected = (selections.stt as? SttSelection.Model)?.ref
         // 没给识别语言时按界面语言挑包(孟加拉语界面优先孟加拉语包),别落到系统语言
-        val installedPack = {
-            OnDeviceAuto.installedPack(environment, AppLanguage.resolved(context).speechTag)?.let(OnDeviceCatalog::ref)
-        }
+        val installedPack = { OnDeviceAuto.installedPack(environment, preferredSpeechTag())?.let(OnDeviceCatalog::ref) }
         return when (use) {
             CallUse.InApp -> when (val stt = selections.stt) {
                 is SttSelection.Model ->

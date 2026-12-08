@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">メインモデル</string>
     <string name="call_mode_think_light_note">返答が速い。軽量モデル未設定ならメインモデル</string>
     <string name="call_mode_listen_device">端末の音声認識は通話音声を聞けません。「聞く」にサービスのモデルを選んでください。</string>
+    <string name="call_mode_listen_offline">オフライン音声パック：アプリ内通話で利用できますが、返答ごとに少し時間がかかることがあります。</string>
     <string name="call_mode_rhythm">会話のテンポ</string>
     <string name="call_mode_silence">話し終わりの判定</string>
     <string name="call_mode_silence_sub">%1$s 秒無音で話し終わりとみなす</string>

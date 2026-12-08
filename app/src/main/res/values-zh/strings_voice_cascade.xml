@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">主模型</string>
     <string name="call_mode_think_light_note">回得快；没配轻模型时用主模型</string>
     <string name="call_mode_listen_device">手机自带识别听不到通话声音，请给「听」选一个服务商的识别模型。</string>
+    <string name="call_mode_listen_offline">离线语音包：可在应用内通话中使用，但每次回复可能稍慢。</string>
     <string name="call_mode_rhythm">对话节奏</string>
     <string name="call_mode_silence">对方说完的判断</string>
     <string name="call_mode_silence_sub">静音 %1$s 秒没有新字就算说完</string>

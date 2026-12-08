@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">النموذج الرئيسي</string>
     <string name="call_mode_think_light_note">يرد أسرع؛ يستخدم الرئيسي إن لم يُضبط خفيف</string>
     <string name="call_mode_listen_device">التعرف المدمج في الهاتف لا يسمع صوت المكالمة. اختر نموذجًا من خدمة للاستماع.</string>
+    <string name="call_mode_listen_offline">حزمة صوت دون اتصال: تعمل في مكالمات التطبيق، لكن قد يستغرق كل رد وقتًا أطول قليلاً.</string>
     <string name="call_mode_rhythm">تبادل الأدوار</string>
     <string name="call_mode_silence">متى انتهى من الكلام</string>
     <string name="call_mode_silence_sub">%1$s ث من الصمت تنهي دوره</string>

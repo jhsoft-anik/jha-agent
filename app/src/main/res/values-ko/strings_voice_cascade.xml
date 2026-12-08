@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">메인 모델</string>
     <string name="call_mode_think_light_note">더 빨리 답함. 경량 모델이 없으면 메인 모델 사용</string>
     <string name="call_mode_listen_device">기기 음성 인식은 통화 소리를 들을 수 없습니다. \'듣기\'에 서비스 모델을 고르세요.</string>
+    <string name="call_mode_listen_offline">오프라인 음성 팩: 앱 통화에서는 작동하지만 각 답변이 조금 더 오래 걸릴 수 있습니다.</string>
     <string name="call_mode_rhythm">대화 흐름</string>
     <string name="call_mode_silence">말이 끝났다는 판단</string>
     <string name="call_mode_silence_sub">%1$s초 동안 조용하면 말이 끝난 것으로 봄</string>

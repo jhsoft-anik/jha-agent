@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">Основная модель</string>
     <string name="call_mode_think_light_note">Отвечает быстрее; без лёгкой модели — основная</string>
     <string name="call_mode_listen_device">Распознавание на устройстве не слышит звук звонка. Выберите модель сервиса для «Слушать».</string>
+    <string name="call_mode_listen_offline">Офлайн-пакет голоса: работает в звонках приложения, но каждый ответ может занять немного больше времени.</string>
     <string name="call_mode_rhythm">Очерёдность реплик</string>
     <string name="call_mode_silence">Когда собеседник закончил</string>
     <string name="call_mode_silence_sub">%1$s с тишины — реплика закончена</string>

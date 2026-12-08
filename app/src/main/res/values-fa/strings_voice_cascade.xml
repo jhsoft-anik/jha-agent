@@ -17,6 +17,7 @@
     <string name="call_mode_think_main">مدل اصلی</string>
     <string name="call_mode_think_light_note">پاسخ سریع‌تر؛ بدون مدل سبک از مدل اصلی استفاده می‌کند</string>
     <string name="call_mode_listen_device">تشخیص داخلی گوشی صدای تماس را نمی‌شنود. برای «شنیدن» یک مدل از سرویس‌ها انتخاب کنید.</string>
+    <string name="call_mode_listen_offline">بسته صوتی آفلاین: در تماس‌های برنامه کار می‌کند، اما هر پاسخ ممکن است کمی بیشتر طول بکشد.</string>
     <string name="call_mode_rhythm">نوبت گفتگو</string>
     <string name="call_mode_silence">چه وقت حرفش تمام شده</string>
     <string name="call_mode_silence_sub">%1$s ثانیه سکوت یعنی حرفش تمام شد</string>

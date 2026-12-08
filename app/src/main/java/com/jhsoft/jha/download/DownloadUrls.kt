@@ -27,6 +27,8 @@ object DownloadUrls {
     private val upstream = mapOf(
         "huggingface.co" to Regex("/[^/]+/[^/]+/resolve/$commit/.+"),
         "raw.githubusercontent.com" to Regex("/[^/]+/[^/]+/$commit/.+"),
+        // Bengali pack's license file is the CC BY 4.0 legal code itself; only that one fixed path.
+        "creativecommons.org" to Regex("/licenses/by/4\\.0/legalcode\\.txt"),
     )
 
     /** [url] 是 JHA 仓库的 HTTPS 发布附件,且以 [suffix] 结尾(不分大小写;为空不限)。 */

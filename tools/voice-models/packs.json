@@ -45,7 +45,7 @@
       "family": "dolphin",
       "displayName": "Dolphin Base",
       "languages": ["zh", "ja", "th", "ru", "ko", "id", "vi", "yue", "hi", "ur", "ms", "uz", "ar", "fa", "bn", "ta", "te", "ug", "gu", "my", "tl", "kk", "or", "ne", "mn", "km", "jv", "lo", "si", "fil", "ps", "pa", "kab", "ba", "ks", "tg", "su", "mr", "ky", "az"],
-      "recommendedFor": ["vi", "fa"],
+      "recommendedFor": ["vi", "fa", "bn"],
       "hfRepo": "csukuangfj/sherpa-onnx-dolphin-base-ctc-multi-lang-int8-2025-04-02",
       "commit": "1f3a53d0ecf658f8b0974e2cfde368eee40732fa",
       "files": [

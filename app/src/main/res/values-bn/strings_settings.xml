@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">ভাষা</string>
+    <string name="chat_language">চ্যাটের ভাষা</string>
+    <string name="chat_language_sub">চ্যাটে Junior যে ভাষায় উত্তর দেয়। কলের জন্য আলাদা ভাষা সেটিং আছে।</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">সংযুক্ত</string>
+    <string name="github_connect">সংযোগ করো</string>
+    <string name="github_checking">যাচাই করা হচ্ছে…</string>
+    <string name="github_disconnect">বিচ্ছিন্ন করো</string>
+    <string name="github_token_label">ব্যক্তিগত অ্যাক্সেস টোকেন</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">এই ফোনে এনক্রিপ্ট করে রাখা হয়। তোমার অ্যাকাউন্ট যাচাই করতে ব্যবহৃত হয় এবং ব্যাকগ্রাউন্ড কাজকে GH_TOKEN হিসেবে দেওয়া হয়।</string>
+    <string name="github_error_bad_token">GitHub এই টোকেন প্রত্যাখ্যান করেছে। যাচাই করে আবার চেষ্টা করো।</string>
+    <string name="github_error_network">এখন GitHub এ পৌঁছানো যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করো।</string>
+    <string name="github_error_unexpected">GitHub অপ্রত্যাশিত উত্তর দিয়েছে। আবার চেষ্টা করো।</string>
+    <string name="github_create_token">GitHub এ টোকেন তৈরি করো</string>
+    <string name="github_note">সংযুক্ত থাকলে ব্যাকগ্রাউন্ড কাজ প্রতিবার না জিজ্ঞেস করে git ও GitHub API ব্যবহার করতে পারবে। টোকেন মুছতে যেকোনো সময় বিচ্ছিন্ন করো।</string>
     <string name="language_prompt_title">ভাষা</string>
     <string name="language_prompt_hint">চিন্তাভাবনা, পদক্ষেপের বর্ণনা এবং উত্তর দেওয়ার জন্য জুনিয়র যে ভাষা ব্যবহার করে তা বেছে নিন।</string>
     <string name="language_search_hint">ভাষা অনুসন্ধান করুন</string>

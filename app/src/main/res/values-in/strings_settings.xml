@@ -2,6 +2,21 @@
 <resources>
     <string name="settings_personal_start">Buka asisten pribadi saat aplikasi dimulai</string>
     <string name="language_title">Bahasa</string>
+    <string name="chat_language">Bahasa chat</string>
+    <string name="chat_language_sub">Bahasa yang digunakan Junior untuk membalas dalam chat. Panggilan punya pengaturan bahasa sendiri.</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">Terhubung</string>
+    <string name="github_connect">Hubungkan</string>
+    <string name="github_checking">Memeriksa…</string>
+    <string name="github_disconnect">Putuskan</string>
+    <string name="github_token_label">Token akses pribadi</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">Disimpan terenkripsi di ponsel ini. Dipakai untuk memverifikasi akunmu dan diberikan ke tugas latar sebagai GH_TOKEN.</string>
+    <string name="github_error_bad_token">GitHub menolak token ini. Periksa dan coba lagi.</string>
+    <string name="github_error_network">Tidak bisa menjangkau GitHub sekarang. Periksa koneksimu dan coba lagi.</string>
+    <string name="github_error_unexpected">GitHub merespons dengan cara yang tidak terduga. Coba lagi.</string>
+    <string name="github_create_token">Buat token di GitHub</string>
+    <string name="github_note">Setelah terhubung, tugas latar dapat memakai git dan GitHub API tanpa bertanya setiap kali. Putuskan kapan saja untuk menghapus token.</string>
     <string name="language_prompt_title">Bahasa</string>
     <string name="language_prompt_hint">Pilih bahasa yang digunakan JHA untuk berpikir, narasi langkah, dan menjawab.</string>
     <string name="language_search_hint">Cari bahasa</string>

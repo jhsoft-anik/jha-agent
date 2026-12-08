@@ -355,9 +355,17 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         )
     }
 
-    /** 沙箱工作区 [wire] 自带的环境变量:项目工作区给项目的,对话自己的工作区没有。 */
-    fun workspaceEnv(wire: String): Map<String, String> =
-        (WorkspaceKey.parse(wire) as? WorkspaceKey.Project)?.let { projectEnv.get(it.id) }.orEmpty()
+    /** GitHub 账号连接(设置里贴的令牌,加密存着):连上后后台任务的 shell 里带 GH_TOKEN。 */
+    val githubAccount: com.jhsoft.jha.settings.GitHubAccountStore by lazy {
+        com.jhsoft.jha.settings.GitHubAccountStore.get(this)
+    }
+
+    /** 沙箱工作区 [wire] 自带的环境变量:项目工作区给项目的,对话自己的工作区没有;项目里自己设的同名变量优先。 */
+    fun workspaceEnv(wire: String): Map<String, String> {
+        val project = (WorkspaceKey.parse(wire) as? WorkspaceKey.Project)?.let { projectEnv.get(it.id) }.orEmpty()
+        val github = githubAccount.token()?.let { mapOf("GH_TOKEN" to it, "GITHUB_TOKEN" to it) }.orEmpty()
+        return github + project
+    }
 
     /** 对话编号到工作区的解析器(不依赖 [chat] 避免循环 lazy)。 */
     val workspaceResolver: WorkspaceResolver by lazy { WorkspaceResolver(conversations, projects) }
@@ -718,11 +726,16 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
                     com.jhsoft.jha.frontdesk.deskModel(app,
                         com.jhsoft.jha.core.model.ModelSession.of(id), mainOverride,
                         conversations.runReasoningEffort(id))?.let { model ->
+                        // 聊天语言:设置里单独选了才写进提示词(没选就跟界面语言,不额外加指令)
+                        val chatPrompt = com.jhsoft.jha.core.frontdesk.DeskPrompt.user(
+                            spoken = false, persona = com.jhsoft.jha.frontdesk.deskPersona(app),
+                        )
+                        val system = com.jhsoft.jha.settings.ChatLanguage.explicitDisplayName(app)?.let { name ->
+                            "$chatPrompt\n\nAlways reply in $name, whatever language the user writes in, unless the user explicitly asks for another language."
+                        } ?: chatPrompt
                         com.jhsoft.jha.core.frontdesk.LlmBrain(
                             model,
-                            com.jhsoft.jha.core.frontdesk.DeskPrompt.user(
-                                spoken = false, persona = com.jhsoft.jha.frontdesk.deskPersona(app),
-                            ),
+                            system,
                             com.jhsoft.jha.core.frontdesk.DeskTools.specs(com.jhsoft.jha.core.frontdesk.DeskToolSet.User)
                                 .map(com.jhsoft.jha.core.frontdesk.LlmBrain::toolSpec),
                             background = desks.background(id),
@@ -738,7 +751,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
                             val models = tasks.modelSnapshot(session = session, context = this@MikaApp,
                                 mainOverride = conversations.settings(id).main)
                             listOfNotNull(models.light, models.main)
-                        }, language = AppLanguage.resolved(this@MikaApp).tag)
+                        }, language = com.jhsoft.jha.settings.ChatLanguage.resolved(this@MikaApp).tag)
                     }
                 },
             ),

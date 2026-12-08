@@ -383,6 +383,7 @@ fun SettingsScreen(
             sandbox = sandboxStatus, onOpenSandbox = { page = SettingsPage.Sandbox },
             pluginsCount = pluginRecords.size, onOpenPlugins = { page = SettingsPage.Plugins },
             onOpenEnvVars = { page = SettingsPage.EnvVars },
+            onOpenGitHub = { page = SettingsPage.GitHub },
             showRecovery = status.sdkInt >= Prerequisites.MIN_SDK, onOpenRecovery = { page = SettingsPage.Recovery },
             computerAccess = mcpOn, onOpenComputerAccess = { page = SettingsPage.ComputerAccess },
             mcpServersCount = mcpServerList?.size, onOpenMcpServers = { page = SettingsPage.McpServers },
@@ -458,6 +459,7 @@ fun SettingsScreen(
         SettingsPage.Plugins -> PluginsScreen(pluginRegistry, onBack = back)
         SettingsPage.EnvVars -> EnvVarSettingsScreen(remember { com.jhsoft.jha.settings.EnvVarStore.get(context) }, onBack = back)
         SettingsPage.Sandbox -> SandboxScreen(onBack = back)
+        SettingsPage.GitHub -> GitHubScreen(onBack = back)
         SettingsPage.Recovery -> RecoveryScreen(
             onBack = back, onOpenSelfCheck = { page = SettingsPage.SelfCheck }, scrollState = pageScrolls.of(SettingsPage.Recovery),
         )
@@ -833,6 +835,7 @@ fun AdvancedSettingsContent(
     pluginsCount: Int? = null,
     onOpenPlugins: () -> Unit = {},
     onOpenEnvVars: () -> Unit = {},
+    onOpenGitHub: () -> Unit = {},
     showRecovery: Boolean = true,
     onOpenRecovery: () -> Unit = {},
     computerAccess: Boolean? = null,
@@ -878,6 +881,7 @@ fun AdvancedSettingsContent(
         }
         GroupCard {
             ListRow(MikaIcons.Code, stringResource(R.string.env_vars_title), first = true, onClick = onOpenEnvVars) { RowChevron() }
+            ListRow(MikaIcons.Code, stringResource(R.string.github_title), onClick = onOpenGitHub, modifier = Modifier.testTag("settings-github")) { RowChevron() }
         }
         if (proxy != null || webSearch != null) {
             GroupLabel(stringResource(R.string.settings_network))

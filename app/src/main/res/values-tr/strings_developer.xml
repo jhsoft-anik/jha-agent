@@ -17,6 +17,10 @@
     <string name="dev_group">JHA nasıl çalışır</string>
     <string name="dev_autonomy">Otonom mod</string>
     <string name="dev_autonomy_sub">Açıkken JHA ödeme öncesi bile sormaz ve bitirir; kapalıyken yalnızca ödeme öncesi sorar</string>
+    <string name="approval_default">Varsayılan</string>
+    <string name="approval_default_sub">Göndermeden, ödeme yapmadan veya dışa dönük başka işlemlerden önce bana sor</string>
+    <string name="approval_approved">Onaylı</string>
+    <string name="approval_approved_sub">Sorma, doğrudan yap (mesaj gönderme dahil)</string>
     <string name="dev_note">Bu anahtarlar JHA\'nın nasıl ve ne kadar hızlı çalıştığını etkiler. Genellikle varsayılanlarda bırakın.</string>
     <string name="dev_grounding">Görüntü konumlandırma doğrulandı</string>
     <string name="dev_grounding_sub">Görüntü modeli %1$s, şeyleri doğru konumlandırmak için test edildikten sonra bir kez açın; kapalıyken işaretlediği konumlar, JHA dokunmadan önce başka kanıt gerektirir.</string>

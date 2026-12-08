@@ -2,6 +2,21 @@
 <resources>
     <string name="settings_personal_start">فتح المساعد الشخصي عند التشغيل</string>
     <string name="language_title">اللغة</string>
+    <string name="chat_language">لغة المحادثة</string>
+    <string name="chat_language_sub">اللغة التي يرد بها Junior أثناء المحادثة. للمكالمات إعداد لغة خاص بها.</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">متصل</string>
+    <string name="github_connect">اتصال</string>
+    <string name="github_checking">جارٍ التحقق…</string>
+    <string name="github_disconnect">قطع الاتصال</string>
+    <string name="github_token_label">رمز الوصول الشخصي</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">يُحفظ مشفرًا على هذا الهاتف. يُستخدم للتحقق من حسابك ويُعطى للمهام في الخلفية بصيغة GH_TOKEN.</string>
+    <string name="github_error_bad_token">رفض GitHub هذا الرمز. تحقق منه وحاول مرة أخرى.</string>
+    <string name="github_error_network">لا يمكن الوصول إلى GitHub الآن. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="github_error_unexpected">ردّ GitHub بطريقة غير متوقعة. حاول مرة أخرى.</string>
+    <string name="github_create_token">إنشاء رمز على GitHub</string>
+    <string name="github_note">عند الاتصال، يمكن للمهام في الخلفية استخدام git وGitHub API دون السؤال في كل مرة. افصل الاتصال في أي وقت لإزالة الرمز.</string>
     <string name="language_prompt_title">اللغة</string>
     <string name="language_prompt_hint">اختر اللغة التي يستخدمها JHA للتفكير وشرح الخطوات والردود.</string>
     <string name="language_search_hint">البحث عن لغة</string>

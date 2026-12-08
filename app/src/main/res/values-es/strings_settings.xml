@@ -2,6 +2,21 @@
 <resources>
     <string name="settings_personal_start">Abrir el asistente personal al iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="chat_language">Idioma del chat</string>
+    <string name="chat_language_sub">El idioma en el que Junior responde en el chat. Las llamadas tienen su propio ajuste.</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">Conectado</string>
+    <string name="github_connect">Conectar</string>
+    <string name="github_checking">Comprobando…</string>
+    <string name="github_disconnect">Desconectar</string>
+    <string name="github_token_label">Token de acceso personal</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">Se guarda cifrado en este teléfono. Se usa para verificar tu cuenta y se pasa a las tareas en segundo plano como GH_TOKEN.</string>
+    <string name="github_error_bad_token">GitHub rechazó este token. Revísalo e inténtalo de nuevo.</string>
+    <string name="github_error_network">No se puede contactar a GitHub ahora. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="github_error_unexpected">GitHub respondió de forma inesperada. Inténtalo de nuevo.</string>
+    <string name="github_create_token">Crear un token en GitHub</string>
+    <string name="github_note">Cuando esté conectado, las tareas en segundo plano podrán usar git y la API de GitHub sin preguntar cada vez. Desconéctate cuando quieras para eliminar el token.</string>
     <string name="language_prompt_title">Idioma</string>
     <string name="language_prompt_hint">Elige el idioma que JHA utilizará para pensar, narrar pasos y responder.</string>
     <string name="language_search_hint">Buscar idioma</string>

@@ -119,6 +119,18 @@ class VoiceSettingsTest {
         assertNull(VoiceSettings(prefs).state.value.callLanguage)
     }
 
+    @Test fun chatLanguageSurvivesARestartAndCanBeCleared() {
+        val prefs = MemoryPrefs()
+        val settings = VoiceSettings(prefs)
+        assertNull(settings.state.value.chatLanguage)
+        settings.setChatLanguage("bn")
+        assertEquals("bn", VoiceSettings(prefs).state.value.chatLanguage)
+        settings.setChatLanguage(null)
+        assertNull(VoiceSettings(prefs).state.value.chatLanguage)
+        prefs.edit().putString("voice_settings", """{"enabled":true}""").commit()
+        assertNull(VoiceSettings(prefs).state.value.chatLanguage)
+    }
+
     @Test fun badJsonFallsBackToDefaults() {
         val prefs = MemoryPrefs()
         prefs.edit().putString("voice_settings", "not json").commit()

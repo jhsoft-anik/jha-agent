@@ -2,6 +2,21 @@
 <resources>
     <string name="settings_personal_start">啟動時開啟個人助理</string>
     <string name="language_title">語言</string>
+    <string name="chat_language">聊天語言</string>
+    <string name="chat_language_sub">Junior 在聊天中回覆時使用的語言。通話有單獨的語言設定。</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">已連線</string>
+    <string name="github_connect">連線</string>
+    <string name="github_checking">正在驗證…</string>
+    <string name="github_disconnect">中斷連線</string>
+    <string name="github_token_label">個人存取權杖</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">加密儲存在本機。用於驗證你的帳號，並以 GH_TOKEN 的形式提供給背景任務。</string>
+    <string name="github_error_bad_token">GitHub 拒絕了這個權杖。請檢查後再試。</string>
+    <string name="github_error_network">現在連不上 GitHub。請檢查網路後重試。</string>
+    <string name="github_error_unexpected">GitHub 的回應出乎意料,請重試。</string>
+    <string name="github_create_token">在 GitHub 上建立權杖</string>
+    <string name="github_note">連線後,背景任務可以直接使用 git 和 GitHub API,不用每次都問。隨時可以中斷來移除權杖。</string>
     <string name="language_prompt_title">語言偏好</string>
     <string name="language_prompt_hint">選擇 JHA 進行思考、執行步驟旁白與回覆的語言。</string>
     <string name="language_search_hint">搜尋語言</string>

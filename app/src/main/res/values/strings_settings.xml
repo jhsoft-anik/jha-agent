@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Language</string>
+    <string name="chat_language">Chat language</string>
+    <string name="chat_language_sub">The language Junior replies in during chat. Calls have their own language setting.</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">Connected</string>
+    <string name="github_connect">Connect</string>
+    <string name="github_checking">Checking…</string>
+    <string name="github_disconnect">Disconnect</string>
+    <string name="github_token_label">Personal access token</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">Stored encrypted on this phone. Used to verify your account and given to background tasks as GH_TOKEN.</string>
+    <string name="github_error_bad_token">GitHub rejected this token. Check it and try again.</string>
+    <string name="github_error_network">Cannot reach GitHub right now. Check your connection and try again.</string>
+    <string name="github_error_unexpected">GitHub answered in a way JHA did not expect. Please try again.</string>
+    <string name="github_create_token">Create a token on GitHub</string>
+    <string name="github_note">When connected, background tasks can use git and the GitHub API without asking each time. Disconnect any time to remove the token.</string>
     <string name="language_prompt_title">Language</string>
     <string name="language_prompt_hint">Choose the language JHA uses for thinking, step narration, and replies.</string>
     <string name="language_search_hint">Search language</string>

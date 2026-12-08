@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">语言</string>
+    <string name="chat_language">聊天语言</string>
+    <string name="chat_language_sub">Junior 在聊天中回复时使用的语言。通话有单独的语言设置。</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">已连接</string>
+    <string name="github_connect">连接</string>
+    <string name="github_checking">正在验证…</string>
+    <string name="github_disconnect">断开连接</string>
+    <string name="github_token_label">个人访问令牌</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">加密保存在本机。用于验证你的账号，并以 GH_TOKEN 的形式提供给后台任务。</string>
+    <string name="github_error_bad_token">GitHub 拒绝了这个令牌。请检查后再试。</string>
+    <string name="github_error_network">现在连不上 GitHub。请检查网络后重试。</string>
+    <string name="github_error_unexpected">GitHub 的返回出乎意料,请重试。</string>
+    <string name="github_create_token">在 GitHub 上创建令牌</string>
+    <string name="github_note">连接后,后台任务可以直接使用 git 和 GitHub API,不用每次都问。随时可以断开来移除令牌。</string>
     <string name="language_prompt_title">语言偏好</string>
     <string name="language_prompt_hint">选择 JHA 进行思考、执行步骤旁白与回复的语言。</string>
     <string name="language_search_hint">搜索语言</string>

@@ -17,6 +17,10 @@
     <string name="dev_group">JHA가 일하는 방식</string>
     <string name="dev_autonomy">자율 모드</string>
     <string name="dev_autonomy_sub">켜면 결제 전에도 묻지 않고 그냥 끝내요. 끄면 결제 전에만 물어봐요</string>
+    <string name="approval_default">기본값</string>
+    <string name="approval_default_sub">보내기, 결제 등 외부 동작 전에 먼저 물어보기</string>
+    <string name="approval_approved">승인됨</string>
+    <string name="approval_approved_sub">묻지 않고 바로 실행 (메시지 보내기 포함)</string>
     <string name="dev_note">이 스위치들은 JHA가 일하는 방식과 속도에 영향을 줘요. 보통은 기본값 그대로 두세요.</string>
     <string name="dev_grounding">비전 위치 인식 검증됨</string>
     <string name="dev_grounding_sub">비전 모델 %1$s이(가) 위치를 정확히 찾는지 테스트했다면 켜세요. 끄면 모델이 표시한 위치를 누르기 전에 JHA가 다른 근거를 더 확인해요.</string>

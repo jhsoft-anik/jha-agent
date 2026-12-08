@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import com.jhsoft.jha.settings.FeatureFlags
 import com.jhsoft.jha.settings.ThemeAccent
+import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.settings.ThemeMode
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -223,6 +224,24 @@ fun LanguageScreen(language: AppLanguage, onLanguage: (AppLanguage) -> Unit, onB
                         )
                     }
                 }
+            }
+        }
+        // 聊天语言:Junior 在对话里用哪种语言回复;「跟 App 一样」就是不单独选,跟着界面语言走。
+        GroupLabel(stringResource(R.string.chat_language))
+        GroupCard(note = stringResource(R.string.chat_language_sub)) {
+            val voiceSettings = remember { VoiceSettings.get(context) }
+            val chatVoice by voiceSettings.state.collectAsState()
+            RadioRow(
+                stringResource(R.string.call_mode_language_follow), selected = chatVoice.chatLanguage == null,
+                onClick = { voiceSettings.setChatLanguage(null) }, first = true,
+                modifier = Modifier.testTag("chat-language-follow"),
+            )
+            AppLanguage.entries.filter { it != AppLanguage.System }.forEach { l ->
+                RadioRow(
+                    languageLabel(l), selected = chatVoice.chatLanguage == l.tag,
+                    onClick = { voiceSettings.setChatLanguage(l.tag) },
+                    modifier = Modifier.testTag("chat-language-${l.name.lowercase()}"),
+                )
             }
         }
     }

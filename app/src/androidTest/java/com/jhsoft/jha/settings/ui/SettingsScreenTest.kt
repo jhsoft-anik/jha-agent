@@ -8,8 +8,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -413,7 +415,7 @@ class SettingsScreenTest {
         assertEquals(listOf(true, false), toggled)
     }
 
-    /** 「自主模式」在任务运行最前面,默认关;点开关或整行都切换。 */
+    /** 「询问 / 自主」在任务运行最前面,默认询问;选 Approved 开自主,选 Default 关回去。 */
     @Test
     fun autonomousSwitchComesFirstAndToggles() {
         val toggled = mutableListOf<Boolean>()
@@ -425,11 +427,11 @@ class SettingsScreenTest {
             )
         }
         compose.onNodeWithText(AutonomyCopy.GROUP).assertIsDisplayed()
-        compose.onNodeWithText(AutonomyCopy.TITLE).assertIsDisplayed()
-        compose.onNodeWithTag("work-autonomous").assertIsOff().performClick()
-        compose.onNodeWithTag("work-autonomous").assertIsOn()
-        compose.onNodeWithText(AutonomyCopy.TITLE).performClick()
-        compose.onNodeWithTag("work-autonomous").assertIsOff()
+        compose.onNodeWithTag("work-approval-default").assertIsSelected()
+        compose.onNodeWithTag("work-autonomous").assertIsNotSelected().performClick()
+        compose.onNodeWithTag("work-autonomous").assertIsSelected()
+        compose.onNodeWithTag("work-approval-default").performClick()
+        compose.onNodeWithTag("work-autonomous").assertIsNotSelected()
         assertEquals(listOf(true, false), toggled)
     }
 

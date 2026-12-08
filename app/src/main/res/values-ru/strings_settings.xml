@@ -2,6 +2,21 @@
 <resources>
     <string name="settings_personal_start">Открывать личного помощника при запуске</string>
     <string name="language_title">Язык</string>
+    <string name="chat_language">Язык чата</string>
+    <string name="chat_language_sub">Язык, на котором Junior отвечает в чате. У звонков своя настройка языка.</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">Подключено</string>
+    <string name="github_connect">Подключить</string>
+    <string name="github_checking">Проверка…</string>
+    <string name="github_disconnect">Отключить</string>
+    <string name="github_token_label">Персональный токен доступа</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">Хранится в зашифрованном виде на этом телефоне. Используется для проверки аккаунта и передаётся фоновым задачам как GH_TOKEN.</string>
+    <string name="github_error_bad_token">GitHub отклонил этот токен. Проверьте его и попробуйте ещё раз.</string>
+    <string name="github_error_network">Сейчас нет доступа к GitHub. Проверьте подключение и попробуйте ещё раз.</string>
+    <string name="github_error_unexpected">GitHub ответил неожиданным образом. Попробуйте ещё раз.</string>
+    <string name="github_create_token">Создать токен на GitHub</string>
+    <string name="github_note">После подключения фоновые задачи могут использовать git и GitHub API без повторных вопросов. Отключитесь в любой момент, чтобы удалить токен.</string>
     <string name="language_prompt_title">Язык</string>
     <string name="language_prompt_hint">Выберите язык, который JHA будет использовать для размышлений, пояснений и ответов.</string>
     <string name="language_search_hint">Поиск языка</string>

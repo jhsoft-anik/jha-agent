@@ -17,6 +17,10 @@
     <string name="dev_group">How JHA works</string>
     <string name="dev_autonomy">Autonomous mode</string>
     <string name="dev_autonomy_sub">When on, JHA doesn’t ask even before paying and just finishes; when off, it asks only before paying</string>
+    <string name="approval_default">Default</string>
+    <string name="approval_default_sub">Ask me before sending, paying or other outward actions</string>
+    <string name="approval_approved">Approved</string>
+    <string name="approval_approved_sub">Do not ask — just do it (including sending messages)</string>
     <string name="dev_note">These switches affect how and how fast JHA works. Usually leave them at the defaults.</string>
     <string name="dev_grounding">Vision grounding verified</string>
     <string name="dev_grounding_sub">Turn on once vision model %1$s has been tested to locate things accurately; when off, the positions it marks need other evidence before JHA taps them.</string>

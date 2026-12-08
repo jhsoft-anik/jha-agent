@@ -17,6 +17,10 @@
     <string name="dev_group">Как работает JHA</string>
     <string name="dev_autonomy">Автономный режим</string>
     <string name="dev_autonomy_sub">Когда включён, JHA не спрашивает даже перед оплатой и просто доводит дело до конца; когда выключен, спрашивает только перед оплатой</string>
+    <string name="approval_default">По умолчанию</string>
+    <string name="approval_default_sub">Спрашивать перед отправкой, оплатой и другими внешними действиями</string>
+    <string name="approval_approved">Одобрено</string>
+    <string name="approval_approved_sub">Не спрашивать, просто делать (включая отправку сообщений)</string>
     <string name="dev_note">Эти переключатели влияют на то, как и как быстро работает JHA. Обычно лучше оставить значения по умолчанию.</string>
     <string name="dev_grounding">Привязка к экрану проверена</string>
     <string name="dev_grounding_sub">Включите, когда проверено, что модель зрения %1$s точно находит элементы; пока выключено, перед нажатием на отмеченные ею места JHA нужны другие подтверждения.</string>

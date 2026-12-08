@@ -81,13 +81,19 @@ fun DuringWorkScreen(
     PageScaffold(stringResource(R.string.settings_during_work), onBack, scrollState = scrollState) {
         GroupLabel(AutonomyCopy.GROUP)
         GroupCard(note = AutonomyCopy.SUBTITLE) {
-            ListRow(
-                null, AutonomyCopy.TITLE, first = true,
-                onClick = { onAutonomous(!autonomous) },
-                modifier = Modifier.focusHighlightTarget(SettingsFocusKey.AUTONOMOUS),
-            ) {
-                MikaSwitch(autonomous, onAutonomous, Modifier.testTag("work-autonomous"))
-            }
+            // Default = 发送/付款这类对外动作先问你;Approved = 不问,做完再说(WhatsApp 发消息也不再拦)。
+            RadioRow(
+                stringResource(R.string.approval_default), selected = !autonomous,
+                onClick = { onAutonomous(false) }, first = true,
+                subtitle = stringResource(R.string.approval_default_sub),
+                modifier = Modifier.focusHighlightTarget(SettingsFocusKey.AUTONOMOUS).testTag("work-approval-default"),
+            )
+            RadioRow(
+                stringResource(R.string.approval_approved), selected = autonomous,
+                onClick = { onAutonomous(true) },
+                subtitle = stringResource(R.string.approval_approved_sub),
+                modifier = Modifier.testTag("work-autonomous"),
+            )
         }
         GroupCard {
             ListRow(

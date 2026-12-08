@@ -17,6 +17,10 @@
     <string name="dev_group">Cara JHA bekerja</string>
     <string name="dev_autonomy">Mode otonom</string>
     <string name="dev_autonomy_sub">Jika aktif, JHA tidak bertanya bahkan sebelum membayar dan langsung menyelesaikan; jika nonaktif, JHA hanya bertanya sebelum membayar</string>
+    <string name="approval_default">Default</string>
+    <string name="approval_default_sub">Tanya saya sebelum mengirim, membayar, atau tindakan keluar lainnya</string>
+    <string name="approval_approved">Disetujui</string>
+    <string name="approval_approved_sub">Jangan tanya, langsung lakukan (termasuk mengirim pesan)</string>
     <string name="dev_note">Pengaturan ini memengaruhi cara dan kecepatan kerja JHA. Biasanya biarkan di nilai default.</string>
     <string name="dev_grounding">Penentuan posisi visual terverifikasi</string>
     <string name="dev_grounding_sub">Aktifkan setelah model visual %1$s teruji menemukan posisi dengan akurat; jika nonaktif, posisi yang ditandainya perlu bukti lain sebelum JHA mengetuk.</string>

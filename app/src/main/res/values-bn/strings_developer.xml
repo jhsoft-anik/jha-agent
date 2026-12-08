@@ -17,6 +17,10 @@
     <string name="dev_group">জুনিয়র কিভাবে কাজ করে</string>
     <string name="dev_autonomy">স্বায়ত্তশাসিত মোড</string>
     <string name="dev_autonomy_sub">যখন চালু থাকে, জুনিয়র টাকা দেওয়ার আগেও জিজ্ঞাসা করে না এবং শুধু শেষ করে; যখন বন্ধ, এটি শুধুমাত্র অর্থ প্রদানের আগে জিজ্ঞাসা করে</string>
+    <string name="approval_default">ডিফল্ট</string>
+    <string name="approval_default_sub">পাঠানো, পেমেন্ট বা অন্য বাইরের কাজের আগে আমাকে জিজ্ঞেস করো</string>
+    <string name="approval_approved">অনুমোদিত</string>
+    <string name="approval_approved_sub">জিজ্ঞেস না করে সরাসরি করো (মেসেজ পাঠানো সহ)</string>
     <string name="dev_note">এই সুইচগুলি জুনিয়র কীভাবে এবং কত দ্রুত কাজ করে তা প্রভাবিত করে। সাধারণত ডিফল্ট এ ছেড়ে.</string>
     <string name="dev_grounding">ভিশন গ্রাউন্ডিং যাচাই করা হয়েছে</string>
     <string name="dev_grounding_sub">একবার ভিশন মডেল %1$s সঠিকভাবে জিনিসগুলি সনাক্ত করার জন্য পরীক্ষা করা হয়ে গেলে চালু করুন; বন্ধ হলে, জুনিয়র তাদের ট্যাপ করার আগে এটি চিহ্নিত অবস্থানগুলিকে অন্যান্য প্রমাণের প্রয়োজন।</string>

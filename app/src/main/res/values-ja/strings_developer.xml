@@ -17,6 +17,10 @@
     <string name="dev_group">JHA の動き方</string>
     <string name="dev_autonomy">自律モード</string>
     <string name="dev_autonomy_sub">オンにすると、支払い前でも確認せずに最後までやり遂げます。オフのときは、支払い前だけ確認します</string>
+    <string name="approval_default">デフォルト</string>
+    <string name="approval_default_sub">送信や支払いなど、外部への操作の前に確認する</string>
+    <string name="approval_approved">承認済み</string>
+    <string name="approval_approved_sub">確認せずに実行する（メッセージ送信を含む）</string>
     <string name="dev_note">これらのスイッチは、JHA の動き方と速さに影響します。通常はデフォルトのままにしてください。</string>
     <string name="dev_grounding">ビジョンの位置特定を検証済み</string>
     <string name="dev_grounding_sub">ビジョンモデル %1$s で位置を正確に特定できると確認できたらオンにしてください。オフの間は、モデルが示した位置を JHA がタップする前に、別の根拠が必要です。</string>

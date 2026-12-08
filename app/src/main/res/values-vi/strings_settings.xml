@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Ngôn ngữ</string>
+    <string name="chat_language">Ngôn ngữ trò chuyện</string>
+    <string name="chat_language_sub">Ngôn ngữ Junior trả lời trong trò chuyện. Cuộc gọi có cài đặt ngôn ngữ riêng.</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">Đã kết nối</string>
+    <string name="github_connect">Kết nối</string>
+    <string name="github_checking">Đang kiểm tra…</string>
+    <string name="github_disconnect">Ngắt kết nối</string>
+    <string name="github_token_label">Token truy cập cá nhân</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">Được lưu mã hóa trên điện thoại này. Dùng để xác minh tài khoản và được cấp cho tác vụ nền dưới dạng GH_TOKEN.</string>
+    <string name="github_error_bad_token">GitHub đã từ chối token này. Hãy kiểm tra và thử lại.</string>
+    <string name="github_error_network">Hiện không thể kết nối tới GitHub. Kiểm tra kết nối và thử lại.</string>
+    <string name="github_error_unexpected">GitHub phản hồi theo cách không mong đợi. Hãy thử lại.</string>
+    <string name="github_create_token">Tạo token trên GitHub</string>
+    <string name="github_note">Khi đã kết nối, các tác vụ nền có thể dùng git và GitHub API mà không cần hỏi mỗi lần. Ngắt kết nối bất cứ lúc nào để xóa token.</string>
     <string name="language_prompt_title">Ngôn ngữ</string>
     <string name="language_prompt_hint">Chọn ngôn ngữ JHA dùng để suy nghĩ, tường thuật bước và trả lời.</string>
     <string name="language_search_hint">Tìm kiếm ngôn ngữ</string>

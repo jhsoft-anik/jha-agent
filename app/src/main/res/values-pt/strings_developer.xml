@@ -17,6 +17,10 @@
     <string name="dev_group">Como o JHA trabalha</string>
     <string name="dev_autonomy">Modo autônomo</string>
     <string name="dev_autonomy_sub">Ligado, o JHA não pergunta nem antes de pagar e simplesmente conclui; desligado, pergunta apenas antes de pagar</string>
+    <string name="approval_default">Padrão</string>
+    <string name="approval_default_sub">Perguntar antes de enviar, pagar ou outra ação externa</string>
+    <string name="approval_approved">Aprovado</string>
+    <string name="approval_approved_sub">Não perguntar, apenas fazer (incluindo enviar mensagens)</string>
     <string name="dev_note">Estas opções afetam como e com que rapidez o JHA trabalha. Normalmente, deixe nos valores padrão.</string>
     <string name="dev_grounding">Localização visual verificada</string>
     <string name="dev_grounding_sub">Ative depois de testar que o modelo de visão %1$s localiza as coisas com precisão; desligado, as posições que ele marca precisam de outra evidência antes de o JHA tocar nelas.</string>

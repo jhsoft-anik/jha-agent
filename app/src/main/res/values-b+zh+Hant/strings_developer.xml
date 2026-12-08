@@ -17,6 +17,10 @@
     <string name="dev_group">做事方式</string>
     <string name="dev_autonomy">自主模式</string>
     <string name="dev_autonomy_sub">開啟後連付款也不先問你，JHA 直接做完；關著時只有付款先問</string>
+    <string name="approval_default">預設</string>
+    <string name="approval_default_sub">傳送、付款等對外操作前先問我</string>
+    <string name="approval_approved">已核准</string>
+    <string name="approval_approved_sub">不用問,直接做（包括傳訊息）</string>
     <string name="dev_note">這些開關影響 JHA 做事的方式和速度，一般保持預設。</string>
     <string name="dev_grounding">看圖定位已驗證</string>
     <string name="dev_grounding_sub">看圖模型 %1$s 實測過框得準再開啟；關著時，它框出的位置要另有佐證才會去點。</string>

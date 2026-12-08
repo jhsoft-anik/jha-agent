@@ -17,6 +17,10 @@
     <string name="dev_group">نحوهٔ کار جونیور</string>
     <string name="dev_autonomy">حالت خودکار</string>
     <string name="dev_autonomy_sub">وقتی روشن باشد، جونیور حتی پیش از پرداخت هم سؤال نمی‌کند و کار را تمام می‌کند؛ وقتی خاموش باشد، فقط پیش از پرداخت می‌پرسد</string>
+    <string name="approval_default">پیش‌فرض</string>
+    <string name="approval_default_sub">قبل ارسال، پرداخت یا هر اقدام بیرونی دیگری از من بپرس</string>
+    <string name="approval_approved">تأییدشده</string>
+    <string name="approval_approved_sub">نپرس، فقط انجام بده (از جمله ارسال پیام)</string>
     <string name="dev_note">این گزینه‌ها بر نحوه و سرعت کار جونیور تأثیر دارند. معمولاً بهتر است آن‌ها را در حالت پیش‌فرض نگه دارید.</string>
     <string name="dev_grounding">مکان‌یابی تصویری تأیید شده است</string>
     <string name="dev_grounding_sub">پس از آزمایش دقت مدل تصویری %1$s در مکان‌یابی، این گزینه را روشن کنید؛ در حالت خاموش، جونیور پیش از لمس نقاط مشخص‌شده به شواهد دیگری نیاز دارد.</string>

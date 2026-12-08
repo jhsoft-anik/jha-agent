@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">زبان</string>
+    <string name="chat_language">زبان گفتگو</string>
+    <string name="chat_language_sub">زبانی که جونیور در گفتگو به آن پاسخ می‌دهد. تماس‌ها تنظیم زبان جداگانه‌ای دارند.</string>
+    <string name="github_title">GitHub</string>
+    <string name="github_connected">متصل</string>
+    <string name="github_connect">اتصال</string>
+    <string name="github_checking">در حال بررسی…</string>
+    <string name="github_disconnect">قطع اتصال</string>
+    <string name="github_token_label">توکن دسترسی شخصی</string>
+    <string name="github_token_hint">ghp_… or github_pat_…</string>
+    <string name="github_token_sub">به‌صورت رمزنگاری‌شده روی این گوشی ذخیره می‌شود. برای تأیید حسابت استفاده می‌شود و به‌عنوان GH_TOKEN به کارهای پس‌زمینه داده می‌شود.</string>
+    <string name="github_error_bad_token">گیت‌هاب این توکن را رد کرد. آن را بررسی کن و دوباره تلاش کن.</string>
+    <string name="github_error_network">در حال حاضر نمی‌توان به گیت‌هاب رسید. اتصال خود را بررسی کن و دوباره تلاش کن.</string>
+    <string name="github_error_unexpected">گیت‌هاب پاسخ غیرمنتظره‌ای داد. دوباره تلاش کن.</string>
+    <string name="github_create_token">ساخت توکن در گیت‌هاب</string>
+    <string name="github_note">پس از اتصال، کارهای پس‌زمینه می‌توانند بدون پرسیدن در هر بار از git و GitHub API استفاده کنند. هر زمان خواستی اتصال را قطع کن تا توکن حذف شود.</string>
     <string name="language_prompt_title">زبان</string>
     <string name="language_prompt_hint">زبانی را که JHA برای فکر کردن، توضیح مراحل و پاسخ‌ها استفاده می‌کند انتخاب کنید.</string>
     <string name="language_search_hint">جستجوی زبان</string>

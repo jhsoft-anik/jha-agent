@@ -165,6 +165,8 @@ class MainActivity : ComponentActivity() {
     private var requestedCalls by mutableStateOf(false)
     private var requestedCallHistoryId by mutableStateOf<String?>(null)
     private var voiceCallSignal by mutableIntStateOf(0)
+    /** 桌面图标点进来(ACTION_MAIN)的次数:每次都开一个新对话,不回到上次那条。 */
+    private var launcherReset by mutableIntStateOf(0)
     private var requestedCallStandby by mutableStateOf(false)
     private var openTeach by mutableStateOf(false)
     private var requestedSharedDraft by mutableStateOf<SharedDraftRequest?>(null)
@@ -196,6 +198,7 @@ class MainActivity : ComponentActivity() {
         requestedConversation = intent.getStringExtra(EXTRA_OPEN_CONVERSATION)
         requestedCalls = intent.getBooleanExtra(EXTRA_OPEN_CALLS, false)
         requestedCallHistoryId = intent.getStringExtra(EXTRA_CALL_HISTORY_ID)
+        if (intent.action == Intent.ACTION_MAIN) launcherReset++
         takeVoiceCall(intent)
         takeCallStandby(intent)
         takeTeach(intent)
@@ -220,6 +223,7 @@ class MainActivity : ComponentActivity() {
                         store, monitor, ::perform, requestedConversation, { requestedConversation = null },
                         requestedCalls, requestedCallHistoryId, { requestedCalls = false; requestedCallHistoryId = null },
                         voiceCallSignal,
+                        launcherReset,
                         requestedSharedDraft,
                         onSharedDraftOpened = { accepted, draft ->
                             requestedSharedDraft = null
@@ -250,6 +254,8 @@ class MainActivity : ComponentActivity() {
         }
         val app = application as MikaApp
         shareJob?.cancel()
+        // 从桌面图标再次点进来:开新对话(通知、小部件、语音入口走的都是别的 intent,不受影响)。
+        if (intent.action == Intent.ACTION_MAIN) launcherReset++
         requestedConversation = intent.getStringExtra(EXTRA_OPEN_CONVERSATION)
         requestedCalls = intent.getBooleanExtra(EXTRA_OPEN_CALLS, false)
         requestedCallHistoryId = intent.getStringExtra(EXTRA_CALL_HISTORY_ID)
@@ -541,6 +547,8 @@ private fun MikaRoot(
     requestedCallHistoryId: String?,
     onCallsOpened: () -> Unit,
     voiceCallSignal: Int,
+    /** 从桌面图标点进来开新对话的信号(每次点加一)。 */
+    launcherReset: Int = 0,
     sharedDraft: SharedDraftRequest?,
     onSharedDraftOpened: (Boolean, SharedDraft) -> Unit,
     openTeach: Boolean,
@@ -644,6 +652,13 @@ private fun MikaRoot(
     val mirrorEnabled by app.updateMirrors.enabled.collectAsState()
     val mirrors by app.updateMirrors.mirrors.collectAsState()
     val mirrorScope = rememberCoroutineScope()
+    // 从桌面图标进来:每次都开新对话回到对话页(旧对话还在抽屉里,进行中的任务继续在后台跑)。
+    LaunchedEffect(launcherReset) {
+        if (launcherReset > 0 && requestedConversation == null && onboarding == null) {
+            app.chat.newConversation()
+            nav.reset()
+        }
+    }
     LaunchedEffect(requestedConversation) {
         if (requestedConversation != null) {
             if (requestedConversation == "personal-main") nav.show(Route.Personal)
@@ -858,7 +873,7 @@ private fun MikaRoot(
                     // 大按钮模式(给长辈):盖住聊天页先显示几个特大按钮;更新弹窗在后面画,仍在最上层。
                     val murubbiFlags = remember { com.jhsoft.jha.settings.FeatureFlags.get(context) }
                     val murubbiMode by murubbiFlags.murubbiModeChanges().collectAsState(initial = murubbiFlags.murubbiMode())
-                    var murubbiHome by remember { mutableStateOf(true) }
+                    var murubbiHome by remember(launcherReset) { mutableStateOf(true) }
                     if (murubbiMode && route == Route.Chat) {
                         if (murubbiHome) {
                             MurubbiHome(

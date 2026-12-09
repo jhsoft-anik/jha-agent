@@ -140,7 +140,7 @@ internal fun LazyListScope.exchange(
     ex.draft?.takeIf(String::isNotBlank)?.let { draft -> item("d$index") { DraftText(draft, ex.waitingForModel) } }
     item("r$index") {
         val context = androidx.compose.ui.platform.LocalContext.current
-        val recover = androidx.compose.runtime.remember(ex.goal, index, recoverCheck) {
+        val recover: (Boolean) -> Unit = androidx.compose.runtime.remember(ex.goal, index, recoverCheck) {
             { resume: Boolean ->
                 val label = if (resume) com.jhsoft.jha.R.string.chat_resume_request else com.jhsoft.jha.R.string.chat_restart_request
                 vm.send(context.getString(label, ex.goal), recoverCheck)

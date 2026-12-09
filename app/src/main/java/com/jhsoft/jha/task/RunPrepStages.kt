@@ -2,6 +2,7 @@ package com.jhsoft.jha.task
 
 import com.jhsoft.jha.cap.sandbox.SandboxDirs
 import android.util.Log
+import com.jhsoft.jha.AssistantExtras
 import com.jhsoft.jha.MikaApp
 import com.jhsoft.jha.i18n.AppLanguage
 import com.jhsoft.jha.core.agent.SystemPrompt

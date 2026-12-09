@@ -28,6 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 新仓库从 run 1 重新计数;版本号接着旧仓库的 47 往后走(+100),保证比已装的更新。
+      # (GitHub 表达式不支持 run_number + 100 这种算术,所以在这里用 shell 算好放进 env。)
+      - name: Compute build number
+        if: ${{ !inputs.update_snapshots }}
+        run: echo "BUILD_NUM=$(( ${{ github.run_number }} + 100 ))" >> "$GITHUB_ENV"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -123,7 +129,7 @@ jobs:
           ORG_GRADLE_PROJECT_jhaStorePassword: ${{ secrets.JHA_KEYSTORE_PASSWORD }}
           ORG_GRADLE_PROJECT_jhaKeyAlias: ${{ secrets.JHA_KEY_ALIAS }}
           ORG_GRADLE_PROJECT_jhaKeyPassword: ${{ secrets.JHA_KEY_PASSWORD }}
-          JHA_BUILD_NUMBER: ${{ github.run_number + 100 }}
+          JHA_BUILD_NUMBER: ${{ env.BUILD_NUM }}
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Collect APK
@@ -155,12 +161,12 @@ jobs:
           set -euo pipefail
           prev=$(gh api "repos/${{ github.repository }}/tags?per_page=100" --jq '[.[].name | select(startswith("build-"))] | first // ""')
           {
-            echo "What's changed in build ${{ github.run_number + 100 }}:"
+            echo "What's changed in build ${{ env.BUILD_NUM }}:"
             echo
             if [ -n "$prev" ]; then
               gh api "repos/${{ github.repository }}/compare/$prev...${{ github.sha }}" --jq '.commits[].commit.message | split("\n")[0] | "- " + .' | head -40
               echo
-              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...build-${{ github.run_number + 100 }}"
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...build-${{ env.BUILD_NUM }}"
             else
               git log -30 --pretty=format:'- %s'
             fi
@@ -171,8 +177,8 @@ jobs:
         if: ${{ !inputs.update_snapshots }}
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number + 100 }}
-          name: JHA build ${{ github.run_number + 100 }}
+          tag_name: build-${{ env.BUILD_NUM }}
+          name: JHA build ${{ env.BUILD_NUM }}
           prerelease: true
           body_path: release-notes.md
           files: jha-agent-debug.apk

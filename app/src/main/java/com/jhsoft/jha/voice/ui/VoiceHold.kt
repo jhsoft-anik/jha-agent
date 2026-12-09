@@ -259,6 +259,7 @@ internal object VoiceCopy {
             else -> tr(R.string.voice_provider_failed, why.error.message.orEmpty())
         }
         SpeechFailure.NoPermission -> tr(R.string.voice_permission_title)
+        SpeechFailure.VoiceNotRecognized -> tr(R.string.voiceprint_not_recognized)
         is SpeechFailure.ServiceNoPermission -> tr(R.string.voice_service_permission_title)
         is SpeechFailure.Unavailable -> tr(R.string.voice_unavailable_title)
     }

@@ -35,6 +35,9 @@ import kotlin.coroutines.EmptyCoroutineContext
 private sealed interface Heard {
     data class Text(val text: String) : Heard
     data class Failed(val error: Throwable?) : Heard
+
+    /** 声纹没过:这句不进大脑,回复里只说「没认出声音」。 */
+    data object Rejected : Heard
 }
 
 /**
@@ -63,6 +66,9 @@ class CascadeVoiceSession internal constructor(
     private val chunkMs: Int = 100,
     private val maxFailures: Int = 3,
     meter: ConversationMeter? = null,
+    /** 声纹门(应用内通话才有):一段话的音频 → 是不是登记过的人;null = 不验。 */
+    private val voiceprintGate: (suspend (ShortArray) -> Boolean)? = null,
+    private val voiceprintRejectionText: String = "",
 ) : CallRealtimeSession {
     /** Synthesized speech: 16-bit mono PCM at [sampleRate]. */
     class PcmAudioOut(val pcm: ByteArray, val sampleRate: Int)
@@ -227,7 +233,18 @@ class CascadeVoiceSession internal constructor(
             try {
                 session.events.collect { event ->
                     when (event) {
-                        is SpeechEvent.Final -> heard.complete(Heard.Text(event.text.trim()))
+                        is SpeechEvent.Final -> {
+                            val text = event.text.trim()
+                            val gate = voiceprintGate
+                            if (gate != null && text.isNotEmpty()) {
+                                val audio = feed.stop()
+                                val accepted = if (audio.size < com.jhsoft.jha.voice.VoiceprintGateSession.MIN_AUDIO_SAMPLES) true
+                                    else runCatching { gate(audio) }.getOrDefault(false)
+                                heard.complete(if (accepted) Heard.Text(text) else Heard.Rejected)
+                            } else {
+                                heard.complete(Heard.Text(text))
+                            }
+                        }
                         is SpeechEvent.Failed -> heard.complete(Heard.Failed(failureOf(event.why)))
                         else -> Unit
                     }
@@ -285,6 +302,13 @@ class CascadeVoiceSession internal constructor(
             is Heard.Failed -> {
                 emit(VolcRealtimeEvent.UserTranscriptionFailed)
                 return fatal(result.error)
+            }
+            is Heard.Rejected -> {
+                // 没认出是登记过的人:不进大脑,只说一声,继续听(还可能是主人在场,重说一次就好)。
+                if (current && voiceprintRejectionText.isNotBlank()) {
+                    startReply { it.say(voiceprintRejectionText) }
+                }
+                return false
             }
             is Heard.Text -> {
                 failures.set(0)

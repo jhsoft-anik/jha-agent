@@ -43,6 +43,8 @@ sealed interface SpeechFailure {
     data class ServiceNoPermission(val service: SpeechServiceTarget) : SpeechFailure
     data class Provider(val error: Exception) : SpeechFailure
     data class Unavailable(val why: SpeechEngineSpec.Why) : SpeechFailure
+    /** 声纹没过:说话的不是登记过的人,文字已丢弃(见 VoiceprintGateSession)。 */
+    data object VoiceNotRecognized : SpeechFailure
 }
 
 interface SpeechSession {

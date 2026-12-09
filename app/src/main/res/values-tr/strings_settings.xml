@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Dil</string>
+    <string name="voiceprint_title">Ses izi</string>
+    <string name="voiceprint_sub">JHA yalnızca kayıtlı sesleri dinler (siz ve aileniz). Diğer sesler “ses tanınmadı” alır ve hiçbir şey gönderilmez.</string>
+    <string name="voiceprint_enable">Yalnızca sesim (ses izi açık)</string>
+    <string name="voiceprint_chill">Rahat</string>
+    <string name="voiceprint_chill_sub">Geçmesi daha kolay, gürültüde bile</string>
+    <string name="voiceprint_normal">Normal</string>
+    <string name="voiceprint_normal_sub">Günlük kullanım için dengeli</string>
+    <string name="voiceprint_strict">Katı</string>
+    <string name="voiceprint_strict_sub">Daha katı: yanlış kabul azalır, gürültüde sizi reddedebilir</string>
+    <string name="voiceprint_need_enroll">Önce bir ses ekleyin — aşağıdaki üç satırı kaydedin, sonra açın.</string>
+    <string name="voiceprint_voices">Kayıtlı sesler</string>
+    <string name="voiceprint_none">Henüz ses yok</string>
+    <string name="voiceprint_delete">Sil</string>
+    <string name="voiceprint_add">Ses ekle</string>
+    <string name="voiceprint_add_sub">Her satırı bir kez sesli okuyun. Sessiz oda, telefon ağzınıza yakın.</string>
+    <string name="voiceprint_name_hint">Kimin sesi? (ör. ben, baba, anne)</string>
+    <string name="voiceprint_phrase_1">Adım Junior, bu telefondan konuşuyorum.</string>
+    <string name="voiceprint_phrase_2">Yarın sabah yedide bana hatırlat.</string>
+    <string name="voiceprint_phrase_3">Bugün hava çok güzel, yürüyüşe çıkalım.</string>
+    <string name="voiceprint_recorded">Kaydedildi</string>
+    <string name="voiceprint_record">Kaydet</string>
+    <string name="voiceprint_stop">Durdur</string>
+    <string name="voiceprint_save">Bu sesi kaydet</string>
+    <string name="voiceprint_test">Sesimi test et</string>
+    <string name="voiceprint_test_sub">Dokun, bir cümle söyle ve eşleşme puanını gör.</string>
+    <string name="voiceprint_score">%1$s · %2$d%% eşleşme</string>
+    <string name="voiceprint_not_recognized">Ses tanınmadı</string>
+    <string name="voiceprint_note">Ses izleri bu telefonda kalır ve yalnızca kimin konuştuğunu kontrol etmek için kullanılır. Telefon aramaları kontrol edilmez — karşı tarafın başka biri olması beklenir. Kayıtlı bir sesin kaydı yine de geçebilir, bu yüzden bunu parola değil rahatlık olarak görün.</string>
     <string name="hotword_title">Uyandırma sözcüğü: Junior de</string>
     <string name="hotword_sub">Açıkken JHA cihazda Junior sözcüğünü dinler ve sesli arama açar. Yalnızca o sözcük dinlenir ve dinlerken bir bildirim kalır.</string>
     <string name="hotword_notification_title">Junior dinliyor</string>

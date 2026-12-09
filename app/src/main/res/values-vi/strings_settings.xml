@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Ngôn ngữ</string>
+    <string name="voiceprint_title">Dấu vân giọng</string>
+    <string name="voiceprint_sub">JHA chỉ lắng nghe những giọng đã đăng ký (bạn và gia đình). Giọng khác sẽ nhận «không nhận diện được giọng» và không gửi gì.</string>
+    <string name="voiceprint_enable">Chỉ giọng của tôi (dấu vân bật)</string>
+    <string name="voiceprint_chill">Dễ tính</string>
+    <string name="voiceprint_chill_sub">Dễ qua hơn, kể cả khi ồn</string>
+    <string name="voiceprint_normal">Thường</string>
+    <string name="voiceprint_normal_sub">Cân bằng cho dùng hằng ngày</string>
+    <string name="voiceprint_strict">Nghiêm ngặt</string>
+    <string name="voiceprint_strict_sub">Nghiêm hơn: ít chấp nhận nhầm hơn, có thể từ chối bạn khi ồn</string>
+    <string name="voiceprint_need_enroll">Hãy đăng ký giọng trước — ghi ba câu dưới đây, rồi bật lên.</string>
+    <string name="voiceprint_voices">Giọng đã đăng ký</string>
+    <string name="voiceprint_none">Chưa có giọng nào</string>
+    <string name="voiceprint_delete">Xóa</string>
+    <string name="voiceprint_add">Thêm giọng</string>
+    <string name="voiceprint_add_sub">Đọc to mỗi câu một lần. Phòng yên tĩnh, điện thoại gần miệng.</string>
+    <string name="voiceprint_name_hint">Giọng của ai? (vd: tôi, bố, mẹ)</string>
+    <string name="voiceprint_phrase_1">Tên tôi là Junior, tôi đang nói từ điện thoại này.</string>
+    <string name="voiceprint_phrase_2">Nhắc tôi lúc bảy giờ sáng mai nhé.</string>
+    <string name="voiceprint_phrase_3">Hôm nay thời tiết rất đẹp, đi dạo thôi.</string>
+    <string name="voiceprint_recorded">Đã ghi</string>
+    <string name="voiceprint_record">Ghi âm</string>
+    <string name="voiceprint_stop">Dừng</string>
+    <string name="voiceprint_save">Lưu giọng này</string>
+    <string name="voiceprint_test">Kiểm tra giọng của tôi</string>
+    <string name="voiceprint_test_sub">Chạm, nói một câu và xem điểm khớp.</string>
+    <string name="voiceprint_score">%1$s · khớp %2$d%%</string>
+    <string name="voiceprint_not_recognized">Không nhận diện được giọng</string>
+    <string name="voiceprint_note">Dấu vân giọng chỉ ở trên điện thoại này và chỉ dùng để kiểm tra người nói. Cuộc gọi điện thoại không được kiểm tra — đầu dây bên kia được cho là người khác. Bản ghi giọng đã đăng ký vẫn có thể qua được, vì vậy hãy coi đây là tiện lợi, không phải mật khẩu.</string>
     <string name="hotword_title">Từ đánh thức: nói Junior</string>
     <string name="hotword_sub">Khi bật, JHA lắng nghe trên máy từ Junior và mở cuộc gọi thoại. Chỉ lắng nghe từ đó, và thông báo hiển thị trong khi lắng nghe.</string>
     <string name="hotword_notification_title">Junior đang lắng nghe</string>

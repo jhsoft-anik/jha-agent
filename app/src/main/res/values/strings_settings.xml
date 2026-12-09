@@ -1,6 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Language</string>
+    <string name="voiceprint_title">Voiceprint</string>
+    <string name="voiceprint_sub">JHA only listens to enrolled voices (you and family). Other voices get a “voice not recognized” and nothing is sent.</string>
+    <string name="voiceprint_enable">Only my voice (voiceprint on)</string>
+    <string name="voiceprint_chill">Chill</string>
+    <string name="voiceprint_chill_sub">Easier to pass, even in noise</string>
+    <string name="voiceprint_normal">Normal</string>
+    <string name="voiceprint_normal_sub">Balanced for everyday use</string>
+    <string name="voiceprint_strict">Strict</string>
+    <string name="voiceprint_strict_sub">Stricter: fewer false accepts, may reject you in noise</string>
+    <string name="voiceprint_need_enroll">Add a voice first — record the three lines below, then turn this on.</string>
+    <string name="voiceprint_voices">Enrolled voices</string>
+    <string name="voiceprint_none">No voices yet</string>
+    <string name="voiceprint_delete">Delete</string>
+    <string name="voiceprint_add">Add a voice</string>
+    <string name="voiceprint_add_sub">Read each line aloud once. Quiet room, phone close to your mouth.</string>
+    <string name="voiceprint_name_hint">Whose voice? (e.g. Me, Dad, Mom)</string>
+    <string name="voiceprint_phrase_1">My name is Junior, I am speaking from this phone.</string>
+    <string name="voiceprint_phrase_2">Please remind me about tomorrow morning at seven.</string>
+    <string name="voiceprint_phrase_3">The weather today is very nice, let us go for a walk.</string>
+    <string name="voiceprint_recorded">Recorded</string>
+    <string name="voiceprint_record">Record</string>
+    <string name="voiceprint_stop">Stop</string>
+    <string name="voiceprint_save">Save this voice</string>
+    <string name="voiceprint_test">Test my voice</string>
+    <string name="voiceprint_test_sub">Tap, speak a sentence, and see the match score.</string>
+    <string name="voiceprint_score">%1$s · %2$d%% match</string>
+    <string name="voiceprint_not_recognized">Voice not recognized</string>
+    <string name="voiceprint_note">Voiceprints stay on this phone and are only used to check who is speaking. Phone calls are not checked — the other side is expected to be someone else. A recording of an enrolled voice could still pass, so treat this as convenience, not a password.</string>
     <string name="hotword_title">Wake word: say Junior</string>
     <string name="hotword_sub">When on, JHA listens on-device for the word Junior and opens a voice call. Only that word is listened for, and a notification stays while listening.</string>
     <string name="hotword_notification_title">Junior is listening</string>

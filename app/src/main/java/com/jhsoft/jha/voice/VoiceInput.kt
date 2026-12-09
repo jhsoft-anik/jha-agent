@@ -19,6 +19,7 @@ import com.jhsoft.jha.voice.model.VoiceModelError
 import com.jhsoft.jha.voice.model.adapters.SttHooks
 import com.jhsoft.jha.voice.ondevice.OnDeviceAuto
 import com.jhsoft.jha.voice.ondevice.OnDeviceCatalog
+import com.jhsoft.jha.voiceprint.VoiceprintStore
 import kotlinx.coroutines.CancellationException
 
 /** 界面(输入栏、悬浮胶囊)拿语音会话的地方;App 里是 [VoiceInput],界面测试换成假的。 */
@@ -45,6 +46,7 @@ class VoiceInput(
     private val autoPack: (speechTag: String?) -> String? = { tag -> OnDeviceAuto.installedPack(voiceModels, tag) },
     /** 没指定识别语言时用的语言:跟 App 界面语言。 */
     private val appSpeechTag: () -> String = { SystemSpeech.speechTag(AppLanguage.current(context)) },
+    private val voiceprintStore: () -> VoiceprintStore = { VoiceprintStore.get(context) },
 ) : VoiceSource {
     private val context = context.applicationContext
 
@@ -122,7 +124,13 @@ class VoiceInput(
             SttSelection.Off -> return FailedSession(SpeechFailure.Unavailable(SpeechEngineSpec.Why.Off))
             is SttSelection.Model -> selection.ref
         }
+        // 声纹开着时:模型路经分流录音器拿到音频验声纹;系统路拿不到链内音频,平行录一份(录不到放行)。
+        val vpStore = voiceprintStore()
+        val vpEnforced = vpStore.snapshot().enforced
+        var vpCapture: VoiceprintCapture? = null
+        var vpParallel: ParallelCapture? = null
         val hooks = if (ref == SttSelectionController.SYSTEM_STT_REF) {
+            if (vpEnforced) vpParallel = ParallelCapture().also { it.start() }
             SttHooks(
                 onNoResponse = settings::noteSystemSilent,
                 onAnswered = settings::noteSystemAnswered,
@@ -131,16 +139,32 @@ class VoiceInput(
                 compatibility = systemCompatibility(),
                 serviceWithoutMic = { named, onDevice -> SpeechServiceMic.missing(context, named, onDevice) },
             )
+        } else if (vpEnforced) {
+            val capture = VoiceprintCapture()
+            vpCapture = capture
+            SttHooks(recorder = TeeRecorder(PcmRecorder(streaming = true), capture))
         } else {
             SttHooks()
         }
         return try {
             // 自动不用备援链:它自己在自带识别和语音包之间挑
             val backups = if (selection == SttSelection.Auto) emptyList() else voiceModels.stt.backupsFor(ref)
-            voiceModels.stt.start(context, ref, tag, hooks, backups)
+            val session = voiceModels.stt.start(context, ref, tag, hooks, backups)
+            val parallel = vpParallel
+            val capture = vpCapture
+            when {
+                parallel != null -> VoiceprintGateSession(
+                    session, vpStore, parallel::snapshot,
+                    allowWhenNoAudio = true, audioUsable = parallel::usable, onTeardown = parallel::cancel,
+                )
+                capture != null -> VoiceprintGateSession(session, vpStore, capture::snapshot)
+                else -> session
+            }
         } catch (error: CancellationException) {
+            vpParallel?.cancel()
             throw error
         } catch (error: Exception) {
+            vpParallel?.cancel()
             FailedSession(SpeechFailure.Provider(VoiceModelError.from(error)))
         }
     }
@@ -152,37 +176,59 @@ class VoiceInput(
             return FailedSession(SpeechFailure.NoPermission)
         }
         val tag = language ?: SystemSpeech.speechTag(AppLanguage.current(context))
+        // 声纹(同迁移路):开了就经分流录音器拿音频,系统路平行录一份。
+        val vpStore = voiceprintStore()
+        val vpEnforced = vpStore.snapshot().enforced
+        fun tee(streaming: Boolean, unbounded: Boolean = false): Pair<StreamingRecorder, VoiceprintCapture?> {
+            val recorder: StreamingRecorder = PcmRecorder(streaming = streaming, unbounded = unbounded)
+            if (!vpEnforced) return recorder to null
+            val capture = VoiceprintCapture()
+            return TeeRecorder(recorder, capture) to capture
+        }
+        fun gate(session: SpeechSession, capture: VoiceprintCapture?): SpeechSession =
+            if (capture == null) session else VoiceprintGateSession(session, vpStore, capture::snapshot)
         return when (spec) {
             is SpeechEngineSpec.Doubao -> {
                 val credentials = settings.doubaoCredentials()
                     ?: return FailedSession(SpeechFailure.Unavailable(SpeechEngineSpec.Why.DoubaoNotConfigured))
-                DoubaoSpeech(PcmRecorder(streaming = true), { DoubaoTransport().connect(credentials, spec.resourceId) })
+                val (recorder, capture) = tee(streaming = true)
+                gate(DoubaoSpeech(recorder, { DoubaoTransport().connect(credentials, spec.resourceId) }), capture)
             }
-            is SpeechEngineSpec.FunAsr -> LiveSpeech(PcmRecorder(streaming = true, unbounded = true), FunAsrProtocol(spec.language), { LiveAsrTransport().connect(spec.url) })
+            is SpeechEngineSpec.FunAsr -> {
+                val (recorder, capture) = tee(streaming = true, unbounded = true)
+                gate(LiveSpeech(recorder, FunAsrProtocol(spec.language), { LiveAsrTransport().connect(spec.url) }), capture)
+            }
             is SpeechEngineSpec.Bailian -> {
                 val key = settings.bailianKey(spec.region)
                     ?: return FailedSession(SpeechFailure.Unavailable(SpeechEngineSpec.Why.BailianNotConfigured))
-                LiveSpeech(PcmRecorder(streaming = true, unbounded = true), BailianProtocol(spec.model, spec.language), {
+                val (recorder, capture) = tee(streaming = true, unbounded = true)
+                gate(LiveSpeech(recorder, BailianProtocol(spec.model, spec.language), {
                     LiveAsrTransport().connect(spec.region.endpoint(spec.workspace), mapOf("Authorization" to "Bearer $key"))
-                })
+                }), capture)
             }
             is SpeechEngineSpec.System -> {
                 val compatibility = SystemSpeech.serviceCompatibility()
-                SystemSpeechSession(
+                val parallel = if (vpEnforced) ParallelCapture().also { it.start() } else null
+                val session = SystemSpeechSession(
                     context, spec.onDevice, tag,
                     onNoResponse = settings::noteSystemSilent, onAnswered = settings::noteSystemAnswered,
                     attempts = SystemSpeech.attempts(context, settings.systemService, compatibility),
                     compatibility = compatibility,
                     serviceWithoutMic = { named, onDevice -> SpeechServiceMic.missing(context, named, onDevice) },
                 )
+                if (parallel == null) session else VoiceprintGateSession(
+                    session, vpStore, parallel::snapshot,
+                    allowWhenNoAudio = true, audioUsable = parallel::usable, onTeardown = parallel::cancel,
+                )
             }
             is SpeechEngineSpec.Provider -> {
                 val iso = SystemSpeech.isoCode(tag)
-                ProviderSpeech(PcmRecorder(), { wav ->
+                val (recorder, capture) = tee(streaming = false)
+                gate(ProviderSpeech(recorder, { wav ->
                     val provider = providers.provider(spec.provider.id)
                         ?: throw ModelError.BadResponse(tr(R.string.voice_unavailable_provider_gone))
                     transcriber(provider).transcribe(provider, providers.providerKey(provider.id), spec.model, spec.method, wav, iso)
-                })
+                }), capture)
             }
             is SpeechEngineSpec.Unavailable -> FailedSession(SpeechFailure.Unavailable(spec.why))
             // Vendor and on-device recognition exist only in the catalog path; the legacy path never resolves to them.

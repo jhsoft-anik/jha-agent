@@ -102,15 +102,31 @@ class HotwordService : Service() {
             }
             recorder.startRecording()
             val frame = ShortArray(FRAME_SAMPLES)
+            // 最近几秒音频留一份:唤醒词响了要先验是不是登记过的人(声纹开了才验)。
+            val capture = com.jhsoft.jha.voice.VoiceprintCapture()
+            val voiceprints = com.jhsoft.jha.voiceprint.VoiceprintStore.get(this)
             while (running.get()) {
                 val read = recorder.read(frame, 0, frame.size)
                 if (read <= 0) continue
+                capture.offer(frame.copyOf(read))
                 val floats = FloatArray(read) { frame[it] / 32768f }
                 liveStream.acceptWaveform(floats, SAMPLE_RATE)
                 while (spotter.isReady(liveStream) && running.get()) {
                     spotter.decode(liveStream)
                     val result = spotter.getResult(liveStream)
                     if (result.keyword.isNotBlank()) {
+                        if (voiceprints.snapshot().enforced) {
+                            val audio = capture.snapshot()
+                            val accepted = audio.size < com.jhsoft.jha.voice.VoiceprintGateSession.MIN_AUDIO_SAMPLES ||
+                                runCatching { voiceprints.accept(audio) }.getOrDefault(false)
+                            if (!accepted) {
+                                Log.i(TAG, "hotword rejected by voiceprint")
+                                notifyRejected()
+                                spotter.reset(liveStream)
+                                capture.clear()
+                                continue
+                            }
+                        }
                         Log.i(TAG, "hotword detected: ${result.keyword}")
                         onDetected()
                         return
@@ -127,6 +143,17 @@ class HotwordService : Service() {
             running.set(false)
             stopSelf()
         }
+    }
+
+    /** 声纹没过:发一条小通知说没认出,不开语音通话,继续听。 */
+    private fun notifyRejected() {
+        val manager = getSystemService(NotificationManager::class.java)
+        val notification = Notification.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(tr(R.string.voiceprint_not_recognized))
+            .setAutoCancel(true)
+            .build()
+        runCatching { manager.notify(7921, notification) }
     }
 
     private fun onDetected() {

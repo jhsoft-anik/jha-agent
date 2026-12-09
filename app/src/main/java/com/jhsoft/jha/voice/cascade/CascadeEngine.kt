@@ -141,6 +141,11 @@ class CascadeEngine(
         val brain = LlmBrain(think, system, tools, background = background, log = { Log.w(TAG, it) }, recordRequest = use == CallUse.InApp)
         brain.seed(prior)
         val s = selections
+        // 声纹门只管应用内通话(自己对着手机说话);AI 电话那头本来就是别人,不验。
+        val voiceprints = com.jhsoft.jha.voiceprint.VoiceprintStore.get(context)
+        val voiceGate: (suspend (ShortArray) -> Boolean)? = if (use == CallUse.InApp && voiceprints.snapshot().enforced) {
+            { audio -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { voiceprints.accept(audio) } }
+        } else null
         return CascadeVoiceSession(
             brain = brain,
             listen = { feed -> environment.stt.start(context, listen, language, SttHooks(recorder = feed), listenBackups) },
@@ -153,6 +158,8 @@ class CascadeEngine(
             silenceMs = s.silenceMs.coerceIn(VoiceSelections.MIN_SILENCE_MS, VoiceSelections.MAX_SILENCE_MS),
             bargeIn = s.bargeIn,
             meter = meter,
+            voiceprintGate = voiceGate,
+            voiceprintRejectionText = if (voiceGate != null) com.jhsoft.jha.i18n.tr(com.jhsoft.jha.R.string.voiceprint_not_recognized) else "",
         )
     }
 

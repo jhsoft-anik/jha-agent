@@ -123,7 +123,7 @@ jobs:
           ORG_GRADLE_PROJECT_jhaStorePassword: ${{ secrets.JHA_KEYSTORE_PASSWORD }}
           ORG_GRADLE_PROJECT_jhaKeyAlias: ${{ secrets.JHA_KEY_ALIAS }}
           ORG_GRADLE_PROJECT_jhaKeyPassword: ${{ secrets.JHA_KEY_PASSWORD }}
-          JHA_BUILD_NUMBER: ${{ github.run_number }}
+          JHA_BUILD_NUMBER: ${{ github.run_number + 100 }}
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Collect APK
@@ -155,12 +155,12 @@ jobs:
           set -euo pipefail
           prev=$(gh api "repos/${{ github.repository }}/tags?per_page=100" --jq '[.[].name | select(startswith("build-"))] | first // ""')
           {
-            echo "What's changed in build ${{ github.run_number }}:"
+            echo "What's changed in build ${{ github.run_number + 100 }}:"
             echo
             if [ -n "$prev" ]; then
               gh api "repos/${{ github.repository }}/compare/$prev...${{ github.sha }}" --jq '.commits[].commit.message | split("\n")[0] | "- " + .' | head -40
               echo
-              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...build-${{ github.run_number }}"
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...build-${{ github.run_number + 100 }}"
             else
               git log -30 --pretty=format:'- %s'
             fi
@@ -171,8 +171,8 @@ jobs:
         if: ${{ !inputs.update_snapshots }}
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: JHA build ${{ github.run_number }}
+          tag_name: build-${{ github.run_number + 100 }}
+          name: JHA build ${{ github.run_number + 100 }}
           prerelease: true
           body_path: release-notes.md
           files: jha-agent-debug.apk

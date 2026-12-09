@@ -1,7 +1,7 @@
 package com.jhsoft.jha.settings.ui
 
 /** 设置里能进入的子页面;[Home] 是设置首页,[Advanced] 集中放置连接、维护和工程能力。 */
-internal enum class SettingsPage { Home, Advanced, AppAccess, SmsLogin, PhoneOps, Calls, Wechat, Telegram, Discord, Slack, DuringWork, AppPace, Capsule, CapsuleEntries, Language, Notifications, Recommendations, Checklists, Workflows, Sandbox, Plugins, EnvVars, GitHub, Recovery, SelfCheck, ComputerAccess, McpServers, Root, Developer, DeviceDirectories, RunStats, Proactive, Backup, Pause }
+internal enum class SettingsPage { Home, Advanced, AppAccess, SmsLogin, PhoneOps, Calls, Wechat, Telegram, Discord, Slack, DuringWork, AppPace, Capsule, CapsuleEntries, Language, Notifications, Recommendations, Checklists, Workflows, Sandbox, Plugins, EnvVars, GitHub, Voiceprint, Recovery, SelfCheck, ComputerAccess, McpServers, Root, Developer, DeviceDirectories, RunStats, Proactive, Backup, Pause }
 
 /**
  * 子页的上一层。顶栏返回按钮和系统返回键都按这张表走,不要在各子页各记一遍——
@@ -16,7 +16,7 @@ internal fun SettingsPage.parent(): SettingsPage = when (this) {
     SettingsPage.AppPace -> SettingsPage.DuringWork
     SettingsPage.CapsuleEntries -> SettingsPage.Capsule
     SettingsPage.Checklists, SettingsPage.Workflows -> SettingsPage.Recommendations
-    SettingsPage.Sandbox, SettingsPage.Plugins, SettingsPage.EnvVars, SettingsPage.GitHub, SettingsPage.Recovery,
+    SettingsPage.Sandbox, SettingsPage.Plugins, SettingsPage.EnvVars, SettingsPage.GitHub, SettingsPage.Voiceprint, SettingsPage.Recovery,
     SettingsPage.ComputerAccess, SettingsPage.McpServers, SettingsPage.Root, SettingsPage.Developer -> SettingsPage.Advanced
     SettingsPage.SelfCheck -> SettingsPage.Recovery
     SettingsPage.DeviceDirectories, SettingsPage.RunStats -> SettingsPage.Developer

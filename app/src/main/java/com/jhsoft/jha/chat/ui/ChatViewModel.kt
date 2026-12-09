@@ -405,12 +405,18 @@ class ChatViewModel(
         scope.launch { generatedPhotos.collect { if (session.ownTask()) live.onPhotos(it) } }
         scope.launch { generatedVideos.collect { if (session.ownTask()) live.onVideos(it) } }
         scope.launch { generatedMiniApps.collect { if (session.ownTask()) live.onMiniApps(it) } }
-        scope.launch { runNotes.collect { notes -> _ui.update { ui -> ui.copy(exchanges = ui.exchanges.map { session.withNotes(it, notes) }) } } }
+        scope.launch { runNotes.collect { notes -> _ui.update { ui ->
+            val mapped = ui.exchanges.map { session.withNotes(it, notes) }
+            if (mapped == ui.exchanges) ui else ui.copy(exchanges = mapped)
+        } } }
         scope.launch { activities.collect { if (session.ownTask()) live.onActivities(it) } }
         scope.launch { steers.collect { if (session.ownTask()) live.onSteers(it) } }
         // 任务登记进任务列表(原话可以取了)可能晚于它的第一个状态:那时接上的那一问一答补上原话
         scope.launch { activeConversations.collect { live.fillGoal() } }
-        scope.launch { summarizing.collect { set -> _ui.update { ui -> ui.copy(exchanges = ui.exchanges.map { session.withSummarizing(it, set) }) } } }
+        scope.launch { summarizing.collect { set -> _ui.update { ui ->
+            val mapped = ui.exchanges.map { session.withSummarizing(it, set) }
+            if (mapped == ui.exchanges) ui else ui.copy(exchanges = mapped)
+        } } }
         mainModels?.let { catalog -> scope.launch { catalog.changes.collect { refreshMainModel() } } }
         // 分享附件有私有副本,可以恢复;只把当前对话那份放到输入框,其余留在各自草稿里。
         sharedDrafts?.readAll()?.forEach { draft ->

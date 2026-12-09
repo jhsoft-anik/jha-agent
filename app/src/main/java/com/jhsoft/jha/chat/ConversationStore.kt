@@ -205,6 +205,11 @@ class ConversationStore(
     private data class FirstMessage(val modified: Long, val size: Long, val text: String?)
     private val firstMessages = mutableMapOf<String, FirstMessage>()
 
+    /** Whole-file parse cache keyed by (path, mtime, size): repeated reads of an unchanged conversation skip the JSON parse. */
+    private data class ReadCacheEntry(val modified: Long, val size: Long, val records: List<Pair<Turn, List<SharedFile>>>)
+    private val readCacheLock = Any()
+    private val readCache = LinkedHashMap<String, ReadCacheEntry>(16, 0.75f, true)
+
     private fun firstMessage(f: File): String? {
         if (!f.isFile) return null
         val modified = f.lastModified()
@@ -786,7 +791,23 @@ class ConversationStore(
     }
 
     /** 读不懂(不是 JSON 数组)时返回 null。 */
-    private fun read(f: File): List<Pair<Turn, List<SharedFile>>>? = try {
+    private fun read(f: File): List<Pair<Turn, List<SharedFile>>>? {
+        val modified = f.lastModified()
+        val size = f.length()
+        synchronized(readCacheLock) {
+            readCache[f.absolutePath]?.let {
+                if (it.modified == modified && it.size == size) return it.records
+            }
+        }
+        val parsed = parseRead(f) ?: return null
+        synchronized(readCacheLock) {
+            readCache[f.absolutePath] = ReadCacheEntry(modified, size, parsed)
+            while (readCache.size > 32) readCache.remove(readCache.keys.first())
+        }
+        return parsed
+    }
+
+    private fun parseRead(f: File): List<Pair<Turn, List<SharedFile>>>? = try {
         (Json.parseToJsonElement(readConversation(f)) as? JsonArray)?.mapNotNull { e ->
             val o = e as? JsonObject ?: return@mapNotNull null
             fun field(k: String) = (o[k] as? JsonPrimitive)?.contentOrNull

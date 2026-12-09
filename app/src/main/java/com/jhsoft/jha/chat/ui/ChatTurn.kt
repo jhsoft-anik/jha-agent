@@ -103,8 +103,8 @@ internal fun LazyListScope.exchange(
     kept: KeptPage? = null,
     /** 从搜索或文件库跳过来时要高亮的行 key。 */
     highlightKey: String? = null,
-    /** 终态后的两个新运行入口:true 从摘要断点继续,false 按原目标重新开始。 */
-    recover: (Boolean) -> Unit = {},
+    /** 终态后的两个新运行入口要不要走检查清单(见 ChatScreen 的 check)。lambda 在 item 里按 goal 记住,别每次重组换新引用。 */
+    recoverCheck: Boolean = false,
     /** 前台回的话紧接在上一条前台回话下面(JHA 连发):左上角收小、和上一条靠近。 */
     joinedAbove: Boolean = false,
     /** 下一条前台回话紧接在这条下面。 */
@@ -139,6 +139,13 @@ internal fun LazyListScope.exchange(
     }
     ex.draft?.takeIf(String::isNotBlank)?.let { draft -> item("d$index") { DraftText(draft, ex.waitingForModel) } }
     item("r$index") {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val recover = androidx.compose.runtime.remember(ex.goal, index, recoverCheck) {
+            { resume: Boolean ->
+                val label = if (resume) com.jhsoft.jha.R.string.chat_resume_request else com.jhsoft.jha.R.string.chat_restart_request
+                vm.send(context.getString(label, ex.goal), recoverCheck)
+            }
+        }
         JumpHighlight(highlightKey == "r$index", reduceMotion) {
             StatusCard(ex.status, stage, vm, ex.recordedRun, "r$index", conversationId = conversationId, recover = recover)
         }

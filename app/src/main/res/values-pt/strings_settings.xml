@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_personal_start">Abrir o assistente pessoal ao iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="voiceprint_model_failed">O download falhou. Verifique sua conexão e tente novamente.</string>
+    <string name="gh_cli_status">GitHub CLI (gh)</string>
+    <string name="gh_cli_installed">Instalado no sandbox</string>
+    <string name="gh_cli_download">Baixar o gh CLI</string>
     <string name="voiceprint_model_missing">Baixando o modelo de voz (cerca de 15 MB)…</string>
     <string name="voiceprint_title">Impressão de voz</string>
     <string name="voiceprint_sub">O JHA escuta apenas vozes cadastradas (você e a família). Outras vozes recebem “voz não reconhecida” e nada é enviado.</string>

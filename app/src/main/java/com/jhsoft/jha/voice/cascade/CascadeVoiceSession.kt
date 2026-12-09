@@ -69,6 +69,8 @@ class CascadeVoiceSession internal constructor(
     /** 声纹门(应用内通话才有):一段话的音频 → 是不是登记过的人;null = 不验。 */
     private val voiceprintGate: (suspend (ShortArray) -> Boolean)? = null,
     private val voiceprintRejectionText: String = "",
+    /** 连续听不清(stt 一直空)时说一句提示,别让用户对着空气说话;空 = 不说。 */
+    private val emptyTranscriptHint: String = "",
 ) : CallRealtimeSession {
     /** Synthesized speech: 16-bit mono PCM at [sampleRate]. */
     class PcmAudioOut(val pcm: ByteArray, val sampleRate: Int)
@@ -93,6 +95,9 @@ class CascadeVoiceSession internal constructor(
     private var held = ""
     /** 开了头、还没想完的用户话数:有这样的话在,说明用户在说或刚说完还没回。 */
     private var unheard = 0
+
+    /** 连续听不清的次数(thinkLoop 串行执行,不用锁)。 */
+    private var emptyStreak = 0
 
     // Speaking state.
     @Volatile private var reply: Job? = null
@@ -313,8 +318,17 @@ class CascadeVoiceSession internal constructor(
             is Heard.Text -> {
                 failures.set(0)
                 val text = listOf(held, result.text).filter { it.isNotBlank() }.joinToString(" ")
+                if (text.isNotBlank()) emptyStreak = 0
                 when {
-                    text.isBlank() -> emit(VolcRealtimeEvent.UserTranscriptionEmpty)
+                    text.isBlank() -> {
+                        emit(VolcRealtimeEvent.UserTranscriptionEmpty)
+                        // 连续听不清多半是识别语言/语音数据没配好:第三次起说一声并继续听,不无限静默。
+                        emptyStreak++
+                        if (current && emptyStreak >= 3 && emptyTranscriptHint.isNotBlank()) {
+                            emptyStreak = 0
+                            startReply { it.say(emptyTranscriptHint) }
+                        }
+                    }
                     !current -> held = text
                     else -> {
                         held = ""

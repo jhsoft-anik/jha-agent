@@ -160,6 +160,7 @@ class CascadeEngine(
             meter = meter,
             voiceprintGate = voiceGate,
             voiceprintRejectionText = if (voiceGate != null) com.jhsoft.jha.i18n.tr(com.jhsoft.jha.R.string.voiceprint_not_recognized) else "",
+            emptyTranscriptHint = com.jhsoft.jha.i18n.tr(com.jhsoft.jha.R.string.voice_no_match),
         )
     }
 

@@ -730,9 +730,10 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
                         val chatPrompt = com.jhsoft.jha.core.frontdesk.DeskPrompt.user(
                             spoken = false, persona = com.jhsoft.jha.frontdesk.deskPersona(app),
                         )
-                        val system = com.jhsoft.jha.settings.ChatLanguage.explicitDisplayName(app)?.let { name ->
+                        val chatLangLine = com.jhsoft.jha.settings.ChatLanguage.explicitDisplayName(app)?.let { name ->
                             "$chatPrompt\n\nAlways reply in $name, whatever language the user writes in, unless the user explicitly asks for another language."
                         } ?: chatPrompt
+                        val system = chatLangLine + AssistantExtras.text(app)
                         com.jhsoft.jha.core.frontdesk.LlmBrain(
                             model,
                             system,

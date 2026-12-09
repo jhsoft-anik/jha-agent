@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Ngôn ngữ</string>
+    <string name="voiceprint_model_failed">Tải xuống thất bại. Kiểm tra kết nối và thử lại.</string>
+    <string name="gh_cli_status">GitHub CLI (gh)</string>
+    <string name="gh_cli_installed">Đã cài trong sandbox</string>
+    <string name="gh_cli_download">Tải gh CLI</string>
     <string name="voiceprint_model_missing">Đang tải mô hình giọng nói (khoảng 15 MB)…</string>
     <string name="voiceprint_title">Dấu vân giọng</string>
     <string name="voiceprint_sub">JHA chỉ lắng nghe những giọng đã đăng ký (bạn và gia đình). Giọng khác sẽ nhận «không nhận diện được giọng» và không gửi gì.</string>

@@ -86,6 +86,37 @@ fun GitHubScreen(onBack: () -> Unit) {
                     modifier = Modifier.testTag("github-account"),
                 ) { RowValue(stringResource(R.string.github_connected)) }
             }
+            // gh CLI 状态:装好了不出按钮;没装/失败时给一个手动下载(打开过 App 也会自动下)。
+            val ghProgress by com.jhsoft.jha.cap.sandbox.GhInstaller.progress(context).collectAsState()
+            val ghInstalled = com.jhsoft.jha.cap.sandbox.GhInstaller.installed(context) ||
+                ghProgress.phase == com.jhsoft.jha.about.DownloadPhase.Ready
+            GroupCard {
+                ListRow(
+                    MikaIcons.Code,
+                    stringResource(R.string.gh_cli_status),
+                    subtitle = when {
+                        ghInstalled -> stringResource(R.string.gh_cli_installed)
+                        ghProgress.phase == com.jhsoft.jha.about.DownloadPhase.Downloading && ghProgress.totalBytes > 0 ->
+                            stringResource(
+                                R.string.about_update_progress,
+                                (ghProgress.doneBytes * 100 / ghProgress.totalBytes).toInt(),
+                            )
+                        ghProgress.phase == com.jhsoft.jha.about.DownloadPhase.Failed ->
+                            stringResource(R.string.voiceprint_model_failed)
+                        else -> null
+                    },
+                    modifier = Modifier.testTag("github-cli-row"),
+                ) {
+                    if (!ghInstalled && ghProgress.phase != com.jhsoft.jha.about.DownloadPhase.Downloading) {
+                        MikaButton(
+                            stringResource(R.string.gh_cli_download),
+                            { com.jhsoft.jha.cap.sandbox.GhInstaller.ensureAsync(context) },
+                            Modifier.testTag("github-cli-download"),
+                            kind = ButtonKind.Secondary,
+                        )
+                    }
+                }
+            }
             MikaButton(
                 stringResource(R.string.github_disconnect),
                 { store.clear() },

@@ -18,6 +18,9 @@ import java.util.concurrent.TimeUnit
 object VoiceprintModelInstaller {
     const val URL =
         "https://huggingface.co/Luigi/campplus-zh-en-onnx/resolve/aa79cf9b8628a46ca362bf9bf7cde226a470a282/campplus_zh_en_fp16.onnx"
+    /** 镜像源:主站连不上时自动换它(同样锁定提交,校验不变)。 */
+    const val MIRROR_URL =
+        "https://hf-mirror.com/Luigi/campplus-zh-en-onnx/resolve/aa79cf9b8628a46ca362bf9bf7cde226a470a282/campplus_zh_en_fp16.onnx"
     const val SHA256 = "62eb2d79d363c1fd5ee093a4b0dcb5470d5ad3b7452612b67cce9b89f36c8ef3"
     const val SIZE = 14_695_579L
     private const val KEY = "voiceprint-model"
@@ -41,7 +44,7 @@ object VoiceprintModelInstaller {
         val target = SpeakerEmbedder.modelFile(app)
         val file = DownloadFile(
             target = target,
-            sources = listOf(URL),
+            sources = listOf(URL, MIRROR_URL),
             verify = { f -> ApkIntegrity.verify(f, SIZE, "sha256:$SHA256") },
             size = SIZE,
         )

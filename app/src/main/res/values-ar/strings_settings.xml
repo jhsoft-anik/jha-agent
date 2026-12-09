@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_personal_start">فتح المساعد الشخصي عند التشغيل</string>
     <string name="language_title">اللغة</string>
+    <string name="voiceprint_model_failed">فشل التنزيل. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="gh_cli_status">GitHub CLI (gh)</string>
+    <string name="gh_cli_installed">مثبت في الحماية</string>
+    <string name="gh_cli_download">تنزيل gh CLI</string>
     <string name="voiceprint_model_missing">جارٍ تنزيل نموذج الصوت (حوالي 15 ميغابايت)…</string>
     <string name="voiceprint_title">البصمة الصوتية</string>
     <string name="voiceprint_sub">يستمع JHA فقط للأصوات المسجلة (أنت والعائلة). الأصوات الأخرى تحصل على «صوت غير معروف» ولا يُرسل شيء.</string>

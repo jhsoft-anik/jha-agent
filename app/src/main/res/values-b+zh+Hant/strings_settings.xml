@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_personal_start">啟動時開啟個人助理</string>
     <string name="language_title">語言</string>
+    <string name="voiceprint_model_failed">下載失敗。請檢查網路後重試。</string>
+    <string name="gh_cli_status">GitHub CLI(gh)</string>
+    <string name="gh_cli_installed">已裝進沙箱</string>
+    <string name="gh_cli_download">下載 gh CLI</string>
     <string name="voiceprint_model_missing">正在下載聲紋模型（約 15 MB）…</string>
     <string name="voiceprint_title">聲紋</string>
     <string name="voiceprint_sub">JHA 只聽登記過的聲音（你和家人）。別的聲音只會得到「沒認出聲音」，不會傳送任何內容。</string>

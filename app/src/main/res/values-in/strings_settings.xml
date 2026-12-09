@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_personal_start">Buka asisten pribadi saat aplikasi dimulai</string>
     <string name="language_title">Bahasa</string>
+    <string name="voiceprint_model_failed">Unduhan gagal. Periksa koneksimu dan coba lagi.</string>
+    <string name="gh_cli_status">GitHub CLI (gh)</string>
+    <string name="gh_cli_installed">Terinstal di sandbox</string>
+    <string name="gh_cli_download">Unduh gh CLI</string>
     <string name="voiceprint_model_missing">Mengunduh model suara (sekitar 15 MB)…</string>
     <string name="voiceprint_title">Sidik suara</string>
     <string name="voiceprint_sub">JHA hanya mendengarkan suara yang terdaftar (kamu dan keluarga). Suara lain mendapat «suara tidak dikenal» dan tidak ada yang dikirim.</string>

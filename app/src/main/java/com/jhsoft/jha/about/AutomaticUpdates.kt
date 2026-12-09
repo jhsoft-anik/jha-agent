@@ -47,9 +47,8 @@ internal class AutomaticUpdates(context: Context, private val updater: ApkUpdate
             if (_ready.value?.apkUrl != release?.apkUrl) _ready.value = null
             if (release == null || release.apkUrl == dismissedUrl) return@collectLatest
             try {
-                if (wifi != null) {
-                    withContext(Dispatchers.IO) { updater.download(release, wifi) }
-                }
+                // 开了自动更新就下:有 Wi-Fi 绑定 Wi-Fi 下,没有就走系统下载器(用户明确要自动,别静默等不到)。
+                withContext(Dispatchers.IO) { updater.download(release, wifi) }
                 while (true) {
                     when (withContext(Dispatchers.IO) { updater.state(release).phase }) {
                         DownloadPhase.Ready -> {

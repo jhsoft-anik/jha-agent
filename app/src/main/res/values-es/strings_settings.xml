@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_personal_start">Abrir el asistente personal al iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="voiceprint_model_failed">La descarga falló. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="gh_cli_status">GitHub CLI (gh)</string>
+    <string name="gh_cli_installed">Instalado en el sandbox</string>
+    <string name="gh_cli_download">Descargar gh CLI</string>
     <string name="voiceprint_model_missing">Descargando el modelo de voz (unos 15 MB)…</string>
     <string name="voiceprint_title">Huella de voz</string>
     <string name="voiceprint_sub">JHA solo escucha voces registradas (tú y la familia). Otras voces reciben «voz no reconocida» y no se envía nada.</string>

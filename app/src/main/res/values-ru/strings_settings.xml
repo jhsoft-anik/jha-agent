@@ -2,6 +2,10 @@
 <resources>
     <string name="settings_personal_start">Открывать личного помощника при запуске</string>
     <string name="language_title">Язык</string>
+    <string name="voiceprint_model_failed">Скачивание не удалось. Проверьте подключение и попробуйте ещё раз.</string>
+    <string name="gh_cli_status">GitHub CLI (gh)</string>
+    <string name="gh_cli_installed">Установлен в песочнице</string>
+    <string name="gh_cli_download">Скачать gh CLI</string>
     <string name="voiceprint_model_missing">Скачивается модель голоса (около 15 МБ)…</string>
     <string name="voiceprint_title">Голосовой отпечаток</string>
     <string name="voiceprint_sub">JHA слушает только зарегистрированные голоса (вас и семью). Другие голоса получают «голос не распознан», и ничего не отправляется.</string>

@@ -110,14 +110,25 @@ fun VoiceprintScreen(onBack: () -> Unit) {
             GroupCard {
                 ListRow(
                     MikaIcons.Download, stringResource(R.string.voiceprint_model_missing), first = true,
-                    subtitle = if (modelProgress.phase == DownloadPhase.Downloading && modelProgress.totalBytes > 0) {
-                        stringResource(
-                            R.string.about_update_progress,
-                            (modelProgress.doneBytes * 100 / modelProgress.totalBytes).toInt(),
-                        )
-                    } else null,
+                    subtitle = when {
+                        modelProgress.phase == DownloadPhase.Downloading && modelProgress.totalBytes > 0 ->
+                            stringResource(
+                                R.string.about_update_progress,
+                                (modelProgress.doneBytes * 100 / modelProgress.totalBytes).toInt(),
+                            )
+                        modelProgress.phase == DownloadPhase.Failed -> stringResource(R.string.voiceprint_model_failed)
+                        else -> null
+                    },
                     modifier = Modifier.testTag("voiceprint-model-row"),
                 )
+                if (modelProgress.phase == DownloadPhase.Failed) {
+                    MikaButton(
+                        stringResource(R.string.about_update_retry),
+                        { VoiceprintModelInstaller.ensureAsync(context) },
+                        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).testTag("voiceprint-model-retry"),
+                        kind = ButtonKind.Secondary,
+                    )
+                }
             }
         }
         GroupLabel(stringResource(R.string.voiceprint_title))

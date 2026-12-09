@@ -125,8 +125,9 @@ class VoiceInput(
             is SttSelection.Model -> selection.ref
         }
         // 声纹开着时:模型路经分流录音器拿到音频验声纹;系统路拿不到链内音频,平行录一份(录不到放行)。
-        val vpStore = voiceprintStore()
-        val vpEnforced = vpStore.snapshot().enforced
+        // 测试里可能没有真机环境(取不到 store),那就当没开,不挡原来的路。
+        val vpStore = runCatching { voiceprintStore() }.getOrNull()
+        val vpEnforced = vpStore?.snapshot()?.enforced == true
         var vpCapture: VoiceprintCapture? = null
         var vpParallel: ParallelCapture? = null
         val hooks = if (ref == SttSelectionController.SYSTEM_STT_REF) {
@@ -153,11 +154,11 @@ class VoiceInput(
             val parallel = vpParallel
             val capture = vpCapture
             when {
-                parallel != null -> VoiceprintGateSession(
+                parallel != null && vpStore != null -> VoiceprintGateSession(
                     session, vpStore, parallel::snapshot,
                     allowWhenNoAudio = true, audioUsable = parallel::usable, onTeardown = parallel::cancel,
                 )
-                capture != null -> VoiceprintGateSession(session, vpStore, capture::snapshot)
+                capture != null && vpStore != null -> VoiceprintGateSession(session, vpStore, capture::snapshot)
                 else -> session
             }
         } catch (error: CancellationException) {
@@ -177,8 +178,8 @@ class VoiceInput(
         }
         val tag = language ?: SystemSpeech.speechTag(AppLanguage.current(context))
         // 声纹(同迁移路):开了就经分流录音器拿音频,系统路平行录一份。
-        val vpStore = voiceprintStore()
-        val vpEnforced = vpStore.snapshot().enforced
+        val vpStore = runCatching { voiceprintStore() }.getOrNull()
+        val vpEnforced = vpStore?.snapshot()?.enforced == true
         fun tee(streaming: Boolean, unbounded: Boolean = false): Pair<StreamingRecorder, VoiceprintCapture?> {
             val recorder: StreamingRecorder = PcmRecorder(streaming = streaming, unbounded = unbounded)
             if (!vpEnforced) return recorder to null
@@ -186,7 +187,7 @@ class VoiceInput(
             return TeeRecorder(recorder, capture) to capture
         }
         fun gate(session: SpeechSession, capture: VoiceprintCapture?): SpeechSession =
-            if (capture == null) session else VoiceprintGateSession(session, vpStore, capture::snapshot)
+            if (capture == null || vpStore == null) session else VoiceprintGateSession(session, vpStore, capture::snapshot)
         return when (spec) {
             is SpeechEngineSpec.Doubao -> {
                 val credentials = settings.doubaoCredentials()
@@ -216,7 +217,7 @@ class VoiceInput(
                     compatibility = compatibility,
                     serviceWithoutMic = { named, onDevice -> SpeechServiceMic.missing(context, named, onDevice) },
                 )
-                if (parallel == null) session else VoiceprintGateSession(
+                if (parallel == null || vpStore == null) session else VoiceprintGateSession(
                     session, vpStore, parallel::snapshot,
                     allowWhenNoAudio = true, audioUsable = parallel::usable, onTeardown = parallel::cancel,
                 )

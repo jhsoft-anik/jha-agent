@@ -104,7 +104,7 @@ internal fun LazyListScope.exchange(
     /** 从搜索或文件库跳过来时要高亮的行 key。 */
     highlightKey: String? = null,
     /** 终态后的两个新运行入口要不要走检查清单(见 ChatScreen 的 check)。lambda 在 item 里按 goal 记住,别每次重组换新引用。 */
-    recoverCheck: Boolean = false,
+    recoverCheck: com.jhsoft.jha.settings.Prerequisites.Check = com.jhsoft.jha.settings.Prerequisites.Check(emptyList()),
     /** 前台回的话紧接在上一条前台回话下面(JHA 连发):左上角收小、和上一条靠近。 */
     joinedAbove: Boolean = false,
     /** 下一条前台回话紧接在这条下面。 */

@@ -54,7 +54,7 @@ class UpdateCheckerTest {
     )
 
     private fun release(tag: String, notes: String = "- 新东西") =
-        MockResponse().setBody("""{"tag_name":"$tag","name":"JHA $tag","body":"$notes","html_url":"https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/tag/$tag","assets":[]}""")
+        MockResponse().setBody("""{"tag_name":"$tag","name":"JHA $tag","body":"$notes","html_url":"https://github.com/jhsoft-anik/jha-agent/releases/tag/$tag","assets":[]}""")
 
     @Test
     fun newerReleaseFromGitHubShowsUpdate() = runTest {

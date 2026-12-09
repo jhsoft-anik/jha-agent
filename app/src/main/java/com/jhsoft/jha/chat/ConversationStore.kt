@@ -982,6 +982,9 @@ class ConversationStore(
     private fun write(conversationId: String, all: List<Pair<Turn, List<SharedFile>>>) {
         bumpArchiveVersion(conversationId)
         messageTimes.remove(file(conversationId).name)
+        // 改写后旧解析作废:同毫秒同大小的改写mtime/size都可能没变,不evict会读到改写前的内容。
+        synchronized(readCacheLock) { readCache.remove(file(conversationId).absolutePath) }
+        firstMessages.remove(file(conversationId).name)
         dir.mkdirs()
         val json = JsonArray(all.map { (it, fs) ->
             buildJsonObject {

@@ -158,7 +158,7 @@ class UpdateMirrorStoreTest {
     }
 
     @Test fun candidatesKeepUserOrderAndAlwaysEndWithOfficial() {
-        val official = "https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/download/v0.2.0/JHA.apk"
+        val official = "https://github.com/jhsoft-anik/jha-agent/releases/download/v0.2.0/JHA.apk"
         val mirrors = listOf(
             UpdateMirror("1", "One", "https://one.example.test/"),
             UpdateMirror("2", "Two", "https://two.example.test/"),

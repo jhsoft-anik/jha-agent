@@ -29,7 +29,7 @@ class ChatCopyTest {
         val promos = ChatCopy.promos
         assertEquals(2, promos.size)
         assertEquals(ChatCopy.ExampleKind.Web, promos.first().kind)
-        assertTrue(promos.first().prompt.contains("https://github.com/reviewtopperjhanik-a11y/jha-agent"))
+        assertTrue(promos.first().prompt.contains("https://github.com/jhsoft-anik/jha-agent"))
         promos.forEach { assertTrue(it.title.isNotBlank() && it.prompt.isNotBlank() && !it.blurb.isNullOrBlank()) }
     }
 

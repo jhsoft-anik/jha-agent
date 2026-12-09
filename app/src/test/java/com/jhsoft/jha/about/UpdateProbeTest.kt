@@ -65,14 +65,14 @@ class UpdateProbeTest {
         server.dispatcher = dispatcher {
             MockResponse().setBody(
                 """{"tag_name":"v0.3.0","name":"JHA 0.3.0","body":"- 新东西","published_at":"2026-11-01T00:00:00Z",
-                   "html_url":"https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/tag/v0.3.0",
-                   "assets":[{"name":"JHA-v0.3.0.apk","browser_download_url":"https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/download/v0.3.0/JHA-v0.3.0.apk","size":123,"digest":"$digest"}]}""",
+                   "html_url":"https://github.com/jhsoft-anik/jha-agent/releases/tag/v0.3.0",
+                   "assets":[{"name":"JHA-v0.3.0.apk","browser_download_url":"https://github.com/jhsoft-anik/jha-agent/releases/download/v0.3.0/JHA-v0.3.0.apk","size":123,"digest":"$digest"}]}""",
             )
         }
         val found = UpdateProbe.fetch(UpdateChecker.defaultClient(), "", api, releases, emptyList(), "JHA/test")
         assertNotNull(found)
         assertEquals("0.3.0", found!!.version)
-        assertEquals("https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/download/v0.3.0/JHA-v0.3.0.apk", found.apkUrl)
+        assertEquals("https://github.com/jhsoft-anik/jha-agent/releases/download/v0.3.0/JHA-v0.3.0.apk", found.apkUrl)
         assertEquals(123L, found.apkSize)
         assertEquals(digest, found.apkDigest)
     }
@@ -112,7 +112,7 @@ class UpdateProbeTest {
                 path.endsWith("/api") -> MockResponse().setResponseCode(403)
                 path.endsWith("/releases/latest") ->
                     MockResponse().setResponseCode(302)
-                        .setHeader("Location", "https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/tag/v0.3.0")
+                        .setHeader("Location", "https://github.com/jhsoft-anik/jha-agent/releases/tag/v0.3.0")
                 path.endsWith("/expanded_assets/v0.3.0") ->
                     MockResponse().setBody(assetsPage(
                         "JHA-v0.3.0-arm64.apk" to "b".repeat(64),
@@ -153,7 +153,7 @@ class UpdateProbeTest {
             when {
                 path.endsWith("/api") -> MockResponse().setResponseCode(403)
                 path.endsWith("/releases/latest") ->
-                    MockResponse().setResponseCode(302).setHeader("Location", "https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/tag/v0.5.0")
+                    MockResponse().setResponseCode(302).setHeader("Location", "https://github.com/jhsoft-anik/jha-agent/releases/tag/v0.5.0")
                 else -> MockResponse().setResponseCode(404)
             }
         }
@@ -197,7 +197,7 @@ class UpdateProbeTest {
             when {
                 path.endsWith("/api") -> MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_AT_START)
                 path.endsWith("/releases/latest") ->
-                    MockResponse().setResponseCode(302).setHeader("Location", "https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/tag/v0.6.0")
+                    MockResponse().setResponseCode(302).setHeader("Location", "https://github.com/jhsoft-anik/jha-agent/releases/tag/v0.6.0")
                 path.endsWith("/expanded_assets/v0.6.0") -> MockResponse().setBody(assetsPage("JHA-v0.6.0.apk" to null))
                 else -> MockResponse().setResponseCode(404)
             }

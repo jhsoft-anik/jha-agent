@@ -315,6 +315,11 @@
                 android:resource="@xml/widget_junior_info" />
         </receiver>
 
+        <!-- 「Junior」唤醒词:只有设置里打开才跑的前台麦克风服务。 -->
+        <service android:name=".hotword.HotwordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
         <!-- Android Quick Settings binds this service; ordinary apps cannot toggle the capsule through it. -->
         <service android:name=".capsule.CapsuleTileService"
             android:enabled="false"

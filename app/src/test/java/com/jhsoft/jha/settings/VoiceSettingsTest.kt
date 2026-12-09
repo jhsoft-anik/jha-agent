@@ -131,6 +131,16 @@ class VoiceSettingsTest {
         assertNull(VoiceSettings(prefs).state.value.chatLanguage)
     }
 
+    @Test fun hotwordSwitchSurvivesARestart() {
+        val prefs = MemoryPrefs()
+        val settings = VoiceSettings(prefs)
+        assertFalse(settings.state.value.hotwordEnabled)
+        settings.setHotwordEnabled(true)
+        assertTrue(VoiceSettings(prefs).state.value.hotwordEnabled)
+        settings.setHotwordEnabled(false)
+        assertFalse(VoiceSettings(prefs).state.value.hotwordEnabled)
+    }
+
     @Test fun badJsonFallsBackToDefaults() {
         val prefs = MemoryPrefs()
         prefs.edit().putString("voice_settings", "not json").commit()

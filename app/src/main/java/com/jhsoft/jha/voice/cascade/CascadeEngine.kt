@@ -145,7 +145,7 @@ class CascadeEngine(
             brain = brain,
             listen = { feed -> environment.stt.start(context, listen, language, SttHooks(recorder = feed), listenBackups) },
             speak = { text ->
-                val response = tts.synthesize(TtsRequest(text, voice = voice, speed = speed, format = "wav"))
+                val response = tts.synthesize(TtsRequest(text, voice = voice, speed = speed, format = "wav", language = language))
                 val wav = Pcm16.parseWav(response.bytes)
                     ?: throw VoiceModelError.Protocol(VoiceErrorCategory.UNSUPPORTED, "Speech is not WAV audio")
                 CascadeVoiceSession.PcmAudioOut(Pcm16.toBytes(wav.samples), wav.sampleRate)

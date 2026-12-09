@@ -69,6 +69,8 @@ data class VoiceSettingsState(
     val callLanguage: String? = null,
     /** 聊天回复语言(BCP-47 标签);null 表示跟 App 界面语言。 */
     val chatLanguage: String? = null,
+    /** 「Junior」唤醒词常驻监听(前台服务,离线小模型);默认关,打开才占麦克风。 */
+    val hotwordEnabled: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_MAX_CHARS = 2000
@@ -141,6 +143,9 @@ class VoiceSettings(private val prefs: SharedPreferences) {
     /** 聊天回复语言;null 表示跟 App 界面语言。 */
     fun setChatLanguage(tag: String?) = update { copy(chatLanguage = tag?.trim()?.takeIf { it.isNotEmpty() }) }
 
+    /** 「Junior」唤醒词开关;服务启停由界面在改这里时一并做。 */
+    fun setHotwordEnabled(on: Boolean) = update { copy(hotwordEnabled = on) }
+
     /** 按当前协议给的能力。音色不限制（由服务商校验）；OpenAI 支持多种容器，Gemini 这里统一回到 WAV。 */
     fun capabilities(): TtsCapabilities? {
         val choice = _state.value.choice ?: return null
@@ -189,6 +194,7 @@ class VoiceSettings(private val prefs: SharedPreferences) {
         put("streaming", state.streaming)
         state.callLanguage?.let { put("callLanguage", it) }
         state.chatLanguage?.let { put("chatLanguage", it) }
+        put("hotword", state.hotwordEnabled)
         state.choice?.let { c ->
             put("providerId", c.providerId)
             put("model", c.model)
@@ -227,6 +233,7 @@ class VoiceSettings(private val prefs: SharedPreferences) {
                 .coerceIn(1, VoiceSettingsState.MAX_CHARS_LIMIT),
             callLanguage = (obj["callLanguage"] as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() },
             chatLanguage = (obj["chatLanguage"] as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() },
+            hotwordEnabled = bool("hotword", false),
         )
     }
 

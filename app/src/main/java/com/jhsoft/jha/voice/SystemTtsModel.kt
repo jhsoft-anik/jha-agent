@@ -59,7 +59,8 @@ class SystemTtsModel(
                 )
             }
             if (!voiceApplied) {
-                val locale = resolvedLanguage().speechTag?.let(Locale::forLanguageTag) ?: Locale.getDefault()
+                val locale = request.language?.takeIf { it.isNotBlank() }?.let(Locale::forLanguageTag)
+                    ?: resolvedLanguage().speechTag?.let(Locale::forLanguageTag) ?: Locale.getDefault()
                 when (engine.setLanguage(locale)) {
                     TextToSpeech.LANG_MISSING_DATA -> throw VoiceModelError.Protocol(
                         VoiceErrorCategory.SYSTEM_UNAVAILABLE, "System text-to-speech language data is missing",

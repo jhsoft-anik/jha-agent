@@ -336,6 +336,12 @@ class MainActivity : ComponentActivity() {
         com.jhsoft.jha.MikaQuit.resume(this)
         // 主人亲手打开 JHA:清掉「系统里被主动停止」的记录,按已有授权重新排上来电待命的周期检查
         CallStandbyRecoveryJob.onOwnerOpenedApp(application as MikaApp)
+        // 「Junior」唤醒词开着就把前台服务补起来(被系统杀过、或刚打开 App)
+        if (com.jhsoft.jha.settings.VoiceSettings.get(this).state.value.hotwordEnabled &&
+            !com.jhsoft.jha.hotword.HotwordService.isRunning(this)
+        ) {
+            runCatching { com.jhsoft.jha.hotword.HotwordService.start(this) }
+        }
         monitor.start()
         // 每次打开都悄悄查一次新版本(两分钟内连着打开的只查一次),失败不吭声
         val app = application as MikaApp
@@ -847,6 +853,25 @@ private fun MikaRoot(
                             },
                             openCallSettings = { nav.push(Route.CallMode) },
                         )
+                    }
+                    // 大按钮模式(给长辈):盖住聊天页先显示几个特大按钮;更新弹窗在后面画,仍在最上层。
+                    val murubbiFlags = remember { com.jhsoft.jha.settings.FeatureFlags.get(context) }
+                    val murubbiMode by murubbiFlags.murubbiModeChanges().collectAsState(initial = murubbiFlags.murubbiMode())
+                    var murubbiHome by remember { mutableStateOf(true) }
+                    if (murubbiMode && route == Route.Chat) {
+                        if (murubbiHome) {
+                            MurubbiHome(
+                                onVoice = { localVoiceCall++ },
+                                onChat = { murubbiHome = false },
+                                onOpenSettings = { nav.push(Route.Settings) },
+                            )
+                        } else {
+                            MurubbiBackChip(
+                                onClick = { murubbiHome = true },
+                                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 96.dp)
+                                    .testTag("murubbi-back"),
+                            )
+                        }
                     }
                     var installUpdate by remember { mutableStateOf<ReleaseInfo?>(null) }
                     readyRelease?.let { release ->

@@ -3,7 +3,7 @@ package com.jhsoft.jha.voice.model.adapters
 import android.content.Context
 import com.jhsoft.jha.core.model.TtsCapabilities
 import com.jhsoft.jha.core.model.TtsModel
-import com.jhsoft.jha.i18n.AppLanguage
+import com.jhsoft.jha.settings.ChatLanguage
 import com.jhsoft.jha.voice.AndroidSystemTtsEngine
 import com.jhsoft.jha.voice.SystemTtsEngine
 import com.jhsoft.jha.voice.SystemTtsModel
@@ -31,7 +31,8 @@ class AndroidSystemTtsAdapter(
         return SystemTtsModel(
             context = app,
             engineFactory = { engineFactory(it, engine) },
-            resolvedLanguage = { AppLanguage.resolved(app) },
+            // 没指定语言时按聊天语言选系统音色(聊天选了孟加拉语就用孟加拉语声音读,界面语言只兜底)
+            resolvedLanguage = { ChatLanguage.resolved(app) },
             outputDir = { File(app.cacheDir, "voice") },
             maxChars = capabilities.maxChars,
         )

@@ -37,6 +37,8 @@ data class TtsRequest(
     val voice: String? = null,
     val speed: Float? = null,
     val format: String = "wav",
+    /** 这句话要用什么语言说(BCP-47);null 按引擎/界面默认。云端模型多半忽略,系统 TTS 拿它选语言。 */
+    val language: String? = null,
 )
 
 /** 合成好的音频。原始 PCM 已由适配器包成 WAV；[sampleRate] 读不出来时为 null。 */

@@ -100,7 +100,7 @@ internal fun MurubbiHome(
 internal fun MurubbiBackChip(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = MikaTheme.colors
     Box(
-        modifier.clip(MikaShapes.Chip).background(c.card).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier.clip(MikaShapes.Chip).background(c.surface).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(stringResource(R.string.murubbi_home), style = MikaType.BodyStrong.copy(color = c.ink))

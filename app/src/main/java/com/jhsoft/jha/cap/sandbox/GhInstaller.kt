@@ -74,25 +74,25 @@ object GhInstaller {
     /** 从 tar.gz 里取出 bin/gh 的字节(tar 头 512 字节一块,只认普通文件,大小设防)。 */
     internal fun extractGh(tarGz: File): ByteArray? = runCatching {
         GZIPInputStream(FileInputStream(tarGz).buffered()).use { input ->
-            val header = ByteArray(512)
-            while (true) {
-                if (!readFully(input, header)) return@use null
+            var found: ByteArray? = null
+            while (found == null) {
+                val header = ByteArray(512)
+                if (!readFully(input, header)) break
                 if (header.all { it == 0.toByte() }) continue
                 val name = header.decodeName()
                 val size = header.decodeSize()
-                if (size < 0 || size > 128L * 1024 * 1024) return@use null
+                if (size < 0 || size > 128L * 1024 * 1024) break
                 val type = header[156].toInt().toChar()
                 val data = ByteArray(size.toInt())
-                if (size > 0 && !readFully(input, data)) return@use null
+                if (size > 0 && !readFully(input, data)) break
                 val padding = ((512 - (size % 512)) % 512).toInt()
                 if (padding > 0) {
                     val skip = ByteArray(padding)
-                    if (!readFully(input, skip)) return@use null
+                    if (!readFully(input, skip)) break
                 }
-                if (type == '0' || type == '\u0000') {
-                    if (name.endsWith("/bin/gh") || name == "bin/gh" || name.endsWith("bin/gh")) return@use data
-                }
+                if ((type == '0' || type == '\u0000') && name.endsWith("bin/gh")) found = data
             }
+            found
         }
     }.getOrNull()
 
@@ -118,5 +118,5 @@ object GhInstaller {
     }
 
     private fun ByteArray.decodeField(offset: Int, length: Int): String =
-        toString(offset, length, Charsets.UTF_8).trimEnd('\u0000', ' ')
+        String(this, offset, length, Charsets.UTF_8).trimEnd('\u0000', ' ')
 }

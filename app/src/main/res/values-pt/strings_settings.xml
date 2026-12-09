@@ -2,6 +2,14 @@
 <resources>
     <string name="settings_personal_start">Abrir o assistente pessoal ao iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="morning_brief_title">Resumo matinal</string>
+    <string name="morning_brief_sub">Um resumo diário curto — tempo, manchetes, eventos de hoje e WhatsApp não lido — na hora que você escolher.</string>
+    <string name="morning_brief_time">Hora</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">Atalhos de conversa e chamada de voz</string>
+    <string name="widget_chat">Conversa</string>
+    <string name="widget_voice">Voz</string>
+    <string name="share_to_junior">Perguntar ao Junior</string>
     <string name="chat_language">Idioma do chat</string>
     <string name="chat_language_sub">O idioma em que o Junior responde no chat. As chamadas têm sua própria configuração.</string>
     <string name="github_title">GitHub</string>

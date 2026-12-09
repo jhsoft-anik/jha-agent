@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">ভাষা</string>
+    <string name="morning_brief_title">সকালের ব্রিফ</string>
+    <string name="morning_brief_sub">প্রতিদিন তোমার বেছে নেওয়া সময়ে ছোট্ট ব্রিফিং — আবহাওয়া, শিরোনাম, আজকের অনুষ্ঠান আর না-পড়া WhatsApp।</string>
+    <string name="morning_brief_time">সময়</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">চ্যাট ও ভয়েস কলের শর্টকাট</string>
+    <string name="widget_chat">চ্যাট</string>
+    <string name="widget_voice">ভয়েস</string>
+    <string name="share_to_junior">Junior কে জিজ্ঞেস করো</string>
     <string name="chat_language">চ্যাটের ভাষা</string>
     <string name="chat_language_sub">চ্যাটে Junior যে ভাষায় উত্তর দেয়। কলের জন্য আলাদা ভাষা সেটিং আছে।</string>
     <string name="github_title">GitHub</string>

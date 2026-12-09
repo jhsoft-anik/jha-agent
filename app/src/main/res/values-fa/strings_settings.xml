@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">زبان</string>
+    <string name="morning_brief_title">خلاصه صبحگاهی</string>
+    <string name="morning_brief_sub">خلاصه روزانه کوتاه — آب‌وهوا، تیترها، رویدادهای امروز و واتس‌اپ‌های خوانده‌نشده — در زمانی که انتخاب می‌کنی.</string>
+    <string name="morning_brief_time">ساعت</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">میان‌بر گفتگو و تماس صوتی</string>
+    <string name="widget_chat">گفتگو</string>
+    <string name="widget_voice">صوت</string>
+    <string name="share_to_junior">از جونیور بپرس</string>
     <string name="chat_language">زبان گفتگو</string>
     <string name="chat_language_sub">زبانی که جونیور در گفتگو به آن پاسخ می‌دهد. تماس‌ها تنظیم زبان جداگانه‌ای دارند.</string>
     <string name="github_title">GitHub</string>

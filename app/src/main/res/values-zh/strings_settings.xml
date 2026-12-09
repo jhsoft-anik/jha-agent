@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">语言</string>
+    <string name="morning_brief_title">晨报</string>
+    <string name="morning_brief_sub">每天在你选定的时间送上一份简短简报：天气、头条、今日日程和未读 WhatsApp。</string>
+    <string name="morning_brief_time">时间</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">聊天和语音通话快捷方式</string>
+    <string name="widget_chat">聊天</string>
+    <string name="widget_voice">语音</string>
+    <string name="share_to_junior">问 Junior</string>
     <string name="chat_language">聊天语言</string>
     <string name="chat_language_sub">Junior 在聊天中回复时使用的语言。通话有单独的语言设置。</string>
     <string name="github_title">GitHub</string>

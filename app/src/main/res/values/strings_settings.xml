@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Language</string>
+    <string name="morning_brief_title">Morning brief</string>
+    <string name="morning_brief_sub">A short daily briefing — weather, headlines, today\'s events and unread WhatsApp — at the time you pick.</string>
+    <string name="morning_brief_time">Time</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">Chat and voice call shortcuts</string>
+    <string name="widget_chat">Chat</string>
+    <string name="widget_voice">Voice</string>
+    <string name="share_to_junior">Ask Junior</string>
     <string name="chat_language">Chat language</string>
     <string name="chat_language_sub">The language Junior replies in during chat. Calls have their own language setting.</string>
     <string name="github_title">GitHub</string>

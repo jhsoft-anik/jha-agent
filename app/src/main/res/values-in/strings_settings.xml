@@ -2,6 +2,14 @@
 <resources>
     <string name="settings_personal_start">Buka asisten pribadi saat aplikasi dimulai</string>
     <string name="language_title">Bahasa</string>
+    <string name="morning_brief_title">Ringkasan pagi</string>
+    <string name="morning_brief_sub">Ringkasan harian singkat — cuaca, berita utama, acara hari ini, dan WhatsApp yang belum dibaca — pada jam pilihanmu.</string>
+    <string name="morning_brief_time">Waktu</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">Pintasan chat dan panggilan suara</string>
+    <string name="widget_chat">Chat</string>
+    <string name="widget_voice">Suara</string>
+    <string name="share_to_junior">Tanya Junior</string>
     <string name="chat_language">Bahasa chat</string>
     <string name="chat_language_sub">Bahasa yang digunakan Junior untuk membalas dalam chat. Panggilan punya pengaturan bahasa sendiri.</string>
     <string name="github_title">GitHub</string>

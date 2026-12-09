@@ -95,6 +95,7 @@ fun DuringWorkScreen(
                 modifier = Modifier.testTag("work-autonomous"),
             )
         }
+        MorningBriefSection()
         GroupCard {
             ListRow(
                 MikaIcons.Sun, stringResource(R.string.settings_keep_on), first = true,

@@ -2,6 +2,14 @@
 <resources>
     <string name="settings_personal_start">시작할 때 개인 비서 열기</string>
     <string name="language_title">언어</string>
+    <string name="morning_brief_title">아침 브리핑</string>
+    <string name="morning_brief_sub">선택한 시간에 도착하는 짧은 일일 브리핑: 날씨, 헤드라인, 오늘 일정, 읽지 않은 WhatsApp.</string>
+    <string name="morning_brief_time">시간</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">채팅 및 음성 통화 바로가기</string>
+    <string name="widget_chat">채팅</string>
+    <string name="widget_voice">음성</string>
+    <string name="share_to_junior">Junior에게 묻기</string>
     <string name="chat_language">채팅 언어</string>
     <string name="chat_language_sub">Junior가 채팅에서 답장하는 언어. 통화에는 별도 언어 설정이 있습니다.</string>
     <string name="github_title">GitHub</string>

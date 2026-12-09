@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Dil</string>
+    <string name="morning_brief_title">Sabah özeti</string>
+    <string name="morning_brief_sub">Kısa günlük özet: hava durumu, manşetler, bugünün etkinlikleri ve okunmamış WhatsApp — seçtiğin saatte.</string>
+    <string name="morning_brief_time">Saat</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">Sohbet ve sesli arama kısayolları</string>
+    <string name="widget_chat">Sohbet</string>
+    <string name="widget_voice">Sesli</string>
+    <string name="share_to_junior">Junior\'a sor</string>
     <string name="chat_language">Sohbet dili</string>
     <string name="chat_language_sub">Junior\'ın sohbette yanıt verdiği dil. Aramaların kendi dil ayarı vardır.</string>
     <string name="github_title">GitHub</string>

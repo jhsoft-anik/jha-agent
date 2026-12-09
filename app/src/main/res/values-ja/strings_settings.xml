@@ -2,6 +2,14 @@
 <resources>
     <string name="settings_personal_start">起動時にパーソナルアシスタントを開く</string>
     <string name="language_title">言語</string>
+    <string name="morning_brief_title">モーニングブリーフ</string>
+    <string name="morning_brief_sub">選んだ時刻に届く短い毎日のブリーフィング：天気、見出し、今日の予定、未読の WhatsApp。</string>
+    <string name="morning_brief_time">時刻</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">チャットと音声通話のショートカット</string>
+    <string name="widget_chat">チャット</string>
+    <string name="widget_voice">音声</string>
+    <string name="share_to_junior">Junior に聞く</string>
     <string name="chat_language">チャットの言語</string>
     <string name="chat_language_sub">Junior がチャットで返信する言語。通話には別の言語設定があります。</string>
     <string name="github_title">GitHub</string>

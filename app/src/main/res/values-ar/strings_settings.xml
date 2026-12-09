@@ -2,6 +2,14 @@
 <resources>
     <string name="settings_personal_start">فتح المساعد الشخصي عند التشغيل</string>
     <string name="language_title">اللغة</string>
+    <string name="morning_brief_title">موجز الصباح</string>
+    <string name="morning_brief_sub">موجز يومي قصير — الطقس والعناوين وأحداث اليوم ورسائل واتساب غير المقروءة — في الوقت الذي تختاره.</string>
+    <string name="morning_brief_time">الوقت</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">اختصارات الدردشة والمكالمات الصوتية</string>
+    <string name="widget_chat">محادثة</string>
+    <string name="widget_voice">صوت</string>
+    <string name="share_to_junior">اسأل Junior</string>
     <string name="chat_language">لغة المحادثة</string>
     <string name="chat_language_sub">اللغة التي يرد بها Junior أثناء المحادثة. للمكالمات إعداد لغة خاص بها.</string>
     <string name="github_title">GitHub</string>

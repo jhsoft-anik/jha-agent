@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Ngôn ngữ</string>
+    <string name="morning_brief_title">Bản tin buổi sáng</string>
+    <string name="morning_brief_sub">Bản tin hằng ngày ngắn gọn — thời tiết, tiêu đề, sự kiện hôm nay và WhatsApp chưa đọc — vào giờ bạn chọn.</string>
+    <string name="morning_brief_time">Giờ</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">Lối tắt trò chuyện và cuộc gọi thoại</string>
+    <string name="widget_chat">Trò chuyện</string>
+    <string name="widget_voice">Thoại</string>
+    <string name="share_to_junior">Hỏi Junior</string>
     <string name="chat_language">Ngôn ngữ trò chuyện</string>
     <string name="chat_language_sub">Ngôn ngữ Junior trả lời trong trò chuyện. Cuộc gọi có cài đặt ngôn ngữ riêng.</string>
     <string name="github_title">GitHub</string>

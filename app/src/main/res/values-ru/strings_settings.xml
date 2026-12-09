@@ -2,6 +2,14 @@
 <resources>
     <string name="settings_personal_start">Открывать личного помощника при запуске</string>
     <string name="language_title">Язык</string>
+    <string name="morning_brief_title">Утренний брифинг</string>
+    <string name="morning_brief_sub">Короткий ежедневный брифинг: погода, заголовки, события дня и непрочитанный WhatsApp — в выбранное время.</string>
+    <string name="morning_brief_time">Время</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">Ярлыки чата и голосовых звонков</string>
+    <string name="widget_chat">Чат</string>
+    <string name="widget_voice">Голос</string>
+    <string name="share_to_junior">Спросить Junior</string>
     <string name="chat_language">Язык чата</string>
     <string name="chat_language_sub">Язык, на котором Junior отвечает в чате. У звонков своя настройка языка.</string>
     <string name="github_title">GitHub</string>

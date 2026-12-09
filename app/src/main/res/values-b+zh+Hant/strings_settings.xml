@@ -2,6 +2,14 @@
 <resources>
     <string name="settings_personal_start">啟動時開啟個人助理</string>
     <string name="language_title">語言</string>
+    <string name="morning_brief_title">晨報</string>
+    <string name="morning_brief_sub">每天在你選定的時間送上一份簡短簡報：天氣、頭條、今日行程和未讀 WhatsApp。</string>
+    <string name="morning_brief_time">時間</string>
+    <string name="widget_name">Junior</string>
+    <string name="widget_description">聊天和語音通話快捷方式</string>
+    <string name="widget_chat">聊天</string>
+    <string name="widget_voice">語音</string>
+    <string name="share_to_junior">問 Junior</string>
     <string name="chat_language">聊天語言</string>
     <string name="chat_language_sub">Junior 在聊天中回覆時使用的語言。通話有單獨的語言設定。</string>
     <string name="github_title">GitHub</string>

@@ -2,6 +2,25 @@
 <resources>
     <string name="settings_personal_start">فتح المساعد الشخصي عند التشغيل</string>
     <string name="language_title">اللغة</string>
+    <string name="hotword_title">كلمة التنبيه: قل Junior</string>
+    <string name="hotword_sub">عند التشغيل، يستمع JHA على الجهاز نفسه لكلمة Junior ويفتح مكالمة صوتية. يستمع لهذه الكلمة فقط، ويبقى إشعار أثناء الاستماع.</string>
+    <string name="hotword_notification_title">Junior يستمع</string>
+    <string name="hotword_notification_text">قل Junior لبدء مكالمة صوتية</string>
+    <string name="expense_title">مصروفات هذا الشهر</string>
+    <string name="expense_sub">يقرأ رسائل معاملات هذا الشهر (البنك وbKash وNagad وما شابه) ويجمع مصروفاتك. للقراءة فقط — لا يُرسل شيء.</string>
+    <string name="expense_button">لخّص هذا الشهر</string>
+    <string name="expense_started">بدأ — سيصل الملخص هنا مع إشعار</string>
+    <string name="expense_failed">تعذر البدء. حاول مرة أخرى.</string>
+    <string name="murubbi_title">وضع كبار السن (أزرار كبيرة)</string>
+    <string name="murubbi_sub">فتح JHA يعرض أزرارًا كبيرة: تحدث إلى Junior، الدردشة، واتساب، مكالمة هاتفية. الإعدادات خلف الترس في الزاوية.</string>
+    <string name="murubbi_hello">مرحبًا، أنا Junior</string>
+    <string name="murubbi_ask">ماذا تريد أن تفعل؟</string>
+    <string name="murubbi_voice">تحدث إلى Junior</string>
+    <string name="murubbi_chat">الدردشة مع Junior</string>
+    <string name="murubbi_whatsapp">WhatsApp</string>
+    <string name="murubbi_call">مكالمة هاتفية</string>
+    <string name="murubbi_home">الرئيسية</string>
+    <string name="murubbi_no_whatsapp">واتساب غير مثبت على هذا الهاتف.</string>
     <string name="morning_brief_title">موجز الصباح</string>
     <string name="morning_brief_sub">موجز يومي قصير — الطقس والعناوين وأحداث اليوم ورسائل واتساب غير المقروءة — في الوقت الذي تختاره.</string>
     <string name="morning_brief_time">الوقت</string>

@@ -2,6 +2,25 @@
 <resources>
     <string name="settings_personal_start">啟動時開啟個人助理</string>
     <string name="language_title">語言</string>
+    <string name="hotword_title">喚醒詞：說 Junior</string>
+    <string name="hotword_sub">打開後,JHA 在本機監聽 Junior 一詞並打開語音通話。只聽這個詞,監聽時通知常駐。</string>
+    <string name="hotword_notification_title">Junior 正在聽</string>
+    <string name="hotword_notification_text">說 Junior 開始語音通話</string>
+    <string name="expense_title">本月支出</string>
+    <string name="expense_sub">讀取本月的銀行、bKash、Nagad 等交易簡訊並彙總你的支出。唯讀,不傳送任何內容。</string>
+    <string name="expense_button">彙總本月支出</string>
+    <string name="expense_started">已開始，結果會帶通知發到這裡</string>
+    <string name="expense_failed">啟動失敗，請重試。</string>
+    <string name="murubbi_title">大按鈕模式</string>
+    <string name="murubbi_sub">打開 JHA 先顯示幾個特大按鈕：和 Junior 說話、聊天、WhatsApp、打電話。設定在右上角齒輪裡。</string>
+    <string name="murubbi_hello">你好，我是 Junior</string>
+    <string name="murubbi_ask">你想做什麼？</string>
+    <string name="murubbi_voice">和 Junior 說話</string>
+    <string name="murubbi_chat">和 Junior 聊天</string>
+    <string name="murubbi_whatsapp">WhatsApp</string>
+    <string name="murubbi_call">打電話</string>
+    <string name="murubbi_home">主頁</string>
+    <string name="murubbi_no_whatsapp">這台手機上沒有安裝 WhatsApp。</string>
     <string name="morning_brief_title">晨報</string>
     <string name="morning_brief_sub">每天在你選定的時間送上一份簡短簡報：天氣、頭條、今日行程和未讀 WhatsApp。</string>
     <string name="morning_brief_time">時間</string>

@@ -410,6 +410,11 @@ class FeatureFlags(private val prefs: SharedPreferences) {
     fun setCapsuleHideFullscreen(on: Boolean) { prefs.edit().putBoolean(CAPSULE_HIDE_FULLSCREEN, on).commit() }
     fun capsuleHideFullscreenChanges(): Flow<Boolean> = booleanChanges(CAPSULE_HIDE_FULLSCREEN, ::capsuleHideFullscreen)
 
+    /** 桌面大按钮模式(给长辈):打开 App 先看到几个特大按钮(语音/聊天/WhatsApp/电话),聊天页照常在下面。 */
+    fun murubbiMode(): Boolean = prefs.getBoolean(MURUBBI_MODE, false)
+    fun setMurubbiMode(on: Boolean) { prefs.edit().putBoolean(MURUBBI_MODE, on).commit() }
+    fun murubbiModeChanges(): Flow<Boolean> = booleanChanges(MURUBBI_MODE, ::murubbiMode)
+
     private fun booleanChanges(prefKey: String, value: () -> Boolean): Flow<Boolean> = callbackFlow {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
             if (changedKey == null || changedKey == prefKey) trySend(value())
@@ -605,6 +610,7 @@ class FeatureFlags(private val prefs: SharedPreferences) {
         private const val CAPSULE_RESUME_MODE = "capsule_resume_mode"
         private const val CAPSULE_HIDE_AT_EDGE = "capsule_hide_at_edge"
         private const val CAPSULE_HIDE_FULLSCREEN = "capsule_hide_fullscreen"
+        private const val MURUBBI_MODE = "murubbi_mode"
         private const val CAPSULE_IDLE_OPACITY = "capsule_idle_opacity"
         private const val CAPSULE_CARD_SCALE = "capsule_card_scale"
         private const val CAPSULE_SLOTS = "capsule_slots"

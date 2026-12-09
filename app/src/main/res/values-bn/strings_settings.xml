@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">ভাষা</string>
+    <string name="hotword_title">ওয়েক ওয়ার্ড: Junior বলো</string>
+    <string name="hotword_sub">চালু থাকলে JHA ফোনেই Junior শব্দটা শোনে আর ভয়েস কল খোলে। শুধু ওই শব্দটাই শোনা হয়, শোনার সময় নোটিফিকেশন থাকে।</string>
+    <string name="hotword_notification_title">Junior শুনছে</string>
+    <string name="hotword_notification_text">ভয়েস কল শুরু করতে Junior বলো</string>
+    <string name="expense_title">এই মাসের খরচ</string>
+    <string name="expense_sub">এই মাসের লেনদেনের SMS (ব্যাংক, বিকাশ, নগদ ইত্যাদি) পড়ে তোমার খরচের হিসাব করে। শুধু পড়া হয় — কিছু পাঠানো হয় না।</string>
+    <string name="expense_button">এই মাসের হিসাব করো</string>
+    <string name="expense_started">শুরু হয়েছে — সারাংশ নোটিফিকেশনসহ এখানে আসবে</string>
+    <string name="expense_failed">শুরু করা যায়নি। আবার চেষ্টা করো।</string>
+    <string name="murubbi_title">মুরুব্বি মোড (বড় বাটন)</string>
+    <string name="murubbi_sub">JHA খুললে কয়েকটা বড় বাটন দেখাবে: Junior এর সাথে কথা, চ্যাট, WhatsApp, ফোন কল। সেটিংস কোণার গিয়ারের পেছনে।</string>
+    <string name="murubbi_hello">আসসালামু আলাইকুম, আমি Junior</string>
+    <string name="murubbi_ask">কী করতে চান?</string>
+    <string name="murubbi_voice">Junior এর সাথে কথা বলো</string>
+    <string name="murubbi_chat">Junior এর সাথে চ্যাট করো</string>
+    <string name="murubbi_whatsapp">WhatsApp</string>
+    <string name="murubbi_call">ফোন কল</string>
+    <string name="murubbi_home">হোম</string>
+    <string name="murubbi_no_whatsapp">এই ফোনে WhatsApp ইনস্টল করা নেই।</string>
     <string name="morning_brief_title">সকালের ব্রিফ</string>
     <string name="morning_brief_sub">প্রতিদিন তোমার বেছে নেওয়া সময়ে ছোট্ট ব্রিফিং — আবহাওয়া, শিরোনাম, আজকের অনুষ্ঠান আর না-পড়া WhatsApp।</string>
     <string name="morning_brief_time">সময়</string>

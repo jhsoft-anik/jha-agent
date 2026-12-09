@@ -59,6 +59,7 @@ import androidx.compose.material3.Icon
 import com.jhsoft.jha.ui.theme.MikaShapes
 import com.jhsoft.jha.ui.components.GroupCard
 import com.jhsoft.jha.ui.components.GroupLabel
+import com.jhsoft.jha.ui.components.MikaSwitch
 import com.jhsoft.jha.ui.components.ListRow
 import com.jhsoft.jha.ui.components.PageScaffold
 import com.jhsoft.jha.ui.components.RadioRow
@@ -243,6 +244,17 @@ fun LanguageScreen(language: AppLanguage, onLanguage: (AppLanguage) -> Unit, onB
                     onClick = { voiceSettings.setChatLanguage(l.tag) },
                     modifier = Modifier.testTag("chat-language-${l.name.lowercase()}"),
                 )
+            }
+        }
+        // 大按钮模式:打开 App 先看到特大按钮(语音/聊天/WhatsApp/电话),给长辈用。
+        val murubbi by remember(flags) { flags.murubbiModeChanges() }.collectAsState(flags.murubbiMode())
+        GroupLabel(stringResource(R.string.murubbi_title))
+        GroupCard(note = stringResource(R.string.murubbi_sub)) {
+            ListRow(
+                null, stringResource(R.string.murubbi_title), first = true,
+                onClick = { flags.setMurubbiMode(!murubbi) },
+            ) {
+                MikaSwitch(murubbi, { flags.setMurubbiMode(it) }, Modifier.testTag("murubbi-switch"))
             }
         }
     }

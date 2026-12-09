@@ -2,6 +2,25 @@
 <resources>
     <string name="settings_personal_start">Abrir el asistente personal al iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="hotword_title">Palabra de activación: di Junior</string>
+    <string name="hotword_sub">Al activarlo, JHA escucha en el dispositivo la palabra Junior y abre una llamada de voz. Solo escucha esa palabra, y una notificación permanece mientras escucha.</string>
+    <string name="hotword_notification_title">Junior está escuchando</string>
+    <string name="hotword_notification_text">Di Junior para iniciar una llamada de voz</string>
+    <string name="expense_title">Gasto de este mes</string>
+    <string name="expense_sub">Lee los SMS de transacciones de este mes (banco, bKash, Nagad y similares) y suma tus gastos. Solo lectura: no se envía nada.</string>
+    <string name="expense_button">Resumir este mes</string>
+    <string name="expense_started">Empezado: el resumen llegará aquí con una notificación</string>
+    <string name="expense_failed">No se pudo iniciar. Inténtalo de nuevo.</string>
+    <string name="murubbi_title">Modo para mayores (botones grandes)</string>
+    <string name="murubbi_sub">Al abrir JHA se muestran unos botones enormes: hablar con Junior, chatear, WhatsApp, llamada telefónica. Los ajustes están en el engranaje de la esquina.</string>
+    <string name="murubbi_hello">Hola, soy Junior</string>
+    <string name="murubbi_ask">¿Qué te gustaría hacer?</string>
+    <string name="murubbi_voice">Hablar con Junior</string>
+    <string name="murubbi_chat">Chatear con Junior</string>
+    <string name="murubbi_whatsapp">WhatsApp</string>
+    <string name="murubbi_call">Llamada telefónica</string>
+    <string name="murubbi_home">Inicio</string>
+    <string name="murubbi_no_whatsapp">WhatsApp no está instalado en este teléfono.</string>
     <string name="morning_brief_title">Resumen matutino</string>
     <string name="morning_brief_sub">Un resumen diario breve: clima, titulares, eventos de hoy y WhatsApp sin leer, a la hora que elijas.</string>
     <string name="morning_brief_time">Hora</string>

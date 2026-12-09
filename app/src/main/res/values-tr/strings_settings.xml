@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Dil</string>
+    <string name="hotword_title">Uyandırma sözcüğü: Junior de</string>
+    <string name="hotword_sub">Açıkken JHA cihazda Junior sözcüğünü dinler ve sesli arama açar. Yalnızca o sözcük dinlenir ve dinlerken bir bildirim kalır.</string>
+    <string name="hotword_notification_title">Junior dinliyor</string>
+    <string name="hotword_notification_text">Sesli aramayı başlatmak için Junior de</string>
+    <string name="expense_title">Bu ayın harcaması</string>
+    <string name="expense_sub">Bu ayın işlem SMS\'lerini (banka, bKash, Nagad vb.) okur ve harcamalarını toplar. Yalnızca okur — hiçbir şey gönderilmez.</string>
+    <string name="expense_button">Bu ayı özetle</string>
+    <string name="expense_started">Başlatıldı — özet bir bildirimle buraya gelecek</string>
+    <string name="expense_failed">Başlatılamadı. Tekrar dene.</string>
+    <string name="murubbi_title">Yaşlı modu (büyük düğmeler)</string>
+    <string name="murubbi_sub">JHA açıldığında birkaç büyük düğme görünür: Junior ile konuş, sohbet, WhatsApp, telefon araması. Ayarlar köşedeki dişlinin arkasındadır.</string>
+    <string name="murubbi_hello">Merhaba, ben Junior</string>
+    <string name="murubbi_ask">Ne yapmak istersiniz?</string>
+    <string name="murubbi_voice">Junior ile konuş</string>
+    <string name="murubbi_chat">Junior ile sohbet</string>
+    <string name="murubbi_whatsapp">WhatsApp</string>
+    <string name="murubbi_call">Telefon araması</string>
+    <string name="murubbi_home">Ana sayfa</string>
+    <string name="murubbi_no_whatsapp">Bu telefona WhatsApp kurulu değil.</string>
     <string name="morning_brief_title">Sabah özeti</string>
     <string name="morning_brief_sub">Kısa günlük özet: hava durumu, manşetler, bugünün etkinlikleri ve okunmamış WhatsApp — seçtiğin saatte.</string>
     <string name="morning_brief_time">Saat</string>

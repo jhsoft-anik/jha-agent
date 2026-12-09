@@ -96,6 +96,7 @@ fun DuringWorkScreen(
             )
         }
         MorningBriefSection()
+        ExpenseSection()
         GroupCard {
             ListRow(
                 MikaIcons.Sun, stringResource(R.string.settings_keep_on), first = true,

@@ -2,6 +2,25 @@
 <resources>
     <string name="settings_personal_start">시작할 때 개인 비서 열기</string>
     <string name="language_title">언어</string>
+    <string name="hotword_title">깨우기 단어: Junior라고 말하기</string>
+    <string name="hotword_sub">켜면 JHA가 기기에서 Junior라는 단어를 듣고 음성 통화를 엽니다. 그 단어만 들으며, 듣는 동안 알림이 유지됩니다.</string>
+    <string name="hotword_notification_title">Junior가 듣고 있습니다</string>
+    <string name="hotword_notification_text">Junior라고 말하면 음성 통화가 시작됩니다</string>
+    <string name="expense_title">이번 달 지출</string>
+    <string name="expense_sub">이번 달 거래 문자(은행, bKash, Nagad 등)를 읽고 지출을 합산합니다. 읽기 전용이며 전송하지 않습니다.</string>
+    <string name="expense_button">이번 달 정리</string>
+    <string name="expense_started">시작됨 — 요약이 알림과 함께 여기로 도착합니다</string>
+    <string name="expense_failed">시작하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="murubbi_title">어르신 모드 (큰 버튼)</string>
+    <string name="murubbi_sub">JHA를 열면 큰 버튼 몇 개가 보입니다: Junior와 통화, 채팅, WhatsApp, 전화 통화. 설정은 모서리의 톱니 뒤에 있습니다.</string>
+    <string name="murubbi_hello">안녕하세요, Junior입니다</string>
+    <string name="murubbi_ask">무엇을 도와드릴까요?</string>
+    <string name="murubbi_voice">Junior와 통화</string>
+    <string name="murubbi_chat">Junior와 채팅</string>
+    <string name="murubbi_whatsapp">WhatsApp</string>
+    <string name="murubbi_call">전화 통화</string>
+    <string name="murubbi_home">홈</string>
+    <string name="murubbi_no_whatsapp">이 휴대폰에 WhatsApp이 설치되어 있지 않습니다.</string>
     <string name="morning_brief_title">아침 브리핑</string>
     <string name="morning_brief_sub">선택한 시간에 도착하는 짧은 일일 브리핑: 날씨, 헤드라인, 오늘 일정, 읽지 않은 WhatsApp.</string>
     <string name="morning_brief_time">시간</string>

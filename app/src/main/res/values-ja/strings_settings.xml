@@ -2,6 +2,25 @@
 <resources>
     <string name="settings_personal_start">起動時にパーソナルアシスタントを開く</string>
     <string name="language_title">言語</string>
+    <string name="hotword_title">ウェイクワード「Junior」</string>
+    <string name="hotword_sub">オンにすると、JHA は端末上で「Junior」という言葉を聞き取り、音声通話を開きます。その言葉だけを聞き取り、聞き取り中は通知が表示されます。</string>
+    <string name="hotword_notification_title">Junior が聞き取り中</string>
+    <string name="hotword_notification_text">「Junior」と言って音声通話を開始</string>
+    <string name="expense_title">今月の支出</string>
+    <string name="expense_sub">今月の取引 SMS（銀行、bKash、Nagad など）を読み、支出を合計します。読み取り専用で、送信はしません。</string>
+    <string name="expense_button">今月分をまとめる</string>
+    <string name="expense_started">開始しました。まとめは通知と一緒にここに届きます</string>
+    <string name="expense_failed">開始できませんでした。もう一度お試しください。</string>
+    <string name="murubbi_title">シニアモード（大きなボタン）</string>
+    <string name="murubbi_sub">JHA を開くと大きなボタンがいくつか表示されます：Junior と話す、チャット、WhatsApp、電話。設定は右上の歯車の中にあります。</string>
+    <string name="murubbi_hello">こんにちは、Junior です</string>
+    <string name="murubbi_ask">何をしましょうか？</string>
+    <string name="murubbi_voice">Junior と話す</string>
+    <string name="murubbi_chat">Junior とチャット</string>
+    <string name="murubbi_whatsapp">WhatsApp</string>
+    <string name="murubbi_call">電話</string>
+    <string name="murubbi_home">ホーム</string>
+    <string name="murubbi_no_whatsapp">この電話には WhatsApp がインストールされていません。</string>
     <string name="morning_brief_title">モーニングブリーフ</string>
     <string name="morning_brief_sub">選んだ時刻に届く短い毎日のブリーフィング：天気、見出し、今日の予定、未読の WhatsApp。</string>
     <string name="morning_brief_time">時刻</string>

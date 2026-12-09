@@ -2,6 +2,25 @@
 <resources>
     <string name="settings_personal_start">Abrir o assistente pessoal ao iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="hotword_title">Palavra de ativação: diga Junior</string>
+    <string name="hotword_sub">Quando ativa, o JHA escuta no aparelho a palavra Junior e abre uma chamada de voz. Escuta apenas essa palavra, e uma notificação permanece enquanto escuta.</string>
+    <string name="hotword_notification_title">Junior está escutando</string>
+    <string name="hotword_notification_text">Diga Junior para iniciar uma chamada de voz</string>
+    <string name="expense_title">Gasto deste mês</string>
+    <string name="expense_sub">Lê os SMS de transações deste mês (banco, bKash, Nagad e similares) e soma seus gastos. Somente leitura — nada é enviado.</string>
+    <string name="expense_button">Resumir este mês</string>
+    <string name="expense_started">Iniciado — o resumo virá aqui com uma notificação</string>
+    <string name="expense_failed">Não foi possível iniciar. Tente novamente.</string>
+    <string name="murubbi_title">Modo para idosos (botões grandes)</string>
+    <string name="murubbi_sub">Ao abrir o JHA, aparecem alguns botões enormes: falar com o Junior, conversar, WhatsApp, ligação telefônica. As configurações ficam na engrenagem do canto.</string>
+    <string name="murubbi_hello">Olá, eu sou o Junior</string>
+    <string name="murubbi_ask">O que você gostaria de fazer?</string>
+    <string name="murubbi_voice">Falar com o Junior</string>
+    <string name="murubbi_chat">Conversar com o Junior</string>
+    <string name="murubbi_whatsapp">WhatsApp</string>
+    <string name="murubbi_call">Ligação telefônica</string>
+    <string name="murubbi_home">Início</string>
+    <string name="murubbi_no_whatsapp">O WhatsApp não está instalado neste telefone.</string>
     <string name="morning_brief_title">Resumo matinal</string>
     <string name="morning_brief_sub">Um resumo diário curto — tempo, manchetes, eventos de hoje e WhatsApp não lido — na hora que você escolher.</string>
     <string name="morning_brief_time">Hora</string>

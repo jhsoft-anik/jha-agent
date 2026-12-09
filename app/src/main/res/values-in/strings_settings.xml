@@ -2,6 +2,7 @@
 <resources>
     <string name="settings_personal_start">Buka asisten pribadi saat aplikasi dimulai</string>
     <string name="language_title">Bahasa</string>
+    <string name="voiceprint_model_missing">Mengunduh model suara (sekitar 15 MB)…</string>
     <string name="voiceprint_title">Sidik suara</string>
     <string name="voiceprint_sub">JHA hanya mendengarkan suara yang terdaftar (kamu dan keluarga). Suara lain mendapat «suara tidak dikenal» dan tidak ada yang dikirim.</string>
     <string name="voiceprint_enable">Hanya suaraku (sidik suara aktif)</string>

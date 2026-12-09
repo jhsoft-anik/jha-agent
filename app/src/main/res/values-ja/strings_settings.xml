@@ -2,6 +2,7 @@
 <resources>
     <string name="settings_personal_start">起動時にパーソナルアシスタントを開く</string>
     <string name="language_title">言語</string>
+    <string name="voiceprint_model_missing">音声モデルをダウンロード中（約15MB）…</string>
     <string name="voiceprint_title">音声プリント</string>
     <string name="voiceprint_sub">JHA は登録済みの声（あなたと家族）だけを聞き取ります。他の声には「声を認識できません」と表示され、何も送信されません。</string>
     <string name="voiceprint_enable">私の声だけ（音声プリント有効）</string>

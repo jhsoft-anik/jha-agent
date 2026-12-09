@@ -81,7 +81,7 @@ object Licenses {
         Entry("sherpa-onnx KWS 唤醒词模型", "Apache-2.0", "zipformer GigaSpeech 3.3M(int8 编码器/连接器 + fp32 解码器),assets/hotword/ 里随包,「Junior」离线唤醒词。https://github.com/k2-fsa/sherpa-onnx"),
         Entry("CAM++ 声纹模型(3D-Speaker)", "Apache-2.0", "speech_campplus_sv_zh_en_16k-common_advanced 的 fp16 ONNX(192 维),assets/voiceprint/ 里随包,本机声纹识别。Copyright (c) 3D-Speaker contributors. https://github.com/modelscope/3D-Speaker"),
         Entry("ONNX Runtime", "MIT", "由 sherpa-onnx 静态链接,离线识别的推理引擎。Copyright (c) Microsoft Corporation. https://github.com/microsoft/onnxruntime"),
-        Entry("GitHub CLI (gh)", "MIT", "版本 2.106.1(linux arm64 静态二进制,装进沙箱 /usr/local/bin/gh),配合 GH_TOKEN 在后台用。Copyright (c) 2019 GitHub Inc. https://github.com/cli/cli"),
+        Entry("GitHub CLI (gh)", "MIT", "版本 2.106.1(linux arm64 静态二进制,连接 GitHub 后按需下载并装进沙箱 /usr/local/bin/gh),配合 GH_TOKEN 在后台用。Copyright (c) 2019 GitHub Inc. https://github.com/cli/cli"),
         Entry("SenseVoice Small(离线识别语音包)", "FunASR Model License 1.1", "不随安装包发布,下载语音包后存在手机上。FunAudioLLM(阿里巴巴集团通义实验室)。https://github.com/FunAudioLLM/SenseVoice"),
         Entry("Dolphin Base(离线识别语音包)", "Apache-2.0", "不随安装包发布,下载语音包后存在手机上。Copyright 2025 DataoceanAI. https://github.com/DataoceanAI/Dolphin"),
         Entry("Whisper(离线识别语音包)", "MIT", "不随安装包发布,下载语音包后存在手机上。Copyright (c) 2022 OpenAI. https://github.com/openai/whisper"),

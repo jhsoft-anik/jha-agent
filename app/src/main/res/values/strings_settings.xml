@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Language</string>
+    <string name="voiceprint_model_missing">Downloading the speaker model (about 15 MB)…</string>
     <string name="voiceprint_title">Voiceprint</string>
     <string name="voiceprint_sub">JHA only listens to enrolled voices (you and family). Other voices get a “voice not recognized” and nothing is sent.</string>
     <string name="voiceprint_enable">Only my voice (voiceprint on)</string>

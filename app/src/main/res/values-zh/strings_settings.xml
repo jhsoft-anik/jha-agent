@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">语言</string>
+    <string name="voiceprint_model_missing">正在下载声纹模型（约 15 MB）…</string>
     <string name="voiceprint_title">声纹</string>
     <string name="voiceprint_sub">JHA 只听登记过的声音（你和家人）。别的声音只会得到「没认出声音」，不会发送任何内容。</string>
     <string name="voiceprint_enable">只认登记过的声音</string>

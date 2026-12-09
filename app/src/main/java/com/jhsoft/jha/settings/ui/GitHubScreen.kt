@@ -63,6 +63,8 @@ fun GitHubScreen(onBack: () -> Unit) {
                 val user = store.verify(value)
                 store.save(value, user)
                 token = ""
+                // 连上就把 gh 下好装进沙箱(后台,不挡界面);已经装过/正在下就跳过。
+                com.jhsoft.jha.cap.sandbox.GhInstaller.ensureAsync(context)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: GitHubVerifyException) {

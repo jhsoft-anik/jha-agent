@@ -2,6 +2,7 @@
 <resources>
     <string name="settings_personal_start">فتح المساعد الشخصي عند التشغيل</string>
     <string name="language_title">اللغة</string>
+    <string name="voiceprint_model_missing">جارٍ تنزيل نموذج الصوت (حوالي 15 ميغابايت)…</string>
     <string name="voiceprint_title">البصمة الصوتية</string>
     <string name="voiceprint_sub">يستمع JHA فقط للأصوات المسجلة (أنت والعائلة). الأصوات الأخرى تحصل على «صوت غير معروف» ولا يُرسل شيء.</string>
     <string name="voiceprint_enable">صوتي فقط (البصمة الصوتية مفعلة)</string>

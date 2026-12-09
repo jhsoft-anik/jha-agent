@@ -2,6 +2,7 @@
 <resources>
     <string name="settings_personal_start">시작할 때 개인 비서 열기</string>
     <string name="language_title">언어</string>
+    <string name="voiceprint_model_missing">음성 모델 다운로드 중(약 15MB)…</string>
     <string name="voiceprint_title">음성 지문</string>
     <string name="voiceprint_sub">JHA는 등록된 목소리(본인과 가족)만 듣습니다. 다른 목소리는 «목소리를 인식하지 못했습니다»가 표시되고 전송되지 않습니다.</string>
     <string name="voiceprint_enable">내 목소리만 (음성 지문 켜짐)</string>

@@ -5,7 +5,7 @@
 **Junior Harness Agent** — the AI assistant that lives in your phone.
 Say one sentence, and it gets the job done in the background while you keep using your phone as usual.
 
-[![Download APK](https://img.shields.io/badge/Download%20APK-Android%2010%2B-2ea043?style=for-the-badge&logo=android&logoColor=white)](https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download%20APK-Android%2010%2B-2ea043?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jhsoft-anik/jha-agent/releases/latest)
 [![Get started ↓](#get-started)](#get-started)
 [![Docs](docs/README.en.md)](docs/README.en.md)
 
@@ -33,7 +33,7 @@ If you prefer, turn on **Approved** mode in Settings and JHA will not ask again.
 
 ## Get started
 
-1. **Install** the APK from the [latest release](https://github.com/reviewtopperjhanik-a11y/jha-agent/releases/latest)
+1. **Install** the APK from the [latest release](https://github.com/jhsoft-anik/jha-agent/releases/latest)
    (Android 10 or newer; allow installs from your browser/file manager when prompted).
 2. **Add a model** — Settings → Models: add your AI provider and API key (any OpenAI-compatible
    provider works). JHA talks only to the provider you choose; there is no JHA server.
@@ -56,7 +56,7 @@ Voice input and voice packs are optional extras in Settings → Voice.
 Requirements: JDK 17 and the Android SDK (platform 35).
 
 ```bash
-git clone https://github.com/reviewtopperjhanik-a11y/jha-agent.git
+git clone https://github.com/jhsoft-anik/jha-agent.git
 cd jha-agent
 ./gradlew :app:assembleDebug
 ```

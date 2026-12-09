@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">زبان</string>
+    <string name="voiceprint_model_missing">در حال دانلود مدل صدا (حدود ۱۵ مگابایت)…</string>
     <string name="voiceprint_title">اثر صدا</string>
     <string name="voiceprint_sub">جونیور فقط به صداهای ثبت‌شده (تو و خانواده) گوش می‌دهد. صداهای دیگر «صدا شناخته نشد» می‌گیرند و چیزی ارسال نمی‌شود.</string>
     <string name="voiceprint_enable">فقط صدای من (اثر صدا روشن)</string>

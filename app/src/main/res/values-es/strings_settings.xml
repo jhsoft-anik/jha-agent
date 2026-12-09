@@ -2,6 +2,7 @@
 <resources>
     <string name="settings_personal_start">Abrir el asistente personal al iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="voiceprint_model_missing">Descargando el modelo de voz (unos 15 MB)…</string>
     <string name="voiceprint_title">Huella de voz</string>
     <string name="voiceprint_sub">JHA solo escucha voces registradas (tú y la familia). Otras voces reciben «voz no reconocida» y no se envía nada.</string>
     <string name="voiceprint_enable">Solo mi voz (huella activada)</string>

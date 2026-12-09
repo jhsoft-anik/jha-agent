@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">ভাষা</string>
+    <string name="voiceprint_model_missing">স্পিকার মডেল ডাউনলোড হচ্ছে (প্রায় ১৫ MB)…</string>
     <string name="voiceprint_title">ভয়েসপ্রিন্ট</string>
     <string name="voiceprint_sub">JHA শুধু নিবন্ধিত ভয়েসগুলোই শোনে (তুমি আর পরিবার)। অন্য ভয়েসে “ভয়েস চিনতে পারিনি” আসবে, কিছুই পাঠানো হবে না।</string>
     <string name="voiceprint_enable">শুধু আমার ভয়েস (ভয়েসপ্রিন্ট চালু)</string>

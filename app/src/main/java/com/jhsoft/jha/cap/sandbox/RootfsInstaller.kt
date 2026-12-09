@@ -236,7 +236,10 @@ class RootfsInstaller(
             return RootfsInstaller(
                 dirs, SandboxState.get(app), RuntimeBundle.bundled(app),
                 clientScript = { runCatching { app.assets.open("sandbox/mika").use { it.readBytes() } }.getOrNull() },
-                ghBinary = { runCatching { app.assets.open("sandbox/gh").use { it.readBytes() } }.getOrNull() },
+                ghBinary = {
+                    // gh 不再随包:用按需下载好的那份(见 GhInstaller);没有就跳过这件可选件。
+                    runCatching { GhInstaller.binaryFile(app).takeIf { it.isFile }?.readBytes() }.getOrNull()
+                },
                 dnsServers = { AndroidSandbox.dns(app) },
                 syncSkills = { SkillsSync.sync(dirs) },
             )

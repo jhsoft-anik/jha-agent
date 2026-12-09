@@ -2,6 +2,7 @@
 <resources>
     <string name="settings_personal_start">Abrir o assistente pessoal ao iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="voiceprint_model_missing">Baixando o modelo de voz (cerca de 15 MB)…</string>
     <string name="voiceprint_title">Impressão de voz</string>
     <string name="voiceprint_sub">O JHA escuta apenas vozes cadastradas (você e a família). Outras vozes recebem “voz não reconhecida” e nada é enviado.</string>
     <string name="voiceprint_enable">Somente minha voz (impressão ativada)</string>

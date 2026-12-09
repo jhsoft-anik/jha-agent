@@ -22,7 +22,8 @@ import kotlinx.coroutines.withContext
 internal class AutomaticUpdates(context: Context, private val updater: ApkUpdater) {
     private val connectivity = context.getSystemService(ConnectivityManager::class.java)
     private val prefs = context.getSharedPreferences("automatic-updates", Context.MODE_PRIVATE)
-    private val _enabled = MutableStateFlow(prefs.getBoolean("enabled", false))
+    // 默认开:有新版就在 Wi-Fi 下自动下载好,回来点一下就装(装本身仍需系统安装器确认)。
+    private val _enabled = MutableStateFlow(prefs.getBoolean("enabled", true))
     val enabled = _enabled.asStateFlow()
     private val _ready = MutableStateFlow<ReleaseInfo?>(null)
     val ready = _ready.asStateFlow()

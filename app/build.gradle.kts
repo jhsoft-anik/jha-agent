@@ -18,7 +18,7 @@ val gitHash: String = runCatching {
 // versionName 也带上构建号(本地没有这个变量时仍是一个可用、更高的固定版本)。
 val buildNumber: Int = providers.environmentVariable("JHA_BUILD_NUMBER").orNull?.toIntOrNull()?.takeIf { it > 0 } ?: 0
 val jhaVersionCode: Int = 60 + buildNumber
-val jhaVersionName: String = if (buildNumber > 0) "0.5.0-build.$buildNumber" else "0.5.0"
+val jhaVersionName: String = if (buildNumber > 0) "0.6.0-build.$buildNumber" else "0.6.0"
 
 android {
     // JHA's own Kotlin namespace. The package refactor (Phase B) moved every
@@ -46,7 +46,7 @@ android {
             useLegacyPackaging = true
             // 离线识别(sherpa-onnx AAR)只用 arm64-v8a;AAR 里另外几种架构的库不打进 APK,别的设备显示「此设备不支持离线识别」。
             // 按文件名前缀排除(以后版本多出的 sherpa/onnxruntime 库也排除);不整目录排除,ML Kit 等别的库这些架构照常带
-            excludes += listOf("armeabi-v7a", "x86", "x86_64").flatMap { abi -> listOf("lib/$abi/libsherpa-onnx*.so", "lib/$abi/libonnxruntime*.so") }
+            excludes += listOf("armeabi-v7a", "x86", "x86_64").flatMap { abi -> listOf("lib/$abi/libsherpa-onnx*.so", "lib/$abi/libonnxruntime*.so", "lib/$abi/libmlkit*.so") }
         }
     }
 

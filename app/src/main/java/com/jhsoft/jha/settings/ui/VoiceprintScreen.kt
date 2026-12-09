@@ -28,6 +28,9 @@ import com.jhsoft.jha.R
 import com.jhsoft.jha.i18n.tr
 import com.jhsoft.jha.voiceprint.VoiceprintSensitivity
 import com.jhsoft.jha.voice.PcmRecorder
+import com.jhsoft.jha.about.DownloadPhase
+import com.jhsoft.jha.voiceprint.SpeakerEmbedder
+import com.jhsoft.jha.voiceprint.VoiceprintModelInstaller
 import com.jhsoft.jha.voiceprint.VoiceprintStore
 import com.jhsoft.jha.ui.components.ButtonKind
 import com.jhsoft.jha.ui.components.FooterNote
@@ -64,6 +67,12 @@ fun VoiceprintScreen(onBack: () -> Unit) {
     var testResult by remember { mutableStateOf<String?>(null) }
     var needEnroll by remember { mutableStateOf(false) }
     val c = MikaTheme.colors
+    // 模型按需下载:打开这页就开始下(已装好/正在下则跳过),进度好了界面自动解锁登记。
+    val modelProgress by VoiceprintModelInstaller.progress(context).collectAsState()
+    val modelReady = modelProgress.phase == DownloadPhase.Ready || SpeakerEmbedder.isInstalled(context)
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (!SpeakerEmbedder.isInstalled(context)) VoiceprintModelInstaller.ensureAsync(context)
+    }
 
     DisposableEffect(Unit) {
         onDispose { recorder.cancel() }
@@ -97,6 +106,20 @@ fun VoiceprintScreen(onBack: () -> Unit) {
     }
 
     PageScaffold(stringResource(R.string.voiceprint_title), onBack) {
+        if (!modelReady) {
+            GroupCard {
+                ListRow(
+                    MikaIcons.Download, stringResource(R.string.voiceprint_model_missing), first = true,
+                    subtitle = if (modelProgress.phase == DownloadPhase.Downloading && modelProgress.totalBytes > 0) {
+                        stringResource(
+                            R.string.about_update_progress,
+                            (modelProgress.doneBytes * 100 / modelProgress.totalBytes).toInt(),
+                        )
+                    } else null,
+                    modifier = Modifier.testTag("voiceprint-model-row"),
+                )
+            }
+        }
         GroupLabel(stringResource(R.string.voiceprint_title))
         GroupCard(note = stringResource(R.string.voiceprint_sub)) {
             ListRow(
@@ -178,6 +201,7 @@ fun VoiceprintScreen(onBack: () -> Unit) {
                 { toggleRecord { pcm -> utterances.add(pcm) } },
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).testTag("voiceprint-record"),
                 kind = ButtonKind.Secondary,
+                enabled = modelReady,
             )
             MikaButton(
                 stringResource(R.string.voiceprint_save),
@@ -192,13 +216,14 @@ fun VoiceprintScreen(onBack: () -> Unit) {
                     }
                 },
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).testTag("voiceprint-save"),
-                enabled = name.isNotBlank() && utterances.size >= 3 && !recording,
+                enabled = name.isNotBlank() && utterances.size >= 3 && !recording && modelReady,
             )
         }
 
         GroupLabel(stringResource(R.string.voiceprint_test))
         GroupCard(note = stringResource(R.string.voiceprint_test_sub)) {
             ListRow(null, stringResource(R.string.voiceprint_test), first = true, onClick = {
+                if (!modelReady) return@ListRow
                 toggleRecord { pcm ->
                     scope.launch {
                         val result = withContext(Dispatchers.IO) {

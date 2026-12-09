@@ -59,6 +59,8 @@ data class VoiceprintState(
 class VoiceprintStore(
     private val file: File,
     private val embedder: (ShortArray) -> FloatArray,
+    /** 模型下好了没:没下好时验证放行、登记返回 null(界面先引导下载),绝不把主人锁在外面。 */
+    private val modelReady: () -> Boolean = { true },
 ) {
     private var current: VoiceprintState = read()
     private val _state = MutableStateFlow(current)
@@ -72,9 +74,10 @@ class VoiceprintStore(
     @Synchronized
     fun setSensitivity(sensitivity: VoiceprintSensitivity) = update { it.copy(sensitivity = sensitivity) }
 
-    /** 几段登记录音(同一人读几句)求平均向量存成一个名字;向量为空(录音太短/全静音)返回 null。 */
+    /** 几段登记录音(同一人读几句)求平均向量存成一个名字;模型没下好或向量为空(录音太短/全静音)返回 null。 */
     @Synchronized
     fun enroll(name: String, utterances: List<ShortArray>): VoiceprintProfile? {
+        if (!modelReady()) return null
         val vectors = utterances.mapNotNull { pcm -> runCatching { embedder(pcm) }.getOrNull() }
             ?.filter { it.isNotEmpty() } ?: return null
         if (vectors.isEmpty()) return null
@@ -107,7 +110,7 @@ class VoiceprintStore(
     /** 放行吗:没开/没登记不拦;开了就要求最高分过门槛(太短太静的音频上层自己先排除)。 */
     fun accept(pcm: ShortArray): Boolean {
         val state = snapshot()
-        if (!state.enforced) return true
+        if (!state.enforced || !modelReady()) return true
         val best = bestMatch(pcm) ?: return false
         return best.second >= state.sensitivity.threshold
     }
@@ -191,6 +194,7 @@ class VoiceprintStore(
             shared ?: VoiceprintStore(
                 File(context.applicationContext.filesDir, "voiceprint.json"),
                 SpeakerEmbedder(context.applicationContext)::embed,
+                modelReady = { SpeakerEmbedder.isInstalled(context.applicationContext) },
             ).also { shared = it }
         }
     }

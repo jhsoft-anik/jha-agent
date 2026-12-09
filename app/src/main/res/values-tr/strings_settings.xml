@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Dil</string>
+    <string name="voiceprint_model_missing">Ses modeli indiriliyor (yaklaşık 15 MB)…</string>
     <string name="voiceprint_title">Ses izi</string>
     <string name="voiceprint_sub">JHA yalnızca kayıtlı sesleri dinler (siz ve aileniz). Diğer sesler “ses tanınmadı” alır ve hiçbir şey gönderilmez.</string>
     <string name="voiceprint_enable">Yalnızca sesim (ses izi açık)</string>

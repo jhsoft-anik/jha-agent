@@ -343,6 +343,10 @@ class MainActivity : ComponentActivity() {
         com.jhsoft.jha.MikaQuit.resume(this)
         // 主人亲手打开 JHA:清掉「系统里被主动停止」的记录,按已有授权重新排上来电待命的周期检查
         CallStandbyRecoveryJob.onOwnerOpenedApp(application as MikaApp)
+        // GitHub 已连接但 gh 还没下好:打开 App 时后台补下一次(下完由安装器装进沙箱)。
+        if ((application as MikaApp).githubAccount.token() != null) {
+            runCatching { com.jhsoft.jha.cap.sandbox.GhInstaller.ensureAsync(this) }
+        }
         // 「Junior」唤醒词开着就把前台服务补起来(被系统杀过、或刚打开 App)
         if (com.jhsoft.jha.settings.VoiceSettings.get(this).state.value.hotwordEnabled &&
             !com.jhsoft.jha.hotword.HotwordService.isRunning(this)

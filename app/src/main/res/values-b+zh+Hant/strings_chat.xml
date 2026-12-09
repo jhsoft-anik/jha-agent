@@ -8,7 +8,7 @@
     <string name="chat_greeting_evening">晚上好</string>
     <string name="chat_greeting_night">夜深了</string>
     <string name="chat_empty_prompt">想讓 Junior 做什麼？</string>
-    <string name="chat_example_github_star">開啟網頁 https://github.com/reviewtopperjhanik-a11y/jha-agent，給這個專案點 star</string>
+    <string name="chat_example_github_star">開啟網頁 https://github.com/jhsoft-anik/jha-agent，給這個專案點 star</string>
     <string name="chat_example_follow">開啟小紅書，搜尋博主「王赞不赞」，點擊關注，然後加入群聊</string>
     <string name="chat_example_group_summary">幫我總結微信群聊，JHA內測體驗群今天都聊了些啥</string>
     <string name="chat_example_alarms">幫我訂明天早上9:40、9:50、10:00 的鬧鐘</string>
@@ -312,7 +312,7 @@
     <string name="chat_example_group_summary_blurb">一句話看完內測群今天聊了啥</string>
     <string name="chat_example_share_title">把 JHA 分享給朋友</string>
     <string name="chat_example_share_blurb">推薦給用得上的朋友</string>
-    <string name="chat_example_share">把 JHA 的專案連結 https://github.com/reviewtopperjhanik-a11y/jha-agent 分享給一位朋友，告訴他 JHA 能幫人操作手機</string>
+    <string name="chat_example_share">把 JHA 的專案連結 https://github.com/jhsoft-anik/jha-agent 分享給一位朋友，告訴他 JHA 能幫人操作手機</string>
     <string name="chat_video">影片</string>
     <string name="chat_video_play">播放</string>
     <string name="chat_editing_message">正在編輯訊息</string>

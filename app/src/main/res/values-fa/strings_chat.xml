@@ -233,7 +233,7 @@
     <string name="follow_up_already_started">این مورد قبلاً شروع شده است؛ در صورت نیاز مستقیماً آن را متوقف کنید</string>
     <string name="chat_placeholder_queue">کار بعدی را بنویسید…</string>
     <string name="steer_received_paused">متوجه شدم؛ هنگام ادامهٔ کار اعمال می‌شود</string>
-    <string name="chat_example_github_star">نشانی https://github.com/reviewtopperjhanik-a11y/jha-agent را باز کن و به پروژه ستاره بده.</string>
+    <string name="chat_example_github_star">نشانی https://github.com/jhsoft-anik/jha-agent را باز کن و به پروژه ستاره بده.</string>
     <string name="drawer_search_clear">پاک کردن جست‌وجو</string>
     <string name="drawer_search_empty">هیچ گفتگویی با «%1$s» مطابقت ندارد</string>
     <string name="drawer_search_empty_hint">در عنوان‌ها و متن گفتگوها جست‌وجو می‌کند</string>
@@ -327,7 +327,7 @@
     <string name="chat_example_group_summary_blurb">خلاصهٔ پیام‌های خوانده‌نشدهٔ امروز در یک خط</string>
     <string name="chat_example_share_title">JHA را با یک دوست به اشتراک بگذار</string>
     <string name="chat_example_share_blurb">به کسی که لازمش دارد معرفی کن</string>
-    <string name="chat_example_share">لینک پروژه JHA https://github.com/reviewtopperjhanik-a11y/jha-agent را با یک دوست به اشتراک بگذار و بگو که می‌تواند گوشی را برایش کار کند.</string>
+    <string name="chat_example_share">لینک پروژه JHA https://github.com/jhsoft-anik/jha-agent را با یک دوست به اشتراک بگذار و بگو که می‌تواند گوشی را برایش کار کند.</string>
     <string name="chat_video">ویدیو</string>
     <string name="chat_video_play">پخش</string>
     <string name="chat_editing_message">در حال ویرایش پیام</string>

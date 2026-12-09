@@ -313,7 +313,7 @@ class DiscordApi(
         const val DEVELOPER_PORTAL_URL = "https://discord.com/developers/applications"
         const val MAX_MESSAGE_CHARS = 2000
         const val MAX_DOWNLOAD_BYTES = 20L * 1024L * 1024L
-        private const val USER_AGENT = "DiscordBot (https://github.com/reviewtopperjhanik-a11y/jha-agent, 1.0)"
+        private const val USER_AGENT = "DiscordBot (https://github.com/jhsoft-anik/jha-agent, 1.0)"
         private val TOKEN_PATTERN = Regex("^[A-Za-z0-9_-]{20,}\\.[A-Za-z0-9_-]{4,}\\.[A-Za-z0-9_-]{20,}$")
 
         fun sanitizeToken(raw: String): String {

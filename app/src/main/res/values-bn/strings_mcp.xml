@@ -42,7 +42,7 @@
     <string name="mcp_cli_install">1. আপনার কম্পিউটার সেট আপ করুন</string>
     <string name="mcp_cli_install_sub">আপনার কম্পিউটার AI-তে ইনস্টল গাইড পাঠান, অথবা নিজে কম্পিউটারে এটি অনুসরণ করুন।</string>
     <string name="mcp_copy_install">ইনস্টল গাইড অনুলিপি</string>
-    <string name="mcp_cli_install_prompt">JHA CLI বা এই এজেন্টের জন্য দক্ষতা ইনস্টল করতে https://github.com/reviewtopperjhanik-a11y/jha-agent/blob/main/docs/agent-quickstart.en.md অনুসরণ করুন। ফোনে নির্বাচিত সংযোগ পদ্ধতি ব্যবহার করুন: USB অনুমোদিত ADB ব্যবহার করে; Wi-Fi/ব্যক্তিগত VPN HTTP ঠিকানা এবং একটি ব্যক্তিগত টোকেন ফাইল ব্যবহার করে। সংযোগটি যাচাই করতে সংযোগ চালান। শুধুমাত্র দক্ষতার সাথে, এর বান্ডিল স্ক্রিপ্ট ব্যবহার করুন। কথোপকথনে ফোনের কাজ বা প্রিন্ট টোকেন জমা দেবেন না।</string>
+    <string name="mcp_cli_install_prompt">JHA CLI বা এই এজেন্টের জন্য দক্ষতা ইনস্টল করতে https://github.com/jhsoft-anik/jha-agent/blob/main/docs/agent-quickstart.en.md অনুসরণ করুন। ফোনে নির্বাচিত সংযোগ পদ্ধতি ব্যবহার করুন: USB অনুমোদিত ADB ব্যবহার করে; Wi-Fi/ব্যক্তিগত VPN HTTP ঠিকানা এবং একটি ব্যক্তিগত টোকেন ফাইল ব্যবহার করে। সংযোগটি যাচাই করতে সংযোগ চালান। শুধুমাত্র দক্ষতার সাথে, এর বান্ডিল স্ক্রিপ্ট ব্যবহার করুন। কথোপকথনে ফোনের কাজ বা প্রিন্ট টোকেন জমা দেবেন না।</string>
     <string name="mcp_cli_connect">2. ফোন কানেক্ট করুন</string>
     <string name="mcp_cli_connect_sub">ইউএসবি বা পেয়ারড ওয়্যারলেস ডিবাগিংয়ের মাধ্যমে আপনার কম্পিউটারে চালান। সংযোগ সংযোগ যাচাই করে। শুধুমাত্র দক্ষতার সাথে, এজেন্টকে তার বান্ডিল ক্লায়েন্ট চালাতে বলুন।</string>
     <string name="mcp_copy_command">কমান্ড অনুলিপি করুন</string>
@@ -55,7 +55,7 @@
     <string name="mcp_usb_client">3. আপনার MCP ক্লায়েন্ট কনফিগার করুন</string>
     <string name="mcp_usb_client_sub">স্টার্ট কমান্ড কম্পিউটারে ঠিকানা এবং টোকেন প্রিন্ট করে। সেগুলিকে আপনার ক্লায়েন্টে যুক্ত করুন এবং আপডেটের উপরে অনুরোধের সময়টি পরীক্ষা করুন৷</string>
     <string name="mcp_copy_instructions">সেটআপ নির্দেশাবলী অনুলিপি করুন</string>
-    <string name="mcp_usb_client_instructions">এই কম্পিউটারে http://127.0.0.1:%1$d/mcp-এ একটি প্রবাহযোগ্য HTTP MCP সার্ভার যোগ করুন। অনুমোদন শিরোনামটি Bearer-এ সেট করুন এবং JHA start কমান্ড দ্বারা মুদ্রিত টোকেন অনুসরণ করুন। কথোপকথনে টোকেন প্রিন্ট করবেন না। টুল তালিকাটি সংযুক্ত করুন বা রিফ্রেশ করুন এবং ফোনে অনুরোধের সময় আপডেট হয়েছে কিনা তা পরীক্ষা করুন। গাইড: https://github.com/reviewtopperjhanik-a11y/jha-agent/blob/main/docs/mcp.en.md</string>
+    <string name="mcp_usb_client_instructions">এই কম্পিউটারে http://127.0.0.1:%1$d/mcp-এ একটি প্রবাহযোগ্য HTTP MCP সার্ভার যোগ করুন। অনুমোদন শিরোনামটি Bearer-এ সেট করুন এবং JHA start কমান্ড দ্বারা মুদ্রিত টোকেন অনুসরণ করুন। কথোপকথনে টোকেন প্রিন্ট করবেন না। টুল তালিকাটি সংযুক্ত করুন বা রিফ্রেশ করুন এবং ফোনে অনুরোধের সময় আপডেট হয়েছে কিনা তা পরীক্ষা করুন। গাইড: https://github.com/jhsoft-anik/jha-agent/blob/main/docs/mcp.en.md</string>
     <string name="mcp_network_enable">এই নেটওয়ার্ক সংযোগের অনুমতি দিন</string>
     <string name="mcp_network_enable_action">নেটওয়ার্ক অ্যাক্সেস সক্ষম করুন</string>
     <string name="mcp_network_address_step">1. একটি পৌঁছানোর যোগ্য ঠিকানা চয়ন করুন৷</string>

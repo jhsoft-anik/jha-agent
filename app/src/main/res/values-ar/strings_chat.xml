@@ -8,7 +8,7 @@
     <string name="chat_greeting_evening">مساء الخير</string>
     <string name="chat_greeting_night">ما زلت مستيقظًا؟</string>
     <string name="chat_empty_prompt">ما الذي تريد من Junior أن تفعله؟</string>
-    <string name="chat_example_github_star">افتح https://github.com/reviewtopperjhanik-a11y/jha-agent وأضف نجمة إلى المشروع.</string>
+    <string name="chat_example_github_star">افتح https://github.com/jhsoft-anik/jha-agent وأضف نجمة إلى المشروع.</string>
     <string name="chat_example_follow">افتح X وابحث عن Wang Zan (@wangzan101)، ثم تابع الحساب.</string>
     <string name="chat_example_group_summary">افتح WhatsApp ولخّص رسائل اليوم غير المقروءة، مع إبراز كل ما يحتاج إلى ردي.</string>
     <string name="chat_example_alarms">اضبط المنبهات للساعة 9:40 و9:50 و10:00 صباح الغد.</string>
@@ -387,7 +387,7 @@
     <string name="chat_example_group_summary_blurb">ملخّص رسائل اليوم غير المقروءة في سطر</string>
     <string name="chat_example_share_title">شارك JHA مع صديق</string>
     <string name="chat_example_share_blurb">انصح به من سيستفيد منه</string>
-    <string name="chat_example_share">شارك رابط مشروع JHA https://github.com/reviewtopperjhanik-a11y/jha-agent مع صديق، وأخبره أنه يستطيع تشغيل الهاتف نيابةً عنه.</string>
+    <string name="chat_example_share">شارك رابط مشروع JHA https://github.com/jhsoft-anik/jha-agent مع صديق، وأخبره أنه يستطيع تشغيل الهاتف نيابةً عنه.</string>
     <string name="chat_video">فيديو</string>
     <string name="chat_video_play">تشغيل</string>
     <string name="chat_editing_message">جارٍ تعديل الرسالة</string>

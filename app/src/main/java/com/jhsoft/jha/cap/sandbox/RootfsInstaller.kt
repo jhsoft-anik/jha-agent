@@ -70,6 +70,8 @@ class RootfsInstaller(
     private val prepareDev: (File) -> Unit = { ProotDevices.prepareRootfsDev(it, dirs.gate) },
     /** 桥客户端脚本(装到 /usr/local/bin/mika);null = 安装包里没有,安装失败。 */
     private val clientScript: () -> ByteArray? = { null },
+    /** GitHub CLI 二进制(装到 /usr/local/bin/gh,配合环境里的 GH_TOKEN);null = 这份安装包没带,跳过不挡安装。 */
+    private val ghBinary: () -> ByteArray? = { null },
     private val dnsServers: () -> List<String> = { emptyList() },
     private val syncSkills: suspend () -> Unit = {},
 ) {
@@ -81,6 +83,10 @@ class RootfsInstaller(
         withContext(Dispatchers.IO) {
             val upToDate = state.installedVersion == bundle.version
             if (state.completedStep() == InstallStep.Done && state.status.value is SandboxStatus.Ready && upToDate) {
+                // gh 是后来才随包的可选件:老环境缺它时只补这一个文件,不值得为它重解整个 rootfs。
+                if (!File(dirs.rootfs, "usr/local/bin/gh").isFile) {
+                    runCatching { ghBinary() }.getOrNull()?.let { gh -> writeInRootfs("usr/local/bin/gh", gh, executable = true) }
+                }
                 onProgress(InstallStep.Done, 100)
                 return@withContext
             }
@@ -185,6 +191,8 @@ class RootfsInstaller(
         writeInRootfs("etc/resolv.conf", dnsServers().ifEmpty { FALLBACK_DNS }.joinToString("") { "nameserver $it\n" })
         val client = clientScript() ?: throw IOException(tr(R.string.install_no_client))
         writeInRootfs("usr/local/bin/mika", client, executable = true)
+        // gh 是可选件:没带或读不出就跳过(GH_TOKEN 还能给 git/curl 用),不让整个环境装不上。
+        runCatching { ghBinary() }.getOrNull()?.let { writeInRootfs("usr/local/bin/gh", it, executable = true) }
         prepareDev(dirs.rootfs)
         writeProcStandIns()
     }
@@ -228,6 +236,7 @@ class RootfsInstaller(
             return RootfsInstaller(
                 dirs, SandboxState.get(app), RuntimeBundle.bundled(app),
                 clientScript = { runCatching { app.assets.open("sandbox/mika").use { it.readBytes() } }.getOrNull() },
+                ghBinary = { runCatching { app.assets.open("sandbox/gh").use { it.readBytes() } }.getOrNull() },
                 dnsServers = { AndroidSandbox.dns(app) },
                 syncSkills = { SkillsSync.sync(dirs) },
             )

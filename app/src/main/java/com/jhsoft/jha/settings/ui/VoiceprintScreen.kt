@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.jhsoft.jha.R
 import com.jhsoft.jha.i18n.tr
-import com.jhsoft.jha.settings.VoiceprintSensitivity
+import com.jhsoft.jha.voiceprint.VoiceprintSensitivity
 import com.jhsoft.jha.voice.PcmRecorder
 import com.jhsoft.jha.voiceprint.VoiceprintStore
 import com.jhsoft.jha.ui.components.ButtonKind

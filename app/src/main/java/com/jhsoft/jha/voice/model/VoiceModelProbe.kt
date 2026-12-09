@@ -92,4 +92,7 @@ internal fun SpeechFailure.toError(): VoiceModelError = when (this) {
     is SpeechFailure.Unavailable -> VoiceModelError.Protocol(
         VoiceErrorCategory.SYSTEM_UNAVAILABLE, "Speech recognition is unavailable",
     )
+    SpeechFailure.VoiceNotRecognized -> VoiceModelError.Protocol(
+        VoiceErrorCategory.SYSTEM_UNAVAILABLE, "Voice is not recognized",
+    )
 }

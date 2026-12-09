@@ -87,6 +87,9 @@ import com.jhsoft.jha.telegram.TelegramConnectionState
 import com.jhsoft.jha.telegram.ui.TelegramEntryStatus
 import com.jhsoft.jha.telegram.ui.TelegramSettingsScreen
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.jhsoft.jha.about.ui.AboutCopy
@@ -215,36 +218,40 @@ fun SettingsScreen(
     val slack = remember { (context.applicationContext as com.jhsoft.jha.MikaApp).slack }
     val mikaPaused by com.jhsoft.jha.settings.MikaPause.get(context).state.collectAsState()
     val flags = remember { FeatureFlags.get(context) }
-    var personalStart by remember { mutableStateOf(flags.personalStart()) }
-    var splashSkip by remember { mutableStateOf(flags.splashSkip()) }
-    var parallelMax by remember { mutableIntStateOf(flags.parallelMax()) }
-    var keepScreenOn by remember { mutableStateOf(flags.keepScreenOn()) }
+    val personalStart by remember(flags) { flags.personalStartChanges() }.collectAsState(flags.personalStart())
+    val splashSkip by remember(flags) { flags.splashSkipChanges() }.collectAsState(flags.splashSkip())
+    val parallelMax by remember(flags) { flags.parallelMaxChanges() }.collectAsState(flags.parallelMax())
+    val keepScreenOn by remember(flags) { flags.keepScreenOnChanges() }.collectAsState(flags.keepScreenOn())
     val pocketPrefs = remember { context.getSharedPreferences(com.jhsoft.jha.pocket.PocketGuardManager.PREFS, 0) }
-    var pocketGuard by remember { mutableStateOf(pocketPrefs.getBoolean(com.jhsoft.jha.pocket.PocketGuardManager.ENABLED, false)) }
-    var pocketCompletionLock by remember { mutableStateOf(pocketPrefs.getBoolean(com.jhsoft.jha.pocket.PocketGuardManager.LOCK_ON_COMPLETION, false)) }
-    var showTaskCost by remember { mutableStateOf(flags.showTaskCost()) }
-    var muteTarget by remember { mutableStateOf(flags.muteTarget()) }
-    var animationsOff by remember { mutableStateOf(flags.animationsOffInTasks()) }
-    var operatingPace by remember { mutableStateOf(flags.operatingPace()) }
-    var stepLimit by remember { mutableStateOf(flags.taskStepLimit()) }
-    var triggerRunMinutes by remember { mutableStateOf(flags.triggerRunMinutes()) }
-    var sandboxBudgetMinutes by remember { mutableStateOf(flags.sandboxBudgetMinutes()) }
-    var attachmentMaxMb by remember { mutableStateOf(flags.attachmentMaxMb()) }
-    var workspaceMaxGb by remember { mutableStateOf(flags.workspaceMaxGb()) }
-    var tokenBudget by remember { mutableStateOf(flags.taskTokenBudget()) }
-    var selfConfig by remember { mutableStateOf(flags.selfConfig()) }
-    var selfOperate by remember { mutableStateOf(flags.selfOperate()) }
-    var deviceFiles by remember { mutableStateOf(flags.deviceFiles()) }
-    var pipOperate by remember { mutableStateOf(flags.pipOperate()) }
-    var externalSchedule by remember { mutableStateOf(flags.externalSchedule()) }
-    var autoArchiveDays by remember { mutableStateOf(flags.autoArchiveDays()) }
+    val pocketGuard by remember(pocketPrefs) { pocketPrefChanges(pocketPrefs, com.jhsoft.jha.pocket.PocketGuardManager.ENABLED) }.collectAsState(
+        pocketPrefs.getBoolean(com.jhsoft.jha.pocket.PocketGuardManager.ENABLED, false),
+    )
+    val pocketCompletionLock by remember(pocketPrefs) { pocketPrefChanges(pocketPrefs, com.jhsoft.jha.pocket.PocketGuardManager.LOCK_ON_COMPLETION) }.collectAsState(
+        pocketPrefs.getBoolean(com.jhsoft.jha.pocket.PocketGuardManager.LOCK_ON_COMPLETION, false),
+    )
+    val showTaskCost by remember(flags) { flags.showTaskCostChanges() }.collectAsState(flags.showTaskCost())
+    val muteTarget by remember(flags) { flags.muteTargetChanges() }.collectAsState(flags.muteTarget())
+    val animationsOff by remember(flags) { flags.animationsOffChanges() }.collectAsState(flags.animationsOffInTasks())
+    val operatingPace by remember(flags) { flags.operatingPaceChanges() }.collectAsState(flags.operatingPace())
+    val stepLimit by remember(flags) { flags.taskStepLimitChanges() }.collectAsState(flags.taskStepLimit())
+    val triggerRunMinutes by remember(flags) { flags.triggerRunMinutesChanges() }.collectAsState(flags.triggerRunMinutes())
+    val sandboxBudgetMinutes by remember(flags) { flags.sandboxBudgetMinutesChanges() }.collectAsState(flags.sandboxBudgetMinutes())
+    val attachmentMaxMb by remember(flags) { flags.attachmentMaxMbChanges() }.collectAsState(flags.attachmentMaxMb())
+    val workspaceMaxGb by remember(flags) { flags.workspaceMaxGbChanges() }.collectAsState(flags.workspaceMaxGb())
+    val tokenBudget by remember(flags) { flags.taskTokenBudgetChanges() }.collectAsState(flags.taskTokenBudget())
+    val selfConfig by remember(flags) { flags.selfConfigChanges() }.collectAsState(flags.selfConfig())
+    val selfOperate by remember(flags) { flags.selfOperateChanges() }.collectAsState(flags.selfOperate())
+    val deviceFiles by remember(flags) { flags.deviceFilesChanges() }.collectAsState(flags.deviceFiles())
+    val pipOperate by remember(flags) { flags.pipOperateChanges() }.collectAsState(flags.pipOperate())
+    val externalSchedule by remember(flags) { flags.externalScheduleChanges() }.collectAsState(flags.externalSchedule())
+    val autoArchiveDays by remember(flags) { flags.autoArchiveDaysChanges() }.collectAsState(flags.autoArchiveDays())
     var editingAutoArchive by remember { mutableStateOf(false) }
     val capsuleMode by remember(flags) { flags.capsuleModeChanges() }.collectAsState(flags.capsuleMode())
-    var capsuleIdleOpacity by remember { mutableStateOf(flags.capsuleIdleOpacity()) }
-    var capsuleCardScale by remember { mutableStateOf(flags.capsuleCardScale()) }
+    val capsuleIdleOpacity by remember(flags) { flags.capsuleIdleOpacityChanges() }.collectAsState(flags.capsuleIdleOpacity())
+    val capsuleCardScale by remember(flags) { flags.capsuleCardScaleChanges() }.collectAsState(flags.capsuleCardScale())
     // 换语言时界面会重建,这里每次进来读一次即可
     val language = remember { AppLanguage.current(context) }
-    var speed by remember { mutableStateOf(flags.speedFlags()) }
+    val speed by remember(flags) { flags.speedFlagsChanges() }.collectAsState(flags.speedFlags())
     val scope = rememberCoroutineScope()
     val sandboxStatus by remember { SandboxState.get(context) }.status.collectAsState()
     // 网络代理:只在这里改;读设置要解密、看浏览器支不支持要加载 WebView,都放到后台
@@ -355,9 +362,9 @@ fun SettingsScreen(
             onOpenNotifications = { page = SettingsPage.Notifications },
             language = language, onOpenLanguage = { page = SettingsPage.Language },
             personalStart = personalStart,
-            onPersonalStart = { flags.setPersonalStart(it); personalStart = it },
+            onPersonalStart = { flags.setPersonalStart(it) },
             splashSkip = splashSkip,
-            onSplashSkip = { flags.setSplashSkip(it); splashSkip = it },
+            onSplashSkip = { flags.setSplashSkip(it) },
             autoArchiveDays = autoArchiveDays,
             onOpenAutoArchive = { editingAutoArchive = true },
             onOpenMemory = onOpenMemory,
@@ -415,25 +422,25 @@ fun SettingsScreen(
         SettingsPage.Calls -> CallSettingsScreen((context.applicationContext as com.jhsoft.jha.MikaApp).calls, onBack = back, onOpenVoiceCatalog = onOpenVoiceCatalog)
         SettingsPage.Notifications -> NotificationsScreen(status, onFix = ::fix, onBack = back)
         SettingsPage.DuringWork -> DuringWorkScreen(
-            keepScreenOn, onKeepScreenOn = { flags.setKeepScreenOn(it); keepScreenOn = it },
-            muteTarget, onMuteTarget = { flags.setMuteTarget(it); muteTarget = it },
-            parallel, onParallelMax = { flags.setParallelMax(it); parallelMax = it }, onBack = back,
+            keepScreenOn, onKeepScreenOn = { flags.setKeepScreenOn(it) },
+            muteTarget, onMuteTarget = { flags.setMuteTarget(it) },
+            parallel, onParallelMax = { flags.setParallelMax(it) }, onBack = back,
             autonomous = autonomous, onAutonomous = onAutonomous,
-            animationsOff = animationsOff, onAnimationsOff = { flags.setAnimationsOffInTasks(it); animationsOff = it },
-            operatingPace = operatingPace, onOperatingPace = { flags.setOperatingPace(it); operatingPace = it },
-            stepLimit = stepLimit, onStepLimit = { flags.setTaskStepLimit(it); stepLimit = it },
-            triggerRunMinutes = triggerRunMinutes, onTriggerRunMinutes = { flags.setTriggerRunMinutes(it); triggerRunMinutes = it },
-            sandboxBudgetMinutes = sandboxBudgetMinutes, onSandboxBudgetMinutes = { flags.setSandboxBudgetMinutes(it); sandboxBudgetMinutes = it },
-            attachmentMaxMb = attachmentMaxMb, onAttachmentMaxMb = { flags.setAttachmentMaxMb(it); attachmentMaxMb = it },
-            workspaceMaxGb = workspaceMaxGb, onWorkspaceMaxGb = { flags.setWorkspaceMaxGb(it); workspaceMaxGb = it },
-            tokenBudget = tokenBudget, onTokenBudget = { flags.setTaskTokenBudget(it); tokenBudget = it },
-            showTaskCost = showTaskCost, onShowTaskCost = { flags.setShowTaskCost(it); showTaskCost = it },
-            pocketGuard = pocketGuard, onPocketGuard = { pocketPrefs.edit().putBoolean(com.jhsoft.jha.pocket.PocketGuardManager.ENABLED, it).apply(); pocketGuard = it },
-            pocketCompletionLock = pocketCompletionLock, onPocketCompletionLock = { pocketPrefs.edit().putBoolean(com.jhsoft.jha.pocket.PocketGuardManager.LOCK_ON_COMPLETION, it).apply(); pocketCompletionLock = it },
-            selfConfig = selfConfig, onSelfConfig = { flags.setSelfConfig(it); selfConfig = it },
-            selfOperate = selfOperate, onSelfOperate = { flags.setSelfOperate(it); selfOperate = it },
-            pipOperate = pipOperate, onPipOperate = { flags.setPipOperate(it); pipOperate = it },
-            externalSchedule = externalSchedule, onExternalSchedule = { flags.setExternalSchedule(it); externalSchedule = it },
+            animationsOff = animationsOff, onAnimationsOff = { flags.setAnimationsOffInTasks(it) },
+            operatingPace = operatingPace, onOperatingPace = { flags.setOperatingPace(it) },
+            stepLimit = stepLimit, onStepLimit = { flags.setTaskStepLimit(it) },
+            triggerRunMinutes = triggerRunMinutes, onTriggerRunMinutes = { flags.setTriggerRunMinutes(it) },
+            sandboxBudgetMinutes = sandboxBudgetMinutes, onSandboxBudgetMinutes = { flags.setSandboxBudgetMinutes(it) },
+            attachmentMaxMb = attachmentMaxMb, onAttachmentMaxMb = { flags.setAttachmentMaxMb(it) },
+            workspaceMaxGb = workspaceMaxGb, onWorkspaceMaxGb = { flags.setWorkspaceMaxGb(it) },
+            tokenBudget = tokenBudget, onTokenBudget = { flags.setTaskTokenBudget(it) },
+            showTaskCost = showTaskCost, onShowTaskCost = { flags.setShowTaskCost(it) },
+            pocketGuard = pocketGuard, onPocketGuard = { pocketPrefs.edit().putBoolean(com.jhsoft.jha.pocket.PocketGuardManager.ENABLED, it).apply() },
+            pocketCompletionLock = pocketCompletionLock, onPocketCompletionLock = { pocketPrefs.edit().putBoolean(com.jhsoft.jha.pocket.PocketGuardManager.LOCK_ON_COMPLETION, it).apply() },
+            selfConfig = selfConfig, onSelfConfig = { flags.setSelfConfig(it) },
+            selfOperate = selfOperate, onSelfOperate = { flags.setSelfOperate(it) },
+            pipOperate = pipOperate, onPipOperate = { flags.setPipOperate(it) },
+            externalSchedule = externalSchedule, onExternalSchedule = { flags.setExternalSchedule(it) },
             onOpenAppPace = { page = SettingsPage.AppPace },
             deviceAccess = (context.applicationContext as com.jhsoft.jha.MikaApp).deviceAccess.settings,
             scrollState = pageScrolls.of(SettingsPage.DuringWork),
@@ -451,9 +458,9 @@ fun SettingsScreen(
                 if (CapsuleSetup.needsAccessibility(it, ScreenAccessibility.instance.value != null)) onFix(Fix.OpenAccessibility)
             }, onBack = back,
             idleOpacity = capsuleIdleOpacity,
-            onIdleOpacity = { flags.setCapsuleIdleOpacity(it); capsuleIdleOpacity = it },
+            onIdleOpacity = { flags.setCapsuleIdleOpacity(it) },
             cardScale = capsuleCardScale,
-            onCardScale = { flags.setCapsuleCardScale(it); capsuleCardScale = it },
+            onCardScale = { flags.setCapsuleCardScale(it) },
             onOpenEntries = { page = SettingsPage.CapsuleEntries },
         )
         SettingsPage.CapsuleEntries -> CapsuleEntriesScreen(onBack = back)
@@ -470,8 +477,8 @@ fun SettingsScreen(
         SettingsPage.McpServers -> mcpServers?.let { McpServersScreen(it, onBack = back) }
         SettingsPage.Root -> RootScreen(helperRow = status.sdkInt >= Prerequisites.MIN_SDK, onBack = back)
         SettingsPage.Developer -> DeveloperOptionsScreen(
-            speed, onSpeed = { flags.setSpeed(it); speed = it }, onBack = back,
-            deviceFiles = deviceFiles, onDeviceFiles = { flags.setDeviceFiles(it); deviceFiles = it },
+            speed, onSpeed = { flags.setSpeed(it) }, onBack = back,
+            deviceFiles = deviceFiles, onDeviceFiles = { flags.setDeviceFiles(it) },
             grounding = visionConfig?.let { GroundingSetting(it.model, it.capabilities.groundingVerified) },
             onGrounding = { verified -> scope.launch { withContext(Dispatchers.IO) { store.setVisionGroundingVerified(verified) } } },
             onOpenRunStats = { page = SettingsPage.RunStats },
@@ -572,7 +579,6 @@ fun SettingsScreen(
             current = autoArchiveDays,
             onPick = { days ->
                 flags.setAutoArchiveDays(days)
-                autoArchiveDays = days
                 editingAutoArchive = false
                 // 选完马上按新设置跑一次,老对话立刻进归档
                 (context.applicationContext as com.jhsoft.jha.MikaApp).autoArchiveNow()
@@ -973,3 +979,14 @@ private fun StatusSummary(check: Prerequisites.Check, onProblem: (Problem) -> Un
         }
     }
 }
+
+
+/** 口袋防护那两个开关在自己的偏好文件里:给一个随改动发新值的流,设置页据此同步。 */
+private fun pocketPrefChanges(prefs: android.content.SharedPreferences, key: String) = callbackFlow {
+    val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, changed ->
+        if (changed == null || changed == key) trySend(prefs.getBoolean(key, false))
+    }
+    prefs.registerOnSharedPreferenceChangeListener(listener)
+    send(prefs.getBoolean(key, false))
+    awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+}.distinctUntilChanged()

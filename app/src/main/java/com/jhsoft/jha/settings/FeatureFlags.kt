@@ -414,15 +414,39 @@ class FeatureFlags(private val prefs: SharedPreferences) {
     fun murubbiMode(): Boolean = prefs.getBoolean(MURUBBI_MODE, false)
     fun setMurubbiMode(on: Boolean) { prefs.edit().putBoolean(MURUBBI_MODE, on).commit() }
     fun murubbiModeChanges(): Flow<Boolean> = booleanChanges(MURUBBI_MODE, ::murubbiMode)
+    fun personalStartChanges() = prefChanges(PERSONAL_START, ::personalStart)
+    fun splashSkipChanges() = prefChanges(SPLASH_SKIP, ::splashSkip)
+    fun parallelMaxChanges() = prefChanges(PARALLEL_MAX, ::parallelMax)
+    fun keepScreenOnChanges() = prefChanges(KEEP_SCREEN_ON, ::keepScreenOn)
+    fun showTaskCostChanges() = prefChanges(SHOW_TASK_COST, ::showTaskCost)
+    fun muteTargetChanges() = prefChanges(MUTE_TARGET, ::muteTarget)
+    fun animationsOffChanges() = prefChanges(ANIMATIONS_OFF, ::animationsOffInTasks)
+    fun operatingPaceChanges() = prefChanges(OPERATING_PACE, ::operatingPace)
+    fun taskStepLimitChanges() = prefChanges(TASK_STEP_LIMIT, ::taskStepLimit)
+    fun triggerRunMinutesChanges() = prefChanges(TRIGGER_RUN_LIMIT, ::triggerRunMinutes)
+    fun sandboxBudgetMinutesChanges() = prefChanges(SANDBOX_BUDGET_LIMIT, ::sandboxBudgetMinutes)
+    fun attachmentMaxMbChanges() = prefChanges(ATTACHMENT_FILE_LIMIT, ::attachmentMaxMb)
+    fun workspaceMaxGbChanges() = prefChanges(WORKSPACE_LIMIT, ::workspaceMaxGb)
+    fun taskTokenBudgetChanges() = prefChanges(TASK_TOKEN_BUDGET, ::taskTokenBudget)
+    fun selfConfigChanges() = prefChanges(SELF_CONFIG, ::selfConfig)
+    fun selfOperateChanges() = prefChanges(SELF_OPERATE, ::selfOperate)
+    fun deviceFilesChanges() = prefChanges(DEVICE_FILES, ::deviceFiles)
+    fun pipOperateChanges() = prefChanges(PIP_OPERATE, ::pipOperate)
+    fun externalScheduleChanges() = prefChanges(EXTERNAL_SCHEDULE, ::externalSchedule)
+    fun autoArchiveDaysChanges() = prefChanges(AUTO_ARCHIVE_DAYS, ::autoArchiveDays)
+    fun speedFlagsChanges() = prefChanges(SPEED_FLAGS, ::speedFlags)
 
-    private fun booleanChanges(prefKey: String, value: () -> Boolean): Flow<Boolean> = callbackFlow {
+    /** 任意偏好改动时重新发当前值(设置页据此实时同步;agent 或别处改了设置,界面也跟着变,不再是进来时读一次的快照)。 */
+    private fun <T> prefChanges(prefKey: String, read: () -> T): Flow<T> = callbackFlow {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-            if (changedKey == null || changedKey == prefKey) trySend(value())
+            if (changedKey == null || changedKey == prefKey) trySend(read())
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
-        send(value())
+        send(read())
         awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }.distinctUntilChanged()
+
+    private fun booleanChanges(prefKey: String, value: () -> Boolean): Flow<Boolean> = prefChanges(prefKey, value)
 
     /** 胶囊开关的当前值,之后每次改动再发一次。 */
     fun capsuleModeChanges(): Flow<CapsuleMode> = callbackFlow {

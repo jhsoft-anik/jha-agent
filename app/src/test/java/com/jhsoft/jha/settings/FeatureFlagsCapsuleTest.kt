@@ -36,6 +36,27 @@ class FeatureFlagsCapsuleTest {
         assertEquals(listOf(CapsuleMode.Always, CapsuleMode.Off), seen)
     }
 
+    /** 设置页靠这些流实时同步:别处(另一个实例/agent)改了,订阅方立刻拿到新值。 */
+    @Test fun settingChangesEmitWhenChangedElsewhere() = runTest {
+        val prefs = MemoryPrefs()
+        val flags = FeatureFlags(prefs)
+        val agentSide = FeatureFlags(prefs)
+        assertEquals(true, flags.keepScreenOnChanges().first())
+        val seen = mutableListOf<Boolean>()
+        val job = launch { flags.keepScreenOnChanges().take(2).toList(seen) }
+        runCurrent()
+        agentSide.setKeepScreenOn(false)
+        job.join()
+        assertEquals(listOf(true, false), seen)
+
+        val limits = mutableListOf<Int?>()
+        val job2 = launch { flags.taskStepLimitChanges().take(2).toList(limits) }
+        runCurrent()
+        agentSide.setTaskStepLimit(60)
+        job2.join()
+        assertEquals(listOf(null, 60), limits)
+    }
+
     @Test fun idleOpacitySnapsPersistsAndEmits() = runTest {
         val prefs = MemoryPrefs()
         val flags = FeatureFlags(prefs)

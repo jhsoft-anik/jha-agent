@@ -25,9 +25,9 @@ class VoiceprintGateSessionTest {
 
     private fun store(enabled: Boolean): VoiceprintStore {
         val table = mapOf(1 to floatArrayOf(1f, 0f), 2 to floatArrayOf(0f, 1f))
-        val store = VoiceprintStore(File(tmp.root, "vp-${System.nanoTime()}.json")) { pcm ->
+        val store = VoiceprintStore(File(tmp.root, "vp-${System.nanoTime()}.json"), embedder = { pcm ->
             table[pcm.firstOrNull()?.toInt() ?: 0] ?: floatArrayOf(0f, 1f)
-        }
+        })
         store.enroll("Ami", listOf(shortArrayOf(1, 1, 1)))
         if (enabled) store.setEnabled(true)
         return store

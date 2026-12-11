@@ -2,6 +2,20 @@
 <resources>
     <string name="settings_personal_start">Abrir o assistente pessoal ao iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="trusted_apps_title">Apps confiáveis</string>
+    <string name="trusted_apps_sub">Em apps confiáveis, o Junior envia sem perguntar toda vez. Pagamentos e exclusões ainda perguntam.</string>
+    <string name="trusted_apps_hint">Nome do pacote do app (ex. com.whatsapp)</string>
+    <string name="trusted_apps_add">Adicionar como confiável</string>
+    <string name="trusted_apps_empty">Nenhum app confiável ainda</string>
+    <string name="trusted_apps_delete">Remover</string>
+    <string name="notify_triggers_title">Gatilhos por notificação</string>
+    <string name="notify_triggers_sub">Quando chega uma notificação do app escolhido (com palavras correspondentes opcionais), o Junior executa a tarefa escrita aqui. Precisa de acesso a notificações nas configurações do sistema.</string>
+    <string name="notify_app_hint">Pacote do app (ex. com.whatsapp)</string>
+    <string name="notify_contains_hint">Somente quando a notificação contém (opcional)</string>
+    <string name="notify_goal_hint">O que o Junior deve fazer ao chegar</string>
+    <string name="notify_add">Adicionar gatilho</string>
+    <string name="notify_open_settings">Abrir configurações de acesso a notificações</string>
+    <string name="notify_empty">Nenhum gatilho de notificação ainda</string>
     <string name="voiceprint_model_failed">O download falhou. Verifique sua conexão e tente novamente.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">Instalado no sandbox</string>

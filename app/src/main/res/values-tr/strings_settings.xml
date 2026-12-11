@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Dil</string>
+    <string name="trusted_apps_title">Güvenilen uygulamalar</string>
+    <string name="trusted_apps_sub">Güvenilen uygulamalarda Junior her seferinde sormadan gönderir. Ödemeler ve silmeler hâlâ sorulur.</string>
+    <string name="trusted_apps_hint">Uygulama paket adı (ör. com.whatsapp)</string>
+    <string name="trusted_apps_add">Güvenilir olarak ekle</string>
+    <string name="trusted_apps_empty">Henüz güvenilir uygulama yok</string>
+    <string name="trusted_apps_delete">Kaldır</string>
+    <string name="notify_triggers_title">Bildirim tetikleyicileri</string>
+    <string name="notify_triggers_sub">Seçilen uygulamanın bildirimi geldiğinde (isteğe bağlı eşleşen sözcüklerle), Junior burada yazılan görevi çalıştırır. Sistem ayarlarında bildirim erişimi gerekir.</string>
+    <string name="notify_app_hint">Uygulama paketi (ör. com.whatsapp)</string>
+    <string name="notify_contains_hint">Yalnızca bildirim içerdiğinde (isteğe bağlı)</string>
+    <string name="notify_goal_hint">Geldiğinde Junior ne yapmalı</string>
+    <string name="notify_add">Tetikleyici ekle</string>
+    <string name="notify_open_settings">Bildirim erişim ayarlarını aç</string>
+    <string name="notify_empty">Henüz bildirim tetikleyicisi yok</string>
     <string name="voiceprint_model_failed">İndirme başarısız. Bağlantını kontrol edip tekrar dene.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">Kum alanında kurulu</string>

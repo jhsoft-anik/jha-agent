@@ -37,6 +37,9 @@ private data class ConditionPlanState(
     /** 小应用数据来源排的计划(设计稿 §9.1):所属小应用和数据来源;旧版不认识这两个键,只能放在这里。 */
     val miniappId: String? = null,
     val miniappFeed: String? = null,
+    /** 通知触发的包名和包含词(同上,只进 sidecar)。 */
+    val notifyApp: String? = null,
+    val notifyContains: String? = null,
 )
 
 @Serializable
@@ -63,6 +66,7 @@ private fun ByteArray.sha256(): String =
 private fun TriggerDefinition.conditionState() = ConditionPlanState(
     notifyWhen, cooldownMs, lastValue, baselineValue, baselineAtMs, lastFiredAtMs, calendarTimes, source,
     executionWindowZone, executionWindows, preauthorizedCallNumber, miniappId, miniappFeed,
+    notifyApp, notifyContains,
 )
 
 private fun TriggerSnapshot.conditionStates(): Map<String, ConditionPlanState> =
@@ -83,6 +87,8 @@ private fun TriggerDefinition.legacy() = copy(
     preauthorizedCallNumber = null,
     miniappId = null,
     miniappFeed = null,
+    notifyApp = null,
+    notifyContains = null,
 )
 
 private fun TriggerDefinition.withConditionState(state: ConditionPlanState?): TriggerDefinition {
@@ -104,6 +110,9 @@ private fun TriggerDefinition.withConditionState(state: ConditionPlanState?): Tr
         // 两个一起才算:只剩一半(手改、损坏)就当普通计划,不让它半截地限定到某个小应用
         miniappId = state.miniappId?.takeIf { state.miniappFeed != null },
         miniappFeed = state.miniappFeed?.takeIf { state.miniappId != null },
+        // 通知触发:包名空着就当没写(手改/损坏不让它半截生效)
+        notifyApp = state.notifyApp?.trim()?.takeIf { it.isNotEmpty() },
+        notifyContains = state.notifyContains?.trim()?.takeIf { state.notifyApp?.isNotBlank() == true },
     )
     if (conditionGoal == null) return plan
     return plan.copy(

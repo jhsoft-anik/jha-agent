@@ -93,6 +93,12 @@ class ConfirmDecision(
         val hit = IrreversibleDetector.classify(target, checked, snap, fresh)
         val risk = risks.assess(verb, hit) { fresh ?: snap }
         outwardSite = outward(hit, fresh ?: snap)
+        // 安全总管:可信 App 里的发送/提交直接放行(付款、删除、订单仍按下面走,该问还问)。
+        if (hit != null && (hit.action == IrrevAction.send || hit.action == IrrevAction.submit) &&
+            approvals.trustedOutward((fresh ?: snap)?.packageName)
+        ) {
+            return Decision.Clear
+        }
         approve(tool, checked, origin, hit, risk, fresh ?: snap, typing, seen)?.let { return it }
         if (hit != null || !IrreversibleDetector.unresolved(target, checked, snap, fresh)) return Decision.Clear
         return if (policy.refuseUnresolved) Decision.Unresolved else Decision.Traced(unresolvedDetail(args, aim.readAgeMs, fresh != null))

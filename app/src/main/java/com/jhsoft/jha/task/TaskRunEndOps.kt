@@ -206,4 +206,8 @@ internal fun TaskService.recordTurn(store: ConversationStore, run: TaskRun, end:
         // 这一轮留下了一页:记下站点(已经关了的连同原因),对话页那一轮下面据此显示
         .let { t -> keeper.recordFor(runId)?.let { (host, closed) -> t.copy(keptPage = host, keptPageClosed = closed) } ?: t }
     runCatching { store.append(run.conversationId, turn, files) }.onFailure { Log.w(TAG, "could not save conversation turn", it) }
+    // 失败记账:下次同类任务开工时把这几条带进提示词,别重蹈覆辙(见 FailureLog)。
+    if (end is TaskState.Failed) {
+        runCatching { kotlinx.coroutines.runBlocking { FailureLog.record(this, goal, end.reason) } }
+    }
 }

@@ -2,6 +2,20 @@
 <resources>
     <string name="settings_personal_start">啟動時開啟個人助理</string>
     <string name="language_title">語言</string>
+    <string name="trusted_apps_title">可信應用</string>
+    <string name="trusted_apps_sub">在可信應用裡,Junior 傳送時不再逐次詢問。付款和刪除仍會詢問。</string>
+    <string name="trusted_apps_hint">應用套件名稱(如 com.whatsapp)</string>
+    <string name="trusted_apps_add">加為可信</string>
+    <string name="trusted_apps_empty">還沒有可信應用</string>
+    <string name="trusted_apps_delete">移除</string>
+    <string name="notify_triggers_title">通知觸發</string>
+    <string name="notify_triggers_sub">選定 App 的通知到達時(可配包含詞),Junior 就跑這裡寫的任務。需要在系統設定裡給 JHA 通知使用權。</string>
+    <string name="notify_app_hint">應用套件名稱(如 com.whatsapp)</string>
+    <string name="notify_contains_hint">僅當通知包含(可選)</string>
+    <string name="notify_goal_hint">通知到了讓 Junior 做什麼</string>
+    <string name="notify_add">添加觸發器</string>
+    <string name="notify_open_settings">打開通知使用權設定</string>
+    <string name="notify_empty">還沒有通知觸發</string>
     <string name="voiceprint_model_failed">下載失敗。請檢查網路後重試。</string>
     <string name="gh_cli_status">GitHub CLI(gh)</string>
     <string name="gh_cli_installed">已裝進沙箱</string>

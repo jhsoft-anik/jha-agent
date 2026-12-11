@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">زبان</string>
+    <string name="trusted_apps_title">برنامه‌های مورد اعتماد</string>
+    <string name="trusted_apps_sub">در برنامه‌های مورد اعتماد، جونیور بدون پرسیدن در هر بار ارسال می‌کند. پرداخت و حذف همچنان پرسیده می‌شوند.</string>
+    <string name="trusted_apps_hint">نام بسته برنامه (مثل com.whatsapp)</string>
+    <string name="trusted_apps_add">افزودن به‌عنوان مورد اعتماد</string>
+    <string name="trusted_apps_empty">هنوز برنامه مورد اعتمادی نیست</string>
+    <string name="trusted_apps_delete">حذف</string>
+    <string name="notify_triggers_title">محرک‌های اعلان</string>
+    <string name="notify_triggers_sub">وقتی اعلان برنامه انتخاب‌شده رسید (با کلمات مطابق اختیاری)، جونیور کار نوشته‌شده اینجا را اجرا می‌کند. نیازمند دسترسی اعلان در تنظیمات سیستم است.</string>
+    <string name="notify_app_hint">نام بسته برنامه (مثل com.whatsapp)</string>
+    <string name="notify_contains_hint">فقط وقتی اعلان شامل باشد (اختیاری)</string>
+    <string name="notify_goal_hint">جونیور هنگام رسیدن چه کار کند</string>
+    <string name="notify_add">افزودن محرک</string>
+    <string name="notify_open_settings">باز کردن تنظیمات دسترسی اعلان</string>
+    <string name="notify_empty">هنوز محرک اعلانی نیست</string>
     <string name="voiceprint_model_failed">دانلود ناموفق بود. اتصال خود را بررسی کن و دوباره تلاش کن.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">در سندباکس نصب است</string>

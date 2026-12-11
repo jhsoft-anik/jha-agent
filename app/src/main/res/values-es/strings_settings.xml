@@ -2,6 +2,20 @@
 <resources>
     <string name="settings_personal_start">Abrir el asistente personal al iniciar</string>
     <string name="language_title">Idioma</string>
+    <string name="trusted_apps_title">Apps de confianza</string>
+    <string name="trusted_apps_sub">En apps de confianza, Junior envía sin preguntar cada vez. Los pagos y borrados sí siguen preguntando.</string>
+    <string name="trusted_apps_hint">Nombre del paquete de la app (ej. com.whatsapp)</string>
+    <string name="trusted_apps_add">Añadir como confiable</string>
+    <string name="trusted_apps_empty">Aún no hay apps de confianza</string>
+    <string name="trusted_apps_delete">Quitar</string>
+    <string name="notify_triggers_title">Disparadores por notificación</string>
+    <string name="notify_triggers_sub">Cuando llega una notificación de la app elegida (con palabras coincidentes opcionales), Junior ejecuta la tarea escrita aquí. Necesita acceso a notificaciones en ajustes del sistema.</string>
+    <string name="notify_app_hint">Paquete de la app (ej. com.whatsapp)</string>
+    <string name="notify_contains_hint">Solo cuando la notificación contiene (opcional)</string>
+    <string name="notify_goal_hint">Qué debe hacer Junior al llegar</string>
+    <string name="notify_add">Añadir disparador</string>
+    <string name="notify_open_settings">Abrir ajustes de acceso a notificaciones</string>
+    <string name="notify_empty">Aún no hay disparadores</string>
     <string name="voiceprint_model_failed">La descarga falló. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">Instalado en el sandbox</string>

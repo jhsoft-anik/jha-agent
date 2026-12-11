@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">语言</string>
+    <string name="trusted_apps_title">可信应用</string>
+    <string name="trusted_apps_sub">在可信应用里,Junior 发送时不再逐次询问。付款和删除仍会询问。</string>
+    <string name="trusted_apps_hint">应用包名(如 com.whatsapp)</string>
+    <string name="trusted_apps_add">加为可信</string>
+    <string name="trusted_apps_empty">还没有可信应用</string>
+    <string name="trusted_apps_delete">移除</string>
+    <string name="notify_triggers_title">通知触发</string>
+    <string name="notify_triggers_sub">选定 App 的通知到达时(可配包含词),Junior 就跑这里写的任务。需要在系统设置里给 JHA 通知使用权。</string>
+    <string name="notify_app_hint">应用包名(如 com.whatsapp)</string>
+    <string name="notify_contains_hint">仅当通知包含(可选)</string>
+    <string name="notify_goal_hint">通知到了让 Junior 做什么</string>
+    <string name="notify_add">添加触发器</string>
+    <string name="notify_open_settings">打开通知使用权设置</string>
+    <string name="notify_empty">还没有通知触发</string>
     <string name="voiceprint_model_failed">下载失败。请检查网络后重试。</string>
     <string name="gh_cli_status">GitHub CLI(gh)</string>
     <string name="gh_cli_installed">已装进沙箱</string>

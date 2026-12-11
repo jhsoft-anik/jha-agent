@@ -74,12 +74,33 @@ internal class ScreenCapture(private val screen: AndroidScreen) {
         val foreground = if (r.topPackage == null) foregroundTaskPackage() else null
         val snap = NodeSnapshot(snapshotId(), r.entries)
         if (register) screen.ids.put(snap)
+        val baseElements = r.entries.map { entry ->
+            if (fullResourceIds) entry.element.copy(resourceId = entry.locator.resourceId) else entry.element
+        }
+        // 自绘界面(无障碍树几乎是空的)时补一份 OCR 文字行进元素表:模型至少看得见屏上的字,
+        // 文字行只有坐标、点不了(要点按仍走截图坐标),但不会再对着空列表瞎猜。
+        val elements = if (register && baseElements.count { it.meaningful } < 3 && frameServable() && screen.frameBlack() != true) {
+            val known = baseElements.map { it.name }.toSet()
+            val ocrLines = runCatching {
+                screen.display.current?.latestFrameBitmap()?.let { PhoneOcr.read(it) }
+            }.getOrNull().orEmpty()
+            baseElements + ocrLines
+                .filter { it.text.isNotBlank() && it.text !in known && it.bounds.size == 4 }
+                .take(30)
+                .mapIndexed { i, line ->
+                    com.jhsoft.jha.core.screen.uistate.UiElement(
+                        ref = "ocr-$i", role = "text", name = line.text,
+                        centerX = (line.bounds[0] + line.bounds[2]) / 2,
+                        centerY = (line.bounds[1] + line.bounds[3]) / 2,
+                        bounds = line.bounds, resourceId = null,
+                        clickable = false, editable = false, scrollable = false, hint = true,
+                    )
+                }
+        } else baseElements
         ScreenSnapshot(
             snapshotId = snap.id,
             packageName = r.topPackage,
-            elements = r.entries.map { entry ->
-                if (fullResourceIds) entry.element.copy(resourceId = entry.locator.resourceId) else entry.element
-            },
+            elements = elements,
             width = screen.screenWidth,
             height = screen.screenHeight,
             changedDuringRead = after != r.hash,

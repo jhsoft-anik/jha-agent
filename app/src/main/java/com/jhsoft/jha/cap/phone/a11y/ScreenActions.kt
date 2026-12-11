@@ -38,12 +38,15 @@ internal class ScreenActions(private val screen: AndroidScreen) {
             clock.mark()
             screen.touch(screen.pacing.within(rect.left, rect.top, rect.right, rect.bottom))
         }
-        if (target == null) return@withContext screen.verified(relocatedTo = relocatedTo, spot = spot) {
+        if (target == null) return@withContext screen.verified(
+            relocatedTo = relocatedTo, spot = spot,
+            requireChange = ClickFallback.mayBeOutward(ScreenReader.labelOf(node), node.viewIdResourceName),
+        ) {
             screen.touch(screen.pacing.within(rect.left, rect.top, rect.right, rect.bottom))
         }
         val outward = ClickFallback.mayBeOutward(ScreenReader.labelOf(node), node.viewIdResourceName) ||
             ClickFallback.mayBeOutward(ScreenReader.labelOf(target), target.viewIdResourceName)
-        screen.verified(relocatedTo = relocatedTo, fallback = touchFallback, retryWhenUnchanged = !outward, spot = spot) {
+        screen.verified(relocatedTo = relocatedTo, fallback = touchFallback, retryWhenUnchanged = !outward, spot = spot, requireChange = outward) {
             target.performAction(AccessibilityNodeInfo.ACTION_CLICK)
         }
     }

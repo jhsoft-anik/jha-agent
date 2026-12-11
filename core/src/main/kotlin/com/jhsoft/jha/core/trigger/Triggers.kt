@@ -60,6 +60,10 @@ data class TriggerDefinition(
     val miniappId: String? = null,
     /** 同上:那条数据来源的 id。 */
     val miniappFeed: String? = null,
+    /** 通知触发:包名非空时这条计划不按时钟、按通知到达——该 App 来了带 [notifyContains] 的通知就跑 [goal](nextAtMs 不用,闹钟不为它排)。 */
+    val notifyApp: String? = null,
+    /** 通知触发的包含词(标题+正文里要出现,大小写不敏感);空 = 该 App 所有通知都触发。 */
+    val notifyContains: String? = null,
 ) {
     init {
         require(id.isNotBlank() && threadId.isNotBlank() && goal.isNotBlank())
@@ -71,6 +75,8 @@ data class TriggerDefinition(
         require(executionWindows.isEmpty() || (executionWindowZone != null &&
             runCatching { ZoneId.of(executionWindowZone) }.isSuccess && executionWindows.all(::isValidExecutionWindow)))
         require(executionWindows.isNotEmpty() || executionWindowZone == null)
+        require(notifyContains == null || notifyApp != null)
+        require(notifyApp == null || (intervalMs == null && calendarTime == null && calendarTimes.isEmpty()))
     }
 
     fun calendarClocks(): List<String> = calendarTimes.ifEmpty { listOfNotNull(calendarTime) }
@@ -339,7 +345,7 @@ class TriggerEngine(private val store: TriggerStore, private val scheduleAlarm: 
             it.state == TriggerWindowState.Dispatched || it.state == TriggerWindowState.ActionDispatched }
             .map { it.triggerId }.toSet()
         // 时段已记过账的计划 claimDue 不会认领,不为它排闹钟:按到期时间排就是「马上响」,响了又认领不了,一直空转
-        scheduleAlarm(store.all().filter { it.enabled && (it.id in active || !it.slotTaken(windows)) }.minOfOrNull {
+        scheduleAlarm(store.all().filter { it.enabled && it.notifyApp == null && (it.id in active || !it.slotTaken(windows)) }.minOfOrNull {
             if (it.id in active) nowMs + idleRetryMs
             else {
                 val earliest = maxOf(if (it.idleOnly && !idle) nowMs + idleRetryMs else nowMs, it.nextAtMs)

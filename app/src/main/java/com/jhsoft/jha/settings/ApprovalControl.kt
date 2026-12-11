@@ -7,12 +7,17 @@ import com.jhsoft.jha.core.safety.gate.ConfirmationGate
  * 一个任务自己的审批设置:自主与否是开工时取全局的,之后跟着开发者选项里的「自主模式」变([set])。
  * 询问时只有付款先问;自主时连付款也不问。
  */
-class RunApproval(startAutonomous: Boolean) : ApprovalSettings {
+class RunApproval(
+    startAutonomous: Boolean,
+    private val trusted: (String?) -> Boolean = { false },
+) : ApprovalSettings {
     /** 开工时就是自主:这个任务没有确认关卡,也不给 request_confirmation;中途关掉自主留给下一个任务。 */
     val startedAutonomous: Boolean = startAutonomous
     @Volatile private var auto = startAutonomous
 
     override fun autonomous(): Boolean = auto
+
+    override fun trustedOutward(pkg: String?): Boolean = !startedAutonomous && trusted(pkg)
 
     fun set(autonomous: Boolean) {
         auto = autonomous
@@ -35,7 +40,12 @@ class ApprovalControl(private val store: ApprovalStore) {
      * - 对话里有通知提醒的任务(见 [com.jhsoft.jha.core.agent.NoticeTurn]):对话里带着别人写的字,付款照样先问用户。
      */
     @Synchronized fun start(alwaysAsk: Boolean = false): RunApproval =
-        if (alwaysAsk) RunApproval(false) else RunApproval(store.autonomous.value).also { runs += it }
+        if (alwaysAsk) {
+            // 外部/通知来的任务带着别人的字:可信名单也不放行,付款和发送该问还问。
+            RunApproval(false)
+        } else {
+            RunApproval(store.autonomous.value) { pkg -> pkg != null && pkg in store.trustedApps.value }.also { runs += it }
+        }
 
     @Synchronized fun end(run: RunApproval) {
         runs -= run

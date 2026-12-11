@@ -33,6 +33,9 @@ fun interface ApprovalSettings {
     /** 自主模式:连付款也不先问。 */
     fun autonomous(): Boolean
 
+    /** 安全总管:这个包名的 App 已被用户标为可信——在里面发送/提交不再逐次询问(付款、删除仍问)。 */
+    fun trustedOutward(pkg: String?): Boolean = false
+
     companion object {
         /** 询问(默认):付款、工具声明要问的那几步(见 [Risk.ask])和一切对外/不可逆的动作都先问。 */
         val ASK = ApprovalSettings { false }

@@ -45,6 +45,17 @@ class NoticeListenerService : NotificationListenerService() {
         // 小应用的数据来源:只入队、在后台办,出什么错都吞掉,不耽误、不挡下面主动能力那一份
         if (sbn != null) runCatching { NoticeFeedDispatcher.post(this, sbn) }
         if (sbn != null) runtimeOrNull()?.onPosted(sbn)
+        // 通知触发的计划:有匹配的才认领派发,没有就空转这一下(读的是内存里的计划表)。
+        if (sbn != null) {
+            val extras = sbn.notification.extras
+            val title = extras.getCharSequence(android.app.Notification.EXTRA_TITLE)?.toString().orEmpty()
+            val text = (extras.getCharSequence(android.app.Notification.EXTRA_BIG_TEXT)
+                ?: extras.getCharSequence(android.app.Notification.EXTRA_TEXT))?.toString().orEmpty()
+            val pkg = sbn.packageName
+            app.appScope.launch(Dispatchers.IO) {
+                runCatching { com.jhsoft.jha.task.TriggerRuntime.fireFromNotification(this@NoticeListenerService, pkg, title, text) }
+            }
+        }
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification?, rankingMap: RankingMap?, reason: Int) {

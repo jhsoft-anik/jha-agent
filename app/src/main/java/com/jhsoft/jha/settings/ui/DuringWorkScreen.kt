@@ -95,8 +95,10 @@ fun DuringWorkScreen(
                 modifier = Modifier.testTag("work-autonomous"),
             )
         }
+        TrustedAppsSection()
         MorningBriefSection()
         ExpenseSection()
+        NotificationTriggersSection()
         GroupCard {
             ListRow(
                 MikaIcons.Sun, stringResource(R.string.settings_keep_on), first = true,

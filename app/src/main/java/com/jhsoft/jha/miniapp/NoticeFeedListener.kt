@@ -32,6 +32,7 @@ object NoticeFeedListener {
     fun keepBound(context: Context): Boolean {
         val app = context.applicationContext
         if (FeatureFlags.get(app).quitRequested()) return false
+        if (runCatching { com.jhsoft.jha.task.TriggerRuntime.hasNotificationTriggers(app) }.getOrDefault(false)) return true
         return feedsOn ?: recompute(app)
     }
 

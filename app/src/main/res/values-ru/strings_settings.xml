@@ -2,6 +2,20 @@
 <resources>
     <string name="settings_personal_start">Открывать личного помощника при запуске</string>
     <string name="language_title">Язык</string>
+    <string name="trusted_apps_title">Доверенные приложения</string>
+    <string name="trusted_apps_sub">В доверенных приложениях Junior отправляет без повторных вопросов. Платежи и удаления по-прежнему спрашивают.</string>
+    <string name="trusted_apps_hint">Имя пакета приложения (напр. com.whatsapp)</string>
+    <string name="trusted_apps_add">Добавить в доверенные</string>
+    <string name="trusted_apps_empty">Доверенных приложений ещё нет</string>
+    <string name="trusted_apps_delete">Убрать</string>
+    <string name="notify_triggers_title">Триггеры по уведомлениям</string>
+    <string name="notify_triggers_sub">Когда приходит уведомление от выбранного приложения (с необязательными словами совпадения), Junior выполняет написанную здесь задачу. Нужен доступ к уведомлениям в системных настройках.</string>
+    <string name="notify_app_hint">Пакет приложения (напр. com.whatsapp)</string>
+    <string name="notify_contains_hint">Только когда уведомление содержит (необязательно)</string>
+    <string name="notify_goal_hint">Что Junior должен сделать при получении</string>
+    <string name="notify_add">Добавить триггер</string>
+    <string name="notify_open_settings">Открыть настройки доступа к уведомлениям</string>
+    <string name="notify_empty">Триггеров по уведомлениям ещё нет</string>
     <string name="voiceprint_model_failed">Скачивание не удалось. Проверьте подключение и попробуйте ещё раз.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">Установлен в песочнице</string>

@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Ngôn ngữ</string>
+    <string name="trusted_apps_title">Ứng dụng tin cậy</string>
+    <string name="trusted_apps_sub">Trong các ứng dụng tin cậy, Junior gửi mà không hỏi mỗi lần. Thanh toán và xóa vẫn sẽ hỏi.</string>
+    <string name="trusted_apps_hint">Tên gói ứng dụng (vd com.whatsapp)</string>
+    <string name="trusted_apps_add">Thêm làm tin cậy</string>
+    <string name="trusted_apps_empty">Chưa có ứng dụng tin cậy nào</string>
+    <string name="trusted_apps_delete">Xóa</string>
+    <string name="notify_triggers_title">Kích hoạt theo thông báo</string>
+    <string name="notify_triggers_sub">Khi thông báo từ ứng dụng đã chọn đến (kèm từ khóa khớp tùy chọn), Junior sẽ chạy nhiệm vụ viết ở đây. Cần quyền truy cập thông báo trong cài đặt hệ thống.</string>
+    <string name="notify_app_hint">Gói ứng dụng (vd com.whatsapp)</string>
+    <string name="notify_contains_hint">Chỉ khi thông báo chứa (tùy chọn)</string>
+    <string name="notify_goal_hint">Junior phải làm gì khi đến</string>
+    <string name="notify_add">Thêm kích hoạt</string>
+    <string name="notify_open_settings">Mở cài đặt quyền truy cập thông báo</string>
+    <string name="notify_empty">Chưa có kích hoạt thông báo nào</string>
     <string name="voiceprint_model_failed">Tải xuống thất bại. Kiểm tra kết nối và thử lại.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">Đã cài trong sandbox</string>

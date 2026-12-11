@@ -2,6 +2,20 @@
 <resources>
     <string name="settings_personal_start">시작할 때 개인 비서 열기</string>
     <string name="language_title">언어</string>
+    <string name="trusted_apps_title">신뢰할 수 있는 앱</string>
+    <string name="trusted_apps_sub">신뢰하는 앱에서는 Junior가 매번 묻지 않고 보냅니다. 결제와 삭제는 여전히 묻습니다.</string>
+    <string name="trusted_apps_hint">앱 패키지 이름 (예: com.whatsapp)</string>
+    <string name="trusted_apps_add">신뢰 앱으로 추가</string>
+    <string name="trusted_apps_empty">아직 신뢰 앱이 없습니다</string>
+    <string name="trusted_apps_delete">제거</string>
+    <string name="notify_triggers_title">알림 트리거</string>
+    <string name="notify_triggers_sub">선택한 앱의 알림이 도착하면(선택적 일치 단어 포함) Junior가 여기에 적은 작업을 실행합니다. 시스템 설정에서 알림 액세스가 필요합니다.</string>
+    <string name="notify_app_hint">앱 패키지 (예: com.whatsapp)</string>
+    <string name="notify_contains_hint">알림에 포함될 때만 (선택 사항)</string>
+    <string name="notify_goal_hint">도착하면 Junior가 할 일</string>
+    <string name="notify_add">트리거 추가</string>
+    <string name="notify_open_settings">알림 액세스 설정 열기</string>
+    <string name="notify_empty">아직 알림 트리거가 없습니다</string>
     <string name="voiceprint_model_failed">다운로드 실패. 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="gh_cli_status">GitHub CLI(gh)</string>
     <string name="gh_cli_installed">샌드박스에 설치됨</string>

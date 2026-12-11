@@ -2,6 +2,20 @@
 <resources>
     <string name="settings_personal_start">Buka asisten pribadi saat aplikasi dimulai</string>
     <string name="language_title">Bahasa</string>
+    <string name="trusted_apps_title">Aplikasi tepercaya</string>
+    <string name="trusted_apps_sub">Di aplikasi tepercaya, Junior mengirim tanpa bertanya setiap kali. Pembayaran dan penghapusan tetap ditanya.</string>
+    <string name="trusted_apps_hint">Nama paket aplikasi (mis. com.whatsapp)</string>
+    <string name="trusted_apps_add">Tambah sebagai tepercaya</string>
+    <string name="trusted_apps_empty">Belum ada aplikasi tepercaya</string>
+    <string name="trusted_apps_delete">Hapus</string>
+    <string name="notify_triggers_title">Pemicu notifikasi</string>
+    <string name="notify_triggers_sub">Saat notifikasi dari aplikasi pilihan tiba (dengan kata yang cocok secara opsional), Junior menjalankan tugas yang ditulis di sini. Perlu akses notifikasi di pengaturan sistem.</string>
+    <string name="notify_app_hint">Paket aplikasi (mis. com.whatsapp)</string>
+    <string name="notify_contains_hint">Hanya saat notifikasi berisi (opsional)</string>
+    <string name="notify_goal_hint">Apa yang harus dilakukan Junior saat tiba</string>
+    <string name="notify_add">Tambah pemicu</string>
+    <string name="notify_open_settings">Buka pengaturan akses notifikasi</string>
+    <string name="notify_empty">Belum ada pemicu notifikasi</string>
     <string name="voiceprint_model_failed">Unduhan gagal. Periksa koneksimu dan coba lagi.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">Terinstal di sandbox</string>

@@ -2,6 +2,20 @@
 <resources>
     <string name="settings_personal_start">起動時にパーソナルアシスタントを開く</string>
     <string name="language_title">言語</string>
+    <string name="trusted_apps_title">信頼できるアプリ</string>
+    <string name="trusted_apps_sub">信頼できるアプリでは、Junior は毎回確認せずに送信します。支払いと削除は引き続き確認します。</string>
+    <string name="trusted_apps_hint">アプリのパッケージ名（例：com.whatsapp）</string>
+    <string name="trusted_apps_add">信頼済みとして追加</string>
+    <string name="trusted_apps_empty">信頼済みアプリはまだありません</string>
+    <string name="trusted_apps_delete">削除</string>
+    <string name="notify_triggers_title">通知トリガー</string>
+    <string name="notify_triggers_sub">選んだアプリの通知が届くと（任意の一致ワード付き）、Junior はここに書いたタスクを実行します。システム設定で通知アクセスが必要です。</string>
+    <string name="notify_app_hint">アプリのパッケージ名（例：com.whatsapp）</string>
+    <string name="notify_contains_hint">通知に含まれる場合のみ（任意）</string>
+    <string name="notify_goal_hint">届いたら Junior が何をするか</string>
+    <string name="notify_add">トリガーを追加</string>
+    <string name="notify_open_settings">通知アクセス設定を開く</string>
+    <string name="notify_empty">通知トリガーはまだありません</string>
     <string name="voiceprint_model_failed">ダウンロードに失敗しました。接続を確認してもう一度お試しください。</string>
     <string name="gh_cli_status">GitHub CLI(gh)</string>
     <string name="gh_cli_installed">サンドボックスにインストール済み</string>

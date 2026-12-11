@@ -182,6 +182,38 @@ object TriggerRuntime {
 
     @Synchronized fun list(context: Context): List<TriggerDefinition> = store(context).all()
 
+    /** 有没有启用中的通知触发计划(通知监听要不要连着,见 NoticeFeedListener.keepBound)。 */
+    @Synchronized fun hasNotificationTriggers(context: Context): Boolean =
+        store(context).all().any { it.enabled && it.notifyApp != null }
+
+    /**
+     * 一条通知到了:找匹配的通知触发计划(包名 + 可选包含词),认领时段并派发任务,
+     * goal 后面附上这条通知的标题和正文。暂停中或已完全退出时不跑。
+     */
+    @Synchronized fun fireFromNotification(context: Context, pkg: String, title: String, text: String) {
+        val flags = FeatureFlags.get(context)
+        if (flags.quitRequested() && !flags.quitKeepsSchedules()) return
+        if (MikaPause.get(context).paused()) return
+        val store = store(context)
+        val haystack = "$title\n$text"
+        val matches = store.all().filter { trigger ->
+            trigger.enabled && trigger.notifyApp == pkg &&
+                (trigger.notifyContains.isNullOrBlank() || haystack.contains(trigger.notifyContains, ignoreCase = true))
+        }
+        for (trigger in matches) {
+            val window = store.claimNow(trigger.id, System.currentTimeMillis()) ?: continue
+            val goal = trigger.goal + "\n\nNew notification from $pkg:\n$title\n$text"
+            try {
+                TaskService.startTrigger(context, goal, trigger.threadId, window.key,
+                    null, trigger.conditionGoal, trigger.preauthorizedCallNumber, trigger.miniappId, trigger.miniappFeed)
+                store.mark(window.key, TriggerWindowState.Dispatched)
+            } catch (e: Exception) {
+                reportStartFailure(context, store, trigger, window.key, e, before = trigger)
+            }
+        }
+        if (matches.isNotEmpty()) engine(context, store).rearm(System.currentTimeMillis())
+    }
+
     /** 这个计划在 [key] 这一次之前接连失败了几次,见 [com.jhsoft.jha.core.trigger.failureStreakBefore]。 */
     @Synchronized fun failureStreakBefore(context: Context, key: String): Int = com.jhsoft.jha.core.trigger.failureStreakBefore(store(context).windows(), key)
 

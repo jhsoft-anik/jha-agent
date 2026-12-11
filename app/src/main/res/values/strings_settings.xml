@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">Language</string>
+    <string name="trusted_apps_title">Trusted apps</string>
+    <string name="trusted_apps_sub">In trusted apps, Junior sends without asking every time. Payments and deletions still ask.</string>
+    <string name="trusted_apps_hint">App package name (e.g. com.whatsapp)</string>
+    <string name="trusted_apps_add">Add as trusted</string>
+    <string name="trusted_apps_empty">No trusted apps yet</string>
+    <string name="trusted_apps_delete">Remove</string>
+    <string name="notify_triggers_title">Notification triggers</string>
+    <string name="notify_triggers_sub">When a notification from the chosen app arrives (optionally matching words), Junior runs the task you write here. Needs notification access in system settings.</string>
+    <string name="notify_app_hint">App package (e.g. com.whatsapp)</string>
+    <string name="notify_contains_hint">Only when the notification contains (optional)</string>
+    <string name="notify_goal_hint">What Junior should do when it arrives</string>
+    <string name="notify_add">Add trigger</string>
+    <string name="notify_open_settings">Open notification access settings</string>
+    <string name="notify_empty">No notification triggers yet</string>
     <string name="voiceprint_model_failed">Download failed. Check your connection and try again.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">Installed in the sandbox</string>

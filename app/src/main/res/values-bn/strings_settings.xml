@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="language_title">ভাষা</string>
+    <string name="trusted_apps_title">বিশ্বস্ত অ্যাপ</string>
+    <string name="trusted_apps_sub">বিশ্বস্ত অ্যাপে Junior প্রতিবার না জিজ্ঞেস করে পাঠাবে। পেমেন্ট আর ডিলিটের ক্ষেত্রে এখনো জিজ্ঞেস করবে।</string>
+    <string name="trusted_apps_hint">অ্যাপের প্যাকেজ নাম (যেমন com.whatsapp)</string>
+    <string name="trusted_apps_add">বিশ্বস্ত হিসেবে যোগ করো</string>
+    <string name="trusted_apps_empty">এখনো কোনো বিশ্বস্ত অ্যাপ নেই</string>
+    <string name="trusted_apps_delete">সরাও</string>
+    <string name="notify_triggers_title">নোটিফিকেশন ট্রিগার</string>
+    <string name="notify_triggers_sub">বেছে নেওয়া অ্যাপের নোটিফিকেশন এলে (চাইলে মিলিয়ে শব্দসহ), Junior এখানে লেখা কাজটা চালাবে। সিস্টেম সেটিংসে নোটিফিকেশন অ্যাক্সেস লাগবে।</string>
+    <string name="notify_app_hint">অ্যাপের প্যাকেজ (যেমন com.whatsapp)</string>
+    <string name="notify_contains_hint">শুধু যখন নোটিফিকেশনে থাকবে (ঐচ্ছিক)</string>
+    <string name="notify_goal_hint">এলে Junior কী করবে</string>
+    <string name="notify_add">ট্রিগার যোগ করো</string>
+    <string name="notify_open_settings">নোটিফিকেশন অ্যাক্সেস সেটিংস খোলো</string>
+    <string name="notify_empty">এখনো কোনো নোটিফিকেশন ট্রিগার নেই</string>
     <string name="voiceprint_model_failed">ডাউনলোড ব্যর্থ হয়েছে। সংযোগ দেখে আবার চেষ্টা করো।</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">স্যান্ডবক্সে ইনস্টল আছে</string>

@@ -390,6 +390,8 @@ class AndroidScreen(
         retryWhenUnchanged: Boolean = true,
         /** 这一下落在屏幕上的位置(像素);给了就在粗格子判「没变」后再比一比它周围的一小块画面(见 [spotSettled])。 */
         spot: Pair<Int, Int>? = null,
+        /** 对外动作(发送/提交/付款):没看到画面变化就不许报成功——点空了要让调用方知道,别以为发出去了。 */
+        requireChange: Boolean = false,
         action: suspend () -> Boolean,
     ): ActionResult {
         spill.lateSpill()?.let { return ActionResult.Failed("opened_elsewhere", spill.hintLateSpill(it.opened)) }
@@ -423,7 +425,14 @@ class AndroidScreen(
         // 从挪回来的任务里又打开了一个的,一并算进去
         val profile = spill.adoptFromAdopted(w)
         val spilled = spill.takeSpill(w)
-        return ok(changed = changed || settled || spilled?.opened?.pulledBack == true, relocatedTo = relocatedTo, spill = spilled, inProfile = profile)
+        val anyChange = changed || settled || spilled?.opened?.pulledBack == true
+        if (requireChange && !anyChange) {
+            return ActionResult.Failed(
+                "unverified_outward",
+                "The tap may not have landed: the screen did not change afterwards. Check the screen before trying again (do not tap twice blindly).",
+            )
+        }
+        return ok(changed = anyChange, relocatedTo = relocatedTo, spill = spilled, inProfile = profile)
     }
 
     // ---------- 开到用户主屏上的 ----------

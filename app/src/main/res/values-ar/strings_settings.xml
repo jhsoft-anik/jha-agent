@@ -2,6 +2,20 @@
 <resources>
     <string name="settings_personal_start">فتح المساعد الشخصي عند التشغيل</string>
     <string name="language_title">اللغة</string>
+    <string name="trusted_apps_title">التطبيقات الموثوقة</string>
+    <string name="trusted_apps_sub">في التطبيقات الموثوقة، يرسل Junior دون سؤال في كل مرة. الدفع والحذف ما زالا يُسأل عنهما.</string>
+    <string name="trusted_apps_hint">اسم حزمة التطبيق (مثال com.whatsapp)</string>
+    <string name="trusted_apps_add">إضافة كموثوق</string>
+    <string name="trusted_apps_empty">لا توجد تطبيقات موثوقة بعد</string>
+    <string name="trusted_apps_delete">إزالة</string>
+    <string name="notify_triggers_title">مشغلات الإشعارات</string>
+    <string name="notify_triggers_sub">عند وصول إشعار من التطبيق المحدد (مع كلمات مطابقة اختيارية)، يشغّل Junior المهمة المكتوبة هنا. يلزم إذن الوصول إلى الإشعارات في إعدادات النظام.</string>
+    <string name="notify_app_hint">حزمة التطبيق (مثال com.whatsapp)</string>
+    <string name="notify_contains_hint">فقط عندما يحتوي الإشعار على (اختياري)</string>
+    <string name="notify_goal_hint">ما على Junior فعله عند الوصول</string>
+    <string name="notify_add">إضافة مشغّل</string>
+    <string name="notify_open_settings">فتح إعدادات الوصول إلى الإشعارات</string>
+    <string name="notify_empty">لا توجد مشغلات إشعارات بعد</string>
     <string name="voiceprint_model_failed">فشل التنزيل. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="gh_cli_status">GitHub CLI (gh)</string>
     <string name="gh_cli_installed">مثبت في الحماية</string>

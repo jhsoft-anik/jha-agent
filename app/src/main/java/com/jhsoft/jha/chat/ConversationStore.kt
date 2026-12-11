@@ -808,14 +808,33 @@ class ConversationStore(
     }
 
     private fun parseRead(f: File): List<Pair<Turn, List<SharedFile>>>? = try {
-        (Json.parseToJsonElement(readConversation(f)) as? JsonArray)?.mapNotNull { e ->
-            val o = e as? JsonObject ?: return@mapNotNull null
+        val text = readConversation(f)
+        if (text.isBlank()) {
+            emptyList()
+        } else {
+            // 新格式一行一轮(JSONL);旧的整文件 JSON 数组也照读,下次全量写时迁过来。
+            val objects = if (text.trimStart().startsWith("[")) {
+                (Json.parseToJsonElement(text) as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }
+            } else {
+                text.lineSequence().mapNotNull { line ->
+                    if (line.isBlank()) null else runCatching { Json.parseToJsonElement(line) as? JsonObject }.getOrNull()
+                }.toList()
+            }
+            objects.mapNotNull { o -> parseRecord(o) }
+        }
+    } catch (e: SerializationException) {
+        null
+    }
+
+    private fun parseRecord(o: JsonObject): Pair<Turn, List<SharedFile>>? {
             fun field(k: String) = (o[k] as? JsonPrimitive)?.contentOrNull
             val turn = Turn(
-                field("userText") ?: return@mapNotNull null, field("outcome").orEmpty(), field("status") ?: return@mapNotNull null, field("note"), field("runId"),
+                field("userText") ?: return null, field("outcome").orEmpty(), field("status") ?: return null, field("note"), field("runId"),
                 memoryNotes = objects(o, "memoryNotes").mapNotNull { n ->
-                    val kind = NoteKind.entries.find { it.name == str(n, "kind") } ?: return@mapNotNull null
-                    MemoryNote(kind, str(n, "memoryId") ?: return@mapNotNull null, str(n, "undoToken"), str(n, "pendingId"))
+                    val kind = NoteKind.entries.find { it.name == str(n, "kind") }
+                    val memoryId = str(n, "memoryId")
+                    if (kind == null || memoryId == null) null
+                    else MemoryNote(kind, memoryId, str(n, "undoToken"), str(n, "pendingId"))
                 },
                 usedMemory = (o["usedMemory"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull } ?: emptyList(),
                 skillNotes = objects(o, "skillNotes").map { n -> SkillNote(str(n, "text").orEmpty(), str(n, "draftId"), str(n, "suspended")) },
@@ -840,11 +859,17 @@ class ConversationStore(
                 edited = field("edited")?.toBooleanStrictOrNull() ?: false,
                 editHistory = (o["editHistory"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull } ?: emptyList(),
             )
-            turn to (o["files"] as? JsonArray).orEmpty().mapNotNull(::fileOf)
-        }
-    } catch (e: SerializationException) {
-        null
+            return turn to (o["files"] as? JsonArray).orEmpty().mapNotNull(::fileOf)
     }
+
+    /** 文件是不是新的 JSONL(第一个非空白字符不是 '[')。空文件算旧格式,走全量写。 */
+    private fun isJsonl(f: File): Boolean = runCatching {
+        f.inputStream().use { input ->
+            var b = input.read()
+            while (b == ' '.code || b == '\n'.code || b == '\r'.code || b == '\t'.code) b = input.read()
+            b != -1 && b != '['.code
+        }
+    }.getOrDefault(false)
 
     private fun fileOf(e: kotlinx.serialization.json.JsonElement): SharedFile? {
         val o = e as? JsonObject ?: return null
@@ -901,7 +926,26 @@ class ConversationStore(
             turn.copy(editHistory = pendingEdit.second.takeLast(MAX_EDIT_HISTORY))
         } else turn
         val stored = if (withEdit.atMs == null) withEdit.copy(atMs = clock()) else withEdit
-        write(conversationId, insertByTime(prior.orEmpty(), stored to files))
+        val priorList = prior.orEmpty()
+        // 排在最后时只在文件末尾追加一行,不重写整份对话(旧数组格式仍走全量写并顺带迁移)。
+        val at = stored.atMs
+        val appendAtEnd = prior != null && f.isFile && isJsonl(f) &&
+            (at == null || priorList.isEmpty() || (priorList.last().first.atMs ?: Long.MIN_VALUE) <= at)
+        if (appendAtEnd) {
+            val appended = runCatching {
+                messageTimes.remove(f.name)
+                synchronized(readCacheLock) { readCache.remove(f.absolutePath) }
+                firstMessages.remove(f.name)
+                // 上次写一半被杀可能缺结尾换行:缺了先补上,别把两轮粘成一行。
+                val needsNewline = f.length() > 0 && f.inputStream().use { input ->
+                    input.skip(f.length() - 1); input.read() != '\n'.code
+                }
+                f.appendText((if (needsNewline) "\n" else "") + recordJson(stored, files).toString() + "\n")
+                _changes.tryEmit(conversationId)
+            }.isSuccess
+            if (appended) return
+        }
+        write(conversationId, insertByTime(priorList, stored to files))
     }
 
     private val pendingEditMetadata = java.util.concurrent.ConcurrentHashMap<String, Pair<String, List<String>>>()
@@ -979,15 +1023,8 @@ class ConversationStore(
         }
     }
 
-    private fun write(conversationId: String, all: List<Pair<Turn, List<SharedFile>>>) {
-        bumpArchiveVersion(conversationId)
-        messageTimes.remove(file(conversationId).name)
-        // 改写后旧解析作废:同毫秒同大小的改写mtime/size都可能没变,不evict会读到改写前的内容。
-        synchronized(readCacheLock) { readCache.remove(file(conversationId).absolutePath) }
-        firstMessages.remove(file(conversationId).name)
-        dir.mkdirs()
-        val json = JsonArray(all.map { (it, fs) ->
-            buildJsonObject {
+    /** 一轮存成一行 JSON(JSONL);全量写和末尾追加共用同一份形状。 */
+    private fun recordJson(it: Turn, fs: List<SharedFile>): JsonObject = buildJsonObject {
                 put("userText", it.userText); put("outcome", it.outcome); put("status", it.status)
                 it.note?.let { n -> put("note", n) }; it.runId?.let { r -> put("runId", r) }; it.result?.let { r -> put("result", r) }
                 it.verified?.let { v -> put("verified", v) }
@@ -1044,10 +1081,19 @@ class ConversationStore(
                         f.sha256?.let { put("sha256", it) }
                     }
                 }))
-            }
-        })
+    }
+
+    private fun write(conversationId: String, all: List<Pair<Turn, List<SharedFile>>>) {
+        bumpArchiveVersion(conversationId)
+        messageTimes.remove(file(conversationId).name)
+        // 改写后旧解析作废:同毫秒同大小的改写mtime/size都可能没变,不evict会读到改写前的内容。
+        synchronized(readCacheLock) { readCache.remove(file(conversationId).absolutePath) }
+        firstMessages.remove(file(conversationId).name)
+        dir.mkdirs()
+        // JSONL:一行一轮;旧的 JSON 数组文件下次全量写时顺带迁过来。
+        val jsonText = if (all.isEmpty()) "" else all.joinToString("\n") { (turn, fs) -> recordJson(turn, fs).toString() } + "\n"
         // 先写临时文件再改名,写到一半被杀不会留下半个文件
-        AtomicFiles.write(file(conversationId), json.toString(), durable = false,
+        AtomicFiles.write(file(conversationId), jsonText, durable = false,
             move = AtomicFiles.Move.Rename, fallback = AtomicFiles.Fallback.WriteDirect)
         firstMessages.remove(file(conversationId).name)
         _changes.tryEmit(conversationId)

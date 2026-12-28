@@ -229,8 +229,8 @@ internal fun planLauncherCommand(raw: String, apps: List<LauncherApp>, dark: Boo
         return LauncherPlan.OpenShade
     }
     if ("voice" in low || "ভয়েস" in low || "কথা বলো" in low) return LauncherPlan.OpenVoice
-    if ("apps" in low || "অ্যাপস" in low || "অ্যাপ" == low || "অ্যাপ খোলো" in low) return LauncherPlan.GoPanel(2)
 
+    // Specific app names win over the generic "apps" word ("WhatsApp অ্যাপটা খোলো" opens WhatsApp).
     val found = apps.firstOrNull { app ->
         val label = app.label.lowercase(Locale.ROOT)
         val pkg = app.packageName.lowercase(Locale.ROOT)
@@ -239,7 +239,9 @@ internal fun planLauncherCommand(raw: String, apps: List<LauncherApp>, dark: Boo
         val label = app.label.lowercase(Locale.ROOT)
         label.length >= 4 && low in label
     }
-    return if (found != null) LauncherPlan.OpenApp(found) else LauncherPlan.OpenDraft(text)
+    if (found != null) return LauncherPlan.OpenApp(found)
+    if ("apps" in low || "অ্যাপ" in low || "অ্যাপস" in low) return LauncherPlan.GoPanel(2)
+    return LauncherPlan.OpenDraft(text)
 }
 
 internal fun classifyLauncherCategory(

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_device_allow_notifications">বিজ্ঞপ্তির অনুমতি দিন</string>
+    <string name="calls_device_allow_phone">ফোনের অনুমতি দিন</string>
+    <string name="calls_device_open_app_settings">অ্যাপ অনুমতি সেটিংস খুলুন</string>
+    <string name="calls_device_system_settings_failed">সিস্টেম সেটিংস খুলতে পারেনি৷ অ্যান্ড্রয়েড সেটিংসে অ্যাপের তথ্য পৃষ্ঠাটি খুলুন।</string>
+    <string name="calls_background_auto_off">স্বয়ংক্রিয় উত্তর বন্ধ আছে</string>
+    <string name="calls_background_battery">ব্যাটারি এবং পটভূমি কার্যকলাপ</string>
+    <string name="calls_background_battery_managed">অ্যান্ড্রয়েড ব্যাটারি অপ্টিমাইজেশান প্রয়োগ করে৷</string>
+    <string name="calls_background_battery_restricted">Android রিপোর্ট পটভূমি কার্যকলাপ সীমাবদ্ধ</string>
+    <string name="calls_background_battery_unknown">ব্যাটারি নীতি চেক করা যায়নি</string>
+    <string name="calls_background_battery_unrestricted">অ্যান্ড্রয়েড ব্যাটারি অপ্টিমাইজেশান থেকে একটি অব্যাহতি রিপোর্ট করে৷</string>
+    <string name="calls_background_lock_screen_note">ইনকামিং কলের জন্য, লক স্ক্রিনে কল বিজ্ঞপ্তিগুলিকে অনুমতি দিন৷ যদি স্ট্যান্ডবাই থেমে থাকে, ব্যাটারি এবং ব্যাকগ্রাউন্ড সেটিংস চেক করুন। একটি চলমান পরিষেবা নিশ্চিত করে না যে লক থাকা অবস্থায় কলগুলির উত্তর দেওয়া যেতে পারে৷</string>
+    <string name="calls_background_not_running">স্টপড · স্বয়ংক্রিয়-উত্তর কাজ করে যখন অ্যাপটি দৃশ্যমান এবং আনলক করা থাকে</string>
+    <string name="calls_background_open_battery">ব্যাটারি সেটিংস খুলুন</string>
+    <string name="calls_background_running">এখন চলছে</string>
+    <string name="calls_background_service">ইনকামিং কল স্ট্যান্ডবাই</string>
+    <string name="calls_background_settings">ব্যাকগ্রাউন্ড এবং লক স্ক্রীন</string>
+    <string name="calls_background_start">ব্যাকগ্রাউন্ড স্ট্যান্ডবাই শুরু করুন</string>
+    <string name="calls_background_starting">শুরু হচ্ছে...</string>
+    <string name="calls_device_locked_dial_pending">লক করার পর ডায়াল করুন</string>
+    <string name="calls_device_locked_dial_remaining">%1$d সেকেন্ডের মধ্যে ফোন লক করুন</string>
+    <string name="calls_device_locked_dial_preparing">লক-স্ক্রিন কল প্রস্তুত করা হচ্ছে</string>
+    <string name="calls_device_locked_dial_cancel">বাতিল করুন</string>
+</resources>

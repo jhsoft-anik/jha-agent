@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_dtmf_status_label">কল স্ট্যাটাস</string>
+    <string name="calls_dtmf_title">কল কীপ্যাড</string>
+    <string name="calls_dtmf_close">বন্ধ</string>
+    <string name="calls_dtmf_batch">একটি ক্রম লিখুন</string>
+    <string name="calls_dtmf_hint">প্রতিটি কী অবিলম্বে পাঠায়. ভয়েস প্রম্পট অনুসরণ করুন.</string>
+    <string name="calls_dtmf_batch_hint">32টি পর্যন্ত কী লিখুন, তারপরে পাঠান আলতো চাপুন।</string>
+    <string name="calls_dtmf_input">0-9, * বা #</string>
+    <string name="calls_dtmf_delete">মুছুন</string>
+    <string name="calls_dtmf_send">পাঠান</string>
+    <string name="calls_dtmf_sending">পাঠানো হচ্ছে...</string>
+    <string name="calls_dtmf_sent">কী জমা দেওয়া হয়েছে; একটি প্রতিক্রিয়া জন্য অপেক্ষা করুন</string>
+    <string name="calls_dtmf_failed">জমা সম্পূর্ণ করা যায়নি. আবার অভিনয় করার আগে প্রতিক্রিয়ার জন্য অপেক্ষা করুন।</string>
+    <string name="calls_dtmf_invalid">শুধুমাত্র 0-9, * এবং #, 32টি পর্যন্ত কী ব্যবহার করুন।</string>
+    <string name="calls_voice_briefing_start">ভয়েস দ্বারা কাজ বর্ণনা করুন</string>
+    <string name="calls_voice_briefing_note">ম্যান্ডারিন ভাষায় কথা বলুন। ডায়াল করার অনুমোদন দিতে, টাস্ক বর্ণনা করার পরে নিজেই \"%1$s\" বলুন।</string>
+    <string name="calls_voice_briefing_stopped">ব্রিফিং বন্ধ; কোন কল স্থাপন করা হয়নি</string>
+    <string name="calls_voice_briefing_authorized">টাস্ক অনুমোদিত; কল জমা দেওয়া</string>
+    <string name="calls_voice_briefing_permission_granted">মাইক্রোফোন অনুমোদিত। শুরু করতে আবার ভয়েস বোতামে আলতো চাপুন।</string>
+    <string name="calls_voice_briefing_permission_denied">মাইক্রোফোন অনুমতি দেওয়া হয়নি. আপনি টেক্সট টাস্ক ফর্ম ব্যবহার করতে পারেন.</string>
+    <string name="calls_voice_briefing_incomplete">শুরু করার আগে বিদ্যমান পাঠ্য নির্দেশাবলী সম্পূর্ণ বা সাফ করুন।</string>
+    <string name="calls_voice_briefing_configure">প্রথমে সেটিংসে রিয়েলটাইম ভয়েস কনফিগার করুন।</string>
+    <string name="calls_owner_ask_title">কলার আপনার উত্তরের জন্য অপেক্ষা করছে</string>
+    <string name="calls_owner_ask_reply">উত্তর দিন</string>
+    <string name="calls_owner_ask_hint">আপনার উত্তর</string>
+    <string name="calls_transcript_owner_unrelayed">মালিকের উত্তর (প্রচারিত নয়)</string>
+    <string name="calls_owner_ask_channel">কল থেকে প্রশ্ন</string>
+    <string name="calls_owner_ask_line">কলে থাকা অন্য পক্ষ জিজ্ঞাসা করে: %1$s৷\nএখানে উত্তর দিন এবং আমি এটি পাস করব।</string>
+    <string name="calls_owner_ask_notify_off">কল প্রশ্ন বিজ্ঞপ্তি বন্ধ আছে, তাই আপনি এইগুলি মিস করতে পারেন. সিস্টেম সেটিংস → বিজ্ঞপ্তিতে সেগুলি চালু করুন৷</string>
+    <string name="calls_owner_ask_answered">কলে চলে গেল।</string>
+    <string name="calls_owner_ask_withdrawn">কল শেষ হয়েছে, তাই এই প্রশ্ন প্রত্যাহার করা হয়েছে. উত্তর দিতে হবে না।</string>
+</resources>

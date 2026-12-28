@@ -1,0 +1,184 @@
+name: Android debug APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: 'Regenerate loop-snapshots and upload artifact, skip APK build'
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [main, master]
+    paths:
+      - "app/**"
+      - "core/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - ".github/workflows/android-debug.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      # 新仓库从 run 1 重新计数;版本号接着旧仓库的 47 往后走(+100),保证比已装的更新。
+      # (GitHub 表达式不支持 run_number + 100 这种算术,所以在这里用 shell 算好放进 env。)
+      - name: Compute build number
+        if: ${{ !inputs.update_snapshots }}
+        run: echo "BUILD_NUM=$(( ${{ github.run_number }} + 100 ))" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;35.0.0"
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      # Fixed signing: the key lives only in repository secrets; the runner
+      # decodes it temporarily. Every build gets the same signature, so a new
+      # APK can replace the old one on the phone and keep its data.
+      - name: Decode signing keystore
+        if: ${{ !inputs.update_snapshots }}
+        env:
+          KEYSTORE_B64: ${{ secrets.JHA_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/jha-release.p12"
+
+      # gradle.properties is tuned for a 4 GB phone; CI has more headroom.
+      - name: Raise Gradle heap for CI
+        run: |
+          set -euo pipefail
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
+          sed -i 's/^kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx4g/' gradle.properties
+          grep -E '^(org.gradle.jvmargs|kotlin.daemon.jvmargs)=' gradle.properties
+
+      - name: Core tests and snapshot regeneration
+        if: inputs.update_snapshots
+        env:
+          UPDATE_GOLDEN: "1"
+        run: ./gradlew :core:test -PupdateSnapshots --stacktrace
+
+      - name: Core tests (normal)
+        if: ${{ !inputs.update_snapshots }}
+        run: ./gradlew :core:test --stacktrace
+
+      - name: App unit tests
+        if: ${{ !inputs.update_snapshots }}
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Upload regenerated goldens
+        if: always() && inputs.update_snapshots
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: loop-snapshots
+          path: |
+            core/src/test/resources/loop-snapshots
+            core/src/test/resources/prompt-surface
+            core/src/test/resources/prompts/golden
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Commit regenerated goldens
+        if: success() && inputs.update_snapshots
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add core/src/test/resources/loop-snapshots core/src/test/resources/prompt-surface core/src/test/resources/prompts/golden
+          if git diff --cached --quiet; then
+            echo "snapshots unchanged"
+          else
+            git commit -m "Regenerate prompt snapshots after the JHA/Junior rename"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+
+      - name: Upload test reports on failure
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: jha-agent-test-results
+          path: "**/build/test-results/**/*.xml"
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Build signed debug APK
+        if: ${{ !inputs.update_snapshots }}
+        env:
+          ORG_GRADLE_PROJECT_jhaStoreFile: ${{ runner.temp }}/jha-release.p12
+          ORG_GRADLE_PROJECT_jhaStorePassword: ${{ secrets.JHA_KEYSTORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_jhaKeyAlias: ${{ secrets.JHA_KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_jhaKeyPassword: ${{ secrets.JHA_KEY_PASSWORD }}
+          JHA_BUILD_NUMBER: ${{ env.BUILD_NUM }}
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Collect APK
+        if: ${{ !inputs.update_snapshots }}
+        run: cp app/build/outputs/apk/debug/app-debug.apk jha-agent-debug.apk
+
+      - name: Verify APK signature
+        if: ${{ !inputs.update_snapshots }}
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs jha-agent-debug.apk
+
+      - name: Upload APK
+        if: ${{ !inputs.update_snapshots }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: jha-agent-debug
+          path: jha-agent-debug.apk
+          if-no-files-found: error
+          retention-days: 3
+
+      # 「What's changed」给 App 里的更新弹窗看:列出上一个 build 标签以来到这次提交的标题。
+      - name: Build release notes
+        if: ${{ !inputs.update_snapshots }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prev=$(gh api "repos/${{ github.repository }}/tags?per_page=100" --jq '[.[].name | select(startswith("build-"))] | first // ""')
+          {
+            echo "What's changed in build ${{ env.BUILD_NUM }}:"
+            echo
+            if [ -n "$prev" ]; then
+              gh api "repos/${{ github.repository }}/compare/$prev...${{ github.sha }}" --jq '.commits[].commit.message | split("\n")[0] | "- " + .' | head -40
+              echo
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...build-${{ env.BUILD_NUM }}"
+            else
+              git log -30 --pretty=format:'- %s'
+            fi
+          } > release-notes.md
+          cat release-notes.md
+
+      - name: Publish release with APK
+        if: ${{ !inputs.update_snapshots }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ env.BUILD_NUM }}
+          name: JHA build ${{ env.BUILD_NUM }}
+          prerelease: true
+          body_path: release-notes.md
+          files: jha-agent-debug.apk

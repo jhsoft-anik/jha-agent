@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_draft_title">WeChat ফলো-আপ ড্রাফ্ট</string>
+    <string name="calls_draft_edit">সম্পাদনা করুন</string>
+    <string name="calls_draft_copy">কপি</string>
+    <string name="calls_draft_copied">কপি করা হয়েছে</string>
+    <string name="calls_draft_saved">খসড়া সংরক্ষিত</string>
+    <string name="calls_draft_save_failed">খসড়া সংরক্ষণ করা যায়নি. আবার চেষ্টা করুন.</string>
+    <string name="calls_draft_create">ফলো-আপ বার্তা লিখুন</string>
+</resources>

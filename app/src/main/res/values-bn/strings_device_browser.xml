@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_browser_title">ডিভাইস ফাইল</string>
+    <string name="device_browser_roots">অনুমোদিত ফোল্ডার</string>
+    <string name="device_browser_retry">ফাইল লোড করা যায়নি. আবার চেষ্টা করতে আলতো চাপুন।</string>
+    <string name="device_browser_empty">কোনো ফাইল বা অনুমোদিত ফোল্ডার নেই</string>
+    <string name="device_browser_more">আরো লোড</string>
+    <string name="device_browser_add">নির্বাচিত যোগ করুন (%1$d)</string>
+    <string name="device_browser_cancel">বাতিল করুন</string>
+    <string name="device_browser_history">কথোপকথন আমদানি</string>
+    <string name="device_browser_show_files">ফাইল ব্রাউজ করুন</string>
+    <string name="device_browser_history_hint">আমদানি ইতিহাস; অনুলিপি মুছে ফেলা হতে পারে. ফাইল দেখতে ফাইল লাইব্রেরি খুলুন.</string>
+    <string name="device_browser_search">ফাইল অনুসন্ধান করুন</string>
+    <string name="device_browser_truncated">গভীরতা, সময় বা ফাইলের সীমাতে অনুসন্ধান বন্ধ হয়েছে; ফলাফল অসম্পূর্ণ হতে পারে।</string>
+</resources>

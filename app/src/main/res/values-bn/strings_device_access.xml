@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_access_group">দূরবর্তী ওয়েক এবং আনলক</string>
+    <string name="device_access_title">রিমোট ওয়েক এবং আনলক করার অনুমতি দিন</string>
+    <string name="device_access_sub">আপনার MCP টোকেন সহ একটি কম্পিউটার এই ফোনটিকে জাগাতে এবং আনলক করতে পারে৷</string>
+    <string name="device_access_credential">স্ক্রীন লক শংসাপত্র</string>
+    <string name="device_access_no_credential">কনফিগার করা নেই · শুধুমাত্র সোয়াইপ বা স্ক্রিন লক নেই</string>
+    <string name="device_access_pin_saved">পিন সংরক্ষিত · প্রতিস্থাপন করতে আলতো চাপুন</string>
+    <string name="device_access_password_saved">পাসওয়ার্ড সংরক্ষিত · প্রতিস্থাপন করতে আলতো চাপুন</string>
+    <string name="device_access_blocked">আনলক পজ করা হয়েছে · এই ফোনে আবার শংসাপত্র চেক করুন এবং সংরক্ষণ করুন</string>
+    <string name="device_access_clear">সংরক্ষিত শংসাপত্র সরান</string>
+    <string name="device_access_foot">ডিফল্টরূপে বন্ধ। শংসাপত্রগুলি এই ফোনে এনক্রিপ্ট করা থাকে এবং কখনই কোনও মডেল বা কম্পিউটারে পাঠানো হয় না৷ একটি ব্যর্থ শংসাপত্রের প্রচেষ্টা আরও প্রচেষ্টাকে বিরতি দেয়৷ রিস্টার্ট করার পর, প্রথমে একবার নিজেই ফোন আনলক করুন। ফোন নিয়ন্ত্রণ সেট আপ করা আবশ্যক.</string>
+    <string name="device_access_pin">পিন</string>
+    <string name="device_access_password">পাসওয়ার্ড</string>
+    <string name="device_access_value">শংসাপত্র</string>
+    <string name="device_access_value_hint">আপনার বর্তমান স্ক্রিন লক লিখুন</string>
+    <string name="device_access_repeat">নিশ্চিত করুন</string>
+    <string name="device_access_repeat_hint">আবার লিখুন</string>
+    <string name="device_access_save">শংসাপত্র সংরক্ষণ করুন</string>
+    <string name="device_access_pin_hint">বর্তমান 4-16 সংখ্যার PIN ব্যবহার করুন। আবার সংরক্ষণ করা একটি ব্যর্থতার পরে একটি নতুন প্রচেষ্টার অনুমতি দেয়।</string>
+    <string name="device_access_password_hint">বর্তমান 4-64 অক্ষরের পাসওয়ার্ড ব্যবহার করুন: ইংরেজি অক্ষর, সংখ্যা, স্পেস এবং সাধারণ ASCII চিহ্ন। অন্যান্য অক্ষর এবং প্যাটার্ন লক সমর্থিত নয়।</string>
+    <string name="device_access_save_failed">বাঁচাতে পারেনি। ফোন স্টোরেজ চেক করুন এবং আবার চেষ্টা করুন।</string>
+    <string name="device_local_group">স্থানীয় কাজ</string>
+    <string name="device_local_title">লক থাকা অবস্থায় কাজ চালান</string>
+    <string name="device_local_sub">এই ফোনে শুরু হওয়া টাস্কগুলি স্ক্রীনটিকে জাগ্রত করতে এবং আনলক করতে পারে যাতে অযথা কাজ করা যায়৷</string>
+    <string name="device_local_foot">ডিফল্টরূপে বন্ধ। এটি নিজে থেকে কাজ করে: এটি একটি কম্পিউটার কানেক্ট করুন এর অধীনে \"অ্যালো ওয়েক এবং আনলক\" পরিবর্তন করে না এবং সেই সুইচটি এটিকে পরিবর্তন করে না। নীচে একই এনক্রিপ্ট করা স্ক্রিন-লক শংসাপত্র ব্যবহার করে; একটি ব্যর্থ প্রচেষ্টা আরও প্রচেষ্টা বিরতি.</string>
+    <string name="device_local_unlock_failed">টাস্কটি ফোনটিকে জাগাতে বা আনলক করতে পারেনি৷ এটি নিজে আনলক করুন, অথবা \"লক থাকা অবস্থায় কাজগুলি চালান\" এবং সেটিংস › টাস্ক রানের অধীনে সংরক্ষিত স্ক্রিন-লক শংসাপত্রটি পরীক্ষা করুন৷</string>
+    <string name="device_access_credential_required">কনফিগার করা নেই · এই ফোনটিতে একটি স্ক্রিন লক রয়েছে, তাই স্বয়ংক্রিয় আনলকের জন্য এটির পিন বা পাসওয়ার্ড প্রয়োজন৷</string>
+</resources>

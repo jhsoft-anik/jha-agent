@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_record_brief">টাস্ক সংক্ষিপ্ত</string>
+    <string name="calls_record_goal">কাঙ্খিত ফলাফল</string>
+    <string name="calls_record_questions">প্রশ্ন জিজ্ঞাসা</string>
+    <string name="calls_record_context">পটভূমি</string>
+    <string name="calls_record_constraints">প্রতিশ্রুতি এবং কর্মের সীমাবদ্ধতা</string>
+    <string name="calls_record_reuse">একটি নতুন টাস্ক হিসাবে ব্যবহার করুন</string>
+    <string name="calls_record_result_unconfirmed">কল শেষ। ফলাফল নিশ্চিত করতে প্রতিলিপি পরীক্ষা করুন; এটি পরিচালনা করা চিহ্নিত করার অর্থ এই নয় যে লক্ষ্যটি অর্জিত হয়েছে৷</string>
+</resources>

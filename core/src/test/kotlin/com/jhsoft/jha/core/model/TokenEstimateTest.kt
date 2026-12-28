@@ -1,0 +1,40 @@
+package com.jhsoft.jha.core.model
+
+import com.jhsoft.jha.core.model.Author
+import com.jhsoft.jha.core.model.Message
+import com.jhsoft.jha.core.model.Part
+import com.jhsoft.jha.core.model.Role
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class TokenEstimateTest {
+    @Test fun hanAndLatin() {
+        // 8 个非汉字字符 / 4 = 2;4 个汉字 × 0.75 = 3
+        assertEquals(5, TokenEstimate.of(listOf(Message(Role.User, listOf(Part.Text("abcdefgh打开设置")), Author.JHA))))
+        // 工具调用的名字与参数、工具结果都计入
+        val call = Part.ToolCall("c1", "tap", "{}")
+        val result = Part.ToolResult("c1", "12345678", isError = false)
+        assertEquals(4, TokenEstimate.of(listOf(Message(Role.Assistant, listOf(call), Author.JHA), Message(Role.Tool, listOf(result), Author.JHA))))
+        assertEquals(0, TokenEstimate.of(emptyList()))
+    }
+
+    @Test fun imagesCountFixed() {
+        val big = "A".repeat(400_000)
+        assertEquals(1000, TokenEstimate.of(listOf(Message(Role.User, listOf(Part.Image(big)), Author.JHA))))
+        assertEquals(2001, TokenEstimate.of(listOf(Message(Role.User, listOf(Part.Image("x"), Part.Text("abcd"), Part.Image("y")), Author.JHA))))
+    }
+
+    @Test fun cjkPunctuationFullWidthKanaHangulCountAsWide() {
+        // 「。」「，」「Ａ」、假名、谚文各 0.75:8 个 → 6
+        assertEquals(6, TokenEstimate.of("。，Ａあアカ한글"))
+        assertEquals(1, TokenEstimate.of("abcd"))
+    }
+
+    @Test fun imagesWithSizeCountByPixels() {
+        // 原分辨率 1224×2700 与压缩后 580×1280(长边 1280)
+        val (w, h) = com.jhsoft.jha.core.screen.vision.ModelImage.scaled(1224, 2700)
+        assertEquals(580 to 1280, w to h)
+        assertEquals(4407, TokenEstimate.of(listOf(Message(Role.User, listOf(Part.Image("x", width = 1224, height = 2700)), Author.JHA))))
+        assertEquals(990, TokenEstimate.of(listOf(Message(Role.User, listOf(Part.Image("x", width = w, height = h)), Author.JHA))))
+    }
+}

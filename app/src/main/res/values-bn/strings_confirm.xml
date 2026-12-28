@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="confirm_note">যেকোনো কিছু পাঠানো, জমা দেওয়া, মুছে ফেলা বা অর্থপ্রদান করার আগে প্রতিবার আপনার অনুমতি লাগবে।</string>
+    <string name="confirm_pay">পরিশোধ করুন</string>
+    <string name="confirm_delete">মুছুন</string>
+    <string name="confirm_order">অর্ডার করুন</string>
+    <string name="confirm_submit">জমা দিন</string>
+    <string name="confirm_other">অন্য কাজ</string>
+    <string name="confirm_root">রুট কমান্ড</string>
+    <string name="confirm_root_where">পুরো ফোন (রুট)</string>
+    <string name="confirm_title">আপনার অনুমতি প্রয়োজন: %1$s</string>
+    <string name="confirm_in_app">%1$s-এ</string>
+    <string name="confirm_target">প্রাপক: %1$s</string>
+    <string name="confirm_content">বিষয়বস্তু: %1$s</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_title">টাস্ক রিপোর্ট</string>
+    <string name="report_entry_hint">ফলাফল · বিশদ · স্ক্রিনশট</string>
+    <string name="report_no_answer">এই কাজের জন্য কোন চূড়ান্ত উত্তর সংরক্ষণ করা হয়নি.</string>
+    <string name="report_screens">মূল স্ক্রিনশট</string>
+    <string name="report_view_step">ধাপ %1$d · রিপ্লে খুলুন</string>
+    <string name="report_local_note">স্থানীয়ভাবে রান রেকর্ডের সাথে সংরক্ষিত। স্ক্রিনশট পৃষ্ঠা বিষয়বস্তু থাকতে পারে; মাত্র সর্বশেষ ৩০ রান ধরে রাখা হয়েছে।</string>
+    <string name="playback_title">অপারেশন রিপ্লে</string>
+    <string name="playback_empty">এই কাজের জন্য কোনো স্ক্রিনশট রেকর্ড করা হয়নি।</string>
+    <string name="playback_legacy">পুরানো রেকর্ড: শুধুমাত্র স্ক্রিনশট, অ্যাকশন মার্কার ছাড়া।</string>
+    <string name="playback_approximate">তীর স্ক্রোল দিক নির্দেশ করে, সঠিক স্পর্শ পয়েন্ট নয়।</string>
+    <string name="playback_marks">লাল বৃত্ত: আলতো চাপুন · তীর: সোয়াইপ করুন</string>
+    <string name="playback_progress">রিপ্লে অগ্রগতি</string>
+    <string name="playback_pause">বিরতি</string>
+    <string name="playback_play">খেলা</string>
+    <string name="playback_previous">আগের</string>
+    <string name="playback_next">পরবর্তী</string>
+    <string name="playback_image">রেকর্ড করা টাস্ক স্ক্রিনশট</string>
+    <string name="playback_missing">স্ক্রিনশট অনুপলব্ধ৷</string>
+    <string name="report_export">রপ্তানি</string>
+    <string name="report_copy_markdown">মার্কডাউন হিসাবে অনুলিপি করুন</string>
+    <string name="report_copy_text">প্লেইন টেক্সট হিসেবে কপি করুন</string>
+    <string name="report_share">প্রতিবেদন শেয়ার করুন</string>
+    <string name="report_share_text">সরল পাঠ্য</string>
+    <string name="report_share_txt">TXT ফাইল</string>
+    <string name="report_share_md">মার্কডাউন ফাইল</string>
+    <string name="report_share_docx">ওয়ার্ড ফাইল</string>
+    <string name="report_share_failed">শেয়ার করতে পারিনি। আবার চেষ্টা করুন, অথবা আগে রিপোর্ট রপ্তানি করুন.</string>
+    <string name="report_share_too_long">প্রতিবেদনটি পাঠ্য ভাগ করে নেওয়ার জন্য খুব দীর্ঘ৷ পরিবর্তে এটি একটি TXT, মার্কডাউন বা Word ফাইল হিসাবে ভাগ করুন।</string>
+    <string name="report_copied">রিপোর্ট কপি করা হয়েছে</string>
+    <string name="report_saved">রিপোর্ট সংরক্ষিত</string>
+    <string name="report_save_failed">বাঁচাতে পারেনি। রেকর্ড এবং গন্তব্য পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="report_close">বন্ধ</string>
+    <string name="report_final_page">চূড়ান্ত রেকর্ড করা পৃষ্ঠা</string>
+    <string name="playback_stage_start">শুরু করুন</string>
+    <string name="playback_stage_input">ইনপুট এবং অনুসন্ধান</string>
+    <string name="playback_skipped">অনুপলব্ধ ফ্রেমগুলি বাদ দেওয়া হয়েছে: %1$d৷</string>
+    <string name="playback_no_mark">এই অপারেশনের জন্য কোনো অ্যাকশন মার্কার রেকর্ড করা হয়নি।</string>
+    <string name="playback_error_unknown">ত্রুটি: কোনো নির্দিষ্ট কারণ রেকর্ড করা হয়নি।</string>
+    <string name="playback_result">অপারেশন ফলাফল</string>
+    <string name="playback_element_click">বৃত্ত আনুমানিক উপাদান অবস্থান দেখায়, একটি প্রকৃত স্পর্শ পয়েন্ট নয়।</string>
+</resources>

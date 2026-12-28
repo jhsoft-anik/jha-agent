@@ -421,7 +421,7 @@ private fun JuniorLauncherScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.statusBars)
+                .statusBarsPadding()
                 .imePadding(),
         ) {
             Box(

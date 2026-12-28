@@ -20,7 +20,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.animateDpAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -94,7 +93,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.GenericShape
+import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
@@ -422,7 +421,7 @@ private fun JuniorLauncherScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.systemBars)
+                .windowInsetsPadding(WindowInsets.statusBars)
                 .imePadding(),
         ) {
             Box(
@@ -543,11 +542,12 @@ private fun JuniorLauncherScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (i in 0..2) {
                         val active = pagerState.currentPage == i
-                        val dotWidth by animateDpAsState(
-                            targetValue = if (active) 22.dp else 7.dp,
+                        val dotWidthF by animateFloatAsState(
+                            targetValue = if (active) 22f else 7f,
                             animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 500f),
                             label = "pager-dot",
                         )
+                        val dotWidth = dotWidthF.dp
                         Box(
                             Modifier
                                 .size(dotWidth, 7.dp)
@@ -664,11 +664,12 @@ private fun Modifier.drawAmbientBlobs(dark: Boolean): Modifier = drawBehind {
 @Composable
 private fun DynamicIsland(text: String, expanded: Boolean, onClick: () -> Unit) {
     val c = MikaTheme.colors
-    val width by animateDpAsState(
-        targetValue = if (expanded) 236.dp else 128.dp,
+    val widthF by animateFloatAsState(
+        targetValue = if (expanded) 236f else 128f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 420f),
         label = "island-width",
     )
+    val width = widthF.dp
     Surface(
         modifier = Modifier
             .size(width, if (expanded) 34.dp else 28.dp)

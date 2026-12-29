@@ -59,4 +59,30 @@ class JuniorLauncherTest {
             classifyLauncherCategory("com.android.settings", ApplicationInfo.CATEGORY_UNDEFINED, isSystem = true),
         )
     }
+
+    @Test fun geminiPlanParsesStepsAndReply() {
+        val plan = parseGeminiPlan(
+            """{"intent":"open_and_message","reply_bn":"ঠিক আছে","steps":[
+                {"action":"set_expression","value":"thinking"},
+                {"action":"switch_panel","target":"apps"},
+                {"action":"fly_to_app","app_id":"whatsapp"},
+                {"action":"execute_app","app_id":"whatsapp","payload":{"action":"send_message","text":"হ্যালো"}},
+                {"action":"return_home"}
+            ]}""",
+        )
+        assertEquals("ঠিক আছে", plan?.reply)
+        assertEquals(5, plan?.steps?.size)
+        assertEquals("switch_panel", plan?.steps?.get(1)?.action)
+        assertEquals("apps", plan?.steps?.get(1)?.target)
+        assertEquals("whatsapp", plan?.steps?.get(3)?.appId)
+        assertEquals("হ্যালো", plan?.steps?.get(3)?.payloadText)
+    }
+
+    @Test fun geminiPlanStripsFencesAndRejectsGarbage() {
+        val fenced = parseGeminiPlan("```json\n{\"steps\":[{\"action\":\"return_home\"}]}\n```")
+        assertEquals("return_home", fenced?.steps?.firstOrNull()?.action)
+        assertEquals(null, parseGeminiPlan("not json at all"))
+        assertEquals(null, parseGeminiPlan("""{"steps":[]}"""))
+        assertEquals(null, parseGeminiPlan("""{"reply_bn":"hi"}"""))
+    }
 }

@@ -9,6 +9,8 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
 import android.graphics.Canvas as AndroidCanvas
 import android.media.AudioManager
 import android.net.ConnectivityManager
@@ -20,6 +22,7 @@ import android.service.notification.StatusBarNotification
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import android.speech.tts.TextToSpeech
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -129,6 +132,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.jhsoft.jha.MikaApp
+import com.jhsoft.jha.cap.phone.PhoneServices
 import com.jhsoft.jha.cap.phone.a11y.ScreenAccessibility
 import com.jhsoft.jha.core.model.Author
 import com.jhsoft.jha.core.model.KeyPoolManager
@@ -143,6 +148,8 @@ import com.jhsoft.jha.settings.ProviderStore
 import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.settings.VoiceSettingsState
 import com.jhsoft.jha.proactive.NoticeListenerService
+import com.jhsoft.jha.settings.Prerequisites
+import com.jhsoft.jha.settings.SystemStatusMonitor
 import com.jhsoft.jha.settings.modelFor
 import com.jhsoft.jha.settings.providerKeys
 import com.jhsoft.jha.ui.MainActivity
@@ -272,6 +279,7 @@ sealed interface LauncherPlan {
     data object OpenVoice : LauncherPlan
     data class OpenDraft(val text: String) : LauncherPlan
     data class OpenApp(val app: LauncherApp) : LauncherPlan
+    data class DeviceControl(val kind: String) : LauncherPlan
 }
 
 internal fun planLauncherCommand(raw: String, apps: List<LauncherApp>, dark: Boolean): LauncherPlan? {
@@ -285,6 +293,15 @@ internal fun planLauncherCommand(raw: String, apps: List<LauncherApp>, dark: Boo
         return LauncherPlan.OpenShade
     }
     if ("voice" in low || "ভয়েস" in low || "কথা বলো" in low) return LauncherPlan.OpenVoice
+    if ("flashlight" in low || "টর্চ" in text) return LauncherPlan.DeviceControl("flashlight")
+    if ("volume" in low || "ভলিউম" in text || "আওয়াজ" in text) {
+        if ("up" in low || "বাড়াও" in text) return LauncherPlan.DeviceControl("volume_up")
+        if ("down" in low || "কমাও" in text) return LauncherPlan.DeviceControl("volume_down")
+    }
+    if ("screenshot" in low || "স্ক্রিনশট" in text) return LauncherPlan.DeviceControl("screenshot")
+    if (low == "lock" || "lock screen" in low || "লক করো" in text || "স্ক্রিন লক" in text) {
+        return LauncherPlan.DeviceControl("lock")
+    }
 
     // Specific app names win over the generic "apps" word ("WhatsApp অ্যাপটা খোলো" opens WhatsApp).
     val found = apps.firstOrNull { app ->
@@ -421,7 +438,10 @@ private fun JuniorLauncherScreen(
     }
 
     val apps by produceState(initialValue = emptyList<LauncherApp>(), context) {
-        value = withContext(Dispatchers.IO) { loadLauncherApps(context) }
+        val loaded = withContext(Dispatchers.IO) { loadLauncherApps(context) }
+        value = loaded
+        // Warm the icon cache off the scroll path so drawer scrolling stays smooth.
+        launch(Dispatchers.IO) { loaded.forEach { LauncherIconCache.load(context, it.packageName) } }
     }
     val overrides by produceState(initialValue = emptyMap<String, IconOverride>(), context) {
         value = withContext(Dispatchers.IO) { loadIconOverrides(context) }
@@ -480,6 +500,11 @@ private fun JuniorLauncherScreen(
         recentPkgs = loadRecents(context)
     }
 
+    val speaker = remember(context) { JuniorSpeaker(context) }
+    DisposableEffect(speaker) {
+        onDispose { speaker.shutdown() }
+    }
+
     fun findPlannerApp(appId: String): LauncherApp? {
         val q = appId.trim().lowercase(Locale.ROOT)
         if (q.isEmpty()) return null
@@ -530,7 +555,10 @@ private fun JuniorLauncherScreen(
             resetJunior()
             return false
         }
-        if (plan.reply.isNotBlank()) pulseIsland(plan.reply.take(48))
+        if (plan.reply.isNotBlank()) {
+            pulseIsland(plan.reply.take(48))
+            speaker.speak(plan.reply)
+        }
         for (step in plan.steps.take(8)) {
             when (step.action) {
                 "set_expression" -> expression = when (step.expression.lowercase(Locale.ROOT)) {
@@ -567,14 +595,21 @@ private fun JuniorLauncherScreen(
                     expression = JuniorExpression.Clicking
                     pulseIsland("Opening ${app.label}...")
                     delay(350)
-                    openAppNow(app)
                     if (step.payloadText.isNotBlank()) {
-                        // The text becomes a chat draft: sending stays behind
-                        // the normal confirmation flow, never automatic.
-                        openMainAgent(context, draftText = step.payloadText)
+                        // Hand the text to the real agent first: it runs on
+                        // its virtual screen while this launcher stays put.
+                        // Confirmation guardrails still apply inside the agent.
+                        val sent = dispatchToAgent(context, step.payloadText)
+                        openAppNow(app)
+                        if (sent) {
+                            speaker.speak("Junior is working on it")
+                        } else {
+                            openMainAgent(context, draftText = step.payloadText)
+                        }
                         resetJunior()
                         return true
                     }
+                    openAppNow(app)
                 }
                 "return_home" -> pagerState.animateScrollToPage(1)
             }
@@ -623,11 +658,36 @@ private fun JuniorLauncherScreen(
             is LauncherPlan.OpenVoice -> listenRequest++
             is LauncherPlan.OpenDraft -> {
                 scope.launch {
-                    // Unseen commands first go through the Gemini planner;
-                    // only when that fails do they land in chat as a draft.
+                    // Unseen commands first go through the Gemini planner,
+                    // then straight to the real agent; a chat draft is only
+                    // the fallback when dispatch isn't possible.
                     if (!runGeminiPlan(plan.text)) {
-                        openMainAgent(context, draftText = plan.text)
+                        val sent = dispatchToAgent(context, plan.text)
+                        if (sent) {
+                            expression = JuniorExpression.Happy
+                            pulseIsland("Junior is working on it")
+                            speaker.speak("Junior is working on it")
+                            delay(900)
+                            resetJunior()
+                        } else {
+                            resetJunior()
+                            openMainAgent(context, draftText = plan.text)
+                        }
                     }
+                }
+            }
+            is LauncherPlan.DeviceControl -> {
+                busy = true
+                expression = JuniorExpression.Clicking
+                val reply = executeDeviceControl(context, plan.kind)
+                val message = if (containsBengali(raw)) reply.second else reply.first
+                pulseIsland(message)
+                speaker.speak(message)
+                scope.launch {
+                    delay(500)
+                    expression = JuniorExpression.Happy
+                    delay(600)
+                    resetJunior()
                 }
             }
             is LauncherPlan.OpenApp -> {
@@ -801,7 +861,11 @@ private fun JuniorLauncherScreen(
                 )
             }
 
-            HorizontalPager(state = pagerState, modifier = Modifier.weight(1f).fillMaxWidth()) { page ->
+            HorizontalPager(
+                state = pagerState,
+                beyondViewportPageCount = 0,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            ) { page ->
                 when (page) {
                     0 -> HubPanel(
                         summary = hubSummary,
@@ -2686,6 +2750,121 @@ private fun formatBytes(bytes: Long): String = when {
     bytes < 1024 * 1024 -> "${bytes / 1024} KB"
     bytes < 1024 * 1024 * 1024 -> "${bytes * 10 / (1024 * 1024) / 10.0} MB"
     else -> "${bytes * 10 / (1024 * 1024 * 1024) / 10.0} GB"
+}
+
+internal fun containsBengali(text: String): Boolean = text.any { it.code in 0x0980..0x09FF }
+
+/** System TTS for short launcher replies; honours the app's voice on/off setting. */
+private class JuniorSpeaker(context: Context) {
+    private val appContext = context.applicationContext
+    private var pending: String? = null
+    private var tts: TextToSpeech? = TextToSpeech(appContext) { status ->
+        if (status == TextToSpeech.SUCCESS) {
+            pending?.let { speakNow(it) }
+            pending = null
+        }
+    }
+
+    fun speak(text: String) {
+        val clean = text.trim().take(240)
+        if (clean.isEmpty()) return
+        val settings = runCatching { VoiceSettings.get(appContext).state.value }.getOrNull()
+        if (settings != null && !settings.enabled) return
+        if (tts == null) {
+            pending = clean
+            return
+        }
+        speakNow(clean)
+    }
+
+    private fun speakNow(text: String) {
+        val engine = tts ?: return
+        val locale = if (containsBengali(text)) Locale("bn", "BD") else Locale.getDefault()
+        runCatching { engine.setLanguage(locale) }
+        engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "junior-launcher")
+    }
+
+    fun shutdown() {
+        runCatching {
+            tts?.stop()
+            tts?.shutdown()
+        }
+        tts = null
+        pending = null
+    }
+}
+
+/** Hands a free command to the real agent (chat front desk → task), or false to fall back to a draft. */
+private fun dispatchToAgent(context: Context, text: String): Boolean {
+    val app = context.applicationContext as? MikaApp ?: return false
+    val store = runCatching { ProviderStore.get(context) }.getOrNull() ?: return false
+    val monitor = SystemStatusMonitor(context, PhoneServices.of(context).shellControl)
+    val check = Prerequisites.check(monitor.status.value, store.roles.value.hasMain)
+    if (app.chat.ui.value.conversationId.isBlank()) {
+        runCatching { app.chat.claimConversation() }
+    }
+    return runCatching { app.chat.send(text, check) }.getOrDefault(false)
+}
+
+private var flashlightOn = false
+
+private fun toggleFlashlight(context: Context): Boolean {
+    val cm = context.getSystemService(CameraManager::class.java) ?: return false
+    val id = cm.cameraIdList.firstOrNull { cameraId ->
+        runCatching {
+            cm.getCameraCharacteristics(cameraId)
+                .get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+        }.getOrDefault(false)
+    } ?: return false
+    flashlightOn = !flashlightOn
+    runCatching { cm.setTorchMode(id, flashlightOn) }
+    return flashlightOn
+}
+
+private fun adjustVolume(context: Context, up: Boolean) {
+    val audio = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+    val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+    val current = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
+    val next = if (up) current + 1 else current - 1
+    runCatching {
+        audio.setStreamVolume(AudioManager.STREAM_MUSIC, next.coerceIn(0, max), AudioManager.FLAG_SHOW_UI)
+    }
+}
+
+/** Small instant device controls. Returns (english, bengali) confirmation text. */
+private fun executeDeviceControl(context: Context, kind: String): Pair<String, String> = when (kind) {
+    "flashlight" -> if (toggleFlashlight(context)) {
+        "Flashlight on" to "টর্চ চালু করলাম"
+    } else {
+        "Flashlight off" to "টর্চ বন্ধ করলাম"
+    }
+    "volume_up" -> {
+        adjustVolume(context, true)
+        "Volume up" to "আওয়াজ বাড়ালাম"
+    }
+    "volume_down" -> {
+        adjustVolume(context, false)
+        "Volume down" to "আওয়াজ কমালাম"
+    }
+    "lock" -> {
+        val ok = runCatching {
+            ScreenAccessibility.instance.value?.performGlobalAction(
+                android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN,
+            ) == true
+        }.getOrDefault(false)
+        if (ok) "Locking screen" to "স্ক্রিন লক করছি"
+        else "Accessibility needed to lock the screen" to "লকের জন্য accessibility চালু লাগবে"
+    }
+    "screenshot" -> {
+        val ok = android.os.Build.VERSION.SDK_INT >= 30 && runCatching {
+            ScreenAccessibility.instance.value?.performGlobalAction(
+                android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT,
+            ) == true
+        }.getOrDefault(false)
+        if (ok) "Screenshot taken" to "স্ক্রিনশট তুললাম"
+        else "Screenshot needs Android 11 or newer" to "স্ক্রিনশটের জন্য Android 11+ লাগবে"
+    }
+    else -> "Done" to "হয়ে গেছে"
 }
 
 private fun openLauncherApp(context: Context, app: LauncherApp) {

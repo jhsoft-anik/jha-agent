@@ -64,6 +64,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -148,6 +149,8 @@ import com.jhsoft.jha.settings.ProviderStore
 import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.settings.VoiceSettingsState
 import com.jhsoft.jha.proactive.NoticeListenerService
+import com.jhsoft.jha.voice.SpeechEvent
+import com.jhsoft.jha.voice.SpeechSession
 import com.jhsoft.jha.settings.Prerequisites
 import com.jhsoft.jha.settings.SystemStatusMonitor
 import com.jhsoft.jha.settings.modelFor
@@ -269,6 +272,7 @@ data class HubSummary(
     val geminiActiveKeys: Int = 0,
     val hasMainModel: Boolean = false,
     val modelGroups: Int = 0,
+    val providerLines: List<Pair<String, String>> = emptyList(),
     val cacheBytes: Long = 0,
 )
 
@@ -280,6 +284,30 @@ sealed interface LauncherPlan {
     data class OpenDraft(val text: String) : LauncherPlan
     data class OpenApp(val app: LauncherApp) : LauncherPlan
     data class DeviceControl(val kind: String) : LauncherPlan
+    data class SpeakReply(val text: String) : LauncherPlan
+}
+
+/** Greetings/small talk: answered in words, never falls through to app matching. */
+internal fun smallTalkReply(low: String, text: String): String? {
+    val bn = containsBengali(text)
+    val howAreYou = listOf("how are you", "কেমন আছো", "কেমন আছেন", "কেমনাছো")
+    val who = listOf("who are you", "your name", "তোমার নাম", "তুমি কে")
+    val thanks = listOf("thank you", "thanks", "ধন্যবাদ", "শুকরিয়া")
+    val bye = listOf("goodbye", "bye", "বিদায়", "আল্লাহ হাফেজ")
+    val greeting = listOf("hello", "hi", "hey junior", "হ্যালো", "হাই", "হে জুনিয়র", "সালাম", "আসসালামু আলাইকুম")
+    return when {
+        howAreYou.any { it in low || it in text } ->
+            if (bn) "আমি ভালো আছি, ধন্যবাদ! তুমি কেমন আছো?" else "I'm doing great, thanks! How are you?"
+        who.any { it in low || it in text } ->
+            if (bn) "আমি জুনিয়র, তোমার JUNIOR OS assistant।" else "I'm Junior, your JUNIOR OS assistant."
+        thanks.any { it in low || it in text } ->
+            if (bn) "স্বাগতম!" else "You're welcome!"
+        bye.any { it == low || it in text } ->
+            if (bn) "বিদায়! আবার ডাকলেই আসবো।" else "Goodbye! Call me anytime."
+        greeting.any { it == low || low.startsWith("$it ") || it in text && text.length < 24 } ->
+            if (bn) "হ্যালো! বলো, কী করতে পারি?" else "Hello! What can I do for you?"
+        else -> null
+    }
 }
 
 internal fun planLauncherCommand(raw: String, apps: List<LauncherApp>, dark: Boolean): LauncherPlan? {
@@ -293,6 +321,9 @@ internal fun planLauncherCommand(raw: String, apps: List<LauncherApp>, dark: Boo
         return LauncherPlan.OpenShade
     }
     if ("voice" in low || "ভয়েস" in low || "কথা বলো" in low) return LauncherPlan.OpenVoice
+    // Greetings are conversation, never app commands ("কেমন আছো" must not
+    // fall through to a phonetic app-name match like "camera").
+    smallTalkReply(low, text)?.let { return LauncherPlan.SpeakReply(it) }
     if ("flashlight" in low || "টর্চ" in text) return LauncherPlan.DeviceControl("flashlight")
     if ("volume" in low || "ভলিউম" in text || "আওয়াজ" in text) {
         if ("up" in low || "বাড়াও" in text) return LauncherPlan.DeviceControl("volume_up")
@@ -303,14 +334,19 @@ internal fun planLauncherCommand(raw: String, apps: List<LauncherApp>, dark: Boo
         return LauncherPlan.DeviceControl("lock")
     }
 
-    // Specific app names win over the generic "apps" word ("WhatsApp অ্যাপটা খোলো" opens WhatsApp).
+    // Strict app matching: an exact name always opens; a name mentioned
+    // inside a longer sentence only opens with an open-verb, so stray
+    // phonetic fragments ("...camera...") can't launch random apps.
+    val hasOpenVerb = listOf("open", "launch", "start", "kholo", "khulo", "খোলো", "খুলো", "চালু করো", "নিয়ে আসো")
+        .any { it in low || it in text }
     val found = apps.firstOrNull { app ->
         val label = app.label.lowercase(Locale.ROOT)
         val pkg = app.packageName.lowercase(Locale.ROOT)
-        label == low || (label.length >= 3 && label in low) || low == pkg || pkg.contains(low)
+        label == low || low == pkg ||
+            (hasOpenVerb && label.length >= 3 && label in low)
     } ?: apps.firstOrNull { app ->
         val label = app.label.lowercase(Locale.ROOT)
-        label.length >= 4 && low in label
+        hasOpenVerb && label.length >= 4 && low in label
     }
     if (found != null) return LauncherPlan.OpenApp(found)
     if ("apps" in low || "অ্যাপ" in low || "অ্যাপস" in low) return LauncherPlan.GoPanel(2)
@@ -417,6 +453,7 @@ private fun JuniorLauncherScreen(
     }
     var recentPkgs by remember { mutableStateOf(loadRecents(context)) }
     var resumeTick by remember { mutableIntStateOf(0) }
+    var activityResumed by remember { mutableStateOf(true) }
     val notifCounts by produceState(initialValue = emptyMap<String, Int>(), resumeTick) {
         value = withContext(Dispatchers.IO) {
             NoticeListenerService.current?.activeOrNull()
@@ -466,8 +503,13 @@ private fun JuniorLauncherScreen(
         if (homeSignal > 0) shadeOpen = false
     }
 
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        activityResumed = false
+    }
+
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         // Returning from another app (or the chat) always clears a stuck state.
+        activityResumed = true
         resumeTick++
         swipeUpAction = launcherPrefs(context).getString("gesture_swipe_up", "drawer") ?: "drawer"
         doubleTapAction = launcherPrefs(context).getString("double_tap", "none") ?: "none"
@@ -503,6 +545,28 @@ private fun JuniorLauncherScreen(
     val speaker = remember(context) { JuniorSpeaker(context) }
     DisposableEffect(speaker) {
         onDispose { speaker.shutdown() }
+    }
+
+    /** Speaks through the app's own voice stack when a TTS model is configured; system TTS otherwise. */
+    fun speakReply(text: String) {
+        val clean = text.trim().take(240)
+        if (clean.isEmpty()) return
+        scope.launch {
+            val app = context.applicationContext as? MikaApp
+            val hasStackVoice = app != null && runCatching {
+                val env = com.jhsoft.jha.voice.model.VoiceModelEnvironment.get(context)
+                if (env.tts.migrated) {
+                    env.tts.current() != null
+                } else {
+                    VoiceSettings.get(context).state.value.choice != null
+                }
+            }.getOrDefault(false)
+            if (hasStackVoice && app != null) {
+                runCatching { app.speak(clean) }
+            } else {
+                speaker.speak(clean)
+            }
+        }
     }
 
     fun findPlannerApp(appId: String): LauncherApp? {
@@ -557,7 +621,7 @@ private fun JuniorLauncherScreen(
         }
         if (plan.reply.isNotBlank()) {
             pulseIsland(plan.reply.take(48))
-            speaker.speak(plan.reply)
+            speakReply(plan.reply)
         }
         for (step in plan.steps.take(8)) {
             when (step.action) {
@@ -602,7 +666,7 @@ private fun JuniorLauncherScreen(
                         val sent = dispatchToAgent(context, step.payloadText)
                         openAppNow(app)
                         if (sent) {
-                            speaker.speak("Junior is working on it")
+                            speakReply("Junior is working on it")
                         } else {
                             openMainAgent(context, draftText = step.payloadText)
                         }
@@ -666,7 +730,7 @@ private fun JuniorLauncherScreen(
                         if (sent) {
                             expression = JuniorExpression.Happy
                             pulseIsland("Junior is working on it")
-                            speaker.speak("Junior is working on it")
+                            speakReply("Junior is working on it")
                             delay(900)
                             resetJunior()
                         } else {
@@ -676,13 +740,22 @@ private fun JuniorLauncherScreen(
                     }
                 }
             }
+            is LauncherPlan.SpeakReply -> {
+                pulseIsland(plan.text.take(48))
+                speakReply(plan.text)
+                expression = JuniorExpression.Happy
+                scope.launch {
+                    delay(800)
+                    resetJunior()
+                }
+            }
             is LauncherPlan.DeviceControl -> {
                 busy = true
                 expression = JuniorExpression.Clicking
                 val reply = executeDeviceControl(context, plan.kind)
                 val message = if (containsBengali(raw)) reply.second else reply.first
                 pulseIsland(message)
-                speaker.speak(message)
+                speakReply(message)
                 scope.launch {
                     delay(500)
                     expression = JuniorExpression.Happy
@@ -715,59 +788,59 @@ private fun JuniorLauncherScreen(
     // In-place listening: the robot/mic hears here on the home screen.
     // The full voice-call screen is only a fallback when this phone has
     // no speech recognizer at all.
-    var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
-    DisposableEffect(Unit) {
-        onDispose {
-            runCatching { recognizer?.destroy() }
-            recognizer = null
-        }
-    }
+    var listenSession by remember { mutableStateOf<SpeechSession?>(null) }
 
     fun startListeningNow() {
-        if (!SpeechRecognizer.isRecognitionAvailable(context)) {
-            Toast.makeText(context, "No speech recognizer on this phone", Toast.LENGTH_SHORT).show()
-            openMainAgent(context, voiceCall = true)
+        val app = context.applicationContext as? MikaApp ?: run {
+            resetJunior()
             return
         }
         expression = JuniorExpression.Listening
         pulseIsland("Listening...")
-        val rec = recognizer ?: SpeechRecognizer.createSpeechRecognizer(context).also { recognizer = it }
-        rec.setRecognitionListener(object : RecognitionListener {
-            override fun onReadyForSpeech(params: Bundle?) = Unit
-            override fun onBeginningOfSpeech() = Unit
-            override fun onRmsChanged(rmsdB: Float) = Unit
-            override fun onBufferReceived(buffer: ByteArray?) = Unit
-            override fun onEndOfSpeech() = Unit
-            override fun onError(error: Int) {
-                resetJunior()
-                Toast.makeText(context, "Listening failed — try again", Toast.LENGTH_SHORT).show()
-            }
-            override fun onPartialResults(partialResults: Bundle?) {
-                val text = partialResults
-                    ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                    ?.firstOrNull().orEmpty()
-                if (text.isNotBlank()) pulseIsland(text.take(30))
-            }
-            override fun onResults(results: Bundle?) {
-                val transcript = results
-                    ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                    ?.firstOrNull()?.trim().orEmpty()
-                if (transcript.isNotEmpty()) {
-                    pulseIsland("You said: " + transcript.take(24))
-                    submit(transcript)
-                } else {
-                    resetJunior()
-                }
-            }
-            override fun onEvent(eventType: Int, params: Bundle?) = Unit
-        })
-        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag())
-            .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-        runCatching { rec.startListening(intent) }.onFailure {
+        val session = runCatching { app.voice.start(null) }.getOrNull() ?: run {
             resetJunior()
-            Toast.makeText(context, "Couldn't start listening", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Voice engine unavailable", Toast.LENGTH_SHORT).show()
+            return
+        }
+        listenSession = session
+        var finished = false
+        scope.launch {
+            delay(9_000)
+            if (!finished) runCatching { session.release() }
+        }
+        scope.launch {
+            try {
+                session.events.collect { event ->
+                    when (event) {
+                        is SpeechEvent.Partial -> {
+                            val partial = (event.stable + event.tail).trim()
+                            if (partial.isNotEmpty()) pulseIsland(partial.take(30))
+                        }
+                        is SpeechEvent.Final -> {
+                            finished = true
+                            val transcript = event.text.trim()
+                            if (listenSession === session) listenSession = null
+                            if (transcript.isNotEmpty()) {
+                                pulseIsland("You said: " + transcript.take(24))
+                                submit(transcript)
+                            } else {
+                                resetJunior()
+                                speakReply("আবার বলো — শুনতে পাইনি।")
+                                Toast.makeText(context, "Didn't hear that — say again", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                        is SpeechEvent.Failed -> {
+                            finished = true
+                            if (listenSession === session) listenSession = null
+                            resetJunior()
+                            Toast.makeText(context, "Listening failed — try again", Toast.LENGTH_SHORT).show()
+                        }
+                        else -> Unit
+                    }
+                }
+            } finally {
+                if (listenSession === session) listenSession = null
+            }
         }
     }
 
@@ -845,7 +918,7 @@ private fun JuniorLauncherScreen(
                     onClick = {
                         if (expression == JuniorExpression.Listening) {
                             // Tap the island while listening to stop (barge-in).
-                            runCatching { recognizer?.cancel() }
+                            runCatching { listenSession?.cancel() }
                             resetJunior()
                         } else if (!busy) {
                             pulseIsland("Junior Ready · APIs OK")
@@ -892,7 +965,7 @@ private fun JuniorLauncherScreen(
                     1 -> HomePanel(
                         now = now,
                         expression = expression,
-                        animationsActive = pagerState.currentPage == 1,
+                        animationsActive = pagerState.currentPage == 1 && activityResumed,
                         notifCount = notifCounts.values.sum(),
                         notifLatestApp = latestNotifApp,
                         onNotifTap = { shadeOpen = true },
@@ -1001,7 +1074,7 @@ private fun JuniorLauncherScreen(
                 onClick = { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) } },
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .padding(start = 4.dp)
+                    .padding(start = 18.dp)
                     .size(48.dp)
                     .semantics { contentDescription = "Previous panel" },
             ) {
@@ -1013,7 +1086,7 @@ private fun JuniorLauncherScreen(
                 onClick = { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) } },
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
-                    .padding(end = 4.dp)
+                    .padding(end = 18.dp)
                     .size(48.dp)
                     .semantics { contentDescription = "Next panel" },
             ) {
@@ -1318,7 +1391,24 @@ private fun HubPanel(
             ServiceRow(label = "Model Groups", checked = summary.modelGroups > 0, onCheckedChange = { if (it) onOpenModels() }, enabled = summary.modelGroups > 0)
         }
 
-        GlassCard(Modifier.fillMaxWidth()) {
+                if (summary.providerLines.isNotEmpty()) {
+            GlassCard(Modifier.fillMaxWidth()) {
+                Text("Providers", style = MikaType.BodyStrong, color = c.ink)
+                Spacer(Modifier.height(8.dp))
+                summary.providerLines.forEach { (name, value) ->
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(name, style = MikaType.Caption, color = c.ink2, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                        Text(value, style = MikaType.Caption.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+                    }
+                }
+            }
+        }
+
+GlassCard(Modifier.fillMaxWidth()) {
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -1415,7 +1505,7 @@ private fun HomePanel(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(10.dp))
-        Text(timeText, color = c.ink, fontSize = 46.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(timeText, color = c.ink, fontSize = 52.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         Text(dateText, color = c.ink3, fontSize = 13.sp, maxLines = 1)
 
         Box(
@@ -1576,7 +1666,7 @@ private fun AmbientHalo(expression: JuniorExpression, animationsActive: Boolean 
         ),
         label = "halo-pulse",
     )
-    Box(Modifier.size(260.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(290.dp), contentAlignment = Alignment.Center) {
         androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
             val center = Offset(size.width / 2, size.height / 2)
             val baseRadius = size.minDimension * 0.34f
@@ -1650,7 +1740,7 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, anima
 
     Box(
         Modifier
-            .size(190.dp)
+            .size(210.dp)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
@@ -2452,14 +2542,20 @@ private fun ControlShade(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(max = 640.dp)
             .padding(horizontal = 12.dp, vertical = 8.dp)
             .statusBarsPadding(),
         shape = RoundedCornerShape(26.dp),
-        color = c.glass,
+        color = c.surface,
         border = BorderStroke(1.dp, c.glassEdge),
         shadowElevation = 10.dp,
     ) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(
+            Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text("Control Center", style = MikaType.Title, color = c.ink, fontSize = 18.sp)
                 IconButton(onClick = onClose, modifier = Modifier.size(36.dp)) {
@@ -2471,6 +2567,14 @@ private fun ControlShade(
                 ToggleTile("BT", "B", btOn, Modifier.weight(1f), onOpenBluetooth)
                 ToggleTile("Theme", if (dark) "☾" else "☀", dark, Modifier.weight(1f), onToggleTheme)
                 ToggleTile("DND", "☾", dndOn, Modifier.weight(1f), onOpenDnd)
+                ToggleTile("Lock", "🔒", false, Modifier.weight(1f)) {
+                    runCatching {
+                        ScreenAccessibility.instance.value?.performGlobalAction(
+                            android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN,
+                        )
+                    }
+                    onClose()
+                }
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("☀", color = c.ink2, fontSize = 16.sp)
@@ -2726,12 +2830,21 @@ private fun loadHubSummary(context: Context): HubSummary {
         val active = providers.sumOf { KeyPoolManager.shared.activeKeyCount(it.id) }
         GeminiHub(providers.size, keys, active, store.roles.value.hasMain, store.groups.value.size)
     }.getOrNull()
+    val providerLines = runCatching {
+        val store = ProviderStore.get(context)
+        store.providers.value.map { provider ->
+            val total = store.providerKeys(provider.id).size
+            val active = KeyPoolManager.shared.activeKeyCount(provider.id)
+            provider.name to if (total > 0) "$active/$total keys" else "no key"
+        }
+    }.getOrDefault(emptyList())
     return HubSummary(
         geminiProviders = gemini?.providers ?: 0,
         geminiKeys = gemini?.keys ?: 0,
         geminiActiveKeys = gemini?.active ?: 0,
         hasMainModel = gemini?.hasMain ?: false,
         modelGroups = gemini?.groups ?: 0,
+        providerLines = providerLines,
         cacheBytes = dirSize(context.cacheDir),
     )
 }

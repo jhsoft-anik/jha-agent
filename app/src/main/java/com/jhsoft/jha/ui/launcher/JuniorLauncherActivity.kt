@@ -343,6 +343,71 @@ private fun JuniorLauncherScreen(
         busy = false
     }
 
+    // Voice requests from submit() go through this counter; the actual
+    // listener starts in the LaunchedEffect below (local funs can't be
+    // called before their declaration point).
+    var listenRequest by remember { mutableIntStateOf(0) }
+
+    fun submit(rawOverride: String? = null) {
+        val raw = (rawOverride ?: command).trim()
+        if (raw.isEmpty() || busy) return
+        command = ""
+        when (val plan = planLauncherCommand(raw, apps, dark)) {
+            null -> Unit
+            is LauncherPlan.SetTheme -> {
+                busy = true
+                expression = JuniorExpression.Thinking
+                pulseIsland(if (plan.dark) "Dark Mode On" else "Light Mode On")
+                scope.launch {
+                    delay(420)
+                    onSetDark(plan.dark)
+                    expression = JuniorExpression.Happy
+                    delay(750)
+                    resetJunior()
+                }
+            }
+            is LauncherPlan.GoPanel -> {
+                busy = true
+                expression = JuniorExpression.Thinking
+                pulseIsland(if (plan.page == 0) "Ecosystem Hub" else "App Drawer")
+                scope.launch {
+                    pagerState.animateScrollToPage(plan.page)
+                    delay(250)
+                    resetJunior()
+                }
+            }
+            is LauncherPlan.OpenShade -> shadeOpen = true
+            is LauncherPlan.OpenVoice -> listenRequest++
+            is LauncherPlan.OpenDraft -> {
+                expression = JuniorExpression.Thinking
+                pulseIsland("Thinking...")
+                scope.launch {
+                    delay(550)
+                    openMainAgent(context, draftText = plan.text)
+                }
+            }
+            is LauncherPlan.OpenApp -> {
+                busy = true
+                val app = plan.app
+                scope.launch {
+                    expression = JuniorExpression.Thinking
+                    pulseIsland("Planning · ${app.label}")
+                    delay(380)
+                    if (pagerState.currentPage != 2) pagerState.animateScrollToPage(2)
+                    delay(420)
+                    expression = JuniorExpression.Clicking
+                    pulseIsland("Opening ${app.label}...")
+                    delay(460)
+                    openLauncherApp(context, app)
+                    expression = JuniorExpression.Happy
+                    pulseIsland("Opened ${app.label}")
+                    delay(650)
+                    busy = false
+                }
+            }
+        }
+    }
+
     // In-place listening: the robot/mic hears here on the home screen.
     // The full voice-call screen is only a fallback when this phone has
     // no speech recognizer at all.
@@ -421,66 +486,9 @@ private fun JuniorLauncherScreen(
         }
     }
 
-    fun submit(rawOverride: String? = null) {
-        val raw = (rawOverride ?: command).trim()
-        if (raw.isEmpty() || busy) return
-        command = ""
-        when (val plan = planLauncherCommand(raw, apps, dark)) {
-            null -> Unit
-            is LauncherPlan.SetTheme -> {
-                busy = true
-                expression = JuniorExpression.Thinking
-                pulseIsland(if (plan.dark) "Dark Mode On" else "Light Mode On")
-                scope.launch {
-                    delay(420)
-                    onSetDark(plan.dark)
-                    expression = JuniorExpression.Happy
-                    delay(750)
-                    resetJunior()
-                }
-            }
-            is LauncherPlan.GoPanel -> {
-                busy = true
-                expression = JuniorExpression.Thinking
-                pulseIsland(if (plan.page == 0) "Ecosystem Hub" else "App Drawer")
-                scope.launch {
-                    pagerState.animateScrollToPage(plan.page)
-                    delay(250)
-                    resetJunior()
-                }
-            }
-            is LauncherPlan.OpenShade -> shadeOpen = true
-            is LauncherPlan.OpenVoice -> startListening()
-            is LauncherPlan.OpenDraft -> {
-                expression = JuniorExpression.Thinking
-                pulseIsland("Thinking...")
-                scope.launch {
-                    delay(550)
-                    openMainAgent(context, draftText = plan.text)
-                }
-            }
-            is LauncherPlan.OpenApp -> {
-                busy = true
-                val app = plan.app
-                scope.launch {
-                    expression = JuniorExpression.Thinking
-                    pulseIsland("Planning · ${app.label}")
-                    delay(380)
-                    if (pagerState.currentPage != 2) pagerState.animateScrollToPage(2)
-                    delay(420)
-                    expression = JuniorExpression.Clicking
-                    pulseIsland("Opening ${app.label}...")
-                    delay(460)
-                    openLauncherApp(context, app)
-                    expression = JuniorExpression.Happy
-                    pulseIsland("Opened ${app.label}")
-                    delay(650)
-                    busy = false
-                }
-            }
-        }
+    LaunchedEffect(listenRequest) {
+        if (listenRequest > 0) startListening()
     }
-
     Box(
         Modifier
             .fillMaxSize()

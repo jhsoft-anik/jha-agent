@@ -25,6 +25,11 @@ data class ReleaseInfo(
     val apkDigest: String? = null,
     /** 已读到附件列表，空的 apkUrl 表示列表里没有兼容包。 */
     val apkListKnown: Boolean = false,
+    /** Delta patch (bsdiff) 附件直链;没有时为 null,更新走全量 APK。 */
+    val patchUrl: String? = null,
+    val patchSize: Long? = null,
+    /** 补丁从哪个已装版本打的(tag 形式,如 build-135 / v0.7.0);对不上当前版本时不用补丁。 */
+    val patchFromTag: String? = null,
 ) {
     /** 「从 GitHub 下载」打开的地址:有 APK 直链就下 APK,没有就打开发布页。 */
     val downloadUrl: String get() = apkUrl ?: pageUrl
@@ -53,6 +58,7 @@ object Releases {
         val body = o.str("body").orEmpty()
         val assets = (o["assets"] as? JsonArray)?.mapNotNull { (it as? JsonObject)?.toAsset() }
         val apk = pickAsset(assets.orEmpty(), deviceAbis)
+        val patch = pickPatch(assets.orEmpty())
         val version = AppVersion.normalize(tag)
         return ReleaseInfo(
             version = version,
@@ -64,7 +70,35 @@ object Releases {
             apkSize = apk?.size,
             apkDigest = apk?.digest,
             apkListKnown = assets != null,
+            patchUrl = patch?.url,
+            patchSize = patch?.size,
+            patchFromTag = patch?.let { patchFromTag(it.name) },
         )
+    }
+
+    /**
+     * 从发布列表接口(per_page 那一页)的数组里挑版本最新的一个。
+     * CI 预发布(build-<n>)不在 /releases/latest 里,列表接口能看到它们。
+     */
+    fun fromGitHubList(text: String, deviceAbis: List<String> = emptyList()): ReleaseInfo? {
+        val arr = runCatching { json.parseToJsonElement(text) as? JsonArray }.getOrNull() ?: return null
+        return arr.mapNotNull { element ->
+            runCatching { fromGitHub(element.toString(), deviceAbis) }.getOrNull()
+        }.maxWithOrNull { a, b -> AppVersion.compare(a.version, b.version) }
+    }
+
+    /** Delta 补丁附件:`jha-patch-<源tag>-to-<目标tag>.bsdiff`,只有一份时取它。 */
+    internal fun pickPatch(assets: List<ReleaseAsset>): ReleaseAsset? =
+        assets.firstOrNull {
+            it.name.startsWith("jha-patch-", ignoreCase = true) &&
+                it.name.endsWith(".bsdiff", ignoreCase = true)
+        }
+
+    /** `jha-patch-build-135-to-build-136.bsdiff` → `build-135`(补丁的源版本 tag)。 */
+    internal fun patchFromTag(name: String): String? {
+        val rest = name.removePrefix("jha-patch-")
+        if (rest == name || "-to-" !in rest) return null
+        return rest.substringBefore("-to-").takeIf { it.isNotBlank() }
     }
 
     /**

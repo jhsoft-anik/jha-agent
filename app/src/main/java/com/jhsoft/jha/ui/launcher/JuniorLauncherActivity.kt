@@ -76,10 +76,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items as lazyItems
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.horizontalScroll
@@ -1508,8 +1506,8 @@ private fun HomePanel(
                         total += amount
                         val p = change.position
                         eyeTarget = Offset(
-                            ((p.x - size.width / 2) / size.width.coerceAtLeast(1f)).coerceIn(-1f, 1f),
-                            ((p.y - size.height / 2) / size.height.coerceAtLeast(1f)).coerceIn(-1f, 1f),
+                            ((p.x - size.width / 2f) / size.width.toFloat().coerceAtLeast(1f)).coerceIn(-1f, 1f),
+                            ((p.y - size.height / 2f) / size.height.toFloat().coerceAtLeast(1f)).coerceIn(-1f, 1f),
                         )
                         change.consume()
                     }
@@ -1928,14 +1926,12 @@ private fun AppsPanel(
         }
     }
 
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(4),
+    LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item(span = { GridItemSpan(maxLineSpan = 4) }) {
+        item {
             Column {
                 Row(
                     Modifier.fillMaxWidth(),
@@ -2061,41 +2057,50 @@ private fun AppsPanel(
                         }
                     }
                 }
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(2.dp))
             }
         }
 
         if (apps.isEmpty()) {
-            item(span = { GridItemSpan(maxLineSpan = 4) }) {
+            item {
                 Text("Loading apps...", color = c.ink3, style = MikaType.Caption)
             }
         } else if (filtered.isEmpty()) {
-            item(span = { GridItemSpan(maxLineSpan = 4) }) {
+            item {
                 Text("No apps match your search.", color = c.ink3, style = MikaType.Caption)
             }
         } else {
-            items(filtered, key = { it.packageName + "/" + it.className }) { app ->
-                val override = overrides[app.packageName]
-                val label = override?.label?.takeIf { it.isNotBlank() } ?: app.label
-                Column(
-                    Modifier
-                        .combinedClickable(
-                            onClick = { onOpen(app) },
-                            onLongClick = { onMenu(app) },
-                        )
-                        .semantics { contentDescription = label },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    LauncherIcon(app = app, override = override, badge = notifCounts[app.packageName] ?: 0)
-                    Spacer(Modifier.height(5.dp))
-                    Text(
-                        label,
-                        color = c.ink,
-                        fontSize = 11.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center,
-                    )
+            lazyItems(
+                items = filtered.chunked(4),
+                key = { row -> row.joinToString("|") { it.packageName } },
+            ) { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { app ->
+                        val override = overrides[app.packageName]
+                        val label = override?.label?.takeIf { it.isNotBlank() } ?: app.label
+                        Column(
+                            Modifier
+                                .weight(1f)
+                                .combinedClickable(
+                                    onClick = { onOpen(app) },
+                                    onLongClick = { onMenu(app) },
+                                )
+                                .semantics { contentDescription = label },
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            LauncherIcon(app = app, override = override, badge = notifCounts[app.packageName] ?: 0)
+                            Spacer(Modifier.height(5.dp))
+                            Text(
+                                label,
+                                color = c.ink,
+                                fontSize = 11.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                    }
+                    repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }

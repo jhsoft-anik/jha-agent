@@ -1,6 +1,8 @@
 package com.jhsoft.jha.ui.launcher
 
 import android.Manifest
+import android.app.NotificationManager
+import android.bluetooth.BluetoothManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -9,8 +11,12 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas as AndroidCanvas
 import android.media.AudioManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.service.notification.StatusBarNotification
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -66,6 +72,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -102,6 +109,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -112,18 +120,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.jhsoft.jha.core.model.KeyPoolManager
 import com.jhsoft.jha.hotword.HotwordService
 import com.jhsoft.jha.i18n.AppLanguage
 import com.jhsoft.jha.settings.ProviderConfig
 import com.jhsoft.jha.settings.ProviderStore
 import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.settings.VoiceSettingsState
+import com.jhsoft.jha.proactive.NoticeListenerService
 import com.jhsoft.jha.settings.providerKeys
 import com.jhsoft.jha.ui.MainActivity
 import com.jhsoft.jha.ui.components.MikaSwitch
@@ -205,9 +216,18 @@ data class IconOverride(
     val colors: List<Color> = listOf(Color(0xFF38BDF8), Color(0xFF2563EB)),
 )
 
+private data class GeminiHub(
+    val providers: Int,
+    val keys: Int,
+    val active: Int,
+    val hasMain: Boolean,
+    val groups: Int,
+)
+
 data class HubSummary(
     val geminiProviders: Int = 0,
     val geminiKeys: Int = 0,
+    val geminiActiveKeys: Int = 0,
     val hasMainModel: Boolean = false,
     val modelGroups: Int = 0,
     val cacheBytes: Long = 0,
@@ -291,6 +311,8 @@ private fun JuniorLauncherScreen(
     var shadeOpen by remember { mutableStateOf(false) }
     var command by remember { mutableStateOf("") }
     var editingApp by remember { mutableStateOf<LauncherApp?>(null) }
+    var menuApp by remember { mutableStateOf<LauncherApp?>(null) }
+    var recentPkgs by remember { mutableStateOf(loadRecents(context)) }
 
     val apps by produceState(initialValue = emptyList<LauncherApp>(), context) {
         value = withContext(Dispatchers.IO) { loadLauncherApps(context) }
@@ -341,6 +363,12 @@ private fun JuniorLauncherScreen(
         islandText = "JUNIOR OS"
         islandExpanded = false
         busy = false
+    }
+
+    fun openAppNow(app: LauncherApp) {
+        openLauncherApp(context, app)
+        recordRecent(context, app.packageName)
+        recentPkgs = loadRecents(context)
     }
 
     // Voice requests from submit() go through this counter; the actual
@@ -398,7 +426,7 @@ private fun JuniorLauncherScreen(
                     expression = JuniorExpression.Clicking
                     pulseIsland("Opening ${app.label}...")
                     delay(460)
-                    openLauncherApp(context, app)
+                    openAppNow(app)
                     expression = JuniorExpression.Happy
                     pulseIsland("Opened ${app.label}")
                     delay(650)
@@ -578,6 +606,7 @@ private fun JuniorLauncherScreen(
                         now = now,
                         expression = expression,
                         animationsActive = pagerState.currentPage == 1,
+                        onSwipeUp = { scope.launch { pagerState.animateScrollToPage(2) } },
                         command = command,
                         onCommandChange = { command = it },
                         onSubmit = { submit() },
@@ -587,13 +616,15 @@ private fun JuniorLauncherScreen(
                     else -> AppsPanel(
                         apps = apps,
                         overrides = iconOverrides,
+                        recents = recentPkgs.mapNotNull { pkg -> apps.firstOrNull { it.packageName == pkg } },
+                        onMenu = { menuApp = it },
                         onOpen = { app ->
                             // App taps are never gated: a tap always opens the app now.
                             expression = JuniorExpression.Clicking
                             pulseIsland("Opening ${app.label}...")
                             scope.launch {
                                 delay(180)
-                                openLauncherApp(context, app)
+                                openAppNow(app)
                                 expression = JuniorExpression.Happy
                                 delay(400)
                                 resetJunior()
@@ -623,21 +654,37 @@ private fun JuniorLauncherScreen(
                         val dotWidth = dotWidthF.dp
                         Box(
                             Modifier
-                                .size(dotWidth, 7.dp)
-                                .clip(MikaShapes.Pill)
-                                .background(if (active) c.accent else c.ink3.copy(alpha = 0.35f))
-                                .clickable { scope.launch { pagerState.animateScrollToPage(i) } },
-                        )
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { scope.launch { pagerState.animateScrollToPage(i) } }
+                                .semantics { contentDescription = "Panel ${i + 1}" }
+                                .padding(horizontal = 8.dp, vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Box(
+                                Modifier
+                                    .size(dotWidth, 7.dp)
+                                    .clip(MikaShapes.Pill)
+                                    .background(if (active) c.accent else c.ink3.copy(alpha = 0.35f)),
+                            )
+                        }
                     }
                 }
                 Spacer(Modifier.height(10.dp))
                 Box(
                     Modifier
-                        .size(132.dp, 5.dp)
-                        .clip(MikaShapes.Pill)
-                        .background(c.ink.copy(alpha = 0.28f))
-                        .clickable { scope.launch { pagerState.animateScrollToPage(1) } },
-                )
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable { scope.launch { pagerState.animateScrollToPage(1) } }
+                        .semantics { contentDescription = "Home panel" }
+                        .padding(horizontal = 18.dp, vertical = 11.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        Modifier
+                            .size(132.dp, 5.dp)
+                            .clip(MikaShapes.Pill)
+                            .background(c.ink.copy(alpha = 0.28f)),
+                    )
+                }
             }
         }
 
@@ -647,7 +694,7 @@ private fun JuniorLauncherScreen(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .padding(start = 4.dp)
-                    .size(38.dp)
+                    .size(48.dp)
                     .semantics { contentDescription = "Previous panel" },
             ) {
                 Icon(MikaIcons.Back, contentDescription = null, tint = c.ink3)
@@ -659,7 +706,7 @@ private fun JuniorLauncherScreen(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .padding(end = 4.dp)
-                    .size(38.dp)
+                    .size(48.dp)
                     .semantics { contentDescription = "Next panel" },
             ) {
                 Icon(MikaIcons.Forward, contentDescription = null, tint = c.ink3)
@@ -693,6 +740,21 @@ private fun JuniorLauncherScreen(
                         Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS),
                         Intent(Settings.ACTION_SOUND_SETTINGS),
                     )
+                },
+            )
+        }
+
+        menuApp?.let { app ->
+            AppActionDialog(
+                app = app,
+                onDismiss = { menuApp = null },
+                onOpenNow = {
+                    menuApp = null
+                    openAppNow(app)
+                },
+                onCustomizeNow = {
+                    menuApp = null
+                    editingApp = app
                 },
             )
         }
@@ -874,15 +936,21 @@ private fun HubPanel(
             Spacer(Modifier.height(14.dp))
             QuotaRow(
                 label = "Gemini API",
-                value = "${summary.geminiKeys} keys",
-                fraction = (summary.geminiKeys.coerceAtMost(5) / 5f).coerceIn(0f, 1f),
+                value = "${summary.geminiActiveKeys}/${summary.geminiKeys} active",
+                fraction = if (summary.geminiKeys > 0) {
+                    summary.geminiActiveKeys / summary.geminiKeys.toFloat()
+                } else {
+                    0f
+                },
                 brush = Brush.horizontalGradient(listOf(Color(0xFF38BDF8), Color(0xFF6366F1))),
             )
             Spacer(Modifier.height(10.dp))
             Text(
                 when {
-                    summary.geminiKeys >= 5 -> "5-key rotation ready — quota শেষ হলে পরের key-এ shift হবে।"
-                    summary.geminiKeys > 0 -> "Adapt at least 5 Gemini keys for automatic rotation. Tap Manage keys."
+                    summary.geminiKeys >= 5 && summary.geminiActiveKeys > 0 ->
+                        "5-key rotation ready — quota শেষ হলে পরের key-এ shift হবে।"
+                    summary.geminiKeys > 0 ->
+                        "Add at least 5 Gemini keys for automatic rotation. Tap Manage keys."
                     else -> "No Gemini key found yet. Tap Manage keys to connect at least 5."
                 },
                 style = MikaType.Caption,
@@ -996,6 +1064,7 @@ private fun HomePanel(
     onSubmit: () -> Unit,
     onMic: () -> Unit,
     onWake: () -> Unit,
+    onSwipeUp: () -> Unit = {},
     animationsActive: Boolean = true,
 ) {
     val c = MikaTheme.colors
@@ -1017,7 +1086,21 @@ private fun HomePanel(
         Box(
             Modifier
                 .weight(1f)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .pointerInput(Unit) {
+                    var total = 0f
+                    detectVerticalDragGestures(
+                        onDragStart = { total = 0f },
+                        onDragEnd = {
+                            if (total < -70f) onSwipeUp()
+                            total = 0f
+                        },
+                        onDragCancel = { total = 0f },
+                    ) { change, amount ->
+                        total += amount
+                        change.consume()
+                    }
+                },
             contentAlignment = Alignment.Center,
         ) {
             AmbientHalo(expression = expression, animationsActive = animationsActive)
@@ -1401,8 +1484,10 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, anima
 private fun AppsPanel(
     apps: List<LauncherApp>,
     overrides: Map<String, IconOverride>,
+    recents: List<LauncherApp> = emptyList(),
     onOpen: (LauncherApp) -> Unit,
     onCustomize: (LauncherApp) -> Unit,
+    onMenu: (LauncherApp) -> Unit = {},
 ) {
     val c = MikaTheme.colors
     var query by remember { mutableStateOf("") }
@@ -1509,6 +1594,38 @@ private fun AppsPanel(
         }
 
         Spacer(Modifier.height(12.dp))
+
+        if (category == "All" && query.isBlank() && recents.isNotEmpty()) {
+            Text("Recent", style = MikaType.Label, color = c.ink3)
+            Spacer(Modifier.height(8.dp))
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                recents.take(8).forEach { app ->
+                    val override = overrides[app.packageName]
+                    val label = override?.label?.takeIf { it.isNotBlank() } ?: app.label
+                    Column(
+                        Modifier
+                            .clickable { onOpen(app) }
+                            .semantics { contentDescription = label },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        LauncherIcon(app = app, override = override, size = 46.dp)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            label,
+                            color = c.ink,
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+        }
+
         if (apps.isEmpty()) {
             Text("Loading apps...", color = c.ink3, style = MikaType.Caption)
         } else if (filtered.isEmpty()) {
@@ -1528,7 +1645,7 @@ private fun AppsPanel(
                         Modifier
                             .combinedClickable(
                                 onClick = { onOpen(app) },
-                                onLongClick = { onCustomize(app) },
+                                onLongClick = { onMenu(app) },
                             )
                             .semantics { contentDescription = label },
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1551,7 +1668,7 @@ private fun AppsPanel(
 }
 
 @Composable
-private fun LauncherIcon(app: LauncherApp, override: IconOverride?) {
+private fun LauncherIcon(app: LauncherApp, override: IconOverride?, size: Dp = 58.dp) {
     val context = LocalContext.current
     var bitmap by remember(app.packageName) { mutableStateOf(app.icon) }
     LaunchedEffect(app.packageName) {
@@ -1563,7 +1680,7 @@ private fun LauncherIcon(app: LauncherApp, override: IconOverride?) {
     val glyph = override?.glyph?.trim().orEmpty()
     Box(
         Modifier
-            .size(58.dp)
+            .size(size)
             .clip(shape),
         contentAlignment = Alignment.Center,
     ) {
@@ -1622,6 +1739,70 @@ private fun iconShape(shape: LauncherIconShape): Shape = when (shape) {
         lineTo(w * 0.25f, h)
         lineTo(0f, h * 0.5f)
         close()
+    }
+}
+
+@Composable
+private fun AppActionRow(label: String, icon: ImageVector, onClick: () -> Unit) {
+    val c = MikaTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = c.ink2, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(12.dp))
+        Text(label, style = MikaType.Body, color = c.ink)
+    }
+}
+
+@Composable
+private fun AppActionDialog(
+    app: LauncherApp,
+    onDismiss: () -> Unit,
+    onOpenNow: () -> Unit,
+    onCustomizeNow: () -> Unit,
+) {
+    val c = MikaTheme.colors
+    val context = LocalContext.current
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(shape = RoundedCornerShape(24.dp), color = c.surface) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    LauncherIcon(app = app, override = null)
+                    Column(Modifier.weight(1f)) {
+                        Text(app.label, style = MikaType.BodyStrong, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(app.packageName, style = MikaType.Caption, color = c.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    IconButton(onClick = onDismiss) {
+                        Icon(MikaIcons.Close, contentDescription = "Close", tint = c.ink3)
+                    }
+                }
+                AppActionRow("Open", MikaIcons.Forward) { onOpenNow() }
+                AppActionRow("Icon Studio", MikaIcons.Spark) { onCustomizeNow() }
+                AppActionRow("App info", MikaIcons.Info) {
+                    openSettings(
+                        context,
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}")),
+                    )
+                    onDismiss()
+                }
+                AppActionRow("Uninstall", MikaIcons.Trash) {
+                    openSettings(
+                        context,
+                        Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}")),
+                    )
+                    onDismiss()
+                }
+            }
+        }
     }
 }
 
@@ -1775,6 +1956,17 @@ private fun ControlShade(
     var volume by remember {
         mutableFloatStateOf(volumeFraction(context))
     }
+    val wifiOn = remember(context) { wifiEnabled(context) }
+    val btOn = remember(context) { bluetoothEnabled(context) }
+    val dndOn = remember(context) { dndEnabled(context) }
+    val notifs by produceState(initialValue = emptyList<StatusBarNotification>(), context) {
+        value = withContext(Dispatchers.IO) {
+            NoticeListenerService.current?.activeOrNull()?.toList().orEmpty()
+                .sortedByDescending { it.postTime }
+                .take(6)
+        }
+    }
+    val listenerOn = NoticeListenerService.current != null
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -1793,10 +1985,10 @@ private fun ControlShade(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ToggleTile("Wi-Fi", "((•))", true, Modifier.weight(1f), onOpenWifi)
-                ToggleTile("BT", "B", true, Modifier.weight(1f), onOpenBluetooth)
+                ToggleTile("Wi-Fi", "((•))", wifiOn, Modifier.weight(1f), onOpenWifi)
+                ToggleTile("BT", "B", btOn, Modifier.weight(1f), onOpenBluetooth)
                 ToggleTile("Theme", if (dark) "☾" else "☀", dark, Modifier.weight(1f), onToggleTheme)
-                ToggleTile("DND", "☾", false, Modifier.weight(1f), onOpenDnd)
+                ToggleTile("DND", "☾", dndOn, Modifier.weight(1f), onOpenDnd)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("☀", color = c.ink2, fontSize = 16.sp)
@@ -1821,13 +2013,74 @@ private fun ControlShade(
                     Text("Junior AI Summary", style = MikaType.BodyStrong, color = c.ink, fontSize = 13.sp)
                     Text(
                         when {
-                            summary.geminiKeys >= 5 -> "Gemini rotation ready with ${summary.geminiKeys} keys. Agent and wake word use the same phone-local setup."
-                            summary.hasMainModel -> "Main model is configured. Add up to 5 Gemini keys in Models for quota rotation."
-                            else -> "Connect a model in JHA first, then Junior commands can act through the agent."
+                            !listenerOn ->
+                                "Notification access is off — Junior can't summarize notifications yet."
+                            notifs.isEmpty() -> "All clear — no active notifications right now."
+                            else ->
+                                "${notifs.size} active notification${if (notifs.size == 1) "" else "s"}. " +
+                                    "Latest from ${notifAppLabel(context, notifs.first().packageName)}."
                         },
                         style = MikaType.Caption,
                         color = c.ink2,
                     )
+                    if (!listenerOn) {
+                        Text(
+                            "Open notification access",
+                            color = c.accent,
+                            style = MikaType.Caption.copy(fontWeight = FontWeight.Bold),
+                            modifier = Modifier
+                                .clip(MikaShapes.Pill)
+                                .clickable {
+                                    openSettings(
+                                        context,
+                                        Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS),
+                                        Intent(Settings.ACTION_SETTINGS),
+                                    )
+                                }
+                                .padding(horizontal = 10.dp, vertical = 7.dp),
+                        )
+                    }
+                }
+            }
+
+            notifs.forEach { sbn ->
+                val extras = sbn.notification.extras
+                val title = extras.getCharSequence(android.app.Notification.EXTRA_TITLE)?.toString().orEmpty()
+                val body = extras.getCharSequence(android.app.Notification.EXTRA_TEXT)?.toString().orEmpty()
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = c.surface.copy(alpha = 0.55f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            runCatching { sbn.notification.contentIntent?.send() }
+                            onClose()
+                        },
+                ) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                notifAppLabel(context, sbn.packageName),
+                                style = MikaType.BodyStrong,
+                                color = c.ink,
+                                fontSize = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(notifTime(sbn.postTime), style = MikaType.Caption, color = c.ink3)
+                        }
+                        if (title.isNotBlank()) {
+                            Text(title, style = MikaType.Caption, color = c.ink2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        }
+                        if (body.isNotBlank()) {
+                            Text(body, style = MikaType.Caption, color = c.ink3, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
                 }
             }
         }
@@ -1856,6 +2109,29 @@ private fun ToggleTile(label: String, symbol: String, on: Boolean, modifier: Mod
         }
     }
 }
+
+private fun wifiEnabled(context: Context): Boolean = runCatching {
+    val cm = context.getSystemService(ConnectivityManager::class.java)
+    val network = cm?.activeNetwork ?: return false
+    cm.getNetworkCapabilities(network)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+}.getOrDefault(false)
+
+private fun bluetoothEnabled(context: Context): Boolean = runCatching {
+    context.getSystemService(BluetoothManager::class.java)?.adapter?.isEnabled == true
+}.getOrDefault(false)
+
+private fun dndEnabled(context: Context): Boolean = runCatching {
+    val nm = context.getSystemService(NotificationManager::class.java)
+    nm != null && nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL
+}.getOrDefault(false)
+
+private fun notifAppLabel(context: Context, pkg: String): String = runCatching {
+    val pm = context.packageManager
+    pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+}.getOrDefault(pkg)
+
+private fun notifTime(postTime: Long): String =
+    java.text.SimpleDateFormat("HH:mm", Locale.getDefault()).format(java.util.Date(postTime))
 
 private fun brightnessFraction(context: Context): Float {
     val value = runCatching {
@@ -1965,13 +2241,15 @@ private fun loadHubSummary(context: Context): HubSummary {
         val store = ProviderStore.get(context)
         val providers = store.providers.value.filter { it.kind == ProviderConfig.Kind.Gemini }
         val keys = providers.sumOf { store.providerKeys(it.id).size }
-        Triple(providers.size, keys, store.roles.value.hasMain to store.groups.value.size)
+        val active = providers.sumOf { KeyPoolManager.shared.activeKeyCount(it.id) }
+        GeminiHub(providers.size, keys, active, store.roles.value.hasMain, store.groups.value.size)
     }.getOrNull()
     return HubSummary(
-        geminiProviders = gemini?.first ?: 0,
-        geminiKeys = gemini?.second ?: 0,
-        hasMainModel = gemini?.third?.first ?: false,
-        modelGroups = gemini?.third?.second ?: 0,
+        geminiProviders = gemini?.providers ?: 0,
+        geminiKeys = gemini?.keys ?: 0,
+        geminiActiveKeys = gemini?.active ?: 0,
+        hasMainModel = gemini?.hasMain ?: false,
+        modelGroups = gemini?.groups ?: 0,
         cacheBytes = dirSize(context.cacheDir),
     )
 }
@@ -2046,6 +2324,23 @@ private fun loadIconOverrides(context: Context): Map<String, IconOverride> {
         }
     }
     return result
+}
+
+private fun loadRecents(context: Context): List<String> {
+    val raw = context.getSharedPreferences("junior_launcher", Context.MODE_PRIVATE)
+        .getString("recent_pkgs", null) ?: return emptyList()
+    return runCatching {
+        val arr = JSONArray(raw)
+        List(arr.length()) { arr.optString(it) }.filter { it.isNotBlank() }
+    }.getOrDefault(emptyList())
+}
+
+private fun recordRecent(context: Context, packageName: String) {
+    val next = (listOf(packageName) + loadRecents(context)).distinct().take(12)
+    context.getSharedPreferences("junior_launcher", Context.MODE_PRIVATE)
+        .edit()
+        .putString("recent_pkgs", JSONArray(next).toString())
+        .apply()
 }
 
 private fun saveIconOverride(context: Context, packageName: String, override: IconOverride) {

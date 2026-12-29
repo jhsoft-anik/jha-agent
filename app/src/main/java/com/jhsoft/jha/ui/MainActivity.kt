@@ -168,6 +168,8 @@ class MainActivity : ComponentActivity() {
     /** 桌面图标点进来(ACTION_MAIN)的次数:每次都开一个新对话,不回到上次那条。 */
     private var launcherReset by mutableIntStateOf(0)
     private var requestedCallStandby by mutableStateOf(false)
+    private var requestedModels by mutableStateOf(false)
+    private var requestedLauncherSettings by mutableStateOf(false)
     private var openTeach by mutableStateOf(false)
     private var requestedSharedDraft by mutableStateOf<SharedDraftRequest?>(null)
     private var shareJob: Job? = null
@@ -201,6 +203,8 @@ class MainActivity : ComponentActivity() {
         if (intent.action == Intent.ACTION_MAIN) launcherReset++
         takeVoiceCall(intent)
         takeCallStandby(intent)
+        takeModels(intent)
+        takeLauncherSettings(intent)
         takeTeach(intent)
         shareInCurrent = savedInstanceState?.getBoolean(STATE_SHARE_IN_CURRENT, false) ?: false
         shareHandled = savedInstanceState?.getBoolean(STATE_SHARE_HANDLED, false) ?: false
@@ -239,6 +243,10 @@ class MainActivity : ComponentActivity() {
                         onTeachOpened = { openTeach = false },
                         requestedCallStandby = requestedCallStandby,
                         onCallStandbyOpened = { requestedCallStandby = false },
+                        requestedModels = requestedModels,
+                        onModelsOpened = { requestedModels = false },
+                        requestedLauncherSettings = requestedLauncherSettings,
+                        onLauncherSettingsOpened = { requestedLauncherSettings = false },
                     )
                 }
             }
@@ -264,6 +272,8 @@ class MainActivity : ComponentActivity() {
         }
         takeVoiceCall(intent)
         takeCallStandby(intent)
+        takeModels(intent)
+        takeLauncherSettings(intent)
         takeTeach(intent)
         requestedSharedDraft?.let { app.sharedDrafts.discard(it.draft.attachments) }
         requestedSharedDraft = null
@@ -474,6 +484,20 @@ class MainActivity : ComponentActivity() {
         intent.removeExtra(EXTRA_OPEN_VOICE_CALL)
     }
 
+    /** JUNIOR OS Hub「Manage keys」直开模型页：一次性请求，打开后摘掉，旋转不重复触发。 */
+    private fun takeModels(intent: Intent) {
+        if (!intent.getBooleanExtra(EXTRA_OPEN_MODELS, false)) return
+        requestedModels = true
+        intent.removeExtra(EXTRA_OPEN_MODELS)
+    }
+
+    /** JUNIOR OS Hub 齿轮直开设置页的 Launcher 分区：一次性请求，读一次就摘掉。 */
+    private fun takeLauncherSettings(intent: Intent) {
+        if (!intent.getBooleanExtra(EXTRA_OPEN_LAUNCHER_SETTINGS, false)) return
+        requestedLauncherSettings = true
+        intent.removeExtra(EXTRA_OPEN_LAUNCHER_SETTINGS)
+    }
+
     /** 待命通知「去处理」直开电话页的待命检查:一次性请求,电话页打开检查页后清掉;读一次就摘掉,旋转不重复触发。 */
     private fun takeCallStandby(intent: Intent) {
         if (!intent.getBooleanExtra(EXTRA_OPEN_CALL_STANDBY, false)) return
@@ -491,6 +515,10 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_OPEN_TEACH = "open_teach"
         const val EXTRA_TEACH_GOAL = "teach_goal"
         const val EXTRA_OPEN_VOICE_CALL = "open_voice_call"
+        /** JUNIOR OS launcher Hub 直开模型设置页。 */
+        const val EXTRA_OPEN_MODELS = "open_models"
+        /** JUNIOR OS launcher 齿轮直开设置页 Launcher 分区。 */
+        const val EXTRA_OPEN_LAUNCHER_SETTINGS = "open_launcher_settings"
         private const val STATE_SHARE_IN_CURRENT = "share_in_current"
         private const val STATE_SHARE_HANDLED = "share_handled"
         private const val STATE_VERIFIED_SHARE_URIS = "verified_share_uris"
@@ -559,6 +587,10 @@ private fun MikaRoot(
     onTeachOpened: () -> Unit,
     requestedCallStandby: Boolean = false,
     onCallStandbyOpened: () -> Unit = {},
+    requestedModels: Boolean = false,
+    onModelsOpened: () -> Unit = {},
+    requestedLauncherSettings: Boolean = false,
+    onLauncherSettingsOpened: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var focusedCallHistoryId by remember { mutableStateOf<String?>(null) }
@@ -685,6 +717,18 @@ private fun MikaRoot(
         if (requestedCallStandby) {
             focusedCallHistoryId = null
             nav.bringToTop(Route.Calls)
+        }
+    }
+    LaunchedEffect(requestedModels) {
+        if (requestedModels) {
+            nav.push(Route.Models)
+            onModelsOpened()
+        }
+    }
+    LaunchedEffect(requestedLauncherSettings) {
+        if (requestedLauncherSettings) {
+            nav.push(Route.Settings)
+            onLauncherSettingsOpened()
         }
     }
     LaunchedEffect(sharedDraft) {

@@ -17,8 +17,10 @@ val gitHash: String = runCatching {
 // 用户看不出更新是否真的装上。CI 传入 run number 后,versionCode 从 60 起递增,
 // versionName 也带上构建号(本地没有这个变量时仍是一个可用、更高的固定版本)。
 val buildNumber: Int = providers.environmentVariable("JHA_BUILD_NUMBER").orNull?.toIntOrNull()?.takeIf { it > 0 } ?: 0
-val jhaVersionCode: Int = 60 + buildNumber
-val jhaVersionName: String = if (buildNumber > 0) "0.6.0-build.$buildNumber" else "0.6.0"
+val jhaVersionCode: Int = providers.environmentVariable("JHA_VERSION_CODE").orNull?.toIntOrNull()?.takeIf { it > 0 }
+    ?: (60 + buildNumber)
+val jhaVersionName: String = providers.environmentVariable("JHA_VERSION_NAME").orNull?.takeIf { it.isNotBlank() }
+    ?: if (buildNumber > 0) "0.6.0-build.$buildNumber" else "0.6.0"
 
 android {
     // JHA's own Kotlin namespace. The package refactor (Phase B) moved every
@@ -33,6 +35,9 @@ android {
         versionCode = jhaVersionCode
         versionName = jhaVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // This fork ships bn+en only: other locales' strings are dropped
+        // from the APK (the language picker falls back to English for them).
+        resourceConfigurations.addAll(listOf("bn", "en"))
         buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
         // 关于页版本号后的 Beta 标记;出正式版时改成 false
         buildConfigField("boolean", "BETA", "true")
@@ -107,6 +112,9 @@ android {
         create("perf") {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
+            // CI builds pass the fixed release keystore: sign perf with it too,
+            // so a perf APK replaces the debug-signed one in place, data kept.
+            if (jhaStoreFile != null) signingConfig = signingConfigs.getByName("jha")
             isProfileable = true
             matchingFallbacks += "release"
             // 真机比较滑动手感也用优化包,仍覆盖 .dev 测试版并保留它的数据。
@@ -156,6 +164,8 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.xz)
+    // BSDIFF40 delta patches for small in-app updates (bzip2 blocks).
+    implementation(libs.commons.compress)
     implementation(libs.commonmark)
     implementation(libs.commonmark.ext.gfm.tables)
     implementation(libs.commonmark.ext.gfm.strikethrough)

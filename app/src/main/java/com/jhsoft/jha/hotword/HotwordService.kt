@@ -157,6 +157,15 @@ class HotwordService : Service() {
     }
 
     private fun onDetected() {
+        // JUNIOR OS home is already in front: listen in place there instead
+        // of pulling the full voice-call screen over the launcher.
+        if (com.jhsoft.jha.ui.launcher.JuniorLauncherActivity.foreground) {
+            val launcherIntent = Intent(this, com.jhsoft.jha.ui.launcher.JuniorLauncherActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(com.jhsoft.jha.ui.launcher.JuniorLauncherActivity.EXTRA_LISTEN_FROM_HOTWORD, true)
+            runCatching { startActivity(launcherIntent) }
+            return
+        }
         val intent = Intent(this, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(MainActivity.EXTRA_OPEN_VOICE_CALL, true)

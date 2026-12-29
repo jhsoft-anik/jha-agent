@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Environment
 import androidx.core.content.FileProvider
 import com.jhsoft.jha.core.net.NetProxy
+import com.jhsoft.jha.download.DownloadUrls
 import okhttp3.OkHttpClient
 import java.io.File
 import java.util.UUID
@@ -80,6 +81,50 @@ class ApkUpdater(
         // 「暂停」不算在途:系统下载器有时会卡在暂停不自动恢复,再点下载就取消重下,给用户一个手动续上的口子。
         if (prefs.getString("url", null) == official && state(release).phase in
             listOf(DownloadPhase.Downloading, DownloadPhase.Ready)) return
+        // Delta patch first: this release ships a patch from the installed
+        // build, so only a few MB come down and the APK is rebuilt locally.
+        // Any failure marks the patch tried and the next attempt downloads
+        // the full APK below.
+        val patchUrl = release.patchUrl
+        val patchFrom = release.patchFromTag
+        if (patchUrl != null && patchFrom != null && patchFrom == currentReleaseTag() &&
+            !prefs.getBoolean("patchFailed", false)
+        ) {
+            val patchSources = runCatching {
+                UpdateMirrors.candidates(patchUrl, settings).also { candidates ->
+                    candidates.forEach {
+                        DownloadUrls.requireTrusted(it, patchUrl, settings.mirrors, ".bsdiff")
+                    }
+                }
+            }.getOrNull()
+            if (patchSources != null) {
+                cancel()
+                val patchFolder = directory
+                check(patchFolder.mkdirs() || patchFolder.isDirectory)
+                patchFolder.listFiles()?.forEach { it.delete() }
+                val patchFile = File(patchFolder, "update-${UUID.randomUUID()}.bsdiff")
+                val apkFile = File(patchFolder, "update-${UUID.randomUUID()}.apk")
+                check(
+                    prefs.edit()
+                        .putBoolean("viaApp", true)
+                        .putString("url", official)
+                        .putString("file", patchFile.name)
+                        .commit(),
+                ) { "could not save download" }
+                proxied.start(patchSources, patchFile, wifi) { downloaded ->
+                    try {
+                        BsdiffApplier.apply(File(context.applicationInfo.sourceDir), downloaded, apkFile)
+                        verifyApk(apkFile, release)
+                        check(prefs.edit().putString("file", apkFile.name).commit()) { "could not save patched apk" }
+                    } catch (e: Exception) {
+                        prefs.edit().putBoolean("patchFailed", true).commit()
+                        apkFile.delete()
+                        throw e
+                    }
+                }
+                return
+            }
+        }
         cancel()
         val folder = directory
         check(folder.mkdirs() || folder.isDirectory)
@@ -148,6 +193,15 @@ class ApkUpdater(
             else manager.getUriForDownloadedFile(prefs.getLong("id", -1)) ?: error("missing APK")
         return Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+
+    /** Installed version as a release tag: 0.6.0-build.135 -> build-135, 0.7.0 -> v0.7.0. */
+    private fun currentReleaseTag(): String {
+        val versionName = runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        }.getOrNull().orEmpty()
+        val build = Regex("-build\\.(\\d+)$").find(versionName)?.groupValues?.get(1)
+        return if (build != null) "build-$build" else "v$versionName"
     }
 
     private fun verifyApk(target: File, release: ReleaseInfo) {

@@ -199,6 +199,25 @@
             </intent-filter>
         </activity>
 
+        <!-- JUNIOR OS launcher surface: Home button opens this; the app icon still opens MainActivity above. -->
+        <activity
+            android:name=".ui.launcher.JuniorLauncherActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:theme="@style/Theme.Jha"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".self.SelfNotificationActivity"
             android:excludeFromRecents="true"

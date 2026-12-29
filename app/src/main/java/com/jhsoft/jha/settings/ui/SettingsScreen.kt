@@ -1,7 +1,13 @@
 package com.jhsoft.jha.settings.ui
 
 import android.app.ActivityManager
+import android.app.role.RoleManager
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -111,6 +117,7 @@ import com.jhsoft.jha.settings.ui.models.refresh
 import com.jhsoft.jha.task.ui.RecommendedTasksScreen
 import com.jhsoft.jha.task.ui.RunStatsScreen
 import com.jhsoft.jha.task.ui.SavedChecklistsScreen
+import com.jhsoft.jha.ui.launcher.JuniorLauncherActivity
 import com.jhsoft.jha.ui.openInBrowser
 import com.jhsoft.jha.wechat.ui.WechatEntryStatus
 import com.jhsoft.jha.wechat.ui.WechatSettingsScreen
@@ -675,6 +682,177 @@ internal fun SettingsContent(
             }
         }
 
+        // JUNIOR OS launcher: open the home surface, or make it the default Home app.
+        val launcherContext = LocalContext.current
+        var homePkg by remember { mutableStateOf(currentHomePackage(launcherContext)) }
+        val homeRoleLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            homePkg = currentHomePackage(launcherContext)
+        }
+        val isDefaultHome = homePkg == launcherContext.packageName
+        var swipeUpAction by remember {
+            mutableStateOf(
+                launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                    .getString("gesture_swipe_up", "drawer") ?: "drawer",
+            )
+        }
+        var doubleTapAction by remember {
+            mutableStateOf(
+                launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                    .getString("double_tap", "none") ?: "none",
+            )
+        }
+        var navStylePref by remember {
+            mutableStateOf(
+                launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                    .getString("nav_style", "auto") ?: "auto",
+            )
+        }
+        val launcherScope = rememberCoroutineScope()
+        val exportLauncher = rememberLauncherForActivityResult(
+            ActivityResultContracts.CreateDocument("application/json"),
+        ) { uri ->
+            if (uri != null) {
+                launcherScope.launch(Dispatchers.IO) {
+                    runCatching {
+                        launcherContext.contentResolver.openOutputStream(uri)?.use { out ->
+                            out.write(buildLauncherBackup(launcherContext).toByteArray())
+                        }
+                    }
+                }
+            }
+        }
+        val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) {
+                launcherScope.launch(Dispatchers.IO) {
+                    val ok = runCatching {
+                        val text = launcherContext.contentResolver.openInputStream(uri)
+                            ?.bufferedReader()?.readText().orEmpty()
+                        applyLauncherBackup(launcherContext, text)
+                    }.getOrDefault(false)
+                    if (ok) {
+                        withContext(Dispatchers.Main.immediate) {
+                            val prefs = launcherContext.getSharedPreferences(
+                                "junior_launcher",
+                                android.content.Context.MODE_PRIVATE,
+                            )
+                            swipeUpAction = prefs.getString("gesture_swipe_up", "drawer") ?: "drawer"
+                            doubleTapAction = prefs.getString("double_tap", "none") ?: "none"
+                        }
+                    }
+                }
+            }
+        }
+        GroupLabel("JUNIOR OS Launcher")
+        GroupCard {
+            ListRow(
+                MikaIcons.Home, "JUNIOR OS Home",
+                subtitle = if (isDefaultHome) "This is your default Home app" else "Not the default Home app yet",
+                first = true,
+                onClick = {
+                    runCatching {
+                        launcherContext.startActivity(
+                            Intent(launcherContext, JuniorLauncherActivity::class.java)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    }
+                },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Gear, "Set as default Home app",
+                subtitle = if (isDefaultHome) "JHA is already your Home app" else "Press Home to open JUNIOR OS",
+                onClick = {
+                    if (!isDefaultHome) {
+                        val roleManager = launcherContext.getSystemService(RoleManager::class.java)
+                        val request = if (
+                            roleManager != null &&
+                            roleManager.isRoleAvailable(RoleManager.ROLE_HOME) &&
+                            !roleManager.isRoleHeld(RoleManager.ROLE_HOME)
+                        ) {
+                            roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME)
+                        } else {
+                            Intent(Settings.ACTION_HOME_SETTINGS)
+                        }
+                        runCatching { homeRoleLauncher.launch(request) }
+                            .onFailure {
+                                runCatching {
+                                    homeRoleLauncher.launch(Intent(Settings.ACTION_SETTINGS))
+                                }
+                            }
+                    }
+                },
+            ) { if (!isDefaultHome) RowChevron() }
+            ListRow(
+                MikaIcons.Up, "Swipe up on Home",
+                subtitle = when (swipeUpAction) {
+                    "shade" -> "Open notifications"
+                    "none" -> "Off"
+                    else -> "Open app drawer"
+                },
+                onClick = {
+                    val options = listOf("drawer", "shade", "none")
+                    val next = options[(options.indexOf(swipeUpAction) + 1) % options.size]
+                    swipeUpAction = next
+                    launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                        .edit().putString("gesture_swipe_up", next).apply()
+                },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Hand, "Double-tap Home",
+                subtitle = when (doubleTapAction) {
+                    "chat" -> "Open chat"
+                    "voice" -> "Start listening"
+                    "lock" -> "Lock screen (needs accessibility)"
+                    else -> "Off"
+                },
+                onClick = {
+                    val options = listOf("none", "chat", "voice", "lock")
+                    val next = options[(options.indexOf(doubleTapAction) + 1) % options.size]
+                    doubleTapAction = next
+                    launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                        .edit().putString("double_tap", next).apply()
+                },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Download, "Back up launcher settings",
+                subtitle = "Icons, folders, recents & gestures (one file)",
+                onClick = { exportLauncher.launch("junior-launcher-backup.json") },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Refresh, "Restore launcher settings",
+                subtitle = "Pick a backup file you exported before",
+                onClick = { importLauncher.launch(arrayOf("application/json")) },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Home, "Navigation style",
+                subtitle = when (navStylePref) {
+                    "buttons" -> "Buttons"
+                    "gestures" -> "Gestures"
+                    else -> "Auto (follow system)"
+                },
+                onClick = {
+                    val options = listOf("auto", "buttons", "gestures")
+                    val next = options[(options.indexOf(navStylePref) + 1) % options.size]
+                    navStylePref = next
+                    launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                        .edit().putString("nav_style", next).apply()
+                },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Gear, "System navigation settings",
+                subtitle = "Switch between buttons and gestures in Android settings",
+                onClick = {
+                    val opened = runCatching {
+                        launcherContext.startActivity(Intent("android.settings.GESTURE_NAVIGATION_SETTINGS"))
+                    }.isSuccess
+                    if (!opened) {
+                        runCatching {
+                            launcherContext.startActivity(Intent(Settings.ACTION_SETTINGS))
+                        }
+                    }
+                },
+            ) { RowChevron() }
+        }
+
         GroupLabel(stringResource(R.string.settings_capabilities))
         GroupCard {
             ListRow(MikaIcons.Phone, stringResource(R.string.settings_phone_ops), first = true, onClick = onOpenPhoneOps) {
@@ -980,6 +1158,53 @@ private fun StatusSummary(check: Prerequisites.Check, onProblem: (Problem) -> Un
     }
 }
 
+
+/** Launcher prefs+icons as one JSON file (backup rows above). */
+private fun buildLauncherBackup(context: android.content.Context): String {
+    val icons = context.getSharedPreferences("junior_launcher_icons", android.content.Context.MODE_PRIVATE).all
+    val launcher = context.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+    val iconsObj = org.json.JSONObject()
+    icons.forEach { (key, value) -> if (value is String) iconsObj.put(key, value) }
+    return org.json.JSONObject()
+        .put("icons", iconsObj)
+        .put("recent_pkgs", launcher.getString("recent_pkgs", "") ?: "")
+        .put("folders", launcher.getString("folders", "") ?: "")
+        .put("gesture_swipe_up", launcher.getString("gesture_swipe_up", "drawer") ?: "drawer")
+        .put("double_tap", launcher.getString("double_tap", "none") ?: "none")
+        .toString(2)
+}
+
+private fun applyLauncherBackup(context: android.content.Context, text: String): Boolean {
+    val obj = runCatching { org.json.JSONObject(text) }.getOrNull() ?: return false
+    val iconsEdit = context.getSharedPreferences(
+        "junior_launcher_icons",
+        android.content.Context.MODE_PRIVATE,
+    ).edit()
+    obj.optJSONObject("icons")?.let { icons ->
+        icons.keys().forEach { key ->
+            icons.optString(key).takeIf { it.isNotEmpty() }?.let { iconsEdit.putString(key, it) }
+        }
+    }
+    iconsEdit.apply()
+    val launcherEdit = context.getSharedPreferences(
+        "junior_launcher",
+        android.content.Context.MODE_PRIVATE,
+    ).edit()
+    for (key in listOf("recent_pkgs", "folders", "gesture_swipe_up", "double_tap")) {
+        obj.optString(key).takeIf { it.isNotEmpty() }?.let { launcherEdit.putString(key, it) }
+    }
+    launcherEdit.apply()
+    return true
+}
+
+/** 当前默认 Home app 的包名;解析不到时为 null。 */
+private fun currentHomePackage(context: android.content.Context): String? =
+    runCatching {
+        context.packageManager.resolveActivity(
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
+            PackageManager.MATCH_DEFAULT_ONLY,
+        )?.activityInfo?.packageName
+    }.getOrNull()
 
 /** 口袋防护那两个开关在自己的偏好文件里:给一个随改动发新值的流,设置页据此同步。 */
 private fun pocketPrefChanges(prefs: android.content.SharedPreferences, key: String) = callbackFlow {

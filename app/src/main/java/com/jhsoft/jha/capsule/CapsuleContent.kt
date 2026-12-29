@@ -442,10 +442,25 @@ private fun TakeoverBar(view: CapsuleView.Shown, onStop: () -> Unit, onHandBack:
     }
 }
 
-/** 胶囊上的 JHA 图标(圆形)。 */
+/** 胶囊上的迷你 Junior 机器人脸(圆形)。 */
 @Composable
 private fun CapsuleLogo() {
-    MikaLogo(LogoSize, corner = LogoSize / 2)
+    Canvas(Modifier.size(LogoSize)) {
+        val dark = androidx.compose.ui.graphics.Color(0xFF05070D)
+        val glow = androidx.compose.ui.graphics.Color(0xFF38E1FF)
+        drawCircle(color = dark, radius = size.minDimension / 2)
+        val eyeY = size.height * 0.42f
+        val eyeR = size.minDimension * 0.09f
+        drawCircle(color = glow, radius = eyeR, center = Offset(size.width * 0.34f, eyeY))
+        drawCircle(color = glow, radius = eyeR, center = Offset(size.width * 0.66f, eyeY))
+        drawLine(
+            color = glow,
+            start = Offset(size.width * 0.42f, size.height * 0.66f),
+            end = Offset(size.width * 0.58f, size.height * 0.66f),
+            strokeWidth = 2.dp.toPx(),
+            cap = StrokeCap.Round,
+        )
+    }
 }
 
 /**

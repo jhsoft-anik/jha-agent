@@ -8,6 +8,16 @@ on:
         required: false
         default: false
         type: boolean
+      version_name:
+        description: 'Proper release version (e.g. 0.7.0); empty = CI prerelease build'
+        required: false
+        default: ''
+        type: string
+      version_code:
+        description: 'Version code for a proper release (required with version_name)'
+        required: false
+        default: ''
+        type: string
   push:
     branches: [main, master]
     paths:
@@ -32,7 +42,17 @@ jobs:
       # (GitHub 表达式不支持 run_number + 100 这种算术,所以在这里用 shell 算好放进 env。)
       - name: Compute build number
         if: ${{ !inputs.update_snapshots }}
-        run: echo "BUILD_NUM=$(( ${{ github.run_number }} + 100 ))" >> "$GITHUB_ENV"
+        run: |
+          echo "BUILD_NUM=$(( ${{ github.run_number }} + 100 ))" >> "$GITHUB_ENV"
+          if [ -n "${{ inputs.version_name }}" ]; then
+            echo "TAG_NAME=v${{ inputs.version_name }}" >> "$GITHUB_ENV"
+            echo "IS_PRERELEASE=false" >> "$GITHUB_ENV"
+            echo "RELEASE_NAME=JHA v${{ inputs.version_name }}" >> "$GITHUB_ENV"
+          else
+            echo "TAG_NAME=build-$(( ${{ github.run_number }} + 100 ))" >> "$GITHUB_ENV"
+            echo "IS_PRERELEASE=true" >> "$GITHUB_ENV"
+            echo "RELEASE_NAME=JHA build $(( ${{ github.run_number }} + 100 ))" >> "$GITHUB_ENV"
+          fi
 
       - uses: actions/setup-java@v4
         with:
@@ -130,11 +150,13 @@ jobs:
           ORG_GRADLE_PROJECT_jhaKeyAlias: ${{ secrets.JHA_KEY_ALIAS }}
           ORG_GRADLE_PROJECT_jhaKeyPassword: ${{ secrets.JHA_KEY_PASSWORD }}
           JHA_BUILD_NUMBER: ${{ env.BUILD_NUM }}
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          JHA_VERSION_NAME: ${{ inputs.version_name }}
+          JHA_VERSION_CODE: ${{ inputs.version_code }}
+        run: ./gradlew :app:assemblePerf --no-daemon --stacktrace
 
       - name: Collect APK
         if: ${{ !inputs.update_snapshots }}
-        run: cp app/build/outputs/apk/debug/app-debug.apk jha-agent-debug.apk
+        run: cp app/build/outputs/apk/perf/app-universal-perf.apk jha-agent-debug.apk
 
       - name: Verify APK signature
         if: ${{ !inputs.update_snapshots }}
@@ -161,12 +183,12 @@ jobs:
           set -euo pipefail
           prev=$(gh api "repos/${{ github.repository }}/tags?per_page=100" --jq '[.[].name | select(startswith("build-"))] | first // ""')
           {
-            echo "What's changed in build ${{ env.BUILD_NUM }}:"
+            echo "What's changed in ${{ env.TAG_NAME }}:"
             echo
             if [ -n "$prev" ]; then
               gh api "repos/${{ github.repository }}/compare/$prev...${{ github.sha }}" --jq '.commits[].commit.message | split("\n")[0] | "- " + .' | head -40
               echo
-              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...build-${{ env.BUILD_NUM }}"
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...${{ env.TAG_NAME }}"
             else
               git log -30 --pretty=format:'- %s'
             fi
@@ -177,8 +199,28 @@ jobs:
         if: ${{ !inputs.update_snapshots }}
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ env.BUILD_NUM }}
-          name: JHA build ${{ env.BUILD_NUM }}
-          prerelease: true
+          tag_name: ${{ env.TAG_NAME }}
+          name: ${{ env.RELEASE_NAME }}
+          prerelease: ${{ env.IS_PRERELEASE }}
           body_path: release-notes.md
           files: jha-agent-debug.apk
+
+      # Delta patch from the previous release's APK: the in-app updater
+      # downloads only this file (usually a few MB) instead of the full APK.
+      - name: Build delta patch from previous release
+        if: ${{ !inputs.update_snapshots }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq bsdiff
+          prev=$(gh api "repos/${{ github.repository }}/releases?per_page=30" --jq '[.[] | select(.tag_name != "${{ env.TAG_NAME }}") | select(.assets[]? | .name == "jha-agent-debug.apk")] | first | .tag_name // ""')
+          if [ -n "$prev" ]; then
+            mkdir -p "$RUNNER_TEMP/prev"
+            gh release download "$prev" -p jha-agent-debug.apk -D "$RUNNER_TEMP/prev"
+            bsdiff "$RUNNER_TEMP/prev/jha-agent-debug.apk" jha-agent-debug.apk "jha-patch-${prev}-to-${{ env.TAG_NAME }}.bsdiff"
+            gh release upload "${{ env.TAG_NAME }}" "jha-patch-${prev}-to-${{ env.TAG_NAME }}.bsdiff"
+            ls -lh "jha-patch-${prev}-to-${{ env.TAG_NAME }}.bsdiff"
+          else
+            echo "no previous release with an APK; skipping delta patch"
+          fi

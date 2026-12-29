@@ -169,6 +169,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
+import kotlinx.serialization.json.contentOrNull
 import org.json.JSONObject
 
 /** JUNIOR OS launcher: Home intent surface over the existing JHA agent app. */
@@ -316,23 +317,30 @@ internal fun parseGeminiPlan(jsonText: String): GeminiPlan? {
         .removePrefix("```")
         .removeSuffix("```")
         .trim()
-    val obj = runCatching { JSONObject(cleaned) }.getOrNull() ?: return null
-    val arr = obj.optJSONArray("steps") ?: return null
-    if (arr.length() == 0) return null
-    val reply = obj.optString("reply_bn")
-        .ifBlank { obj.optString("reply_en") }
-        .ifBlank { obj.optString("reply") }
+    val root = runCatching { kotlinx.serialization.json.Json.parseToJsonElement(cleaned) }
+        .getOrNull() ?: return null
+    val obj = root as? kotlinx.serialization.json.JsonObject ?: return null
+    val arr = obj["steps"] as? kotlinx.serialization.json.JsonArray ?: return null
+    if (arr.isEmpty()) return null
+    fun stringField(o: kotlinx.serialization.json.JsonObject, key: String): String =
+        (o[key] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull ?: ""
+    val reply = stringField(obj, "reply_bn")
+        .ifBlank { stringField(obj, "reply_en") }
+        .ifBlank { stringField(obj, "reply") }
     val steps = buildList {
-        for (i in 0 until arr.length()) {
-            val step = arr.optJSONObject(i) ?: continue
-            val payload = step.optJSONObject("payload")
+        for (element in arr) {
+            val step = element as? kotlinx.serialization.json.JsonObject ?: continue
+            val payload = step["payload"] as? kotlinx.serialization.json.JsonObject
+            val payloadText = payload?.let {
+                stringField(it, "text").ifBlank { stringField(it, "message") }
+            } ?: ""
             add(
                 GeminiStep(
-                    action = step.optString("action").trim(),
-                    target = step.optString("target").trim(),
-                    appId = step.optString("app_id").ifBlank { step.optString("appId") }.trim(),
-                    payloadText = payload?.let { it.optString("text").ifBlank { it.optString("message") } } ?: "",
-                    expression = step.optString("value").trim(),
+                    action = stringField(step, "action").trim(),
+                    target = stringField(step, "target").trim(),
+                    appId = stringField(step, "app_id").ifBlank { stringField(step, "appId") }.trim(),
+                    payloadText = payloadText,
+                    expression = stringField(step, "value").trim(),
                 ),
             )
         }

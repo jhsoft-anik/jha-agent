@@ -78,6 +78,24 @@ class JuniorLauncherTest {
         assertEquals("হ্যালো", plan?.steps?.get(3)?.payloadText)
     }
 
+    @Test fun greetingNeverOpensCameraApp() {
+        val plan = planLauncherCommand("তুমি কেমন আছো?", apps, dark = false)
+        assertTrue(plan is LauncherPlan.SpeakReply)
+        assertTrue((plan as LauncherPlan.SpeakReply).text.contains("ভালো"))
+    }
+
+    @Test fun bareAppNameStillOpens() {
+        val plan = planLauncherCommand("YouTube", apps, dark = false)
+        assertTrue(plan is LauncherPlan.OpenApp)
+    }
+
+    @Test fun partialAppMentionNeedsOpenVerb() {
+        val noVerb = planLauncherCommand("whatsapp-এ একটা ছবি আছে", apps, dark = false)
+        assertTrue(noVerb is LauncherPlan.OpenDraft)
+        val withVerb = planLauncherCommand("WhatsApp খোলো", apps, dark = false)
+        assertTrue(withVerb is LauncherPlan.OpenApp)
+    }
+
     @Test fun geminiPlanStripsFencesAndRejectsGarbage() {
         val fenced = parseGeminiPlan("```json\n{\"steps\":[{\"action\":\"return_home\"}]}\n```")
         assertEquals("return_home", fenced?.steps?.firstOrNull()?.action)

@@ -165,7 +165,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.xz)
     // BSDIFF40 delta patches for small in-app updates (bzip2 blocks).
-    implementation(libs.commonsCompress)
+    implementation(libs.commons.compress)
     implementation(libs.commonmark)
     implementation(libs.commonmark.ext.gfm.tables)
     implementation(libs.commonmark.ext.gfm.strikethrough)

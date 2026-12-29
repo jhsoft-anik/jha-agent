@@ -54,6 +54,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -66,6 +68,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -74,6 +77,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.pager.HorizontalPager
@@ -120,6 +124,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -237,7 +242,7 @@ class JuniorLauncherActivity : ComponentActivity() {
     }
 }
 
-enum class JuniorExpression { Idle, Listening, Thinking, Running, Clicking, Happy }
+enum class JuniorExpression { Idle, Listening, Thinking, Running, Clicking, Happy, Speaking }
 
 enum class LauncherCategory { Social, AiDev, Media, System }
 
@@ -440,6 +445,7 @@ private fun JuniorLauncherScreen(
 
     var expression by remember { mutableStateOf(JuniorExpression.Idle) }
     var islandText by remember { mutableStateOf("JUNIOR OS") }
+    var replyText by remember { mutableStateOf("") }
     var islandExpanded by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var shadeOpen by remember { mutableStateOf(false) }
@@ -472,6 +478,16 @@ private fun JuniorLauncherScreen(
     }
     var doubleTapAction by remember {
         mutableStateOf(launcherPrefs(context).getString("double_tap", "none") ?: "none")
+    }
+    var navStyle by remember {
+        mutableStateOf(launcherPrefs(context).getString("nav_style", "auto") ?: "auto")
+    }
+    val density = LocalDensity.current
+    val gestureDetected = WindowInsets.navigationBars.getBottom(density) < with(density) { 28.dp.roundToPx() }
+    val effectiveGestures = when (navStyle) {
+        "buttons" -> false
+        "gestures" -> true
+        else -> gestureDetected
     }
 
     val apps by produceState(initialValue = emptyList<LauncherApp>(), context) {
@@ -513,6 +529,7 @@ private fun JuniorLauncherScreen(
         resumeTick++
         swipeUpAction = launcherPrefs(context).getString("gesture_swipe_up", "drawer") ?: "drawer"
         doubleTapAction = launcherPrefs(context).getString("double_tap", "none") ?: "none"
+        navStyle = launcherPrefs(context).getString("nav_style", "auto") ?: "auto"
         expression = JuniorExpression.Idle
         islandText = "JUNIOR OS"
         islandExpanded = false
@@ -569,6 +586,50 @@ private fun JuniorLauncherScreen(
         }
     }
 
+    val appForVoice = remember(context) { context.applicationContext as? MikaApp }
+    LaunchedEffect(appForVoice) {
+        appForVoice?.voicePlayer?.state?.collect { playback ->
+            when (playback) {
+                is com.jhsoft.jha.voice.VoicePlayback.Playing -> {
+                    if (expression != JuniorExpression.Listening) expression = JuniorExpression.Speaking
+                }
+                is com.jhsoft.jha.voice.VoicePlayback.Idle -> {
+                    if (expression == JuniorExpression.Speaking) expression = JuniorExpression.Idle
+                }
+                else -> Unit
+            }
+        }
+    }
+    var handledEnded by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var endedInit by remember { mutableStateOf(false) }
+    val endedFlow = remember(appForVoice) {
+        appForVoice?.taskState?.endedRunIds
+            ?: kotlinx.coroutines.flow.MutableStateFlow(emptyMap<String, String?>())
+    }
+    val endedRuns by endedFlow.collectAsState()
+    LaunchedEffect(endedRuns) {
+        if (!endedInit) {
+            handledEnded = endedRuns.keys
+            endedInit = true
+            return@LaunchedEffect
+        }
+        val fresh = endedRuns.keys - handledEnded
+        if (fresh.isNotEmpty()) {
+            handledEnded = endedRuns.keys
+            val summary = fresh.firstNotNullOfOrNull { endedRuns[it] }?.trim().orEmpty()
+            if (summary.isNotEmpty()) {
+                replyText = summary.take(160)
+                pulseIsland(summary.take(48))
+                speakReply(summary.take(160))
+            }
+        }
+    }
+    val statusTextNow = when {
+        islandText.isNotBlank() && islandText != "JUNIOR OS" -> islandText
+        replyText.isNotBlank() -> replyText
+        else -> ""
+    }
+
     fun findPlannerApp(appId: String): LauncherApp? {
         val q = appId.trim().lowercase(Locale.ROOT)
         if (q.isEmpty()) return null
@@ -620,6 +681,7 @@ private fun JuniorLauncherScreen(
             return false
         }
         if (plan.reply.isNotBlank()) {
+            replyText = plan.reply.take(160)
             pulseIsland(plan.reply.take(48))
             speakReply(plan.reply)
         }
@@ -694,6 +756,7 @@ private fun JuniorLauncherScreen(
         val raw = (rawOverride ?: command).trim()
         if (raw.isEmpty() || busy) return
         command = ""
+        replyText = ""
         when (val plan = planLauncherCommand(raw, apps, dark)) {
             null -> Unit
             is LauncherPlan.SetTheme -> {
@@ -721,6 +784,8 @@ private fun JuniorLauncherScreen(
             is LauncherPlan.OpenShade -> shadeOpen = true
             is LauncherPlan.OpenVoice -> listenRequest++
             is LauncherPlan.OpenDraft -> {
+                pulseIsland("Working on it...")
+                speakReply(if (containsBengali(raw)) "ঠিক আছে, দেখছি।" else "Got it, working on it.")
                 scope.launch {
                     // Unseen commands first go through the Gemini planner,
                     // then straight to the real agent; a chat draft is only
@@ -741,6 +806,7 @@ private fun JuniorLauncherScreen(
                 }
             }
             is LauncherPlan.SpeakReply -> {
+                replyText = plan.text
                 pulseIsland(plan.text.take(48))
                 speakReply(plan.text)
                 expression = JuniorExpression.Happy
@@ -754,6 +820,7 @@ private fun JuniorLauncherScreen(
                 expression = JuniorExpression.Clicking
                 val reply = executeDeviceControl(context, plan.kind)
                 val message = if (containsBengali(raw)) reply.second else reply.first
+                replyText = message
                 pulseIsland(message)
                 speakReply(message)
                 scope.launch {
@@ -912,26 +979,6 @@ private fun JuniorLauncherScreen(
                             }
                         },
                 )
-                DynamicIsland(
-                    text = islandText,
-                    expanded = islandExpanded,
-                    onClick = {
-                        if (expression == JuniorExpression.Listening) {
-                            // Tap the island while listening to stop (barge-in).
-                            runCatching { listenSession?.cancel() }
-                            resetJunior()
-                        } else if (!busy) {
-                            pulseIsland("Junior Ready · APIs OK")
-                            scope.launch {
-                                delay(1_800)
-                                if (!busy) {
-                                    islandText = "JUNIOR OS"
-                                    islandExpanded = false
-                                }
-                            }
-                        }
-                    },
-                )
             }
 
             HorizontalPager(
@@ -986,11 +1033,15 @@ private fun JuniorLauncherScreen(
                                 }
                             }
                         },
-                        command = command,
-                        onCommandChange = { command = it },
-                        onSubmit = { submit() },
-                        onMic = { startListening() },
-                        onWake = { startListening() },
+                        statusText = statusTextNow,
+                        onWake = {
+                            if (expression == JuniorExpression.Listening) {
+                                runCatching { listenSession?.cancel() }
+                                resetJunior()
+                            } else {
+                                startListening()
+                            }
+                        },
                     )
                     else -> AppsPanel(
                         apps = apps,
@@ -1050,10 +1101,11 @@ private fun JuniorLauncherScreen(
                         }
                     }
                 }
-                Spacer(Modifier.height(10.dp))
-                Box(
-                    Modifier
-                        .clip(RoundedCornerShape(14.dp))
+                if (!effectiveGestures) {
+                    Spacer(Modifier.height(10.dp))
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(14.dp))
                         .clickable { scope.launch { pagerState.animateScrollToPage(1) } }
                         .semantics { contentDescription = "Home panel" }
                         .padding(horizontal = 18.dp, vertical = 11.dp),
@@ -1065,32 +1117,8 @@ private fun JuniorLauncherScreen(
                             .clip(MikaShapes.Pill)
                             .background(c.ink.copy(alpha = 0.28f)),
                     )
+                    }
                 }
-            }
-        }
-
-        if (pagerState.currentPage > 0) {
-            IconButton(
-                onClick = { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) } },
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .padding(start = 18.dp)
-                    .size(48.dp)
-                    .semantics { contentDescription = "Previous panel" },
-            ) {
-                Icon(MikaIcons.Back, contentDescription = null, tint = c.ink3)
-            }
-        }
-        if (pagerState.currentPage < 2) {
-            IconButton(
-                onClick = { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) } },
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .padding(end = 18.dp)
-                    .size(48.dp)
-                    .semantics { contentDescription = "Next panel" },
-            ) {
-                Icon(MikaIcons.Forward, contentDescription = null, tint = c.ink3)
             }
         }
 
@@ -1198,49 +1226,6 @@ private fun Modifier.drawAmbientBlobs(dark: Boolean): Modifier = drawBehind {
         radius = size.minDimension * 0.5f,
         center = Offset(size.width * 0.08f, size.height * 0.92f),
     )
-}
-
-@Composable
-private fun DynamicIsland(text: String, expanded: Boolean, onClick: () -> Unit) {
-    val c = MikaTheme.colors
-    val widthF by animateFloatAsState(
-        targetValue = if (expanded) 236f else 128f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 420f),
-        label = "island-width",
-    )
-    val width = widthF.dp
-    Surface(
-        modifier = Modifier
-            .size(width, if (expanded) 34.dp else 28.dp)
-            .animateContentSize()
-            .clickable(onClick = onClick)
-            .semantics { contentDescription = text },
-        shape = MikaShapes.Pill,
-        color = Color(0xFF05070D),
-        shadowElevation = 8.dp,
-    ) {
-        Row(
-            Modifier.fillMaxSize().padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            Box(
-                Modifier
-                    .size(7.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFF22D3EE)),
-            )
-            Spacer(Modifier.width(7.dp))
-            Text(
-                text,
-                color = Color.White,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
 }
 
 @Composable
@@ -1480,10 +1465,7 @@ private fun ServiceRow(label: String, checked: Boolean, onCheckedChange: (Boolea
 private fun HomePanel(
     now: LocalDateTime,
     expression: JuniorExpression,
-    command: String,
-    onCommandChange: (String) -> Unit,
-    onSubmit: () -> Unit,
-    onMic: () -> Unit,
+    statusText: String = "",
     onWake: () -> Unit,
     onSwipeUp: () -> Unit = {},
     onDoubleTap: () -> Unit = {},
@@ -1498,6 +1480,7 @@ private fun HomePanel(
     val dateText = remember(now, locale) {
         now.format(DateTimeFormatter.ofPattern("EEEE, d MMM yyyy", locale))
     }
+    var eyeTarget by remember { mutableStateOf(Offset.Zero) }
     Column(
         Modifier
             .fillMaxSize()
@@ -1523,6 +1506,11 @@ private fun HomePanel(
                         onDragCancel = { total = 0f },
                     ) { change, amount ->
                         total += amount
+                        val p = change.position
+                        eyeTarget = Offset(
+                            ((p.x - size.width / 2) / size.width.coerceAtLeast(1f)).coerceIn(-1f, 1f),
+                            ((p.y - size.height / 2) / size.height.coerceAtLeast(1f)).coerceIn(-1f, 1f),
+                        )
                         change.consume()
                     }
                 }
@@ -1533,8 +1521,8 @@ private fun HomePanel(
         ) {
             AmbientHalo(expression = expression, animationsActive = animationsActive)
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                JuniorRobot(expression = expression, onClick = onWake, animationsActive = animationsActive)
-                if (expression != JuniorExpression.Idle) {
+                JuniorRobot(expression = expression, onClick = onWake, animationsActive = animationsActive, eyeOffset = eyeTarget)
+                if (expression != JuniorExpression.Idle || statusText.isNotBlank()) {
                     Spacer(Modifier.height(14.dp))
                     Row(
                         Modifier
@@ -1552,14 +1540,19 @@ private fun HomePanel(
                                 .background(c.accent),
                         )
                         Text(
-                            when (expression) {
-                                JuniorExpression.Listening -> "Listening..."
-                                JuniorExpression.Thinking -> "Planning..."
-                                JuniorExpression.Running -> "Flying..."
-                                JuniorExpression.Clicking -> "Opening..."
-                                JuniorExpression.Happy -> "Done!"
-                                JuniorExpression.Idle -> ""
+                            statusText.ifBlank {
+                                when (expression) {
+                                    JuniorExpression.Listening -> "Listening..."
+                                    JuniorExpression.Thinking -> "Planning..."
+                                    JuniorExpression.Running -> "Flying..."
+                                    JuniorExpression.Clicking -> "Opening..."
+                                    JuniorExpression.Happy -> "Done!"
+                                    JuniorExpression.Speaking -> "Speaking..."
+                                    JuniorExpression.Idle -> ""
+                                }
                             },
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                             color = c.ink2,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -1598,49 +1591,6 @@ private fun HomePanel(
             }
         }
 
-        GlassCard(
-            Modifier
-                .fillMaxWidth()
-                .padding(bottom = 18.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextField(
-                    value = command,
-                    onValueChange = onCommandChange,
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics { contentDescription = "Hey Junior command" },
-                    placeholder = { Text("Hey Junior...", color = c.ink3) },
-                    singleLine = true,
-                    textStyle = MikaType.Body.copy(color = c.ink),
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        disabledContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent,
-                        disabledIndicatorColor = Color.Transparent,
-                        cursorColor = c.accent,
-                    ),
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = ImeAction.Send),
-                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSend = { onSubmit() }),
-                )
-                IconButton(onClick = onMic, modifier = Modifier.size(46.dp)) {
-                    Icon(MikaIcons.Mic, contentDescription = "Voice command", tint = c.accent)
-                }
-                IconButton(
-                    onClick = onSubmit,
-                    modifier = Modifier
-                        .size(46.dp)
-                        .clip(CircleShape)
-                        .background(
-                            Brush.linearGradient(listOf(Color(0xFF2563EB), Color(0xFF6366F1))),
-                        ),
-                ) {
-                    Icon(MikaIcons.Up, contentDescription = "Send command", tint = Color.White)
-                }
-            }
-        }
     }
 }
 
@@ -1690,9 +1640,16 @@ private fun AmbientHalo(expression: JuniorExpression, animationsActive: Boolean 
 }
 
 @Composable
-private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, animationsActive: Boolean = true) {
+private fun JuniorRobot(
+    expression: JuniorExpression,
+    onClick: () -> Unit,
+    animationsActive: Boolean = true,
+    eyeOffset: Offset = Offset.Zero,
+) {
     val c = MikaTheme.colors
     val reduceMotion = MikaTheme.reduceMotion
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
     var blink by remember { mutableStateOf(false) }
     LaunchedEffect(expression) {
         while (true) {
@@ -1718,13 +1675,13 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, anima
         label = "junior-float-offset",
     )
     val targetScale = when (expression) {
-        JuniorExpression.Listening, JuniorExpression.Thinking -> 1.12f
+        JuniorExpression.Listening, JuniorExpression.Thinking, JuniorExpression.Speaking -> 1.12f
         JuniorExpression.Running -> 0.72f
         JuniorExpression.Clicking -> 0.92f
         else -> 1f
     }
     val scale by animateFloatAsState(
-        targetValue = targetScale,
+        targetValue = targetScale * if (pressed && !reduceMotion) 0.92f else 1f,
         animationSpec = if (reduceMotion) tween(1) else spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 260f),
         label = "junior-scale",
     )
@@ -1746,7 +1703,7 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, anima
                 scaleY = scale
                 translationY = if (reduceMotion) 0f else floatOffset
             }
-            .clickable(onClick = onClick)
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .semantics { contentDescription = "Junior AI companion" },
         contentAlignment = Alignment.Center,
     ) {
@@ -1822,9 +1779,9 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, anima
                 size = visorSize,
             )
 
-            val eyeY = headCenter.y - h * 0.035f
-            val leftEyeX = headCenter.x - w * 0.085f
-            val rightEyeX = headCenter.x + w * 0.085f
+            val eyeY = headCenter.y - h * 0.035f + eyeOffset.y * 4.dp.toPx()
+            val leftEyeX = headCenter.x - w * 0.085f + eyeOffset.x * 6.dp.toPx()
+            val rightEyeX = headCenter.x + w * 0.085f + eyeOffset.x * 6.dp.toPx()
             val eyeColor = Color(0xFF38E1FF)
             when (expression) {
                 JuniorExpression.Happy -> {
@@ -1862,7 +1819,7 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, anima
                     )
                 }
                 else -> {
-                    val eyeHeight = if (blink) h * 0.012f else if (expression == JuniorExpression.Listening) h * 0.055f else h * 0.045f
+                    val eyeHeight = if (blink) h * 0.012f else if (expression == JuniorExpression.Listening || expression == JuniorExpression.Speaking) h * 0.055f else h * 0.045f
                     drawOval(
                         color = eyeColor,
                         topLeft = Offset(leftEyeX - w * 0.028f, eyeY - eyeHeight / 2),
@@ -1878,7 +1835,7 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, anima
 
             val mouthY = headCenter.y + h * 0.075f
             when (expression) {
-                JuniorExpression.Listening -> {
+                JuniorExpression.Listening, JuniorExpression.Speaking -> {
                     for (i in 0..3) {
                         val barHeight = h * (0.018f + 0.014f * (0.5f + 0.5f * sin(waveTime + i * 1.4f)))
                         val x = headCenter.x + (i - 1.5f) * w * 0.035f
@@ -1971,179 +1928,174 @@ private fun AppsPanel(
         }
     }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(4),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text("Apps", style = MikaType.Title, color = c.ink, fontSize = 20.sp)
-            Text("(${filtered.size})", style = MikaType.Caption, color = c.ink3)
-            Spacer(Modifier.weight(1f))
-            Text(
-                "Studio",
-                color = c.accent,
-                style = MikaType.Caption.copy(fontWeight = FontWeight.Bold),
-                modifier = Modifier
-                    .clip(MikaShapes.Pill)
-                    .background(c.glass)
-                    .border(1.dp, c.glassEdge, MikaShapes.Pill)
-                    .clickable(enabled = filtered.isNotEmpty()) { onCustomize(filtered.first()) }
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-            )
-        }
-
-        Spacer(Modifier.height(12.dp))
-        Surface(
-            shape = RoundedCornerShape(18.dp),
-            color = c.glass,
-            border = BorderStroke(1.dp, c.glassEdge),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Row(
-                Modifier.padding(horizontal = 13.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(MikaIcons.Search, contentDescription = null, tint = c.ink3, modifier = Modifier.size(17.dp))
-                TextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics { contentDescription = "Search apps" },
-                    placeholder = { Text("Search apps...", color = c.ink3) },
-                    singleLine = true,
-                    textStyle = MikaType.Body.copy(color = c.ink),
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        disabledContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent,
-                        disabledIndicatorColor = Color.Transparent,
-                        cursorColor = c.accent,
-                    ),
-                )
-            }
-        }
-
-        Spacer(Modifier.height(10.dp))
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 1.dp),
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
-        ) {
-            categories.forEach { item ->
-                val selected = category == item
-                Text(
-                    item,
-                    color = if (selected) Color.White else c.ink2,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .clip(MikaShapes.Pill)
-                        .background(if (selected) c.accent else c.glass)
-                        .border(1.dp, if (selected) Color.Transparent else c.glassEdge, MikaShapes.Pill)
-                        .clickable {
-                            category = item
-                            selectedFolder = null
-                        }
-                        .padding(horizontal = 10.dp, vertical = 7.dp),
-                    maxLines = 1,
-                )
-            }
-            folders.keys.forEach { folderName ->
-                val selected = selectedFolder == folderName
-                Text(
-                    folderName,
-                    color = if (selected) Color.White else c.ink2,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier
-                        .clip(MikaShapes.Pill)
-                        .background(if (selected) c.accent else c.accentSoft)
-                        .border(1.dp, if (selected) Color.Transparent else c.glassEdge, MikaShapes.Pill)
-                        .clickable { selectedFolder = if (selected) null else folderName }
-                        .padding(horizontal = 10.dp, vertical = 7.dp),
-                    maxLines = 1,
-                )
-            }
-        }
-
-        Spacer(Modifier.height(12.dp))
-
-        if (category == "All" && query.isBlank() && selectedFolder == null && recents.isNotEmpty()) {
-            Text("Recent", style = MikaType.Label, color = c.ink3)
-            Spacer(Modifier.height(8.dp))
-            Row(
-                Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                recents.take(8).forEach { app ->
-                    val override = overrides[app.packageName]
-                    val label = override?.label?.takeIf { it.isNotBlank() } ?: app.label
-                    Column(
-                        Modifier
-                            .clickable { onOpen(app) }
-                            .semantics { contentDescription = label },
-                        horizontalAlignment = Alignment.CenterHorizontally,
+        item(span = { GridItemSpan(maxLineSpan = 4) }) {
+            Column {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Apps", style = MikaType.Title, color = c.ink, fontSize = 17.sp)
+                    Spacer(Modifier.width(6.dp))
+                    Text("(${filtered.size})", style = MikaType.Caption, color = c.ink3)
+                    Spacer(Modifier.weight(1f))
+                    IconButton(
+                        onClick = { if (filtered.isNotEmpty()) onCustomize(filtered.first()) },
+                        modifier = Modifier.size(36.dp),
                     ) {
-                        LauncherIcon(app = app, override = override, size = 46.dp)
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            label,
-                            color = c.ink,
-                            fontSize = 11.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                        Icon(MikaIcons.Spark, contentDescription = "Icon Studio", tint = c.accent, modifier = Modifier.size(19.dp))
+                    }
+                }
+
+                Spacer(Modifier.height(6.dp))
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = c.glass,
+                    border = BorderStroke(1.dp, c.glassEdge),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 12.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(MikaIcons.Search, contentDescription = null, tint = c.ink3, modifier = Modifier.size(16.dp))
+                        TextField(
+                            value = query,
+                            onValueChange = { query = it },
+                            modifier = Modifier
+                                .weight(1f)
+                                .semantics { contentDescription = "Search apps" },
+                            placeholder = { Text("Search apps...", color = c.ink3) },
+                            singleLine = true,
+                            textStyle = MikaType.Body.copy(color = c.ink, fontSize = 14.sp),
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                                disabledIndicatorColor = Color.Transparent,
+                                cursorColor = c.accent,
+                            ),
                         )
                     }
                 }
+
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    categories.forEach { item ->
+                        val selected = category == item
+                        Text(
+                            item,
+                            color = if (selected) Color.White else c.ink2,
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(MikaShapes.Pill)
+                                .background(if (selected) c.accent else c.glass)
+                                .border(1.dp, if (selected) Color.Transparent else c.glassEdge, MikaShapes.Pill)
+                                .clickable {
+                                    category = item
+                                    selectedFolder = null
+                                }
+                                .padding(horizontal = 9.dp, vertical = 6.dp),
+                            maxLines = 1,
+                        )
+                    }
+                    folders.keys.forEach { folderName ->
+                        val selected = selectedFolder == folderName
+                        Text(
+                            folderName,
+                            color = if (selected) Color.White else c.ink2,
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(MikaShapes.Pill)
+                                .background(if (selected) c.accent else c.accentSoft)
+                                .border(1.dp, if (selected) Color.Transparent else c.glassEdge, MikaShapes.Pill)
+                                .clickable { selectedFolder = if (selected) null else folderName }
+                                .padding(horizontal = 9.dp, vertical = 6.dp),
+                            maxLines = 1,
+                        )
+                    }
+                }
+
+                if (category == "All" && query.isBlank() && selectedFolder == null && recents.isNotEmpty()) {
+                    Spacer(Modifier.height(10.dp))
+                    Text("Recent", style = MikaType.Label, color = c.ink3)
+                    Spacer(Modifier.height(6.dp))
+                    Row(
+                        Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        recents.take(8).forEach { app ->
+                            val override = overrides[app.packageName]
+                            val label = override?.label?.takeIf { it.isNotBlank() } ?: app.label
+                            Column(
+                                Modifier
+                                    .clickable { onOpen(app) }
+                                    .semantics { contentDescription = label },
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                LauncherIcon(app = app, override = override, size = 40.dp)
+                                Spacer(Modifier.height(3.dp))
+                                Text(
+                                    label,
+                                    color = c.ink,
+                                    fontSize = 10.5.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
             }
-            Spacer(Modifier.height(14.dp))
         }
 
         if (apps.isEmpty()) {
-            Text("Loading apps...", color = c.ink3, style = MikaType.Caption)
+            item(span = { GridItemSpan(maxLineSpan = 4) }) {
+                Text("Loading apps...", color = c.ink3, style = MikaType.Caption)
+            }
         } else if (filtered.isEmpty()) {
-            Text("No apps match your search.", color = c.ink3, style = MikaType.Caption)
+            item(span = { GridItemSpan(maxLineSpan = 4) }) {
+                Text("No apps match your search.", color = c.ink3, style = MikaType.Caption)
+            }
         } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(4),
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 24.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
-            ) {
-                items(filtered, key = { it.packageName + "/" + it.className }) { app ->
-                    val override = overrides[app.packageName]
-                    val label = override?.label?.takeIf { it.isNotBlank() } ?: app.label
-                    Column(
-                        Modifier
-                            .combinedClickable(
-                                onClick = { onOpen(app) },
-                                onLongClick = { onMenu(app) },
-                            )
-                            .semantics { contentDescription = label },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        LauncherIcon(app = app, override = override, badge = notifCounts[app.packageName] ?: 0)
-                        Spacer(Modifier.height(6.dp))
-                        Text(
-                            label,
-                            color = c.ink,
-                            fontSize = 11.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            textAlign = TextAlign.Center,
+            items(filtered, key = { it.packageName + "/" + it.className }) { app ->
+                val override = overrides[app.packageName]
+                val label = override?.label?.takeIf { it.isNotBlank() } ?: app.label
+                Column(
+                    Modifier
+                        .combinedClickable(
+                            onClick = { onOpen(app) },
+                            onLongClick = { onMenu(app) },
                         )
-                    }
+                        .semantics { contentDescription = label },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    LauncherIcon(app = app, override = override, badge = notifCounts[app.packageName] ?: 0)
+                    Spacer(Modifier.height(5.dp))
+                    Text(
+                        label,
+                        color = c.ink,
+                        fontSize = 11.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                    )
                 }
             }
         }

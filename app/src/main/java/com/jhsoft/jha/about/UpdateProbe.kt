@@ -62,17 +62,25 @@ internal object UpdateProbe {
                 null
             }
         }
-        // CI 预发布(build-<n>)不在 /latest 里:再问一次列表接口,取两者里更新的那个。
-        val listUrl = (source + apiUrl).removeSuffix("/latest") + "?per_page=10"
-        val listText = try {
-            get(client, listUrl, userAgent, json = true)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
+        // CI 预发布(build-<n>)不在 /latest 里:/latest 没拿到可用版本时再问列表接口。
+        // API 明确回了错误(限流等)就不问了,保持原来的失败语义和请求次数。
+        val fromList = if (
+            latestFromApi == null &&
+            (apiFailure == null || (apiFailure as? HttpFailure)?.code == 404)
+        ) {
+            val listUrl = (source + apiUrl).removeSuffix("/latest") + "?per_page=10"
+            val listText = try {
+                get(client, listUrl, userAgent, json = true)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+            listText?.let { text ->
+                runCatching { Releases.fromGitHubList(text, deviceAbis) }.getOrNull()
+            }
+        } else {
             null
-        }
-        val fromList = listText?.let { text ->
-            runCatching { Releases.fromGitHubList(text, deviceAbis) }.getOrNull()
         }
         val best = when {
             latestFromApi != null && fromList != null ->

@@ -49,6 +49,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectDoubleTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,6 +63,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -127,7 +129,13 @@ import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.jhsoft.jha.cap.phone.a11y.ScreenAccessibility
+import com.jhsoft.jha.core.model.Author
 import com.jhsoft.jha.core.model.KeyPoolManager
+import com.jhsoft.jha.core.model.Message
+import com.jhsoft.jha.core.model.ModelRole
+import com.jhsoft.jha.core.model.Part
+import com.jhsoft.jha.core.model.Role
 import com.jhsoft.jha.hotword.HotwordService
 import com.jhsoft.jha.i18n.AppLanguage
 import com.jhsoft.jha.settings.ProviderConfig
@@ -135,6 +143,7 @@ import com.jhsoft.jha.settings.ProviderStore
 import com.jhsoft.jha.settings.VoiceSettings
 import com.jhsoft.jha.settings.VoiceSettingsState
 import com.jhsoft.jha.proactive.NoticeListenerService
+import com.jhsoft.jha.settings.modelFor
 import com.jhsoft.jha.settings.providerKeys
 import com.jhsoft.jha.ui.MainActivity
 import com.jhsoft.jha.ui.components.MikaSwitch
@@ -158,21 +167,34 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
 
 /** JUNIOR OS launcher: Home intent surface over the existing JHA agent app. */
 class JuniorLauncherActivity : ComponentActivity() {
     private var homeSignal by mutableIntStateOf(0)
+    private var listenSignal by mutableIntStateOf(0)
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        foreground = true
+    }
+
+    override fun onPause() {
+        foreground = false
+        super.onPause()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (intent.action == Intent.ACTION_MAIN) homeSignal++
+        if (intent.getBooleanExtra(EXTRA_LISTEN_FROM_HOTWORD, false)) listenSignal++
         setContent {
             var darkOverride by remember { mutableStateOf<Boolean?>(null) }
             val systemDark = appearanceDark()
@@ -183,6 +205,7 @@ class JuniorLauncherActivity : ComponentActivity() {
                     dark = dark,
                     onSetDark = { darkOverride = it },
                     homeSignal = homeSignal,
+                    listenSignal = listenSignal,
                 )
             }
         }
@@ -192,6 +215,14 @@ class JuniorLauncherActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         if (intent.action == Intent.ACTION_MAIN) homeSignal++
+        if (intent.getBooleanExtra(EXTRA_LISTEN_FROM_HOTWORD, false)) listenSignal++
+    }
+
+    companion object {
+        const val EXTRA_LISTEN_FROM_HOTWORD = "junior_listen_from_hotword"
+
+        /** True while this home surface is the resumed activity (hotword routing). */
+        @Volatile var foreground: Boolean = false
     }
 }
 
@@ -268,6 +299,47 @@ internal fun planLauncherCommand(raw: String, apps: List<LauncherApp>, dark: Boo
     return LauncherPlan.OpenDraft(text)
 }
 
+data class GeminiStep(
+    val action: String,
+    val target: String = "",
+    val appId: String = "",
+    val payloadText: String = "",
+    val expression: String = "",
+)
+
+data class GeminiPlan(val reply: String, val steps: List<GeminiStep>)
+
+/** Parses the planner JSON from the JUNIOR OS blueprint; null when it isn't a usable plan. */
+internal fun parseGeminiPlan(jsonText: String): GeminiPlan? {
+    val cleaned = jsonText.trim()
+        .removePrefix("```json")
+        .removePrefix("```")
+        .removeSuffix("```")
+        .trim()
+    val obj = runCatching { JSONObject(cleaned) }.getOrNull() ?: return null
+    val arr = obj.optJSONArray("steps") ?: return null
+    if (arr.length() == 0) return null
+    val reply = obj.optString("reply_bn")
+        .ifBlank { obj.optString("reply_en") }
+        .ifBlank { obj.optString("reply") }
+    val steps = buildList {
+        for (i in 0 until arr.length()) {
+            val step = arr.optJSONObject(i) ?: continue
+            val payload = step.optJSONObject("payload")
+            add(
+                GeminiStep(
+                    action = step.optString("action").trim(),
+                    target = step.optString("target").trim(),
+                    appId = step.optString("app_id").ifBlank { step.optString("appId") }.trim(),
+                    payloadText = payload?.let { it.optString("text").ifBlank { it.optString("message") } } ?: "",
+                    expression = step.optString("value").trim(),
+                ),
+            )
+        }
+    }.filter { it.action.isNotEmpty() }
+    return if (steps.isEmpty()) null else GeminiPlan(reply, steps)
+}
+
 internal fun classifyLauncherCategory(
     packageName: String,
     applicationCategory: Int,
@@ -297,6 +369,7 @@ private fun JuniorLauncherScreen(
     dark: Boolean,
     onSetDark: (Boolean) -> Unit,
     homeSignal: Int,
+    listenSignal: Int = 0,
 ) {
     val context = LocalContext.current
     val c = MikaTheme.colors
@@ -312,7 +385,32 @@ private fun JuniorLauncherScreen(
     var command by remember { mutableStateOf("") }
     var editingApp by remember { mutableStateOf<LauncherApp?>(null) }
     var menuApp by remember { mutableStateOf<LauncherApp?>(null) }
+    var folderForApp by remember { mutableStateOf<LauncherApp?>(null) }
+    var foldersVersion by remember { mutableIntStateOf(0) }
+    val folders by produceState(initialValue = emptyMap<String, List<String>>(), foldersVersion) {
+        value = withContext(Dispatchers.IO) { loadFolders(context) }
+    }
     var recentPkgs by remember { mutableStateOf(loadRecents(context)) }
+    var resumeTick by remember { mutableIntStateOf(0) }
+    val notifCounts by produceState(initialValue = emptyMap<String, Int>(), resumeTick) {
+        value = withContext(Dispatchers.IO) {
+            NoticeListenerService.current?.activeOrNull()
+                ?.groupingBy { it.packageName }?.eachCount() ?: emptyMap()
+        }
+    }
+    val latestNotifApp by produceState(initialValue = "", resumeTick) {
+        value = withContext(Dispatchers.IO) {
+            NoticeListenerService.current?.activeOrNull()
+                ?.maxByOrNull { it.postTime }
+                ?.let { notifAppLabel(context, it.packageName) } ?: ""
+        }
+    }
+    var swipeUpAction by remember {
+        mutableStateOf(launcherPrefs(context).getString("gesture_swipe_up", "drawer") ?: "drawer")
+    }
+    var doubleTapAction by remember {
+        mutableStateOf(launcherPrefs(context).getString("double_tap", "none") ?: "none")
+    }
 
     val apps by produceState(initialValue = emptyList<LauncherApp>(), context) {
         value = withContext(Dispatchers.IO) { loadLauncherApps(context) }
@@ -342,6 +440,9 @@ private fun JuniorLauncherScreen(
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         // Returning from another app (or the chat) always clears a stuck state.
+        resumeTick++
+        swipeUpAction = launcherPrefs(context).getString("gesture_swipe_up", "drawer") ?: "drawer"
+        doubleTapAction = launcherPrefs(context).getString("double_tap", "none") ?: "none"
         expression = JuniorExpression.Idle
         islandText = "JUNIOR OS"
         islandExpanded = false
@@ -369,6 +470,112 @@ private fun JuniorLauncherScreen(
         openLauncherApp(context, app)
         recordRecent(context, app.packageName)
         recentPkgs = loadRecents(context)
+    }
+
+    fun findPlannerApp(appId: String): LauncherApp? {
+        val q = appId.trim().lowercase(Locale.ROOT)
+        if (q.isEmpty()) return null
+        return apps.firstOrNull { it.label.equals(q, ignoreCase = true) || it.packageName.equals(q, ignoreCase = true) }
+            ?: apps.firstOrNull { it.packageName.contains(q) || it.label.lowercase(Locale.ROOT).contains(q) }
+            ?: apps.firstOrNull { it.label.equals(q.replace("_", " "), ignoreCase = true) }
+    }
+
+    /** Gemini planner for commands the local rules don't cover. Returns false to fall back. */
+    suspend fun runGeminiPlan(raw: String): Boolean {
+        val store = runCatching { ProviderStore.get(context) }.getOrNull() ?: return false
+        val model = store.modelFor(ModelRole.Main) ?: store.modelFor(ModelRole.Light) ?: return false
+        busy = true
+        expression = JuniorExpression.Thinking
+        pulseIsland("Thinking...")
+        val appHint = apps.take(40).joinToString(", ") { "${it.label} [${it.packageName}]" }
+        val system = "You are Junior, the autonomous AI assistant inside JUNIOR OS. " +
+            "Convert the user's Bengali or English command into a concise JSON action plan. " +
+            "Available panels: \"hub\", \"home\", \"apps\". " +
+            "Available actions: switch_panel (target hub/home/apps), toggle_theme, open_notifications, " +
+            "fly_to_app (app_id), tap_animation, execute_app (app_id, optional payload text), " +
+            "set_expression (value idle/listening/thinking/happy), return_home. " +
+            "Always include a short friendly reply in the same language the user used. " +
+            "Reply with ONLY JSON like {\"intent\":\"open_and_message\",\"reply_bn\":\"...\",\"steps\":[" +
+            "{\"action\":\"set_expression\",\"value\":\"thinking\"}," +
+            "{\"action\":\"switch_panel\",\"target\":\"apps\"}," +
+            "{\"action\":\"fly_to_app\",\"app_id\":\"whatsapp\"}," +
+            "{\"action\":\"tap_animation\"}," +
+            "{\"action\":\"execute_app\",\"app_id\":\"whatsapp\",\"payload\":{\"text\":\"...\"}}," +
+            "{\"action\":\"set_expression\",\"value\":\"happy\"},{\"action\":\"return_home\"}]}. " +
+            "Installed apps: $appHint"
+        val reply = runCatching {
+            withTimeoutOrNull(25_000) {
+                withContext(Dispatchers.IO) {
+                    model.complete(
+                        system,
+                        listOf(Message(Role.User, listOf(Part.Text(raw)), Author.User)),
+                        emptyList(),
+                    )
+                }
+            }
+        }.getOrNull() ?: run {
+            resetJunior()
+            return false
+        }
+        val text = reply.parts.filterIsInstance<Part.Text>().joinToString("") { it.text }
+        val plan = parseGeminiPlan(text) ?: run {
+            resetJunior()
+            return false
+        }
+        if (plan.reply.isNotBlank()) pulseIsland(plan.reply.take(48))
+        for (step in plan.steps.take(8)) {
+            when (step.action) {
+                "set_expression" -> expression = when (step.expression.lowercase(Locale.ROOT)) {
+                    "listening" -> JuniorExpression.Listening
+                    "thinking" -> JuniorExpression.Thinking
+                    "happy", "done" -> JuniorExpression.Happy
+                    "running", "flying" -> JuniorExpression.Running
+                    "clicking", "tapping" -> JuniorExpression.Clicking
+                    else -> JuniorExpression.Idle
+                }
+                "switch_panel" -> {
+                    val page = when (step.target.lowercase(Locale.ROOT)) {
+                        "hub", "ecosystem_hub", "0" -> 0
+                        "apps", "app_drawer", "drawer", "2" -> 2
+                        else -> 1
+                    }
+                    pagerState.animateScrollToPage(page)
+                }
+                "toggle_theme" -> onSetDark(!dark)
+                "open_notifications" -> shadeOpen = true
+                "fly_to_app" -> {
+                    val app = findPlannerApp(step.appId) ?: continue
+                    expression = JuniorExpression.Running
+                    pulseIsland("Flying to ${app.label}...")
+                    if (pagerState.currentPage != 2) pagerState.animateScrollToPage(2)
+                    delay(450)
+                }
+                "tap_animation" -> {
+                    expression = JuniorExpression.Clicking
+                    delay(350)
+                }
+                "execute_app" -> {
+                    val app = findPlannerApp(step.appId) ?: continue
+                    expression = JuniorExpression.Clicking
+                    pulseIsland("Opening ${app.label}...")
+                    delay(350)
+                    openAppNow(app)
+                    if (step.payloadText.isNotBlank()) {
+                        // The text becomes a chat draft: sending stays behind
+                        // the normal confirmation flow, never automatic.
+                        openMainAgent(context, draftText = step.payloadText)
+                        resetJunior()
+                        return true
+                    }
+                }
+                "return_home" -> pagerState.animateScrollToPage(1)
+            }
+            delay(260)
+        }
+        expression = JuniorExpression.Happy
+        delay(500)
+        resetJunior()
+        return true
     }
 
     // Voice requests from submit() go through this counter; the actual
@@ -407,11 +614,12 @@ private fun JuniorLauncherScreen(
             is LauncherPlan.OpenShade -> shadeOpen = true
             is LauncherPlan.OpenVoice -> listenRequest++
             is LauncherPlan.OpenDraft -> {
-                expression = JuniorExpression.Thinking
-                pulseIsland("Thinking...")
                 scope.launch {
-                    delay(550)
-                    openMainAgent(context, draftText = plan.text)
+                    // Unseen commands first go through the Gemini planner;
+                    // only when that fails do they land in chat as a draft.
+                    if (!runGeminiPlan(plan.text)) {
+                        openMainAgent(context, draftText = plan.text)
+                    }
                 }
             }
             is LauncherPlan.OpenApp -> {
@@ -517,6 +725,9 @@ private fun JuniorLauncherScreen(
     LaunchedEffect(listenRequest) {
         if (listenRequest > 0) startListening()
     }
+    LaunchedEffect(listenSignal) {
+        if (listenSignal > 0) startListening()
+    }
     Box(
         Modifier
             .fillMaxSize()
@@ -564,7 +775,11 @@ private fun JuniorLauncherScreen(
                     text = islandText,
                     expanded = islandExpanded,
                     onClick = {
-                        if (!busy) {
+                        if (expression == JuniorExpression.Listening) {
+                            // Tap the island while listening to stop (barge-in).
+                            runCatching { recognizer?.cancel() }
+                            resetJunior()
+                        } else if (!busy) {
                             pulseIsland("Junior Ready · APIs OK")
                             scope.launch {
                                 delay(1_800)
@@ -606,7 +821,23 @@ private fun JuniorLauncherScreen(
                         now = now,
                         expression = expression,
                         animationsActive = pagerState.currentPage == 1,
-                        onSwipeUp = { scope.launch { pagerState.animateScrollToPage(2) } },
+                        notifCount = notifCounts.values.sum(),
+                        notifLatestApp = latestNotifApp,
+                        onNotifTap = { shadeOpen = true },
+                        onSwipeUp = {
+                            when (swipeUpAction) {
+                                "shade" -> shadeOpen = true
+                                "none" -> Unit
+                                else -> scope.launch { pagerState.animateScrollToPage(2) }
+                            }
+                        },
+                        onDoubleTap = {
+                            when (doubleTapAction) {
+                                "chat" -> openMainAgent(context)
+                                "voice" -> startListening()
+                                "lock" -> runCatching { ScreenAccessibility.instance.value?.lockScreen() }
+                            }
+                        },
                         command = command,
                         onCommandChange = { command = it },
                         onSubmit = { submit() },
@@ -617,6 +848,8 @@ private fun JuniorLauncherScreen(
                         apps = apps,
                         overrides = iconOverrides,
                         recents = recentPkgs.mapNotNull { pkg -> apps.firstOrNull { it.packageName == pkg } },
+                        notifCounts = notifCounts,
+                        folders = folders,
                         onMenu = { menuApp = it },
                         onOpen = { app ->
                             // App taps are never gated: a tap always opens the app now.
@@ -755,6 +988,29 @@ private fun JuniorLauncherScreen(
                 onCustomizeNow = {
                     menuApp = null
                     editingApp = app
+                },
+                onFolderNow = {
+                    menuApp = null
+                    folderForApp = app
+                },
+            )
+        }
+
+        folderForApp?.let { app ->
+            FolderDialog(
+                app = app,
+                existing = folders.keys.toList(),
+                onDismiss = { folderForApp = null },
+                onSave = { folderName ->
+                    recordFolder(context, folderName, app.packageName)
+                    foldersVersion++
+                    folderForApp = null
+                    expression = JuniorExpression.Happy
+                    pulseIsland("Added to $folderName")
+                    scope.launch {
+                        delay(900)
+                        resetJunior()
+                    }
                 },
             )
         }
@@ -1065,6 +1321,10 @@ private fun HomePanel(
     onMic: () -> Unit,
     onWake: () -> Unit,
     onSwipeUp: () -> Unit = {},
+    onDoubleTap: () -> Unit = {},
+    notifCount: Int = 0,
+    notifLatestApp: String = "",
+    onNotifTap: () -> Unit = {},
     animationsActive: Boolean = true,
 ) {
     val c = MikaTheme.colors
@@ -1100,6 +1360,9 @@ private fun HomePanel(
                         total += amount
                         change.consume()
                     }
+                }
+                .pointerInput(Unit) {
+                    detectDoubleTapGestures { onDoubleTap() }
                 },
             contentAlignment = Alignment.Center,
         ) {
@@ -1135,6 +1398,35 @@ private fun HomePanel(
                             color = c.ink2,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+                if (notifCount > 0) {
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        Modifier
+                            .clip(MikaShapes.Pill)
+                            .background(c.glass)
+                            .border(1.dp, c.glassEdge, MikaShapes.Pill)
+                            .clickable(onClick = onNotifTap)
+                            .semantics { contentDescription = "Open notifications" }
+                            .padding(horizontal = 12.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        Box(
+                            Modifier
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFFE5483D)),
+                        )
+                        Text(
+                            "$notifCount notification${if (notifCount == 1) "" else "s"}" +
+                                if (notifLatestApp.isNotBlank()) " · $notifLatestApp" else "",
+                            color = c.ink2,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
                         )
                     }
                 }
@@ -1485,6 +1777,8 @@ private fun AppsPanel(
     apps: List<LauncherApp>,
     overrides: Map<String, IconOverride>,
     recents: List<LauncherApp> = emptyList(),
+    notifCounts: Map<String, Int> = emptyMap(),
+    folders: Map<String, List<String>> = emptyMap(),
     onOpen: (LauncherApp) -> Unit,
     onCustomize: (LauncherApp) -> Unit,
     onMenu: (LauncherApp) -> Unit = {},
@@ -1493,8 +1787,10 @@ private fun AppsPanel(
     var query by remember { mutableStateOf("") }
     var category by remember { mutableStateOf<String>("All") }
     val categories = listOf("All", "Social", "AI & Dev", "Media", "System")
-    val filtered = remember(apps, overrides, query, category) {
+    var selectedFolder by remember { mutableStateOf<String?>(null) }
+    val filtered = remember(apps, overrides, query, category, selectedFolder, folders) {
         val q = query.trim().lowercase(Locale.ROOT)
+        val folderPkgs = selectedFolder?.let { folders[it].orEmpty().toSet() }
         apps.filter { app ->
             val label = overrides[app.packageName]?.label?.takeIf { it.isNotBlank() } ?: app.label
             val categoryMatches = when (category) {
@@ -1504,7 +1800,9 @@ private fun AppsPanel(
                 "Media" -> app.category == LauncherCategory.Media
                 else -> app.category == LauncherCategory.System
             }
-            categoryMatches && (q.isEmpty() || label.lowercase(Locale.ROOT).contains(q) || app.packageName.contains(q))
+            val folderMatches = folderPkgs == null || app.packageName in folderPkgs
+            folderMatches && categoryMatches &&
+                (q.isEmpty() || label.lowercase(Locale.ROOT).contains(q) || app.packageName.contains(q))
         }
     }
 
@@ -1572,6 +1870,7 @@ private fun AppsPanel(
         Row(
             Modifier
                 .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 1.dp),
             horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
@@ -1586,7 +1885,26 @@ private fun AppsPanel(
                         .clip(MikaShapes.Pill)
                         .background(if (selected) c.accent else c.glass)
                         .border(1.dp, if (selected) Color.Transparent else c.glassEdge, MikaShapes.Pill)
-                        .clickable { category = item }
+                        .clickable {
+                            category = item
+                            selectedFolder = null
+                        }
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
+                    maxLines = 1,
+                )
+            }
+            folders.keys.forEach { folderName ->
+                val selected = selectedFolder == folderName
+                Text(
+                    folderName,
+                    color = if (selected) Color.White else c.ink2,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier
+                        .clip(MikaShapes.Pill)
+                        .background(if (selected) c.accent else c.accentSoft)
+                        .border(1.dp, if (selected) Color.Transparent else c.glassEdge, MikaShapes.Pill)
+                        .clickable { selectedFolder = if (selected) null else folderName }
                         .padding(horizontal = 10.dp, vertical = 7.dp),
                     maxLines = 1,
                 )
@@ -1595,7 +1913,7 @@ private fun AppsPanel(
 
         Spacer(Modifier.height(12.dp))
 
-        if (category == "All" && query.isBlank() && recents.isNotEmpty()) {
+        if (category == "All" && query.isBlank() && selectedFolder == null && recents.isNotEmpty()) {
             Text("Recent", style = MikaType.Label, color = c.ink3)
             Spacer(Modifier.height(8.dp))
             Row(
@@ -1650,7 +1968,7 @@ private fun AppsPanel(
                             .semantics { contentDescription = label },
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        LauncherIcon(app = app, override = override)
+                        LauncherIcon(app = app, override = override, badge = notifCounts[app.packageName] ?: 0)
                         Spacer(Modifier.height(6.dp))
                         Text(
                             label,
@@ -1668,7 +1986,7 @@ private fun AppsPanel(
 }
 
 @Composable
-private fun LauncherIcon(app: LauncherApp, override: IconOverride?, size: Dp = 58.dp) {
+private fun LauncherIcon(app: LauncherApp, override: IconOverride?, size: Dp = 58.dp, badge: Int = 0) {
     val context = LocalContext.current
     var bitmap by remember(app.packageName) { mutableStateOf(app.icon) }
     LaunchedEffect(app.packageName) {
@@ -1678,48 +1996,70 @@ private fun LauncherIcon(app: LauncherApp, override: IconOverride?, size: Dp = 5
     }
     val shape = iconShape(override?.shape ?: LauncherIconShape.Squircle)
     val glyph = override?.glyph?.trim().orEmpty()
-    Box(
-        Modifier
-            .size(size)
-            .clip(shape),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (override != null && (glyph.isNotEmpty() || override.colors.isNotEmpty())) {
+    Box(Modifier.size(size)) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .clip(shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (override != null && (glyph.isNotEmpty() || override.colors.isNotEmpty())) {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(
+                            if (override.shape == LauncherIconShape.GlassTile) {
+                                Brush.linearGradient(listOf(Color.White.copy(alpha = 0.35f), Color.White.copy(alpha = 0.10f)))
+                            } else {
+                                Brush.linearGradient(colors = override.colors.ifEmpty { listOf(Color(0xFF38BDF8), Color(0xFF2563EB)) })
+                            },
+                        )
+                        .border(
+                            width = 1.dp,
+                            brush = Brush.linearGradient(listOf(Color.White.copy(alpha = 0.55f), Color.Transparent)),
+                            shape = shape,
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        glyph.ifBlank { app.label.firstOrNull()?.uppercase() ?: "?" },
+                        color = Color.White,
+                        fontSize = if (glyph.length > 2) 18.sp else 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                }
+            } else if (bitmap != null) {
+                Image(bitmap = bitmap!!, contentDescription = null, modifier = Modifier.fillMaxSize())
+            } else {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(Brush.linearGradient(listOf(Color(0xFF38BDF8), Color(0xFF2563EB)))),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(app.label.firstOrNull()?.uppercase() ?: "?", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+        if (badge > 0) {
             Box(
                 Modifier
-                    .fillMaxSize()
-                    .background(
-                        if (override.shape == LauncherIconShape.GlassTile) {
-                            Brush.linearGradient(listOf(Color.White.copy(alpha = 0.35f), Color.White.copy(alpha = 0.10f)))
-                        } else {
-                            Brush.linearGradient(colors = override.colors.ifEmpty { listOf(Color(0xFF38BDF8), Color(0xFF2563EB)) })
-                        },
-                    )
-                    .border(
-                        width = 1.dp,
-                        brush = Brush.linearGradient(listOf(Color.White.copy(alpha = 0.55f), Color.Transparent)),
-                        shape = shape,
-                    ),
+                    .align(Alignment.TopEnd)
+                    .offset(x = 3.dp, y = (-3).dp)
+                    .size(if (badge > 9) 22.dp else 18.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFE5483D))
+                    .border(1.5.dp, Color.White, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    glyph.ifBlank { app.label.firstOrNull()?.uppercase() ?: "?" },
+                    badge.coerceAtMost(99).toString(),
                     color = Color.White,
-                    fontSize = if (glyph.length > 2) 18.sp else 24.sp,
+                    fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                 )
-            }
-        } else if (bitmap != null) {
-            Image(bitmap = bitmap!!, contentDescription = null, modifier = Modifier.fillMaxSize())
-        } else {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(Brush.linearGradient(listOf(Color(0xFF38BDF8), Color(0xFF2563EB)))),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(app.label.firstOrNull()?.uppercase() ?: "?", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -1765,6 +2105,7 @@ private fun AppActionDialog(
     onDismiss: () -> Unit,
     onOpenNow: () -> Unit,
     onCustomizeNow: () -> Unit,
+    onFolderNow: () -> Unit = {},
 ) {
     val c = MikaTheme.colors
     val context = LocalContext.current
@@ -1787,6 +2128,7 @@ private fun AppActionDialog(
                 }
                 AppActionRow("Open", MikaIcons.Forward) { onOpenNow() }
                 AppActionRow("Icon Studio", MikaIcons.Spark) { onCustomizeNow() }
+                AppActionRow("Add to folder…", MikaIcons.Folder) { onFolderNow() }
                 AppActionRow("App info", MikaIcons.Info) {
                     openSettings(
                         context,
@@ -1801,6 +2143,71 @@ private fun AppActionDialog(
                     )
                     onDismiss()
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FolderDialog(
+    app: LauncherApp,
+    existing: List<String>,
+    onDismiss: () -> Unit,
+    onSave: (String) -> Unit,
+) {
+    val c = MikaTheme.colors
+    var name by remember { mutableStateOf("") }
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(shape = RoundedCornerShape(24.dp), color = c.surface) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Add ${app.label} to folder", style = MikaType.Title, color = c.ink)
+                    IconButton(onClick = onDismiss) {
+                        Icon(MikaIcons.Close, contentDescription = "Close", tint = c.ink3)
+                    }
+                }
+                StudioField(name, { name = it }, "Folder name")
+                if (existing.isNotEmpty()) {
+                    Text("Existing folders", style = MikaType.Label, color = c.ink3)
+                    Row(
+                        Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        existing.forEach { folderName ->
+                            Text(
+                                folderName,
+                                color = c.ink2,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier
+                                    .clip(MikaShapes.Pill)
+                                    .background(c.accentSoft)
+                                    .clickable { onSave(folderName) }
+                                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                }
+                Text(
+                    "Save to folder",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(c.accent)
+                        .clickable {
+                            val trimmed = name.trim()
+                            if (trimmed.isNotEmpty()) onSave(trimmed)
+                        }
+                        .padding(vertical = 13.dp),
+                )
             }
         }
     }
@@ -2326,6 +2733,9 @@ private fun loadIconOverrides(context: Context): Map<String, IconOverride> {
     return result
 }
 
+private fun launcherPrefs(context: Context) =
+    context.getSharedPreferences("junior_launcher", Context.MODE_PRIVATE)
+
 private fun loadRecents(context: Context): List<String> {
     val raw = context.getSharedPreferences("junior_launcher", Context.MODE_PRIVATE)
         .getString("recent_pkgs", null) ?: return emptyList()
@@ -2341,6 +2751,28 @@ private fun recordRecent(context: Context, packageName: String) {
         .edit()
         .putString("recent_pkgs", JSONArray(next).toString())
         .apply()
+}
+
+private fun loadFolders(context: Context): Map<String, List<String>> {
+    val raw = launcherPrefs(context).getString("folders", null) ?: return emptyMap()
+    return runCatching {
+        val obj = JSONObject(raw)
+        buildMap {
+            obj.keys().forEach { name ->
+                val arr = obj.optJSONArray(name) ?: JSONArray()
+                put(name, List(arr.length()) { arr.optString(it) }.filter { it.isNotBlank() })
+            }
+        }
+    }.getOrDefault(emptyMap())
+}
+
+private fun recordFolder(context: Context, name: String, packageName: String) {
+    val folders = loadFolders(context).toMutableMap()
+    val current = folders[name].orEmpty()
+    if (packageName !in current) folders[name] = current + packageName
+    val obj = JSONObject()
+    folders.forEach { (folderName, pkgs) -> obj.put(folderName, JSONArray(pkgs)) }
+    launcherPrefs(context).edit().putString("folders", obj.toString()).apply()
 }
 
 private fun saveIconOverride(context: Context, packageName: String, override: IconOverride) {

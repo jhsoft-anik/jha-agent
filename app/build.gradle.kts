@@ -33,6 +33,9 @@ android {
         versionCode = jhaVersionCode
         versionName = jhaVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // This fork ships bn+en only: other locales' strings are dropped
+        // from the APK (the language picker falls back to English for them).
+        resourceConfigurations.addAll(listOf("bn", "en"))
         buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
         // 关于页版本号后的 Beta 标记;出正式版时改成 false
         buildConfigField("boolean", "BETA", "true")
@@ -101,10 +104,6 @@ android {
         }
         getByName("debug") {
             if (jhaStoreFile != null) signingConfig = signingConfigs.getByName("jha")
-        }
-        // Release/perf bundles only bn+en resources to cut size; debug keeps every language.
-        getByName("release") {
-            resourceConfigurations.addAll(listOf("bn", "en"))
         }
         // 看流畅度用的包:和发布版一样不可调试(调试包不做预先编译,界面慢好几倍,手感不作数),
         // 用本机调试签名,能直接覆盖调试包、保留数据;可被性能工具采样。./gradlew :app:assemblePerf

@@ -21,7 +21,7 @@
     `EXTRA_OPEN_ROUTE`-ধাঁচের extra (route id সহ)।
   - Launcher Hub থেকে gear → settings-এর launcher section-এ।
 
-### 1.2 App Drawer থেকে কোনো app খোলে না — root cause পাওয়া গেছে
+### 1.2 Drawer থেকে কোনো app খোলে না — root cause পাওয়া গেছে
 - `JuniorLauncherActivity`-তে `busy` flag: Voice / Draft / Robot-tap path-এ
   `busy = true` করা হয় কিন্তু **কখনো false করা হয় না**
   (OpenVoice, OpenDraft, onWake — তিন জায়গায়ই reset নেই)।

@@ -49,7 +49,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.gestures.detectDoubleTapGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -835,7 +835,10 @@ private fun JuniorLauncherScreen(
                             when (doubleTapAction) {
                                 "chat" -> openMainAgent(context)
                                 "voice" -> startListening()
-                                "lock" -> runCatching { ScreenAccessibility.instance.value?.lockScreen() }
+                                "lock" -> runCatching {
+                                    ScreenAccessibility.instance.value
+                                        ?.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
+                                }
                             }
                         },
                         command = command,
@@ -1362,7 +1365,7 @@ private fun HomePanel(
                     }
                 }
                 .pointerInput(Unit) {
-                    detectDoubleTapGestures { onDoubleTap() }
+                    detectTapGestures(onDoubleTap = { onDoubleTap() })
                 },
             contentAlignment = Alignment.Center,
         ) {

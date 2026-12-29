@@ -701,6 +701,12 @@ internal fun SettingsContent(
                     .getString("double_tap", "none") ?: "none",
             )
         }
+        var navStylePref by remember {
+            mutableStateOf(
+                launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                    .getString("nav_style", "auto") ?: "auto",
+            )
+        }
         val launcherScope = rememberCoroutineScope()
         val exportLauncher = rememberLauncherForActivityResult(
             ActivityResultContracts.CreateDocument("application/json"),
@@ -815,6 +821,35 @@ internal fun SettingsContent(
                 MikaIcons.Refresh, "Restore launcher settings",
                 subtitle = "Pick a backup file you exported before",
                 onClick = { importLauncher.launch(arrayOf("application/json")) },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Home, "Navigation style",
+                subtitle = when (navStylePref) {
+                    "buttons" -> "Buttons"
+                    "gestures" -> "Gestures"
+                    else -> "Auto (follow system)"
+                },
+                onClick = {
+                    val options = listOf("auto", "buttons", "gestures")
+                    val next = options[(options.indexOf(navStylePref) + 1) % options.size]
+                    navStylePref = next
+                    launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                        .edit().putString("nav_style", next).apply()
+                },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Gear, "System navigation settings",
+                subtitle = "Switch between buttons and gestures in Android settings",
+                onClick = {
+                    val opened = runCatching {
+                        launcherContext.startActivity(Intent("android.settings.GESTURE_NAVIGATION_SETTINGS"))
+                    }.isSuccess
+                    if (!opened) {
+                        runCatching {
+                            launcherContext.startActivity(Intent(Settings.ACTION_SETTINGS))
+                        }
+                    }
+                },
             ) { RowChevron() }
         }
 

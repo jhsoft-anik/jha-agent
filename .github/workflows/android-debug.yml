@@ -130,11 +130,11 @@ jobs:
           ORG_GRADLE_PROJECT_jhaKeyAlias: ${{ secrets.JHA_KEY_ALIAS }}
           ORG_GRADLE_PROJECT_jhaKeyPassword: ${{ secrets.JHA_KEY_PASSWORD }}
           JHA_BUILD_NUMBER: ${{ env.BUILD_NUM }}
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+        run: ./gradlew :app:assemblePerf --no-daemon --stacktrace
 
       - name: Collect APK
         if: ${{ !inputs.update_snapshots }}
-        run: cp app/build/outputs/apk/debug/app-debug.apk jha-agent-debug.apk
+        run: cp app/build/outputs/apk/perf/app-arm64-v8a-perf.apk jha-agent-debug.apk
 
       - name: Verify APK signature
         if: ${{ !inputs.update_snapshots }}

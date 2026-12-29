@@ -102,11 +102,18 @@ android {
         getByName("debug") {
             if (jhaStoreFile != null) signingConfig = signingConfigs.getByName("jha")
         }
+        // Release/perf bundles only bn+en resources to cut size; debug keeps every language.
+        getByName("release") {
+            resourceConfigurations.addAll(listOf("bn", "en"))
+        }
         // 看流畅度用的包:和发布版一样不可调试(调试包不做预先编译,界面慢好几倍,手感不作数),
         // 用本机调试签名,能直接覆盖调试包、保留数据;可被性能工具采样。./gradlew :app:assemblePerf
         create("perf") {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
+            // CI builds pass the fixed release keystore: sign perf with it too,
+            // so a perf APK replaces the debug-signed one in place, data kept.
+            if (jhaStoreFile != null) signingConfig = signingConfigs.getByName("jha")
             isProfileable = true
             matchingFallbacks += "release"
             // 真机比较滑动手感也用优化包,仍覆盖 .dev 测试版并保留它的数据。

@@ -2800,7 +2800,7 @@ private fun dispatchToAgent(context: Context, text: String): Boolean {
     val store = runCatching { ProviderStore.get(context) }.getOrNull() ?: return false
     val monitor = SystemStatusMonitor(context, PhoneServices.of(context).shellControl)
     val check = Prerequisites.check(monitor.status.value, store.roles.value.hasMain)
-    if (app.chat.ui.value.conversationId.isBlank()) {
+    if (app.chat.ui.value.conversationId.isNullOrBlank()) {
         runCatching { app.chat.claimConversation() }
     }
     return runCatching { app.chat.send(text, check) }.getOrDefault(false)

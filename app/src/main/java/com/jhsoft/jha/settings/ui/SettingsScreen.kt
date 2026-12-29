@@ -1,7 +1,13 @@
 package com.jhsoft.jha.settings.ui
 
 import android.app.ActivityManager
+import android.app.role.RoleManager
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -111,6 +117,7 @@ import com.jhsoft.jha.settings.ui.models.refresh
 import com.jhsoft.jha.task.ui.RecommendedTasksScreen
 import com.jhsoft.jha.task.ui.RunStatsScreen
 import com.jhsoft.jha.task.ui.SavedChecklistsScreen
+import com.jhsoft.jha.ui.launcher.JuniorLauncherActivity
 import com.jhsoft.jha.ui.openInBrowser
 import com.jhsoft.jha.wechat.ui.WechatEntryStatus
 import com.jhsoft.jha.wechat.ui.WechatSettingsScreen
@@ -675,6 +682,54 @@ internal fun SettingsContent(
             }
         }
 
+        // JUNIOR OS launcher: open the home surface, or make it the default Home app.
+        val launcherContext = LocalContext.current
+        var homePkg by remember { mutableStateOf(currentHomePackage(launcherContext)) }
+        val homeRoleLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            homePkg = currentHomePackage(launcherContext)
+        }
+        val isDefaultHome = homePkg == launcherContext.packageName
+        GroupLabel("JUNIOR OS Launcher")
+        GroupCard {
+            ListRow(
+                MikaIcons.Home, "JUNIOR OS Home",
+                subtitle = if (isDefaultHome) "This is your default Home app" else "Not the default Home app yet",
+                first = true,
+                onClick = {
+                    runCatching {
+                        launcherContext.startActivity(
+                            Intent(launcherContext, JuniorLauncherActivity::class.java)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    }
+                },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Gear, "Set as default Home app",
+                subtitle = if (isDefaultHome) "JHA is already your Home app" else "Press Home to open JUNIOR OS",
+                onClick = {
+                    if (!isDefaultHome) {
+                        val roleManager = launcherContext.getSystemService(RoleManager::class.java)
+                        val request = if (
+                            roleManager != null &&
+                            roleManager.isRoleAvailable(RoleManager.ROLE_HOME) &&
+                            !roleManager.isRoleHeld(RoleManager.ROLE_HOME)
+                        ) {
+                            roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME)
+                        } else {
+                            Intent(Settings.ACTION_HOME_SETTINGS)
+                        }
+                        runCatching { homeRoleLauncher.launch(request) }
+                            .onFailure {
+                                runCatching {
+                                    homeRoleLauncher.launch(Intent(Settings.ACTION_SETTINGS))
+                                }
+                            }
+                    }
+                },
+            ) { if (!isDefaultHome) RowChevron() }
+        }
+
         GroupLabel(stringResource(R.string.settings_capabilities))
         GroupCard {
             ListRow(MikaIcons.Phone, stringResource(R.string.settings_phone_ops), first = true, onClick = onOpenPhoneOps) {
@@ -980,6 +1035,15 @@ private fun StatusSummary(check: Prerequisites.Check, onProblem: (Problem) -> Un
     }
 }
 
+
+/** 当前默认 Home app 的包名;解析不到时为 null。 */
+private fun currentHomePackage(context: android.content.Context): String? =
+    runCatching {
+        context.packageManager.resolveActivity(
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
+            PackageManager.MATCH_DEFAULT_ONLY,
+        )?.activityInfo?.packageName
+    }.getOrNull()
 
 /** 口袋防护那两个开关在自己的偏好文件里:给一个随改动发新值的流,设置页据此同步。 */
 private fun pocketPrefChanges(prefs: android.content.SharedPreferences, key: String) = callbackFlow {

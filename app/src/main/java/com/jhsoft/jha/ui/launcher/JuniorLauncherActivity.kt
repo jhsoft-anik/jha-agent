@@ -11,6 +11,9 @@ import android.graphics.Canvas as AndroidCanvas
 import android.media.AudioManager
 import android.os.Bundle
 import android.provider.Settings
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -75,6 +78,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -315,11 +319,11 @@ private fun JuniorLauncherScreen(
     }
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        if (!busy) {
-            expression = JuniorExpression.Idle
-            islandText = "JUNIOR OS"
-            islandExpanded = false
-        }
+        // Returning from another app (or the chat) always clears a stuck state.
+        expression = JuniorExpression.Idle
+        islandText = "JUNIOR OS"
+        islandExpanded = false
+        busy = false
     }
 
     BackHandler(enabled = pagerState.currentPage != 1 || shadeOpen) {
@@ -337,6 +341,84 @@ private fun JuniorLauncherScreen(
         islandText = "JUNIOR OS"
         islandExpanded = false
         busy = false
+    }
+
+    // In-place listening: the robot/mic hears here on the home screen.
+    // The full voice-call screen is only a fallback when this phone has
+    // no speech recognizer at all.
+    var recognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
+    DisposableEffect(Unit) {
+        onDispose {
+            runCatching { recognizer?.destroy() }
+            recognizer = null
+        }
+    }
+
+    fun startListeningNow() {
+        if (!SpeechRecognizer.isRecognitionAvailable(context)) {
+            Toast.makeText(context, "No speech recognizer on this phone", Toast.LENGTH_SHORT).show()
+            openMainAgent(context, voiceCall = true)
+            return
+        }
+        expression = JuniorExpression.Listening
+        pulseIsland("Listening...")
+        val rec = recognizer ?: SpeechRecognizer.createSpeechRecognizer(context).also { recognizer = it }
+        rec.setRecognitionListener(object : RecognitionListener {
+            override fun onReadyForSpeech(params: Bundle?) = Unit
+            override fun onBeginningOfSpeech() = Unit
+            override fun onRmsChanged(rmsdB: Float) = Unit
+            override fun onBufferReceived(buffer: ByteArray?) = Unit
+            override fun onEndOfSpeech() = Unit
+            override fun onError(error: Int) {
+                resetJunior()
+                Toast.makeText(context, "Listening failed — try again", Toast.LENGTH_SHORT).show()
+            }
+            override fun onPartialResults(partialResults: Bundle?) {
+                val text = partialResults
+                    ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                    ?.firstOrNull().orEmpty()
+                if (text.isNotBlank()) pulseIsland(text.take(30))
+            }
+            override fun onResults(results: Bundle?) {
+                val transcript = results
+                    ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                    ?.firstOrNull()?.trim().orEmpty()
+                if (transcript.isNotEmpty()) {
+                    pulseIsland("You said: " + transcript.take(24))
+                    submit(transcript)
+                } else {
+                    resetJunior()
+                }
+            }
+            override fun onEvent(eventType: Int, params: Bundle?) = Unit
+        })
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag())
+            .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+        runCatching { rec.startListening(intent) }.onFailure {
+            resetJunior()
+            Toast.makeText(context, "Couldn't start listening", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val listenPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            startListeningNow()
+        } else {
+            resetJunior()
+            Toast.makeText(context, "Microphone permission needed for voice", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun startListening() {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            startListeningNow()
+        } else {
+            listenPermission.launch(Manifest.permission.RECORD_AUDIO)
+        }
     }
 
     fun submit(rawOverride: String? = null) {
@@ -368,17 +450,8 @@ private fun JuniorLauncherScreen(
                 }
             }
             is LauncherPlan.OpenShade -> shadeOpen = true
-            is LauncherPlan.OpenVoice -> {
-                busy = true
-                expression = JuniorExpression.Listening
-                pulseIsland("Listening...")
-                scope.launch {
-                    delay(650)
-                    openMainAgent(context, voiceCall = true)
-                }
-            }
+            is LauncherPlan.OpenVoice -> startListening()
             is LauncherPlan.OpenDraft -> {
-                busy = true
                 expression = JuniorExpression.Thinking
                 pulseIsland("Thinking...")
                 scope.launch {
@@ -477,6 +550,7 @@ private fun JuniorLauncherScreen(
                         onToggleTheme = { onSetDark(!dark) },
                         onOpenModels = { openMainAgent(context, openModels = true) },
                         onOpenAgent = { openMainAgent(context) },
+                        onOpenSettings = { openMainAgent(context, openLauncherSettings = true) },
                         onCleanCache = {
                             scope.launch {
                                 withContext(Dispatchers.IO) {
@@ -495,37 +569,26 @@ private fun JuniorLauncherScreen(
                     1 -> HomePanel(
                         now = now,
                         expression = expression,
+                        animationsActive = pagerState.currentPage == 1,
                         command = command,
                         onCommandChange = { command = it },
                         onSubmit = { submit() },
-                        onMic = { submit("voice") },
-                        onWake = {
-                            if (!busy) {
-                                busy = true
-                                expression = JuniorExpression.Listening
-                                pulseIsland("Listening...")
-                                scope.launch {
-                                    delay(650)
-                                    openMainAgent(context, voiceCall = true)
-                                }
-                            }
-                        },
+                        onMic = { startListening() },
+                        onWake = { startListening() },
                     )
                     else -> AppsPanel(
                         apps = apps,
                         overrides = iconOverrides,
                         onOpen = { app ->
-                            if (!busy) {
-                                busy = true
-                                expression = JuniorExpression.Clicking
-                                pulseIsland("Opening ${app.label}...")
-                                scope.launch {
-                                    delay(360)
-                                    openLauncherApp(context, app)
-                                    expression = JuniorExpression.Happy
-                                    delay(500)
-                                    busy = false
-                                }
+                            // App taps are never gated: a tap always opens the app now.
+                            expression = JuniorExpression.Clicking
+                            pulseIsland("Opening ${app.label}...")
+                            scope.launch {
+                                delay(180)
+                                openLauncherApp(context, app)
+                                expression = JuniorExpression.Happy
+                                delay(400)
+                                resetJunior()
                             }
                         },
                         onCustomize = { editingApp = it },
@@ -730,6 +793,7 @@ private fun HubPanel(
     onToggleTheme: () -> Unit,
     onOpenModels: () -> Unit,
     onOpenAgent: () -> Unit,
+    onOpenSettings: () -> Unit,
     onCleanCache: () -> Unit,
 ) {
     val c = MikaTheme.colors
@@ -774,8 +838,13 @@ private fun HubPanel(
                 Text("Ecosystem Hub", style = MikaType.Title, color = c.ink, fontSize = 20.sp)
                 Text("Live API quotas & controls", style = MikaType.Caption, color = c.ink3)
             }
-            IconButton(onClick = onToggleTheme, modifier = Modifier.size(42.dp)) {
-                Icon(if (dark) MikaIcons.Sun else MikaIcons.Moon, contentDescription = "Toggle theme", tint = c.ink2)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onToggleTheme, modifier = Modifier.size(42.dp)) {
+                    Icon(if (dark) MikaIcons.Sun else MikaIcons.Moon, contentDescription = "Toggle theme", tint = c.ink2)
+                }
+                IconButton(onClick = onOpenSettings, modifier = Modifier.size(42.dp)) {
+                    Icon(MikaIcons.Gear, contentDescription = "Launcher settings", tint = c.ink2)
+                }
             }
         }
 
@@ -919,6 +988,7 @@ private fun HomePanel(
     onSubmit: () -> Unit,
     onMic: () -> Unit,
     onWake: () -> Unit,
+    animationsActive: Boolean = true,
 ) {
     val c = MikaTheme.colors
     val locale = LocalContext.current.resources.configuration.locales.get(0) ?: Locale.getDefault()
@@ -942,9 +1012,9 @@ private fun HomePanel(
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            AmbientHalo(expression = expression)
+            AmbientHalo(expression = expression, animationsActive = animationsActive)
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                JuniorRobot(expression = expression, onClick = onWake)
+                JuniorRobot(expression = expression, onClick = onWake, animationsActive = animationsActive)
                 if (expression != JuniorExpression.Idle) {
                     Spacer(Modifier.height(14.dp))
                     Row(
@@ -1027,12 +1097,12 @@ private fun HomePanel(
 }
 
 @Composable
-private fun AmbientHalo(expression: JuniorExpression) {
+private fun AmbientHalo(expression: JuniorExpression, animationsActive: Boolean = true) {
     val c = MikaTheme.colors
     val transition = rememberInfiniteTransition(label = "halo")
     val rotation by transition.animateFloat(
         initialValue = 0f,
-        targetValue = 360f,
+        targetValue = if (animationsActive) 360f else 0f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = if (expression == JuniorExpression.Listening) 5200 else 16000, easing = LinearEasing),
             repeatMode = RepeatMode.Restart,
@@ -1041,7 +1111,7 @@ private fun AmbientHalo(expression: JuniorExpression) {
     )
     val pulse by transition.animateFloat(
         initialValue = 0f,
-        targetValue = (2 * PI).toFloat(),
+        targetValue = if (animationsActive) (2 * PI).toFloat() else 0f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 2600, easing = LinearEasing),
             repeatMode = RepeatMode.Restart,
@@ -1072,13 +1142,13 @@ private fun AmbientHalo(expression: JuniorExpression) {
 }
 
 @Composable
-private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit) {
+private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit, animationsActive: Boolean = true) {
     val c = MikaTheme.colors
     val reduceMotion = MikaTheme.reduceMotion
     var blink by remember { mutableStateOf(false) }
     LaunchedEffect(expression) {
         while (true) {
-            if ((expression == JuniorExpression.Idle || expression == JuniorExpression.Listening) && !reduceMotion) {
+            if ((expression == JuniorExpression.Idle || expression == JuniorExpression.Listening) && !reduceMotion && animationsActive) {
                 blink = true
                 delay(140)
                 blink = false
@@ -1091,8 +1161,8 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit) {
     }
     val floatTransition = rememberInfiniteTransition(label = "junior-float")
     val floatOffset by floatTransition.animateFloat(
-        initialValue = -5f,
-        targetValue = 5f,
+        initialValue = if (animationsActive) -5f else 0f,
+        targetValue = if (animationsActive) 5f else 0f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = if (expression == JuniorExpression.Clicking) 340 else 1800, easing = LinearEasing),
             repeatMode = RepeatMode.Reverse,
@@ -1112,7 +1182,7 @@ private fun JuniorRobot(expression: JuniorExpression, onClick: () -> Unit) {
     )
     val waveTime by floatTransition.animateFloat(
         initialValue = 0f,
-        targetValue = (2 * PI).toFloat(),
+        targetValue = if (animationsActive) (2 * PI).toFloat() else 0f,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = 900, easing = LinearEasing),
             repeatMode = RepeatMode.Restart,
@@ -1474,6 +1544,13 @@ private fun AppsPanel(
 
 @Composable
 private fun LauncherIcon(app: LauncherApp, override: IconOverride?) {
+    val context = LocalContext.current
+    var bitmap by remember(app.packageName) { mutableStateOf(app.icon) }
+    LaunchedEffect(app.packageName) {
+        if (bitmap == null) {
+            bitmap = withContext(Dispatchers.IO) { LauncherIconCache.load(context, app.packageName) }
+        }
+    }
     val shape = iconShape(override?.shape ?: LauncherIconShape.Squircle)
     val glyph = override?.glyph?.trim().orEmpty()
     Box(
@@ -1508,8 +1585,8 @@ private fun LauncherIcon(app: LauncherApp, override: IconOverride?) {
                     maxLines = 1,
                 )
             }
-        } else if (app.icon != null) {
-            Image(bitmap = app.icon, contentDescription = null, modifier = Modifier.fillMaxSize())
+        } else if (bitmap != null) {
+            Image(bitmap = bitmap!!, contentDescription = null, modifier = Modifier.fillMaxSize())
         } else {
             Box(
                 Modifier
@@ -1827,8 +1904,8 @@ private fun loadLauncherApps(context: Context): List<LauncherApp> {
     val seen = mutableSetOf<String>()
     return resolves.mapNotNull { resolve ->
         val info = resolve.activityInfo ?: return@mapNotNull null
-        val key = info.packageName + "/" + info.name
-        if (!seen.add(key)) return@mapNotNull null
+        // One drawer entry per package; its icon is decoded lazily in LauncherIconCache.
+        if (!seen.add(info.packageName)) return@mapNotNull null
         val appInfo = info.applicationInfo
         val label = runCatching { resolve.loadLabel(pm).toString() }
             .getOrDefault(info.packageName)
@@ -1843,14 +1920,31 @@ private fun loadLauncherApps(context: Context): List<LauncherApp> {
             packageName = info.packageName,
             className = info.name,
             category = category,
-            icon = drawableToImageBitmap(runCatching { resolve.loadIcon(pm) }.getOrNull()),
+            icon = null,
         )
     }.sortedBy { it.label.lowercase(Locale.ROOT) }
 }
 
-private fun drawableToImageBitmap(drawable: android.graphics.drawable.Drawable?): ImageBitmap? {
+private object LauncherIconCache {
+    private val cache = mutableMapOf<String, ImageBitmap?>()
+
+    fun load(context: Context, packageName: String): ImageBitmap? {
+        synchronized(cache) {
+            if (cache.containsKey(packageName)) return cache[packageName]
+        }
+        val bitmap = runCatching {
+            drawableToImageBitmap(context.packageManager.getApplicationIcon(packageName))
+        }.getOrNull()
+        synchronized(cache) { cache[packageName] = bitmap }
+        return bitmap
+    }
+}
+
+private fun drawableToImageBitmap(
+    drawable: android.graphics.drawable.Drawable?,
+    size: Int = 96,
+): ImageBitmap? {
     if (drawable == null) return null
-    val size = 128
     val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     val canvas = AndroidCanvas(bitmap)
     drawable.setBounds(0, 0, size, size)
@@ -1904,12 +1998,14 @@ private fun openMainAgent(
     draftText: String? = null,
     voiceCall: Boolean = false,
     openModels: Boolean = false,
+    openLauncherSettings: Boolean = false,
 ) {
     val intent = Intent(context, MainActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     draftText?.let { intent.putExtra(MainActivity.EXTRA_DRAFT_TEXT, it) }
     if (voiceCall) intent.putExtra(MainActivity.EXTRA_OPEN_VOICE_CALL, true)
     if (openModels) intent.putExtra(MainActivity.EXTRA_OPEN_MODELS, true)
+    if (openLauncherSettings) intent.putExtra(MainActivity.EXTRA_OPEN_LAUNCHER_SETTINGS, true)
     runCatching { context.startActivity(intent) }
         .onFailure { Toast.makeText(context, "Couldn't open Junior", Toast.LENGTH_SHORT).show() }
 }

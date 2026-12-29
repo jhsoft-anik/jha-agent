@@ -17,8 +17,10 @@ val gitHash: String = runCatching {
 // 用户看不出更新是否真的装上。CI 传入 run number 后,versionCode 从 60 起递增,
 // versionName 也带上构建号(本地没有这个变量时仍是一个可用、更高的固定版本)。
 val buildNumber: Int = providers.environmentVariable("JHA_BUILD_NUMBER").orNull?.toIntOrNull()?.takeIf { it > 0 } ?: 0
-val jhaVersionCode: Int = 60 + buildNumber
-val jhaVersionName: String = if (buildNumber > 0) "0.6.0-build.$buildNumber" else "0.6.0"
+val jhaVersionCode: Int = providers.environmentVariable("JHA_VERSION_CODE").orNull?.toIntOrNull()?.takeIf { it > 0 }
+    ?: (60 + buildNumber)
+val jhaVersionName: String = providers.environmentVariable("JHA_VERSION_NAME").orNull?.takeIf { it.isNotBlank() }
+    ?: if (buildNumber > 0) "0.6.0-build.$buildNumber" else "0.6.0"
 
 android {
     // JHA's own Kotlin namespace. The package refactor (Phase B) moved every
@@ -162,6 +164,8 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.xz)
+    // BSDIFF40 delta patches for small in-app updates (bzip2 blocks).
+    implementation(libs.commonsCompress)
     implementation(libs.commonmark)
     implementation(libs.commonmark.ext.gfm.tables)
     implementation(libs.commonmark.ext.gfm.strikethrough)

@@ -52,15 +52,34 @@ internal object UpdateProbe {
             apiFailure = e
             null
         }
+        var latestFromApi: ReleaseInfo? = null
         if (api != null) {
-            try {
+            latestFromApi = try {
                 Releases.fromGitHub(api, deviceAbis)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
                 null
-            }?.let { return it }
+            }
         }
+        // CI 预发布(build-<n>)不在 /latest 里:再问一次列表接口,取两者里更新的那个。
+        val listUrl = (source + apiUrl).removeSuffix("/latest") + "?per_page=10"
+        val listText = try {
+            get(client, listUrl, userAgent, json = true)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        val fromList = listText?.let { text ->
+            runCatching { Releases.fromGitHubList(text, deviceAbis) }.getOrNull()
+        }
+        val best = when {
+            latestFromApi != null && fromList != null ->
+                if (AppVersion.compare(fromList.version, latestFromApi.version) > 0) fromList else latestFromApi
+            else -> latestFromApi ?: fromList
+        }
+        if (best != null) return best
         // 直连时 API 已经给了明确回应(比如限流 403):GitHub 是通的,这次就是没查到,不再多打一次网页。
         // 镜像的 403 通常只是「不代理 API」,还要试发布页。
         if (source.isEmpty() && apiFailure is HttpFailure) return null

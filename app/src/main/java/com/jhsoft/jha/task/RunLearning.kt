@@ -85,6 +85,7 @@ class RunLearning(
     private val switches: MemorySwitches,
     /** 记忆总开关关着时为 null。 */
     private val store: MemoryStore?,
+    private val graph: com.jhsoft.jha.core.learn.memory.MemoryGraphStore? = null,
     private val skills: PersonalSkills,
     private val catalog: GuideCatalog,
     private val extractor: MemoryExtractor?,
@@ -125,9 +126,9 @@ class RunLearning(
             val now = store.clock()
             changes += guarded(emptyList()) {
                 yieldToForeground()
-                extractor.extract(a.utterances, MemoryExtractor.related(a.utterances, store.items.value), store) { q ->
+                extractor.extract(a.utterances, MemoryExtractor.related(a.utterances, store.items.value), store, { q ->
                     MemorySource("user_said", q, a.conversationId, now, a.origin.name)
-                }
+                }, graph = graph)
             }
         }
 

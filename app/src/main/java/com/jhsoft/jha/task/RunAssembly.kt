@@ -120,6 +120,7 @@ internal class RunMemory(
     val speed: SpeedFlags,
     val switches: MemorySwitches,
     val memory: MemoryStore?,
+    val memoryGraph: com.jhsoft.jha.core.learn.memory.MemoryGraphStore?,
     val taskMemory: TaskMemoryStore?,
     val profileSnapshot: List<ProfileEntry>,
     val utterances: UserUtterances,

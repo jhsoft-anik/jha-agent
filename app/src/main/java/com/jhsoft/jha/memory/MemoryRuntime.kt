@@ -2,7 +2,9 @@ package com.jhsoft.jha.memory
 
 import android.content.Context
 import com.jhsoft.jha.chat.ConversationStore
+import com.jhsoft.jha.core.learn.memory.MemoryGraphStore
 import com.jhsoft.jha.core.learn.memory.MemoryItem
+import com.jhsoft.jha.core.learn.memory.MemoryRelation
 import com.jhsoft.jha.core.learn.memory.MemoryNote
 import com.jhsoft.jha.core.learn.memory.MemoryStore
 import com.jhsoft.jha.core.learn.memory.ProfileStore
@@ -49,6 +51,8 @@ class MemoryRuntime(context: Context) {
 
     private var file: EncryptedMemoryFile? = null
     private var store: MemoryStore? = null
+    private var graphFile: EncryptedMemoryGraphFile? = null
+    private var graph: MemoryGraphStore? = null
     private var skills: PersonalSkillFiles? = null
     private var settings: MemorySettings? = null
     private var profile: ProfileStore? = null
@@ -91,6 +95,21 @@ class MemoryRuntime(context: Context) {
             inferenceAllowed = { settings().switches.value.inferMemories },
         ).also { store = it }
 
+    @Synchronized fun graphFile(): EncryptedMemoryGraphFile =
+        graphFile ?: EncryptedMemoryGraphFile(app.filesDir, KeystoreKeyCipher(KEY_ALIAS), System::currentTimeMillis).also { graphFile = it }
+
+    @Synchronized fun graph(): MemoryGraphStore =
+        graph ?: MemoryGraphStore(
+            graphFile(), System::currentTimeMillis, { UUID.randomUUID().toString() },
+        ).also { graph = it }
+
+    /** Relation graph entries, for the memory page; background-loaded like [items]. */
+    fun relations(): StateFlow<List<MemoryRelation>> {
+        val out = MutableStateFlow<List<MemoryRelation>>(emptyList())
+        scope.launch(Dispatchers.IO) { runCatching { graph() }.getOrNull()?.items?.collect { out.value = it } }
+        return out.asStateFlow()
+    }
+
     @Synchronized fun skills(): PersonalSkillFiles =
         skills ?: PersonalSkillFiles(app.filesDir).also { skills = it }
 
@@ -116,6 +135,8 @@ class MemoryRuntime(context: Context) {
     @Synchronized fun wipeAll() {
         store().clearAll()
         file().wipe()
+        graph().clearAll()
+        graphFile().wipe()
         taskMemory().clearAll()
         taskMemoryFile().wipe()
         runCatching { KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(KEY_ALIAS) }

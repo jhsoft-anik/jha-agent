@@ -58,9 +58,29 @@ internal suspend fun AgentLoop.prepareOpening(raw: String, rawPrior: List<Turn>)
     usedMemory = emptyList()
     // 上次没读出记忆文件(密钥库一时不可用)就再读一次;还读不出就这次不带记忆
     // 产品路径用 Auto:记忆总量装得下就全量注入(不漏检索),装不下才退回检索
-    val block = memory?.takeIf { it.reloadIfNeeded() }?.let {
-        MemoryContext.build(it.items.value, PageValues.plain(task), priorTurns.lastOrNull()?.userText?.let(PageValues::plain), tools.legacy::rewrite,
-            mode = MemoryContext.Mode.Auto, contextTokens = model.capabilities.contextTokens)
+    val graphQuery = listOfNotNull(
+        PageValues.plain(task),
+        priorTurns.lastOrNull()?.userText?.let(PageValues::plain),
+    ).joinToString("\n")
+    val graphRelations = memoryGraph?.takeIf { it.reloadIfNeeded() }?.related(graphQuery) ?: emptyList()
+    val memStore = memory?.takeIf { it.reloadIfNeeded() }
+    val block = when {
+        memStore != null -> MemoryContext.build(
+            memStore.items.value, PageValues.plain(task),
+            priorTurns.lastOrNull()?.userText?.let(PageValues::plain), tools.legacy::rewrite,
+            mode = MemoryContext.Mode.Auto, contextTokens = model.capabilities.contextTokens,
+            relations = graphRelations,
+        )
+        graphRelations.isNotEmpty() -> MemoryContext.build(
+            emptyList(), PageValues.plain(task),
+            priorTurns.lastOrNull()?.userText?.let(PageValues::plain), tools.legacy::rewrite,
+            mode = MemoryContext.Mode.Auto, contextTokens = model.capabilities.contextTokens,
+            relations = graphRelations,
+        )
+        else -> null
+    }
+    if (block?.message != null && graphRelations.isNotEmpty()) {
+        memoryGraph?.markUsed(graphRelations.map { it.id })
     }
     if (block?.message != null) {
         usedMemory = block.usedIds

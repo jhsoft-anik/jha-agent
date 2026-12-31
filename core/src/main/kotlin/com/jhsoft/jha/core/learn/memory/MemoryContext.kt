@@ -36,6 +36,9 @@ object MemoryContext {
     enum class Mode { Relevant, Full, Auto }
 
     private const val FACTS_HEADER = "Memories about the user (things the user told you; may be out of date; when they conflict with what the user says now, follow what they say now):"
+    private const val RELATIONS_HEADER = "Known relationships about the user (may be out of date; when they conflict with what the user says now, follow what they say now):"
+    const val MAX_RELATIONS = 6
+    private const val FULL_MAX_RELATIONS = 20
     const val INFERRED = "inferred"
     private const val INFERRED_MARK = " (your own earlier inference, saved at the user's request; the user did not say this)"
     private const val PROCEDURES_HEADER = "Ways of doing things the user approved (when they conflict with what the user says now, follow what they say now):"
@@ -52,13 +55,15 @@ object MemoryContext {
         mode: Mode = Mode.Relevant,
         /** 主模型上下文窗口(token);决定全量注入的上限,见 [fullBudget]。 */
         contextTokens: Int? = null,
+        /** 关系图里与这次任务相关的关系(已检索好);全量模式下给全部时也走这里截断。 */
+        relations: List<MemoryRelation> = emptyList(),
     ): MemoryBlock {
         val fullMax = fullBudget(contextTokens)
         val active = items.filter { it.status == MemoryStatus.active }
-        if (active.isEmpty()) return MemoryBlock(null, emptyList())
-        if (mode == Mode.Full) full(active, rewrite, fullMax)?.let { return it }
+        if (active.isEmpty() && relations.isEmpty()) return MemoryBlock(null, emptyList())
+        if (mode == Mode.Full) full(active, rewrite, fullMax, relations)?.let { return it }
         // Auto:装得下就一条不落全给;装不下(记忆已经很多)退回检索,不硬塞几万字进上下文
-        if (mode == Mode.Auto) fullIfFits(active, rewrite, fullMax)?.let { return it }
+        if (mode == Mode.Auto) fullIfFits(active, rewrite, fullMax, relations)?.let { return it }
 
         val query = listOfNotNull(goal, lastUserTurn).joinToString("\n")
         val ranked = MemoryIndex(active).search(query, limit = active.size)
@@ -86,10 +91,15 @@ object MemoryContext {
 
         // 保留优先级从高到低:置顶(按分数)在前,相关(按分数)在后;超长从末尾去掉
         val keep = (pinned + relevant).toMutableList()
+        val rels = relations.take(MAX_RELATIONS)
         while (keep.isNotEmpty()) {
-            val (message, ids) = render(keep, rewrite)
+            val (message, ids) = render(keep, rewrite, rels)
             if (TokenEstimate.of(message) <= MAX_TOKENS) return MemoryBlock(message, ids)
             keep.removeAt(keep.lastIndex)
+        }
+        if (rels.isNotEmpty()) {
+            val (message, ids) = render(emptyList(), rewrite, rels)
+            if (TokenEstimate.of(message) <= MAX_TOKENS) return MemoryBlock(message, ids)
         }
         return MemoryBlock(null, emptyList())
     }
@@ -98,14 +108,20 @@ object MemoryContext {
      * 全量:置顶的在前,其余按更新时间倒序;做法最多 [MAX_PROCEDURES] 条。
      * 超 [FULL_MAX_TOKENS] 时先丢最旧的普通条目,再丢做法;全丢光了还超就返回 null(交给检索)。
      */
-    private fun full(active: List<MemoryItem>, rewrite: (String) -> String, max: Int): MemoryBlock? {
+    private fun full(
+        active: List<MemoryItem>, rewrite: (String) -> String, max: Int,
+        relations: List<MemoryRelation> = emptyList(),
+    ): MemoryBlock? {
         val (allFacts, allProcedures) = ordered(active)
         val facts = allFacts.toMutableList()
         val procedures = allProcedures.toMutableList()
-        while (facts.isNotEmpty() || procedures.isNotEmpty()) {
-            val (message, ids) = render(facts + procedures, rewrite)
+        val rels = relations.take(FULL_MAX_RELATIONS).toMutableList()
+        while (facts.isNotEmpty() || procedures.isNotEmpty() || rels.isNotEmpty()) {
+            val (message, ids) = render(facts + procedures, rewrite, rels)
             if (TokenEstimate.of(message) <= max) return MemoryBlock(message, ids)
-            if (facts.isNotEmpty()) facts.removeAt(facts.lastIndex) else procedures.removeAt(procedures.lastIndex)
+            if (facts.isNotEmpty()) facts.removeAt(facts.lastIndex)
+            else if (procedures.isNotEmpty()) procedures.removeAt(procedures.lastIndex)
+            else rels.removeAt(rels.lastIndex)
         }
         return null
     }
@@ -114,9 +130,12 @@ object MemoryContext {
      * 装得下才全量;装不下返回 null,由调用方退回检索。
      * 做法也一条不落:按更新时间截前几条会丢掉和这次任务相关的那条(截断只在检索里按相关度做)。
      */
-    private fun fullIfFits(active: List<MemoryItem>, rewrite: (String) -> String, max: Int): MemoryBlock? {
+    private fun fullIfFits(
+        active: List<MemoryItem>, rewrite: (String) -> String, max: Int,
+        relations: List<MemoryRelation> = emptyList(),
+    ): MemoryBlock? {
         val (facts, procedures) = ordered(active, maxProcedures = Int.MAX_VALUE)
-        val (message, ids) = render(facts + procedures, rewrite)
+        val (message, ids) = render(facts + procedures, rewrite, relations.take(FULL_MAX_RELATIONS))
         return if (TokenEstimate.of(message) <= max) MemoryBlock(message, ids) else null
     }
 
@@ -126,15 +145,19 @@ object MemoryContext {
             sorted.filter { it.kind == MemoryKind.procedure }.take(maxProcedures)
     }
 
-    private fun render(items: List<MemoryItem>, rewrite: (String) -> String): Pair<String, List<String>> {
+    private fun render(
+        items: List<MemoryItem>, rewrite: (String) -> String,
+        relations: List<MemoryRelation> = emptyList(),
+    ): Pair<String, List<String>> {
         val (procedures, facts) = items.partition { it.kind == MemoryKind.procedure }
-        val sections = listOf(FACTS_HEADER to facts, PROCEDURES_HEADER to procedures).filter { it.second.isNotEmpty() }
+        val sections = mutableListOf<Pair<String, List<String>>>()
+        if (facts.isNotEmpty()) sections += FACTS_HEADER to facts.map {
+            it.content + if (it.source.type == INFERRED) INFERRED_MARK else ""
+        }
+        if (relations.isNotEmpty()) sections += RELATIONS_HEADER to relations.map { it.line() }
+        if (procedures.isNotEmpty()) sections += PROCEDURES_HEADER to procedures.map { rewrite(it.content) }
         val message = sections.joinToString("\n\n") { (header, list) ->
-            header + "\n" + list.withIndex().joinToString("\n") { (i, m) ->
-                "${i + 1}. ${if (m.kind == MemoryKind.procedure) rewrite(m.content) else m.content}" +
-                    // JHA 自己归纳出来的那几条不是用户说的:这一段的标题说的是「用户告诉你的」,逐条标出来
-                    if (m.source.type == INFERRED) INFERRED_MARK else ""
-            }
+            header + "\n" + list.withIndex().joinToString("\n") { (i, text) -> "${i + 1}. $text" }
         }
         return message to (facts + procedures).map { it.id }
     }

@@ -44,18 +44,38 @@ data class MemoryNote(val kind: NoteKind, val memoryId: String, val undoToken: S
  * 模型给的每一条都由代码再校验一遍;模型出错或回复不合格时什么也不做,不影响任务结局。
  */
 class MemoryExtractor(private val model: ChatModel) {
-    suspend fun extract(utterances: List<String>, related: List<MemoryItem>, store: MemoryStore, source: (String) -> MemorySource): List<Change> {
+    suspend fun extract(
+        utterances: List<String>, related: List<MemoryItem>, store: MemoryStore,
+        source: (String) -> MemorySource,
+        graph: MemoryGraphStore? = null,
+    ): List<Change> {
         if (utterances.none { it.isNotBlank() }) return emptyList()
         val labels = related.take(MAX_RELATED).mapIndexed { i, m -> "#${i + 1}" to m }.toMap()
+        var rawText: String? = null
         val ops = try {
-            ModelJson.completeParsed(model, PROMPT, listOf(Message(Role.User, listOf(Part.Text(request(utterances, labels))), Author.JHA)), ::parse)
+            ModelJson.completeParsed(
+                model, PROMPT,
+                listOf(Message(Role.User, listOf(Part.Text(request(utterances, labels))), Author.JHA)),
+            ) { text ->
+                rawText = text
+                parse(text)
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             null
         } ?: return emptyList()
         val said = UserUtterances().apply { utterances.forEach(::add) }
-        return ops.take(MAX_OPS).mapNotNull { apply(it, labels, said, store, source) }
+        val changes = ops.take(MAX_OPS).mapNotNull { apply(it, labels, said, store, source) }.toMutableList()
+        if (graph != null) {
+            val text = rawText
+            if (text != null) {
+                parseRelations(text).take(MAX_RELATIONS).forEach { rel ->
+                    applyRelation(rel, utterances, graph, source)
+                }
+            }
+        }
+        return changes
     }
 
     private fun apply(o: JsonObject, labels: Map<String, MemoryItem>, said: UserUtterances, store: MemoryStore, source: (String) -> MemorySource): Change? {
@@ -86,6 +106,22 @@ class MemoryExtractor(private val model: ChatModel) {
         }
     }
 
+    private fun applyRelation(
+        rel: JsonObject, utterances: List<String>, graph: MemoryGraphStore,
+        source: (String) -> MemorySource,
+    ) {
+        fun str(k: String) = (rel[k] as? JsonPrimitive)?.takeIf { it.isString }?.contentOrNull?.trim()
+        val subject = str("subject") ?: return
+        val predicate = str("predicate") ?: return
+        val target = str("target") ?: str("object") ?: return
+        if (subject.isEmpty() || predicate.isEmpty() || target.isEmpty()) return
+        val quote = str("quote")?.takeIf { q -> utterances.any { it.contains(q) } } ?: return
+        // At least one end of the relation must be something the user actually said.
+        val spoken = utterances.joinToString("\n").lowercase()
+        if (subject.lowercase() !in spoken && target.lowercase() !in spoken) return
+        graph.upsert(subject, predicate, target, source(quote)).getOrNull()
+    }
+
     private fun request(utterances: List<String>, labels: Map<String, MemoryItem>) = buildString {
         appendLine("用户本次说的话:")
         utterances.filter { it.isNotBlank() }.forEachIndexed { i, u -> appendLine("${i + 1}. $u") }
@@ -95,11 +131,19 @@ class MemoryExtractor(private val model: ChatModel) {
             appendLine("已有的相关记忆:")
             labels.forEach { (label, m) -> appendLine("$label [${m.kind.name}] ${m.content}") }
         }
+        appendLine()
+        append(
+            "另外在同一 JSON 对象里加 relations 数组(最多 ${MAX_RELATIONS} 条),只从用户原话里能直接读出的" +
+                "人与人、人与地点/组织/事物的稳定关系中抽,例如 " +
+                "{\"subject\":\"Rahim bhai\",\"predicate\":\"works at\",\"target\":\"City Bank\",\"quote\":\"原话片段\"};" +
+                "没有合适的就给空数组。subject/predicate/target 用用户说话所用的语言,quote 一字不改地抄原话。"
+        )
     }.trimEnd()
 
     companion object {
         const val MAX_OPS = 5
         const val MAX_RELATED = 10
+        const val MAX_RELATIONS = 3
         private val FORGET = Regex("忘|别记|删|不用记|forget", RegexOption.IGNORE_CASE)
         private val ONE_OFF = Regex("这次|这一次|今天先|this time", RegexOption.IGNORE_CASE)
 
@@ -126,6 +170,12 @@ class MemoryExtractor(private val model: ChatModel) {
         internal fun parse(text: String): List<JsonObject>? {
             val obj = ModelJson.firstObject(text) ?: return null
             return (obj.field("ops", "operations") as? JsonArray)?.mapNotNull { it as? JsonObject }
+        }
+
+        /** Same reply object's `relations` array, if present. */
+        internal fun parseRelations(text: String): List<JsonObject> {
+            val obj = ModelJson.firstObject(text) ?: return emptyList()
+            return (obj.field("relations") as? JsonArray)?.mapNotNull { it as? JsonObject } ?: emptyList()
         }
     }
 }

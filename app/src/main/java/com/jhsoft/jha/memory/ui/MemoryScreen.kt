@@ -95,6 +95,7 @@ internal fun rememberMemoryViewModel(runtime: MemoryRuntime): State<MemoryViewMo
                 appDrafts = runtime.appKnowledge(),
                 builtinSkillNames = bundled.items.map { it.name }.toSet(),
                 taskMemory = runtime.taskMemory(),
+                graph = runtime.graph(),
             )
         }
     }
@@ -206,6 +207,7 @@ fun MemoryScreen(
             SwitchRow(stringResource(R.string.memory_tasks), stringResource(R.string.memory_tasks_sub), ui.switches.rememberTasks) { on -> vm.setSwitches { it.copy(rememberTasks = on) } }
         }
         TaskMemoriesSection(vm)
+        RelationsSection(vm)
         if (webSitesCount != null || routes != null) {
             GroupLabel(stringResource(R.string.settings_saved_data))
             GroupCard {
@@ -262,6 +264,42 @@ private fun TaskMemoriesSection(vm: MemoryViewModel) {
         ActionSheet(
             t.goal,
             listOf(SheetAction(stringResource(R.string.confirm_delete), destructive = true) { vm.deleteTask(t.id); acting = null }),
+            onDismiss = { acting = null },
+        )
+    }
+}
+
+@Composable
+private fun RelationsSection(vm: MemoryViewModel) {
+    val relations by vm.relations.collectAsState()
+    if (relations.isEmpty()) return
+    var acting by remember { mutableStateOf<com.jhsoft.jha.core.learn.memory.MemoryRelation?>(null) }
+    GroupLabel("Known relationships")
+    GroupCard {
+        relations.forEachIndexed { i, rel ->
+            val subtitle = SimpleDateFormat("yyyy-MM-dd", uiLocale()).format(Date(rel.updatedAt))
+            ListRow(
+                null, rel.line(), subtitle,
+                first = i == 0,
+                onClick = { acting = rel },
+            ) {
+                if (rel.pinned) Icon(MikaIcons.Pin, null, Modifier.size(16.dp), tint = MikaTheme.colors.accent)
+            }
+        }
+    }
+    acting?.let { rel ->
+        ActionSheet(
+            rel.line(),
+            listOf(
+                SheetAction(if (rel.pinned) "Unpin" else "Pin") {
+                    vm.setRelationPinned(rel.id, !rel.pinned)
+                    acting = null
+                },
+                SheetAction(stringResource(R.string.confirm_delete), destructive = true) {
+                    vm.forgetRelation(rel.id)
+                    acting = null
+                },
+            ),
             onDismiss = { acting = null },
         )
     }

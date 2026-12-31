@@ -167,6 +167,8 @@ class AgentLoop(
     internal val recommendSkills: Boolean = true,
     /** 记忆;为 null(或总开关关)时不检索、不注入、不提供 memory_* 工具。 */
     internal val memory: MemoryStore? = null,
+    /** 关系图(人的关系网);为 null 时不注入关系段。 */
+    internal val memoryGraph: com.jhsoft.jha.core.learn.memory.MemoryGraphStore? = null,
     /** 运行时状态里的本地时间按这个时区写。 */
     internal val zone: ZoneId = ZoneId.systemDefault(),
     /** 模型调用遇到一时的故障(限流、5xx、网络)时的重试。 */

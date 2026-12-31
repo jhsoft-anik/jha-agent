@@ -140,6 +140,7 @@ internal suspend fun TaskRun.assembleAgent(a: RunAssembly, m: RunModels, ph: Run
         } else null,
         skills = catalog,
         memory = memory,
+        memoryGraph = mem.memoryGraph,
         interaction = service.interaction(conversationId, channelPeer),
         profileSnapshot = profileSnapshot,
         streamReplies = true,

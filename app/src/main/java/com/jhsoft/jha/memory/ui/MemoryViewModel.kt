@@ -96,12 +96,21 @@ class MemoryViewModel(
     private val onSkillRetired: (PersonalSkill) -> Unit = {},
     /** 跨会话任务摘要;开关关着或没给时为 null。 */
     private val taskMemory: TaskMemoryStore? = null,
+    /** 关系图;没给时恒为空列表。 */
+    private val graph: com.jhsoft.jha.core.learn.memory.MemoryGraphStore? = null,
 ) {
     private val local = MutableStateFlow(MemoryUi())
     private val skillsVersion = MutableStateFlow(0)
 
     /** 跨会话任务摘要(新的在前);开关关着时恒为空。 */
     val tasks: StateFlow<List<TaskMemory>> = taskMemory?.items ?: MutableStateFlow(emptyList())
+
+    /** 关系图条目(新的在前);没接图时恒为空。 */
+    val relations: StateFlow<List<com.jhsoft.jha.core.learn.memory.MemoryRelation>> =
+        graph?.items ?: MutableStateFlow(emptyList())
+
+    fun forgetRelation(id: String) { graph?.forget(id) }
+    fun setRelationPinned(id: String, pinned: Boolean) { graph?.setPinned(id, pinned) }
 
     val ui: StateFlow<MemoryUi> = combine(local, store.items, settings.switches, brokenNotice, skillsVersion) { l, items, sw, broken, _ ->
         val all = filtered(items, l.query)

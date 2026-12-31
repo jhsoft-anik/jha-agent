@@ -139,7 +139,7 @@ internal class RunTeardown(
         val k = kit() ?: return
         val runId = state._runId.value
         val learning = RunLearning(
-            k.switches, k.memory, memoryRuntime.skills(), k.catalog,
+            k.switches, k.memory, graph = memoryRuntime.graph(), memoryRuntime.skills(), k.catalog,
             extractor = k.memory?.let { MemoryExtractor(k.light ?: k.model) },
             drafter = SkillDrafter(k.model),
             appDrafter = AppKnowledgeDrafter(k.light ?: k.model),

@@ -17,6 +17,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Bundle
+import android.provider.ContactsContract
 import android.provider.Settings
 import android.service.notification.StatusBarNotification
 import android.speech.RecognitionListener
@@ -78,6 +79,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items as lazyItems
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.horizontalScroll
@@ -118,6 +120,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -455,6 +458,18 @@ private fun JuniorLauncherScreen(
     val folders by produceState(initialValue = emptyMap<String, List<String>>(), foldersVersion) {
         value = withContext(Dispatchers.IO) { loadFolders(context) }
     }
+    val folderColors by produceState(initialValue = emptyMap<String, Color>(), foldersVersion) {
+        value = withContext(Dispatchers.IO) { loadFolderColors(context) }
+    }
+    var manageFolder by remember { mutableStateOf<String?>(null) }
+    var pinnedPkgs by remember { mutableStateOf(loadPinned(context)) }
+    var hiddenPkgs by remember { mutableStateOf(loadHidden(context)) }
+    var startPanel by remember {
+        mutableStateOf(launcherPrefs(context).getString("start_panel", "auto") ?: "auto")
+    }
+    var robotAnimOn by remember {
+        mutableStateOf(launcherPrefs(context).getBoolean("robot_animation", true))
+    }
     var recentPkgs by remember { mutableStateOf(loadRecents(context)) }
     var resumeTick by remember { mutableIntStateOf(0) }
     var activityResumed by remember { mutableStateOf(true) }
@@ -517,6 +532,19 @@ private fun JuniorLauncherScreen(
         if (homeSignal > 0) shadeOpen = false
     }
 
+    var startPanelApplied by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!startPanelApplied) {
+            startPanelApplied = true
+            val target = when (startPanel) {
+                "hub" -> 0
+                "apps" -> 2
+                else -> 1
+            }
+            if (target != pagerState.currentPage) pagerState.scrollToPage(target)
+        }
+    }
+
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
         activityResumed = false
     }
@@ -528,6 +556,10 @@ private fun JuniorLauncherScreen(
         swipeUpAction = launcherPrefs(context).getString("gesture_swipe_up", "drawer") ?: "drawer"
         doubleTapAction = launcherPrefs(context).getString("double_tap", "none") ?: "none"
         navStyle = launcherPrefs(context).getString("nav_style", "auto") ?: "auto"
+        startPanel = launcherPrefs(context).getString("start_panel", "auto") ?: "auto"
+        robotAnimOn = launcherPrefs(context).getBoolean("robot_animation", true)
+        pinnedPkgs = loadPinned(context)
+        hiddenPkgs = loadHidden(context)
         expression = JuniorExpression.Idle
         islandText = "JUNIOR OS"
         islandExpanded = false
@@ -983,7 +1015,10 @@ private fun JuniorLauncherScreen(
                     1 -> HomePanel(
                         now = now,
                         expression = expression,
-                        animationsActive = pagerState.currentPage == 1 && activityResumed,
+                        animationsActive = pagerState.currentPage == 1 && activityResumed && robotAnimOn,
+                        dockApps = pinnedPkgs.mapNotNull { pkg -> apps.firstOrNull { it.packageName == pkg } },
+                        dockOverrides = iconOverrides,
+                        onOpenDockApp = { app -> openAppNow(app) },
                         notifCount = notifCounts.values.sum(),
                         notifLatestApp = latestNotifApp,
                         onNotifTap = { shadeOpen = true },
@@ -1020,6 +1055,9 @@ private fun JuniorLauncherScreen(
                         recents = recentPkgs.mapNotNull { pkg -> apps.firstOrNull { it.packageName == pkg } },
                         notifCounts = notifCounts,
                         folders = folders,
+                        folderColors = folderColors,
+                        hiddenPkgs = hiddenPkgs,
+                        onFolderManage = { manageFolder = it },
                         onMenu = { menuApp = it },
                         onOpen = { app ->
                             // App taps are never gated: a tap always opens the app now.
@@ -1162,6 +1200,58 @@ private fun JuniorLauncherScreen(
                 onFolderNow = {
                     menuApp = null
                     folderForApp = app
+                },
+                pinned = app.packageName in pinnedPkgs,
+                hidden = app.packageName in hiddenPkgs,
+                onPinNow = {
+                    menuApp = null
+                    pinnedPkgs = toggleStringPref(context, "pinned_pkgs", app.packageName)
+                    expression = JuniorExpression.Happy
+                    pulseIsland(if (app.packageName in pinnedPkgs) "Pinned to Home" else "Unpinned")
+                    scope.launch {
+                        delay(800)
+                        resetJunior()
+                    }
+                },
+                onHideNow = {
+                    menuApp = null
+                    hiddenPkgs = toggleStringPref(context, "hidden_pkgs", app.packageName)
+                    expression = JuniorExpression.Happy
+                    pulseIsland(if (app.packageName in hiddenPkgs) "App hidden" else "App visible")
+                    scope.launch {
+                        delay(800)
+                        resetJunior()
+                    }
+                },
+            )
+        }
+
+        manageFolder?.let { folderName ->
+            val members = folders[folderName].orEmpty()
+                .mapNotNull { pkg -> apps.firstOrNull { it.packageName == pkg } }
+            FolderManageDialog(
+                folderName = folderName,
+                members = members,
+                overrides = iconOverrides,
+                color = folderColors[folderName],
+                onDismiss = { manageFolder = null },
+                onRename = { newName ->
+                    renameFolder(context, folderName, newName)
+                    foldersVersion++
+                    manageFolder = newName
+                },
+                onDelete = {
+                    deleteFolder(context, folderName)
+                    foldersVersion++
+                    manageFolder = null
+                },
+                onRemoveApp = { member ->
+                    removeFromFolder(context, folderName, member.packageName)
+                    foldersVersion++
+                },
+                onColor = { picked ->
+                    setFolderColor(context, folderName, picked)
+                    foldersVersion++
                 },
             )
         }
@@ -1467,6 +1557,9 @@ private fun HomePanel(
     notifLatestApp: String = "",
     onNotifTap: () -> Unit = {},
     animationsActive: Boolean = true,
+    dockApps: List<LauncherApp> = emptyList(),
+    dockOverrides: Map<String, IconOverride> = emptyMap(),
+    onOpenDockApp: (LauncherApp) -> Unit = {},
 ) {
     val c = MikaTheme.colors
     val locale = LocalContext.current.resources.configuration.locales.get(0) ?: Locale.getDefault()
@@ -1585,6 +1678,49 @@ private fun HomePanel(
             }
         }
 
+        if (dockApps.isNotEmpty()) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(22.dp),
+                    color = c.glass,
+                    border = BorderStroke(1.dp, c.glassEdge),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        dockApps.take(4).forEach { app ->
+                            val override = dockOverrides[app.packageName]
+                            val label = override?.label?.takeIf { it.isNotBlank() } ?: app.label
+                            Column(
+                                Modifier
+                                    .clickable { onOpenDockApp(app) }
+                                    .semantics { contentDescription = label },
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                LauncherIcon(app = app, override = override, size = 46.dp)
+                                Spacer(Modifier.height(3.dp))
+                                Text(
+                                    label,
+                                    color = c.ink2,
+                                    fontSize = 10.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+        }
     }
 }
 
@@ -1895,6 +2031,9 @@ private fun AppsPanel(
     recents: List<LauncherApp> = emptyList(),
     notifCounts: Map<String, Int> = emptyMap(),
     folders: Map<String, List<String>> = emptyMap(),
+    folderColors: Map<String, Color> = emptyMap(),
+    hiddenPkgs: Set<String> = emptySet(),
+    onFolderManage: (String) -> Unit = {},
     onOpen: (LauncherApp) -> Unit,
     onCustomize: (LauncherApp) -> Unit,
     onMenu: (LauncherApp) -> Unit = {},
@@ -1904,7 +2043,34 @@ private fun AppsPanel(
     var category by remember { mutableStateOf<String>("All") }
     val categories = listOf("All", "Social", "AI & Dev", "Media", "System")
     var selectedFolder by remember { mutableStateOf<String?>(null) }
-    val filtered = remember(apps, overrides, query, category, selectedFolder, folders) {
+    var showHidden by remember { mutableStateOf(false) }
+    val drawerContext = LocalContext.current
+    var sortMode by remember {
+        mutableStateOf(launcherPrefs(drawerContext).getString("drawer_sort", "name") ?: "name")
+    }
+    val listState = rememberLazyListState()
+    val drawerScope = rememberCoroutineScope()
+    var contactsTick by remember { mutableIntStateOf(0) }
+    val contactsPermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { contactsTick++ }
+    val hasContactsPerm = ContextCompat.checkSelfPermission(
+        drawerContext, Manifest.permission.READ_CONTACTS,
+    ) == PackageManager.PERMISSION_GRANTED
+    val contactHits by produceState(
+        initialValue = emptyList<ContactHit>(),
+        query, hasContactsPerm, contactsTick,
+    ) {
+        value = if (hasContactsPerm && query.trim().length >= 2) {
+            delay(250)
+            withContext(Dispatchers.IO) { loadContacts(drawerContext, query) }
+        } else {
+            emptyList()
+        }
+    }
+    val settingHits = remember(query) { searchSettingsHits(query) }
+    val filtered = remember(apps, overrides, query, category, selectedFolder, folders, hiddenPkgs, showHidden, sortMode, recents) {
+        val recentIndex = recents.mapIndexed { index, app -> app.packageName to index }.toMap()
         val q = query.trim().lowercase(Locale.ROOT)
         val folderPkgs = selectedFolder?.let { folders[it].orEmpty().toSet() }
         apps.filter { app ->
@@ -1917,12 +2083,47 @@ private fun AppsPanel(
                 else -> app.category == LauncherCategory.System
             }
             val folderMatches = folderPkgs == null || app.packageName in folderPkgs
-            folderMatches && categoryMatches &&
+            val hiddenMatches = showHidden || app.packageName !in hiddenPkgs
+            folderMatches && categoryMatches && hiddenMatches &&
                 (q.isEmpty() || label.lowercase(Locale.ROOT).contains(q) || app.packageName.contains(q))
+        }.let { list ->
+            when (sortMode) {
+                "recent" -> list.sortedWith(
+                    compareBy(
+                        { recentIndex[it.packageName] ?: Int.MAX_VALUE },
+                        { it.label.lowercase(Locale.ROOT) },
+                    ),
+                )
+                else -> list.sortedBy {
+                    (overrides[it.packageName]?.label?.takeIf { label -> label.isNotBlank() } ?: it.label)
+                        .lowercase(Locale.ROOT)
+                }
+            }
         }
     }
 
+    val scrubLetters = remember(filtered) {
+        filtered.mapNotNull { app ->
+            val label = overrides[app.packageName]?.label?.takeIf { it.isNotBlank() } ?: app.label
+            label.firstOrNull()?.uppercaseChar()?.takeIf { it in 'A'..'Z' }?.toString() ?: "#"
+        }.distinct().sorted()
+    }
+
+    fun scrollToLetter(letter: String) {
+        val index = filtered.indexOfFirst { app ->
+            val label = overrides[app.packageName]?.label?.takeIf { it.isNotBlank() } ?: app.label
+            (label.firstOrNull()?.uppercaseChar()?.takeIf { it in 'A'..'Z' }?.toString() ?: "#") == letter
+        }
+        if (index < 0) return
+        val target = 1 + index / 4
+        drawerScope.launch {
+            runCatching { listState.animateScrollToItem(target) }
+        }
+    }
+
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -2007,6 +2208,7 @@ private fun AppsPanel(
                     }
                     folders.keys.forEach { folderName ->
                         val selected = selectedFolder == folderName
+                        val folderColor = folderColors[folderName]
                         Text(
                             folderName,
                             color = if (selected) Color.White else c.ink2,
@@ -2014,12 +2216,119 @@ private fun AppsPanel(
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .clip(MikaShapes.Pill)
-                                .background(if (selected) c.accent else c.accentSoft)
+                                .background(
+                                    when {
+                                        selected -> c.accent
+                                        folderColor != null -> folderColor.copy(alpha = 0.28f)
+                                        else -> c.accentSoft
+                                    },
+                                )
                                 .border(1.dp, if (selected) Color.Transparent else c.glassEdge, MikaShapes.Pill)
-                                .clickable { selectedFolder = if (selected) null else folderName }
+                                .combinedClickable(
+                                    onClick = { selectedFolder = if (selected) null else folderName },
+                                    onLongClick = { onFolderManage(folderName) },
+                                )
                                 .padding(horizontal = 9.dp, vertical = 6.dp),
                             maxLines = 1,
                         )
+                    }
+                    Text(
+                        if (sortMode == "recent") "Sort: Recent" else "Sort: A–Z",
+                        color = c.ink2,
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier
+                            .clip(MikaShapes.Pill)
+                            .background(c.glass)
+                            .border(1.dp, c.glassEdge, MikaShapes.Pill)
+                            .clickable {
+                                sortMode = if (sortMode == "recent") "name" else "recent"
+                                launcherPrefs(drawerContext).edit()
+                                    .putString("drawer_sort", sortMode).apply()
+                            }
+                            .padding(horizontal = 9.dp, vertical = 6.dp),
+                        maxLines = 1,
+                    )
+                    if (hiddenPkgs.isNotEmpty()) {
+                        Text(
+                            "Hidden (${hiddenPkgs.size})",
+                            color = if (showHidden) Color.White else c.ink2,
+                            fontSize = 10.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(MikaShapes.Pill)
+                                .background(if (showHidden) c.accent else c.glass)
+                                .border(1.dp, if (showHidden) Color.Transparent else c.glassEdge, MikaShapes.Pill)
+                                .clickable { showHidden = !showHidden }
+                                .padding(horizontal = 9.dp, vertical = 6.dp),
+                            maxLines = 1,
+                        )
+                    }
+                }
+
+                if (query.isNotBlank()) {
+                    if (contactHits.isNotEmpty()) {
+                        Spacer(Modifier.height(10.dp))
+                        Text("Contacts", style = MikaType.Label, color = c.ink3)
+                        Spacer(Modifier.height(4.dp))
+                        contactHits.forEach { hit ->
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable {
+                                        openSettings(
+                                            drawerContext,
+                                            Intent(Intent.ACTION_DIAL, Uri.parse("tel:${hit.number}")),
+                                        )
+                                    }
+                                    .semantics { contentDescription = "Call ${hit.name}" }
+                                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(MikaIcons.Handset, contentDescription = null, tint = c.accent, modifier = Modifier.size(17.dp))
+                                Spacer(Modifier.width(10.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(hit.name, style = MikaType.Body, color = c.ink, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(hit.number, style = MikaType.Caption, color = c.ink3, fontSize = 11.sp, maxLines = 1)
+                                }
+                            }
+                        }
+                    } else if (!hasContactsPerm && query.trim().length >= 2) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Allow contacts to search people",
+                            color = c.accent,
+                            style = MikaType.Caption.copy(fontWeight = FontWeight.Bold),
+                            modifier = Modifier
+                                .clip(MikaShapes.Pill)
+                                .clickable { contactsPermission.launch(Manifest.permission.READ_CONTACTS) }
+                                .padding(horizontal = 10.dp, vertical = 7.dp),
+                        )
+                    }
+                    if (settingHits.isNotEmpty()) {
+                        Spacer(Modifier.height(10.dp))
+                        Text("Settings", style = MikaType.Label, color = c.ink3)
+                        Spacer(Modifier.height(4.dp))
+                        settingHits.forEach { hit ->
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable {
+                                        val intent = Intent(hit.action)
+                                        if (hit.data.isNotBlank()) intent.data = Uri.parse(hit.data)
+                                        openSettings(drawerContext, intent)
+                                    }
+                                    .semantics { contentDescription = hit.label }
+                                    .padding(horizontal = 8.dp, vertical = 7.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(MikaIcons.Gear, contentDescription = null, tint = c.accent, modifier = Modifier.size(17.dp))
+                                Spacer(Modifier.width(10.dp))
+                                Text(hit.label, style = MikaType.Body, color = c.ink, fontSize = 13.sp, maxLines = 1)
+                            }
+                        }
                     }
                 }
 
@@ -2100,6 +2409,49 @@ private fun AppsPanel(
                 }
             }
         }
+    }
+
+    if (scrubLetters.isNotEmpty() && query.isBlank()) {
+        Column(
+            Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 3.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(c.glass)
+                .border(1.dp, c.glassEdge, RoundedCornerShape(14.dp))
+                .pointerInput(scrubLetters) {
+                    detectVerticalDragGestures(
+                        onDragStart = { offset ->
+                            val fraction = (offset.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f)
+                            val index = (fraction * scrubLetters.size).toInt().coerceIn(0, scrubLetters.lastIndex)
+                            scrollToLetter(scrubLetters[index])
+                        },
+                        onDragCancel = {},
+                    ) { change, _ ->
+                        val fraction = (change.position.y / size.height.coerceAtLeast(1)).coerceIn(0f, 1f)
+                        val index = (fraction * scrubLetters.size).toInt().coerceIn(0, scrubLetters.lastIndex)
+                        scrollToLetter(scrubLetters[index])
+                        change.consume()
+                    }
+                }
+                .padding(horizontal = 5.dp, vertical = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            scrubLetters.forEach { letter ->
+                Text(
+                    letter,
+                    color = c.ink2,
+                    fontSize = 9.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { scrollToLetter(letter) }
+                        .padding(horizontal = 2.dp, vertical = 1.dp)
+                        .semantics { contentDescription = "Jump to $letter" },
+                )
+            }
+        }
+    }
     }
 }
 
@@ -2224,6 +2576,10 @@ private fun AppActionDialog(
     onOpenNow: () -> Unit,
     onCustomizeNow: () -> Unit,
     onFolderNow: () -> Unit = {},
+    pinned: Boolean = false,
+    hidden: Boolean = false,
+    onPinNow: () -> Unit = {},
+    onHideNow: () -> Unit = {},
 ) {
     val c = MikaTheme.colors
     val context = LocalContext.current
@@ -2247,6 +2603,8 @@ private fun AppActionDialog(
                 AppActionRow("Open", MikaIcons.Forward) { onOpenNow() }
                 AppActionRow("Icon Studio", MikaIcons.Spark) { onCustomizeNow() }
                 AppActionRow("Add to folder…", MikaIcons.Folder) { onFolderNow() }
+                AppActionRow(if (pinned) "Unpin from Home" else "Pin to Home", MikaIcons.Pin) { onPinNow() }
+                AppActionRow(if (hidden) "Unhide app" else "Hide app", MikaIcons.EyeOff) { onHideNow() }
                 AppActionRow("App info", MikaIcons.Info) {
                     openSettings(
                         context,
@@ -2326,6 +2684,135 @@ private fun FolderDialog(
                         }
                         .padding(vertical = 13.dp),
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FolderManageDialog(
+    folderName: String,
+    members: List<LauncherApp>,
+    overrides: Map<String, IconOverride>,
+    color: Color?,
+    onDismiss: () -> Unit,
+    onRename: (String) -> Unit,
+    onDelete: () -> Unit,
+    onRemoveApp: (LauncherApp) -> Unit,
+    onColor: (Color?) -> Unit,
+) {
+    val c = MikaTheme.colors
+    var name by remember(folderName) { mutableStateOf(folderName) }
+    val swatches = remember {
+        listOf(
+            Color(0xFF38BDF8), Color(0xFF34D399), Color(0xFFA78BFA),
+            Color(0xFFFB7185), Color(0xFFFBBF24), Color(0xFF64748B),
+        )
+    }
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(shape = RoundedCornerShape(24.dp), color = c.surface) {
+            Column(
+                Modifier
+                    .padding(18.dp)
+                    .heightIn(max = 520.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Folder · $folderName", style = MikaType.Title, color = c.ink)
+                    IconButton(onClick = onDismiss) {
+                        Icon(MikaIcons.Close, contentDescription = "Close", tint = c.ink3)
+                    }
+                }
+                StudioField(name, { name = it }, "Folder name")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Rename",
+                        color = if (name.trim().isNotEmpty() && name.trim() != folderName) Color.White else c.ink3,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(if (name.trim().isNotEmpty() && name.trim() != folderName) c.accent else c.fill)
+                            .clickable(enabled = name.trim().isNotEmpty() && name.trim() != folderName) {
+                                onRename(name.trim())
+                            }
+                            .padding(vertical = 11.dp),
+                    )
+                    Text(
+                        "Delete folder",
+                        color = Color(0xFFE5483D),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(c.badSoft)
+                            .clickable(onClick = onDelete)
+                            .padding(vertical = 11.dp),
+                    )
+                }
+                Text("Folder colour", style = MikaType.Label, color = c.ink2)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Box(
+                        Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(c.fill)
+                            .border(1.dp, c.glassEdge, CircleShape)
+                            .clickable { onColor(null) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(MikaIcons.Close, contentDescription = "No colour", tint = c.ink3, modifier = Modifier.size(14.dp))
+                    }
+                    swatches.forEach { swatch ->
+                        Box(
+                            Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(swatch)
+                                .border(
+                                    width = if (color == swatch) 2.dp else 0.dp,
+                                    color = if (color == swatch) c.ink else Color.Transparent,
+                                    shape = CircleShape,
+                                )
+                                .clickable { onColor(swatch) },
+                        )
+                    }
+                }
+                Text("Apps in folder (${members.size})", style = MikaType.Label, color = c.ink2)
+                if (members.isEmpty()) {
+                    Text("No apps yet — add some from an app's long-press menu.", style = MikaType.Caption, color = c.ink3)
+                } else {
+                    members.forEach { app ->
+                        val override = overrides[app.packageName]
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            LauncherIcon(app = app, override = override, size = 36.dp)
+                            Text(
+                                override?.label?.takeIf { it.isNotBlank() } ?: app.label,
+                                style = MikaType.Body,
+                                color = c.ink,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            IconButton(onClick = { onRemoveApp(app) }, modifier = Modifier.size(36.dp)) {
+                                Icon(MikaIcons.Close, contentDescription = "Remove from folder", tint = c.ink3)
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -2991,6 +3478,138 @@ private fun loadIconOverrides(context: Context): Map<String, IconOverride> {
 
 private fun launcherPrefs(context: Context) =
     context.getSharedPreferences("junior_launcher", Context.MODE_PRIVATE)
+
+private fun loadStringListPref(context: Context, key: String): List<String> {
+    val raw = launcherPrefs(context).getString(key, null) ?: return emptyList()
+    return runCatching {
+        val arr = JSONArray(raw)
+        List(arr.length()) { arr.optString(it) }.filter { it.isNotBlank() }
+    }.getOrDefault(emptyList())
+}
+
+private fun saveStringListPref(context: Context, key: String, values: List<String>) {
+    launcherPrefs(context).edit().putString(key, JSONArray(values).toString()).apply()
+}
+
+/** Toggles a package in a string-list pref; returns the new list. */
+private fun toggleStringPref(context: Context, key: String, packageName: String): List<String> {
+    val current = loadStringListPref(context, key)
+    val next = if (packageName in current) current - packageName else listOf(packageName) + current
+    saveStringListPref(context, key, next)
+    return next
+}
+
+private fun loadPinned(context: Context): List<String> =
+    loadStringListPref(context, "pinned_pkgs").take(4)
+
+private fun loadHidden(context: Context): Set<String> =
+    loadStringListPref(context, "hidden_pkgs").toSet()
+
+private fun loadFolderColors(context: Context): Map<String, Color> {
+    val raw = launcherPrefs(context).getString("folder_colors", null) ?: return emptyMap()
+    return runCatching {
+        val obj = JSONObject(raw)
+        buildMap {
+            obj.keys().forEach { name -> put(name, Color(obj.optLong(name))) }
+        }
+    }.getOrDefault(emptyMap())
+}
+
+private fun setFolderColor(context: Context, folderName: String, color: Color?) {
+    val colors = loadFolderColors(context).toMutableMap()
+    if (color == null) colors.remove(folderName) else colors[folderName] = color
+    val obj = JSONObject()
+    colors.forEach { (name, argb) -> obj.put(name, argb.value.toLong()) }
+    launcherPrefs(context).edit().putString("folder_colors", obj.toString()).apply()
+}
+
+private fun renameFolder(context: Context, oldName: String, newName: String) {
+    val folders = loadFolders(context).toMutableMap()
+    val members = folders.remove(oldName) ?: return
+    folders[newName] = members
+    val obj = JSONObject()
+    folders.forEach { (name, pkgs) -> obj.put(name, JSONArray(pkgs)) }
+    launcherPrefs(context).edit().putString("folders", obj.toString()).apply()
+    val colors = loadFolderColors(context).toMutableMap()
+    colors.remove(oldName)?.let { colors[newName] = it }
+    val colorObj = JSONObject()
+    colors.forEach { (name, argb) -> colorObj.put(name, argb.value.toLong()) }
+    launcherPrefs(context).edit().putString("folder_colors", colorObj.toString()).apply()
+}
+
+private fun deleteFolder(context: Context, folderName: String) {
+    val folders = loadFolders(context).toMutableMap()
+    folders.remove(folderName)
+    val obj = JSONObject()
+    folders.forEach { (name, pkgs) -> obj.put(name, JSONArray(pkgs)) }
+    launcherPrefs(context).edit().putString("folders", obj.toString()).apply()
+    setFolderColor(context, folderName, null)
+}
+
+private fun removeFromFolder(context: Context, folderName: String, packageName: String) {
+    val folders = loadFolders(context).toMutableMap()
+    val members = folders[folderName]?.filter { it != packageName } ?: return
+    if (members.isEmpty()) folders.remove(folderName) else folders[folderName] = members
+    val obj = JSONObject()
+    folders.forEach { (name, pkgs) -> obj.put(name, JSONArray(pkgs)) }
+    launcherPrefs(context).edit().putString("folders", obj.toString()).apply()
+}
+
+data class ContactHit(val name: String, val number: String)
+
+private fun loadContacts(context: Context, query: String): List<ContactHit> {
+    val q = query.trim()
+    if (q.length < 2) return emptyList()
+    val projection = arrayOf(
+        ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+        ContactsContract.CommonDataKinds.Phone.NUMBER,
+    )
+    val selection = "${ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME} LIKE ?"
+    val args = arrayOf("%$q%")
+    val sort = "${ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME} ASC"
+    return runCatching {
+        context.contentResolver.query(
+            ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+            projection, selection, args, sort,
+        )?.use { cursor ->
+            val nameIdx = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+            val numberIdx = cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER)
+            val seen = mutableSetOf<String>()
+            val out = mutableListOf<ContactHit>()
+            while (cursor.moveToNext() && out.size < 5) {
+                val name = cursor.getString(nameIdx).orEmpty()
+                val number = cursor.getString(numberIdx).orEmpty()
+                if (name.isNotBlank() && number.isNotBlank() && seen.add(name + number)) {
+                    out += ContactHit(name, number)
+                }
+            }
+            out
+        }.orEmpty()
+    }.getOrDefault(emptyList())
+}
+
+data class SettingHit(val label: String, val action: String, val data: String = "")
+
+private val SETTING_HITS = listOf(
+    SettingHit("Wi-Fi settings", Settings.ACTION_WIFI_SETTINGS),
+    SettingHit("Bluetooth settings", Settings.ACTION_BLUETOOTH_SETTINGS),
+    SettingHit("Display settings", Settings.ACTION_DISPLAY_SETTINGS),
+    SettingHit("Sound settings", Settings.ACTION_SOUND_SETTINGS),
+    SettingHit("Apps settings", Settings.ACTION_APPLICATION_SETTINGS),
+    SettingHit("Battery settings", Settings.ACTION_BATTERY_SAVER_SETTINGS),
+    SettingHit("Accessibility settings", Settings.ACTION_ACCESSIBILITY_SETTINGS),
+    SettingHit("Date and time", Settings.ACTION_DATE_SETTINGS),
+    SettingHit("Language settings", Settings.ACTION_LOCALE_SETTINGS),
+    SettingHit("Security settings", Settings.ACTION_SECURITY_SETTINGS),
+    SettingHit("Home app settings", Settings.ACTION_HOME_SETTINGS),
+    SettingHit("About phone", Settings.ACTION_DEVICE_INFO_SETTINGS),
+)
+
+private fun searchSettingsHits(query: String): List<SettingHit> {
+    val q = query.trim().lowercase(Locale.ROOT)
+    if (q.length < 2) return emptyList()
+    return SETTING_HITS.filter { it.label.lowercase(Locale.ROOT).contains(q) }.take(4)
+}
 
 private fun loadRecents(context: Context): List<String> {
     val raw = context.getSharedPreferences("junior_launcher", Context.MODE_PRIVATE)

@@ -107,6 +107,14 @@ android {
         getByName("debug") {
             if (jhaStoreFile != null) signingConfig = signingConfigs.getByName("jha")
         }
+        // R8/shrink stay off until keep rules exist: no proguard-rules.pro in the repo and
+        // the sherpa-onnx AAR ships an empty proguard.txt (its JNI entry points under
+        // com.k2fsa.sherpa.onnx.* must not be stripped/obfuscated). Add and on-device-test
+        // keeps for sherpa-onnx, serialization, protobuf and ML Kit before enabling either.
+        getByName("release") {
+            isMinifyEnabled = false
+            isShrinkResources = false
+        }
         // 看流畅度用的包:和发布版一样不可调试(调试包不做预先编译,界面慢好几倍,手感不作数),
         // 用本机调试签名,能直接覆盖调试包、保留数据;可被性能工具采样。./gradlew :app:assemblePerf
         create("perf") {

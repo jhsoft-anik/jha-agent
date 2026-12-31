@@ -59,6 +59,8 @@ import com.jhsoft.jha.settings.Problem
 import com.jhsoft.jha.settings.ProviderConnection
 import com.jhsoft.jha.settings.ProviderStore
 import com.jhsoft.jha.settings.SystemStatus
+import com.jhsoft.jha.settings.VoiceSettings
+import com.jhsoft.jha.settings.VoiceSettingsState
 import com.jhsoft.jha.settings.WebSearchConfig
 import com.jhsoft.jha.settings.WebSearchSettings
 import com.jhsoft.jha.settings.configFor
@@ -94,6 +96,7 @@ import com.jhsoft.jha.telegram.ui.TelegramEntryStatus
 import com.jhsoft.jha.telegram.ui.TelegramSettingsScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -707,6 +710,24 @@ internal fun SettingsContent(
                     .getString("nav_style", "auto") ?: "auto",
             )
         }
+        var startPanel by remember {
+            mutableStateOf(
+                launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                    .getString("start_panel", "auto") ?: "auto",
+            )
+        }
+        var robotAnimation by remember {
+            mutableStateOf(
+                launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                    .getBoolean("robot_animation", true),
+            )
+        }
+        // 「Hey Junior」唤醒词只在这里显示状态,开关归语音设置页(见 HotwordSection)。
+        val hotwordFlow = remember {
+            (launcherContext.applicationContext as? VoiceSettings.Owner)?.voiceSettings?.state
+                ?: MutableStateFlow(VoiceSettingsState())
+        }
+        val hotwordState by hotwordFlow.collectAsState()
         val launcherScope = rememberCoroutineScope()
         val exportLauncher = rememberLauncherForActivityResult(
             ActivityResultContracts.CreateDocument("application/json"),
@@ -737,6 +758,8 @@ internal fun SettingsContent(
                             )
                             swipeUpAction = prefs.getString("gesture_swipe_up", "drawer") ?: "drawer"
                             doubleTapAction = prefs.getString("double_tap", "none") ?: "none"
+                            startPanel = prefs.getString("start_panel", "auto") ?: "auto"
+                            robotAnimation = prefs.getBoolean("robot_animation", true)
                         }
                     }
                 }
@@ -851,6 +874,48 @@ internal fun SettingsContent(
                     }
                 },
             ) { RowChevron() }
+            ListRow(
+                MikaIcons.Menu, "Start panel",
+                subtitle = when (startPanel) {
+                    "hub" -> "Hub panel"
+                    "home" -> "Home panel"
+                    "apps" -> "Apps drawer"
+                    else -> "Auto"
+                },
+                onClick = {
+                    val options = listOf("auto", "hub", "home", "apps")
+                    val next = options[(options.indexOf(startPanel) + 1) % options.size]
+                    startPanel = next
+                    launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                        .edit().putString("start_panel", next).apply()
+                },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Play, "Robot animation",
+                subtitle = "Show Junior's animation on the Home screen",
+            ) {
+                MikaSwitch(
+                    robotAnimation,
+                    { on ->
+                        robotAnimation = on
+                        launcherContext.getSharedPreferences("junior_launcher", android.content.Context.MODE_PRIVATE)
+                            .edit().putBoolean("robot_animation", on).apply()
+                    },
+                    Modifier.testTag("junior-robot-animation"),
+                )
+            }
+            ListRow(
+                MikaIcons.Trash, "Reset custom icons",
+                subtitle = "Remove every custom app icon and restore the defaults",
+                onClick = {
+                    launcherContext.getSharedPreferences("junior_launcher_icons", android.content.Context.MODE_PRIVATE)
+                        .edit().clear().apply()
+                },
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Mic, "Hey Junior wake word",
+                subtitle = if (hotwordState.hotwordEnabled) "On — change it in Voice settings" else "Off — change it in Voice settings",
+            ) {}
         }
 
         GroupLabel(stringResource(R.string.settings_capabilities))

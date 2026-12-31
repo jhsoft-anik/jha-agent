@@ -11,7 +11,7 @@ import com.jhsoft.jha.settings.TaskTemplate
  * 点开胶囊后扇形里能放进固定四格的入口;[Saved] 是某一条常用任务、[MiniApp] 是某一个小应用(编号都在 [LaunchSlot.taskId])。
  * 只往后加:存下的写法按名字认,旧的写法照旧读得回。
  */
-enum class LaunchEntry { AskScreen, Talk, Type, Favorites, NewChat, VoiceCall, Teach, OpenMika, Saved, MiniApp;
+enum class LaunchEntry { AskScreen, Talk, Type, Favorites, NewChat, VoiceCall, Teach, OpenMika, Saved, MiniApp, Camera, PhoneCall;
     /** 这一格要带编号([LaunchSlot.taskId]):常用任务、小应用。 */
     val hasId: Boolean get() = this == Saved || this == MiniApp
 }
@@ -114,8 +114,14 @@ object CapsuleLauncher {
                 else -> ArcItem.Slot(slot, label(slot.entry))
             }
         }.filter { canTalk || it.slot.entry != LaunchEntry.Talk }
-        return listOfNotNull(status) + four + ArcItem.Hide
+        // 常驻快捷入口(Call/Camera/JHA):四格里已经有了就不重复放。
+        val extras = ALWAYS_ON.filter { entry -> four.none { it.slot.entry == entry } }
+            .map { ArcItem.Slot(LaunchSlot(it), label(it)) }
+        return listOfNotNull(status) + four + extras + ArcItem.Hide
     }
+
+    /** 固定四格之后常驻的三个快捷入口:手机电话(系统拨号)、相机、打开 JHA。 */
+    val ALWAYS_ON = listOf(LaunchEntry.PhoneCall, LaunchEntry.Camera, LaunchEntry.OpenMika)
 
     /**
      * 四格此刻实际是什么(和 [slots] 一样长):换进来的常用任务已经删了的那格,换成第一个还不在四格里的默认入口([DEFAULT]),
@@ -187,7 +193,7 @@ object CapsuleLauncher {
         if (task.fillIn && TaskTemplate.fields(task.prompt).isNotEmpty()) SavedAction.Fill else SavedAction.Send
 
     /** 能换进固定四格、又不在默认四个里的入口(常用任务另算,见 [candidates])。 */
-    private val EXTRA = listOf(LaunchEntry.NewChat, LaunchEntry.VoiceCall, LaunchEntry.Teach, LaunchEntry.OpenMika).map { LaunchSlot(it) }
+    private val EXTRA = listOf(LaunchEntry.NewChat, LaunchEntry.VoiceCall, LaunchEntry.Teach, LaunchEntry.OpenMika, LaunchEntry.Camera, LaunchEntry.PhoneCall).map { LaunchSlot(it) }
 
     /**
      * 设置里点了一格时能换成什么:新对话、语音通话、教 JHA、打开 JHA、每条常用任务([saved])、默认四个里此刻不在四格的。
@@ -233,5 +239,7 @@ object CapsuleLauncher {
         LaunchEntry.Saved -> tr(R.string.recommendations_title)
         // 小应用那格用它的名字,见 [items];名字还没读到时用这个
         LaunchEntry.MiniApp -> tr(R.string.miniapp_flag_title)
+        LaunchEntry.Camera -> tr(R.string.attach_camera)
+        LaunchEntry.PhoneCall -> tr(R.string.wechat_phone_only)
     }
 }

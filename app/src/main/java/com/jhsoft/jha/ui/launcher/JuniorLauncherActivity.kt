@@ -531,7 +531,7 @@ private fun JuniorLauncherScreen(
     }
 
     fun launchWidgetConfigure(
-        launcher: androidx.activity.result.ManagedActivityResultLauncher<Intent, androidx.activity.result.ActivityResult>,
+        launcher: androidx.activity.compose.ManagedActivityResultLauncher<Intent, androidx.activity.result.ActivityResult>,
         id: Int,
         provider: AppWidgetProviderInfo,
     ) {

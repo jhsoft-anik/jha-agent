@@ -219,7 +219,7 @@ internal fun CapsuleController.onArcItem(item: ArcItem) {
         null -> item is ArcItem.Status
         LaunchEntry.AskScreen, LaunchEntry.Type, LaunchEntry.NewChat, LaunchEntry.Favorites -> true
         LaunchEntry.Saved -> saved != null && CapsuleLauncher.savedAction(saved) == SavedAction.Fill
-        LaunchEntry.Talk, LaunchEntry.VoiceCall, LaunchEntry.Teach, LaunchEntry.OpenMika, LaunchEntry.MiniApp, LaunchEntry.Camera -> false
+        LaunchEntry.Talk, LaunchEntry.VoiceCall, LaunchEntry.Teach, LaunchEntry.OpenMika, LaunchEntry.MiniApp, LaunchEntry.Camera, LaunchEntry.PhoneCall -> false
     }
     // 先立起 launching:扇形一收起胶囊就要回来,这一下它得接着让开
     if (toCard) launching = true
@@ -245,6 +245,7 @@ internal fun CapsuleController.onArcItem(item: ArcItem) {
                 else scope.launch { launchTarget()?.let { pickSaved(task, it) } }
             }
             LaunchEntry.VoiceCall -> actions.voiceChat()
+            LaunchEntry.PhoneCall -> openPhoneDialer()
             LaunchEntry.Camera -> openCamera()
             LaunchEntry.Teach -> openTeach()
             LaunchEntry.OpenMika -> open(null)
@@ -282,6 +283,13 @@ internal fun CapsuleController.startAskScreenRegionCapture() {
             }
         }
     }
+}
+
+/** 手机自带拨号:扇形「电话」入口用(不是 JHA 应用内语音通话)。 */
+private fun CapsuleController.openPhoneDialer() {
+    val intent = Intent(Intent.ACTION_DIAL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
+        .onFailure { Log.w(TAG, "could not open phone dialer from capsule", it) }
 }
 
 /** 系统相机:扇形「相机」入口用;没有相机 App 时在胶囊上闪一句说明。 */

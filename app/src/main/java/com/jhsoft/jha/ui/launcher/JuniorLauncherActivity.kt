@@ -530,6 +530,24 @@ private fun JuniorLauncherScreen(
             .apply()
     }
 
+    fun launchWidgetConfigure(
+        launcher: androidx.activity.result.ManagedActivityResultLauncher<Intent, androidx.activity.result.ActivityResult>,
+        id: Int,
+        provider: AppWidgetProviderInfo,
+    ) {
+        val configure = provider.configure ?: run {
+            saveWidget(id, provider)
+            return
+        }
+        val intent = Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE)
+            .setComponent(configure)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+        runCatching { launcher.launch(intent) }
+            .onFailure {
+                saveWidget(id, provider)
+            }
+    }
+
     val configureLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
     ) { result ->
@@ -550,26 +568,12 @@ private fun JuniorLauncherScreen(
         val id = pendingWidgetId
         val provider = pendingWidgetProvider
         if (result.resultCode == Activity.RESULT_OK && id >= 0 && provider != null) {
-            launchWidgetConfigure(id, provider)
+            launchWidgetConfigure(configureLauncher, id, provider)
         } else if (id >= 0) {
             runCatching { widgetHost?.deleteAppWidgetId(id) }
             pendingWidgetId = -1
             pendingWidgetProvider = null
         }
-    }
-
-    fun launchWidgetConfigure(id: Int, provider: AppWidgetProviderInfo) {
-        val configure = provider.configure ?: run {
-            saveWidget(id, provider)
-            return
-        }
-        val intent = Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE)
-            .setComponent(configure)
-            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-        runCatching { configureLauncher.launch(intent) }
-            .onFailure {
-                saveWidget(id, provider)
-            }
     }
 
     fun pickWidget(provider: AppWidgetProviderInfo) {
@@ -582,7 +586,7 @@ private fun JuniorLauncherScreen(
             widgetManager.bindAppWidgetIdIfAllowed(id, provider.provider)
         }.getOrDefault(false)
         if (allowed) {
-            launchWidgetConfigure(id, provider)
+            launchWidgetConfigure(configureLauncher, id, provider)
         } else {
             val intent = Intent(AppWidgetManager.ACTION_APPWIDGET_BIND)
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)

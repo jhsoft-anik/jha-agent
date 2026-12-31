@@ -1,7 +1,11 @@
 package com.jhsoft.jha.ui.launcher
 
 import android.Manifest
+import android.app.Activity
 import android.app.NotificationManager
+import android.appwidget.AppWidgetHost
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
 import android.bluetooth.BluetoothManager
 import android.content.ComponentName
 import android.content.Context
@@ -126,6 +130,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -192,6 +197,7 @@ import org.json.JSONObject
 class JuniorLauncherActivity : ComponentActivity() {
     private var homeSignal by mutableIntStateOf(0)
     private var listenSignal by mutableIntStateOf(0)
+    private lateinit var widgetHost: AppWidgetHost
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
@@ -207,8 +213,19 @@ class JuniorLauncherActivity : ComponentActivity() {
         super.onPause()
     }
 
+    override fun onStart() {
+        super.onStart()
+        if (::widgetHost.isInitialized) widgetHost.startListening()
+    }
+
+    override fun onStop() {
+        if (::widgetHost.isInitialized) widgetHost.stopListening()
+        super.onStop()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
+        widgetHost = AppWidgetHost(this, HOST_ID)
         super.onCreate(savedInstanceState)
         if (intent.action == Intent.ACTION_MAIN) homeSignal++
         if (intent.getBooleanExtra(EXTRA_LISTEN_FROM_HOTWORD, false)) listenSignal++
@@ -223,6 +240,7 @@ class JuniorLauncherActivity : ComponentActivity() {
                     onSetDark = { darkOverride = it },
                     homeSignal = homeSignal,
                     listenSignal = listenSignal,
+                    widgetHost = widgetHost,
                 )
             }
         }
@@ -237,6 +255,7 @@ class JuniorLauncherActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_LISTEN_FROM_HOTWORD = "junior_listen_from_hotword"
+        private const val HOST_ID = 1024
 
         /** True while this home surface is the resumed activity (hotword routing). */
         @Volatile var foreground: Boolean = false
@@ -437,6 +456,7 @@ private fun JuniorLauncherScreen(
     onSetDark: (Boolean) -> Unit,
     homeSignal: Int,
     listenSignal: Int = 0,
+    widgetHost: AppWidgetHost? = null,
 ) {
     val context = LocalContext.current
     val c = MikaTheme.colors
@@ -462,6 +482,120 @@ private fun JuniorLauncherScreen(
         value = withContext(Dispatchers.IO) { loadFolderColors(context) }
     }
     var manageFolder by remember { mutableStateOf<String?>(null) }
+    val widgetManager = remember(context) { AppWidgetManager.getInstance(context) }
+    var widgetId by remember {
+        mutableIntStateOf(launcherPrefs(context).getInt("widget_id", -1))
+    }
+    var widgetSizeDp by remember {
+        mutableIntStateOf(launcherPrefs(context).getInt("widget_size_dp", 300))
+    }
+    var showWidgetPicker by remember { mutableStateOf(false) }
+    var showWidgetMenu by remember { mutableStateOf(false) }
+    var pendingWidgetId by remember { mutableIntStateOf(-1) }
+    var pendingWidgetProvider by remember { mutableStateOf<AppWidgetProviderInfo?>(null) }
+    val widgetInfo = remember(widgetId) {
+        if (widgetId >= 0) runCatching { widgetManager.getAppWidgetInfo(widgetId) }.getOrNull() else null
+    }
+
+    fun saveWidget(id: Int, provider: AppWidgetProviderInfo) {
+        val oldId = widgetId
+        widgetId = id
+        launcherPrefs(context).edit()
+            .putInt("widget_id", id)
+            .putString("widget_component", provider.provider.flattenToShortString())
+            .putInt("widget_size_dp", widgetSizeDp)
+            .apply()
+        val heightDp = (widgetSizeDp * 0.45f).toInt().coerceAtLeast(110)
+        val opts = android.os.Bundle().apply {
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, widgetSizeDp)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, heightDp)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, widgetSizeDp)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, heightDp)
+        }
+        runCatching { widgetManager.updateAppWidgetOptions(id, opts) }
+        if (oldId >= 0 && oldId != id) {
+            runCatching { widgetHost?.deleteAppWidgetId(oldId) }
+        }
+        pendingWidgetId = -1
+        pendingWidgetProvider = null
+    }
+
+    fun removeWidget() {
+        val id = widgetId
+        if (id >= 0) runCatching { widgetHost?.deleteAppWidgetId(id) }
+        widgetId = -1
+        launcherPrefs(context).edit()
+            .remove("widget_id")
+            .remove("widget_component")
+            .apply()
+    }
+
+    val configureLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        val id = pendingWidgetId
+        val provider = pendingWidgetProvider
+        if (result.resultCode == Activity.RESULT_OK && id >= 0 && provider != null) {
+            saveWidget(id, provider)
+        } else if (id >= 0) {
+            runCatching { widgetHost?.deleteAppWidgetId(id) }
+            pendingWidgetId = -1
+            pendingWidgetProvider = null
+        }
+    }
+
+    val bindLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        val id = pendingWidgetId
+        val provider = pendingWidgetProvider
+        if (result.resultCode == Activity.RESULT_OK && id >= 0 && provider != null) {
+            launchWidgetConfigure(id, provider)
+        } else if (id >= 0) {
+            runCatching { widgetHost?.deleteAppWidgetId(id) }
+            pendingWidgetId = -1
+            pendingWidgetProvider = null
+        }
+    }
+
+    fun launchWidgetConfigure(id: Int, provider: AppWidgetProviderInfo) {
+        val configure = provider.configure ?: run {
+            saveWidget(id, provider)
+            return
+        }
+        val intent = Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE)
+            .setComponent(configure)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+        runCatching { configureLauncher.launch(intent) }
+            .onFailure {
+                saveWidget(id, provider)
+            }
+    }
+
+    fun pickWidget(provider: AppWidgetProviderInfo) {
+        val host = widgetHost ?: return
+        showWidgetPicker = false
+        val id = host.allocateAppWidgetId()
+        pendingWidgetId = id
+        pendingWidgetProvider = provider
+        val allowed = runCatching {
+            widgetManager.bindAppWidgetIdIfAllowed(id, provider.provider)
+        }.getOrDefault(false)
+        if (allowed) {
+            launchWidgetConfigure(id, provider)
+        } else {
+            val intent = Intent(AppWidgetManager.ACTION_APPWIDGET_BIND)
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, provider.provider)
+            runCatching { bindLauncher.launch(intent) }
+                .onFailure {
+                    runCatching { host.deleteAppWidgetId(id) }
+                    pendingWidgetId = -1
+                    pendingWidgetProvider = null
+                    Toast.makeText(context, "Couldn't add widget", Toast.LENGTH_SHORT).show()
+                }
+        }
+    }
     var pinnedPkgs by remember { mutableStateOf(loadPinned(context)) }
     var hiddenPkgs by remember { mutableStateOf(loadHidden(context)) }
     var startPanel by remember {
@@ -997,6 +1131,7 @@ private fun JuniorLauncherScreen(
                         onOpenModels = { openMainAgent(context, openModels = true) },
                         onOpenAgent = { openMainAgent(context) },
                         onOpenSettings = { openMainAgent(context, openLauncherSettings = true) },
+                        onAddWidget = { showWidgetPicker = true },
                         onCleanCache = {
                             scope.launch {
                                 withContext(Dispatchers.IO) {
@@ -1019,6 +1154,31 @@ private fun JuniorLauncherScreen(
                         dockApps = pinnedPkgs.mapNotNull { pkg -> apps.firstOrNull { it.packageName == pkg } },
                         dockOverrides = iconOverrides,
                         onOpenDockApp = { app -> openAppNow(app) },
+                        widgetSlot = if (widgetId >= 0 && widgetInfo != null && widgetHost != null) {
+                            {
+                                val info = widgetInfo!!
+                                val heightDp = (widgetSizeDp * 0.45f).toInt().coerceIn(110, 260)
+                                AndroidView(
+                                    factory = { ctx ->
+                                        runCatching {
+                                            widgetHost.createView(ctx, widgetId, info)
+                                        }.getOrElse {
+                                            android.widget.TextView(ctx).apply {
+                                                text = "Widget unavailable"
+                                                setTextColor(android.graphics.Color.GRAY)
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(heightDp.dp)
+                                        .clip(RoundedCornerShape(20.dp)),
+                                )
+                            }
+                        } else {
+                            null
+                        },
+                        onWidgetLongPress = { showWidgetMenu = true },
                         notifCount = notifCounts.values.sum(),
                         notifLatestApp = latestNotifApp,
                         onNotifTap = { shadeOpen = true },
@@ -1215,13 +1375,53 @@ private fun JuniorLauncherScreen(
                 },
                 onHideNow = {
                     menuApp = null
-                    hiddenPkgs = toggleStringPref(context, "hidden_pkgs", app.packageName)
+                    hiddenPkgs = toggleStringPref(context, "hidden_pkgs", app.packageName).toSet()
                     expression = JuniorExpression.Happy
                     pulseIsland(if (app.packageName in hiddenPkgs) "App hidden" else "App visible")
                     scope.launch {
                         delay(800)
                         resetJunior()
                     }
+                },
+            )
+        }
+
+        if (showWidgetPicker) {
+            WidgetPickerDialog(
+                manager = widgetManager,
+                onDismiss = { showWidgetPicker = false },
+                onPick = { provider -> pickWidget(provider) },
+            )
+        }
+
+        if (showWidgetMenu) {
+            WidgetMenuDialog(
+                onDismiss = { showWidgetMenu = false },
+                onResize = {
+                    showWidgetMenu = false
+                    val sizes = listOf(240, 300, 360)
+                    val next = sizes[(sizes.indexOf(widgetSizeDp).coerceAtLeast(0) + 1) % sizes.size]
+                    widgetSizeDp = next
+                    launcherPrefs(context).edit().putInt("widget_size_dp", next).apply()
+                    val id = widgetId
+                    if (id >= 0) {
+                        val heightDp = (next * 0.45f).toInt().coerceAtLeast(110)
+                        val opts = android.os.Bundle().apply {
+                            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, next)
+                            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, heightDp)
+                            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, next)
+                            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, heightDp)
+                        }
+                        runCatching { widgetManager.updateAppWidgetOptions(id, opts) }
+                    }
+                },
+                onReplace = {
+                    showWidgetMenu = false
+                    showWidgetPicker = true
+                },
+                onRemove = {
+                    showWidgetMenu = false
+                    removeWidget()
                 },
             )
         }
@@ -1338,6 +1538,7 @@ private fun HubPanel(
     onOpenAgent: () -> Unit,
     onOpenSettings: () -> Unit,
     onCleanCache: () -> Unit,
+    onAddWidget: () -> Unit = {},
 ) {
     val c = MikaTheme.colors
     val context = LocalContext.current
@@ -1458,6 +1659,18 @@ private fun HubPanel(
             )
             ServiceRow(label = "Autonomous Agent", checked = true, onCheckedChange = { if (it) onOpenAgent() })
             ServiceRow(label = "Model Groups", checked = summary.modelGroups > 0, onCheckedChange = { if (it) onOpenModels() }, enabled = summary.modelGroups > 0)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onAddWidget)
+                    .padding(vertical = 9.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Widgets", style = MikaType.Body, color = c.ink)
+                Text("Add / replace", style = MikaType.Caption, color = c.accent, fontWeight = FontWeight.Bold)
+            }
         }
 
                 if (summary.providerLines.isNotEmpty()) {
@@ -1545,6 +1758,7 @@ private fun ServiceRow(label: String, checked: Boolean, onCheckedChange: (Boolea
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HomePanel(
     now: LocalDateTime,
@@ -1560,6 +1774,8 @@ private fun HomePanel(
     dockApps: List<LauncherApp> = emptyList(),
     dockOverrides: Map<String, IconOverride> = emptyMap(),
     onOpenDockApp: (LauncherApp) -> Unit = {},
+    widgetSlot: (@Composable () -> Unit)? = null,
+    onWidgetLongPress: () -> Unit = {},
 ) {
     val c = MikaTheme.colors
     val locale = LocalContext.current.resources.configuration.locales.get(0) ?: Locale.getDefault()
@@ -1676,6 +1892,22 @@ private fun HomePanel(
                     }
                 }
             }
+        }
+
+        if (widgetSlot != null) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp)
+                    .combinedClickable(
+                        onClick = {},
+                        onLongClick = onWidgetLongPress,
+                    )
+                    .semantics { contentDescription = "Home widget, long press for options" },
+            ) {
+                widgetSlot()
+            }
+            Spacer(Modifier.height(10.dp))
         }
 
         if (dockApps.isNotEmpty()) {
@@ -2684,6 +2916,109 @@ private fun FolderDialog(
                         }
                         .padding(vertical = 13.dp),
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun WidgetPickerDialog(
+    manager: AppWidgetManager,
+    onDismiss: () -> Unit,
+    onPick: (AppWidgetProviderInfo) -> Unit,
+) {
+    val c = MikaTheme.colors
+    val context = LocalContext.current
+    val providers by produceState(initialValue = emptyList<AppWidgetProviderInfo>(), manager) {
+        value = withContext(Dispatchers.IO) {
+            runCatching { manager.installedProviders }
+                .getOrDefault(emptyList())
+                .sortedBy { it.loadLabel(context.packageManager) }
+        }
+    }
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(shape = RoundedCornerShape(24.dp), color = c.surface) {
+            Column(
+                Modifier
+                    .padding(18.dp)
+                    .heightIn(max = 520.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Add widget", style = MikaType.Title, color = c.ink)
+                    IconButton(onClick = onDismiss) {
+                        Icon(MikaIcons.Close, contentDescription = "Close", tint = c.ink3)
+                    }
+                }
+                if (providers.isEmpty()) {
+                    Text("Loading widgets…", style = MikaType.Caption, color = c.ink3)
+                } else {
+                    providers.forEach { provider ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { onPick(provider) }
+                                .padding(horizontal = 8.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    provider.loadLabel(context.packageManager),
+                                    style = MikaType.Body,
+                                    color = c.ink,
+                                    fontSize = 14.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text(
+                                    provider.provider.flattenToShortString(),
+                                    style = MikaType.Caption,
+                                    color = c.ink3,
+                                    fontSize = 11.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            Icon(MikaIcons.Forward, contentDescription = null, tint = c.ink3, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WidgetMenuDialog(
+    onDismiss: () -> Unit,
+    onResize: () -> Unit,
+    onReplace: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    val c = MikaTheme.colors
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(shape = RoundedCornerShape(24.dp), color = c.surface) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Widget", style = MikaType.Title, color = c.ink)
+                    IconButton(onClick = onDismiss) {
+                        Icon(MikaIcons.Close, contentDescription = "Close", tint = c.ink3)
+                    }
+                }
+                AppActionRow("Resize", MikaIcons.Apps) { onResize() }
+                AppActionRow("Replace widget", MikaIcons.Refresh) { onReplace() }
+                AppActionRow("Remove widget", MikaIcons.Trash) { onRemove() }
             }
         }
     }

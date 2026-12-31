@@ -2,6 +2,7 @@ package com.jhsoft.jha.capsule
 
 import android.content.Intent
 import android.provider.MediaStore
+import android.util.Log
 import android.view.Gravity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -13,6 +14,7 @@ import com.jhsoft.jha.miniapp.MiniApps
 import com.jhsoft.jha.chat.ui.ChatCopy
 import com.jhsoft.jha.settings.RecommendedTask
 import com.jhsoft.jha.cap.phone.a11y.OverlayPlacement
+import com.jhsoft.jha.capsule.CapsuleController.Companion.TAG
 import com.jhsoft.jha.capsule.CapsuleController.Companion.BALL_DP
 import com.jhsoft.jha.capsule.CapsuleController.Companion.EDGE_MARGIN_DP
 import com.jhsoft.jha.capsule.CapsuleController.Companion.NOTE_SENT_MS

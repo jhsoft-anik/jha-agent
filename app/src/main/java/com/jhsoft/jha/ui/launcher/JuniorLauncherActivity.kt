@@ -952,33 +952,6 @@ private fun JuniorLauncherScreen(
                 .statusBarsPadding()
                 .imePadding(),
         ) {
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(top = 6.dp),
-                contentAlignment = Alignment.TopCenter,
-            ) {
-                // Pull-down strip / tap opens the control shade.
-                var dragTotal by remember { mutableStateOf(0f) }
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(44.dp)
-                        .pointerInput(Unit) {
-                            detectVerticalDragGestures(
-                                onDragEnd = {
-                                    if (dragTotal > 42f) shadeOpen = true
-                                    dragTotal = 0f
-                                },
-                                onDragCancel = { dragTotal = 0f },
-                            ) { change, amount ->
-                                change.consume()
-                                dragTotal += amount
-                            }
-                        },
-                )
-            }
-
             HorizontalPager(
                 state = pagerState,
                 beyondViewportPageCount = 0,
@@ -1119,6 +1092,29 @@ private fun JuniorLauncherScreen(
                 }
             }
         }
+
+        // Pull-down shade strip overlays the top edge instead of taking
+        // layout space, so the drawer search stays right at the top.
+        var dragTotal by remember { mutableStateOf(0f) }
+        Box(
+            Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .height(18.dp)
+                .pointerInput(Unit) {
+                    detectVerticalDragGestures(
+                        onDragEnd = {
+                            if (dragTotal > 42f) shadeOpen = true
+                            dragTotal = 0f
+                        },
+                        onDragCancel = { dragTotal = 0f },
+                    ) { change, amount ->
+                        change.consume()
+                        dragTotal += amount
+                    }
+                },
+        )
 
         if (shadeOpen) {
             Box(
@@ -1928,7 +1924,7 @@ private fun AppsPanel(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
@@ -1949,7 +1945,7 @@ private fun AppsPanel(
                     }
                 }
 
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(3.dp))
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = c.glass,

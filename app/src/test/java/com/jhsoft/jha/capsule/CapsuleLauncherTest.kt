@@ -135,13 +135,13 @@ class CapsuleLauncherTest {
         val mine = listOf(LaunchSlot(LaunchEntry.Type), LaunchSlot(LaunchEntry.Talk), LaunchSlot(LaunchEntry.Saved, "gone"), LaunchSlot(LaunchEntry.Favorites))
         assertEquals(
             listOf(LaunchEntry.Type, LaunchEntry.Talk, LaunchEntry.AskScreen, LaunchEntry.Favorites),
-            slots(CapsuleLauncher.items(idle, null, mine, emptyList(), canTalk = true)).map { it.entry },
+            slots(CapsuleLauncher.items(idle, null, mine, emptyList(), canTalk = true)).take(4).map { it.entry },
         )
         // 删了两条:各自换一个,彼此也不撞
         val two = listOf(LaunchSlot(LaunchEntry.AskScreen), LaunchSlot(LaunchEntry.Saved, "a"), LaunchSlot(LaunchEntry.Saved, "b"), LaunchSlot(LaunchEntry.Type))
         assertEquals(
             listOf(LaunchEntry.AskScreen, LaunchEntry.Talk, LaunchEntry.Favorites, LaunchEntry.Type),
-            slots(CapsuleLauncher.items(idle, null, two, emptyList(), canTalk = true)).map { it.entry },
+            slots(CapsuleLauncher.items(idle, null, two, emptyList(), canTalk = true)).take(4).map { it.entry },
         )
     }
 
@@ -150,7 +150,8 @@ class CapsuleLauncherTest {
         val mine = listOf(LaunchSlot(LaunchEntry.AskScreen), LaunchSlot(LaunchEntry.Type), LaunchSlot(LaunchEntry.Favorites), LaunchSlot(LaunchEntry.Saved, "gone"))
         assertEquals(listOf(LaunchSlot(LaunchEntry.AskScreen), LaunchSlot(LaunchEntry.Type), LaunchSlot(LaunchEntry.Favorites), LaunchSlot(LaunchEntry.NewChat)),
             CapsuleLauncher.resolve(mine, emptyList(), canTalk = false))
-        assertEquals(4, slots(CapsuleLauncher.items(idle, null, mine, emptyList(), canTalk = false)).size)
+        // 四格 4 个 + 常驻三格(Call/Camera/JHA),Talk 那格本来就被换成了新对话
+        assertEquals(7, slots(CapsuleLauncher.items(idle, null, mine, emptyList(), canTalk = false)).size)
         // 默认入口都占了、新对话也在别格:接着往后找(语音通话)
         val more = listOf(LaunchSlot(LaunchEntry.AskScreen), LaunchSlot(LaunchEntry.NewChat), LaunchSlot(LaunchEntry.Type), LaunchSlot(LaunchEntry.Saved, "gone"))
         val noTalk = listOf(LaunchSlot(LaunchEntry.Favorites)) + more.drop(1)

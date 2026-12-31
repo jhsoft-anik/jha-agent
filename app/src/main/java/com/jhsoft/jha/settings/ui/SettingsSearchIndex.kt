@@ -162,6 +162,8 @@ internal object SettingsSearchIndex {
     val unindexedPages: Map<SettingsPage, String> = mapOf(
         SettingsPage.Home to "设置首页本身,搜索框就在这一页",
         SettingsPage.Calls to "设置首页已没有这一行,通话设置从「实时语音」进入;搜索不另开一条到不了的旧路",
+        SettingsPage.LauncherOs to "启动器设置从首页入口行进入;标题是硬编码字符串,搜索不另开一条",
+        SettingsPage.PhoneSms to "电话/短信默认应用与权限状态从首页入口行进入;标题是硬编码字符串,搜索不另开一条",
     )
 
     /** 在 [have] 这些能力下设置里看得到的条目。 */

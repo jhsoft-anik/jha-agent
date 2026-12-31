@@ -809,6 +809,8 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         // 内置浏览器:设了代理才给 WebView 设上(读设置要解密,放到后台;没设代理不为此加载 WebView)
         scope.launch(Dispatchers.IO) { runCatching { com.jhsoft.jha.cap.web.WebProxy.apply(this@MikaApp) } }
         capsule.start()
+        // Always 模式时用前台服务把进程撑住,普通后台清理杀不掉浮层;起不来(后台启动限制)就静默算了,靠无障碍重绑回来。
+        com.jhsoft.jha.capsule.CapsuleKeepAliveService.startIfAlways(this)
         // 内置助手的真实现,并开始看着助手(JHA 进程起来后,还活着的助手会自己交接 Binder)
         phone.shellManager.start()
         // 连接一可用就补上默认打开的几项能力

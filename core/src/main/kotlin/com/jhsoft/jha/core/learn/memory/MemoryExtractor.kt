@@ -132,12 +132,6 @@ class MemoryExtractor(private val model: ChatModel) {
             labels.forEach { (label, m) -> appendLine("$label [${m.kind.name}] ${m.content}") }
         }
         appendLine()
-        append(
-            "另外在同一 JSON 对象里加 relations 数组(最多 ${MAX_RELATIONS} 条),只从用户原话里能直接读出的" +
-                "人与人、人与地点/组织/事物的稳定关系中抽,例如 " +
-                "{\"subject\":\"Rahim bhai\",\"predicate\":\"works at\",\"target\":\"City Bank\",\"quote\":\"原话片段\"};" +
-                "没有合适的就给空数组。subject/predicate/target 用用户说话所用的语言,quote 一字不改地抄原话。"
-        )
     }.trimEnd()
 
     companion object {

@@ -1,5 +1,7 @@
 package com.jhsoft.jha.capsule
 
+import android.content.Intent
+import android.provider.MediaStore
 import android.view.Gravity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -215,7 +217,7 @@ internal fun CapsuleController.onArcItem(item: ArcItem) {
         null -> item is ArcItem.Status
         LaunchEntry.AskScreen, LaunchEntry.Type, LaunchEntry.NewChat, LaunchEntry.Favorites -> true
         LaunchEntry.Saved -> saved != null && CapsuleLauncher.savedAction(saved) == SavedAction.Fill
-        LaunchEntry.Talk, LaunchEntry.VoiceCall, LaunchEntry.Teach, LaunchEntry.OpenMika, LaunchEntry.MiniApp -> false
+        LaunchEntry.Talk, LaunchEntry.VoiceCall, LaunchEntry.Teach, LaunchEntry.OpenMika, LaunchEntry.MiniApp, LaunchEntry.Camera -> false
     }
     // 先立起 launching:扇形一收起胶囊就要回来,这一下它得接着让开
     if (toCard) launching = true
@@ -241,6 +243,7 @@ internal fun CapsuleController.onArcItem(item: ArcItem) {
                 else scope.launch { launchTarget()?.let { pickSaved(task, it) } }
             }
             LaunchEntry.VoiceCall -> actions.voiceChat()
+            LaunchEntry.Camera -> openCamera()
             LaunchEntry.Teach -> openTeach()
             LaunchEntry.OpenMika -> open(null)
             LaunchEntry.MiniApp -> openMiniApp(item.slot.taskId)
@@ -277,6 +280,17 @@ internal fun CapsuleController.startAskScreenRegionCapture() {
             }
         }
     }
+}
+
+/** 系统相机:扇形「相机」入口用;没有相机 App 时在胶囊上闪一句说明。 */
+private fun CapsuleController.openCamera() {
+    val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
+        .onFailure {
+            Log.w(TAG, "could not open camera from capsule", it)
+            showNote(com.jhsoft.jha.i18n.tr(com.jhsoft.jha.R.string.attach_no_camera), CapsuleKind.Failed, opensMika = false, NOTE_SENT_MS)
+        }
 }
 
 /**

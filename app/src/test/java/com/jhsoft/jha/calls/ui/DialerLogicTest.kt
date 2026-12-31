@@ -6,9 +6,9 @@ import org.junit.Test
 class DialerLogicTest {
 
     @Test fun dialUriStripsSpacesAndEncodesHash() {
-        assertEquals("tel:01712345678", dialUri("01712 345 678").toString())
-        assertEquals("tel:%2300", dialUri("#00").toString())
-        assertEquals("tel:+8801712", dialUri(" +8801712 ").toString())
+        assertEquals("tel:01712345678", dialNumberString("01712 345 678"))
+        assertEquals("tel:%2300", dialNumberString("#00"))
+        assertEquals("tel:+8801712", dialNumberString(" +8801712 "))
     }
 
     @Test fun zeroLongPressInsertsPlus() {

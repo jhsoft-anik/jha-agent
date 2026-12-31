@@ -65,9 +65,11 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Dialer URI for [number] (spaces stripped, '#' percent-encoded). */
-internal fun dialUri(number: String): Uri =
-    Uri.parse("tel:" + number.trim().replace(" ", "").replace("#", "%23"))
+/** Dialer URI string for [number] (spaces stripped, '#' percent-encoded). Pure, for unit tests. */
+internal fun dialNumberString(number: String): String =
+    "tel:" + number.trim().replace(" ", "").replace("#", "%23")
+
+internal fun dialUri(number: String): Uri = Uri.parse(dialNumberString(number))
 
 /** What a keypad key inserts; long-pressing 0 inserts '+'. */
 internal fun dialKeyValue(key: String, longPress: Boolean): String =

@@ -390,6 +390,7 @@ fun SettingsScreen(
             onOpenFiles = onOpenFiles,
             onOpenPersonal = onOpenPersonal,
             onOpenPlans = onOpenPlans,
+            onOpenDialer = onOpenDialer,
             onOpenMiniApps = onOpenMiniApps,
             versionName = BuildConfig.VERSION_NAME, updateVersion = updateVersion, onOpenAbout = onOpenAbout,
             searchQuery = searchQuery, onSearchQuery = { searchQuery = it },
@@ -646,6 +647,8 @@ internal fun SettingsContent(
     onOpenFiles: () -> Unit = {},
     onOpenPersonal: () -> Unit = {},
     onOpenPlans: () -> Unit = {},
+    /** 打开 JHA 自己的拨号盘页。 */
+    onOpenDialer: () -> Unit = {},
     /** 小应用列表页(设置「能力」里「小应用」一行)。 */
     onOpenMiniApps: () -> Unit = {},
     versionName: String = "",

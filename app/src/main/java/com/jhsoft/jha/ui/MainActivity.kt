@@ -112,6 +112,7 @@ import com.jhsoft.jha.browser.ui.BrowserScreen
 import com.jhsoft.jha.browser.ui.WebSitesState
 import com.jhsoft.jha.calls.ui.CallModeScreen
 import com.jhsoft.jha.calls.ui.CallSettingsScreen
+import com.jhsoft.jha.calls.ui.DialerScreen
 import com.jhsoft.jha.chat.ui.AttachFiles
 import com.jhsoft.jha.chat.ui.ChatScreen
 import com.jhsoft.jha.chat.ui.ChatWithDrawer
@@ -169,6 +170,7 @@ class MainActivity : ComponentActivity() {
     private var launcherReset by mutableIntStateOf(0)
     private var requestedCallStandby by mutableStateOf(false)
     private var requestedModels by mutableStateOf(false)
+    private var requestedDialer by mutableStateOf(false)
     private var requestedLauncherSettings by mutableStateOf(false)
     private var openTeach by mutableStateOf(false)
     private var requestedSharedDraft by mutableStateOf<SharedDraftRequest?>(null)
@@ -204,6 +206,7 @@ class MainActivity : ComponentActivity() {
         takeVoiceCall(intent)
         takeCallStandby(intent)
         takeModels(intent)
+        takeDialer(intent)
         takeLauncherSettings(intent)
         takeTeach(intent)
         shareInCurrent = savedInstanceState?.getBoolean(STATE_SHARE_IN_CURRENT, false) ?: false
@@ -247,6 +250,8 @@ class MainActivity : ComponentActivity() {
                         onModelsOpened = { requestedModels = false },
                         requestedLauncherSettings = requestedLauncherSettings,
                         onLauncherSettingsOpened = { requestedLauncherSettings = false },
+                        requestedDialer = requestedDialer,
+                        onDialerOpened = { requestedDialer = false },
                     )
                 }
             }
@@ -273,6 +278,7 @@ class MainActivity : ComponentActivity() {
         takeVoiceCall(intent)
         takeCallStandby(intent)
         takeModels(intent)
+        takeDialer(intent)
         takeLauncherSettings(intent)
         takeTeach(intent)
         requestedSharedDraft?.let { app.sharedDrafts.discard(it.draft.attachments) }
@@ -491,6 +497,13 @@ class MainActivity : ComponentActivity() {
         intent.removeExtra(EXTRA_OPEN_MODELS)
     }
 
+    /** JUNIOR OS Hub「Phone」直开拨号盘：一次性请求，读一次就摘掉。 */
+    private fun takeDialer(intent: Intent) {
+        if (!intent.getBooleanExtra(EXTRA_OPEN_DIALER, false)) return
+        requestedDialer = true
+        intent.removeExtra(EXTRA_OPEN_DIALER)
+    }
+
     /** JUNIOR OS Hub 齿轮直开设置页的 Launcher 分区：一次性请求，读一次就摘掉。 */
     private fun takeLauncherSettings(intent: Intent) {
         if (!intent.getBooleanExtra(EXTRA_OPEN_LAUNCHER_SETTINGS, false)) return
@@ -519,6 +532,8 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_OPEN_MODELS = "open_models"
         /** JUNIOR OS launcher 齿轮直开设置页 Launcher 分区。 */
         const val EXTRA_OPEN_LAUNCHER_SETTINGS = "open_launcher_settings"
+        /** JUNIOR OS launcher Hub 直开 JHA 拨号盘。 */
+        const val EXTRA_OPEN_DIALER = "open_dialer"
         private const val STATE_SHARE_IN_CURRENT = "share_in_current"
         private const val STATE_SHARE_HANDLED = "share_handled"
         private const val STATE_VERIFIED_SHARE_URIS = "verified_share_uris"
@@ -591,6 +606,8 @@ private fun MikaRoot(
     onModelsOpened: () -> Unit = {},
     requestedLauncherSettings: Boolean = false,
     onLauncherSettingsOpened: () -> Unit = {},
+    requestedDialer: Boolean = false,
+    onDialerOpened: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var focusedCallHistoryId by remember { mutableStateOf<String?>(null) }
@@ -729,6 +746,12 @@ private fun MikaRoot(
         if (requestedLauncherSettings) {
             nav.push(Route.Settings)
             onLauncherSettingsOpened()
+        }
+    }
+    LaunchedEffect(requestedDialer) {
+        if (requestedDialer) {
+            nav.push(Route.Dialer)
+            onDialerOpened()
         }
     }
     LaunchedEffect(sharedDraft) {
@@ -979,6 +1002,7 @@ private fun MikaRoot(
             // 设置用简约列表:浅灰页面、纯白分组、图标不垫底块
             com.jhsoft.jha.ui.components.PlainListTheme { SettingsScreen(store, status, release, onFix, onBack = back, onOpenMemory = { nav.push(Route.Memory) },
                 onOpenRun = { runId = it; nav.push(Route.Run) },
+                onOpenDialer = { nav.push(Route.Dialer) },
                 onOpenModels = { nav.push(Route.Models) },
                 onOpenBrowser = { nav.push(Route.Browser) },
                 onOpenFiles = { filesFromDrawer = false; filesConversation = app.chat.ui.value.conversationId; nav.push(Route.Files) },
@@ -1152,6 +1176,7 @@ private fun MikaRoot(
             app.chat.openConversation(it)
             nav.reset()
         })
+        Route.Dialer -> DialerScreen(onBack = back)
         Route.Calls -> CallSettingsScreen(app.calls, onBack = back, initialHistoryCallId = focusedCallHistoryId,
             openStandbyChecklist = requestedCallStandby, onStandbyChecklistOpened = onCallStandbyOpened,
             onOpenVoiceCatalog = { nav.push(Route.VoiceServices) })

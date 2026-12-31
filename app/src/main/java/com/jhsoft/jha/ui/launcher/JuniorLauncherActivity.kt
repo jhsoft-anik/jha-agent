@@ -1136,6 +1136,7 @@ private fun JuniorLauncherScreen(
                         onOpenAgent = { openMainAgent(context) },
                         onOpenSettings = { openMainAgent(context, openLauncherSettings = true) },
                         onAddWidget = { showWidgetPicker = true },
+                        onOpenDialer = { openMainAgent(context, openDialer = true) },
                         onCleanCache = {
                             scope.launch {
                                 withContext(Dispatchers.IO) {
@@ -1543,6 +1544,7 @@ private fun HubPanel(
     onOpenSettings: () -> Unit,
     onCleanCache: () -> Unit,
     onAddWidget: () -> Unit = {},
+    onOpenDialer: () -> Unit = {},
 ) {
     val c = MikaTheme.colors
     val context = LocalContext.current
@@ -1663,6 +1665,18 @@ private fun HubPanel(
             )
             ServiceRow(label = "Autonomous Agent", checked = true, onCheckedChange = { if (it) onOpenAgent() })
             ServiceRow(label = "Model Groups", checked = summary.modelGroups > 0, onCheckedChange = { if (it) onOpenModels() }, enabled = summary.modelGroups > 0)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onOpenDialer)
+                    .padding(vertical = 9.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Phone", style = MikaType.Body, color = c.ink)
+                Text("JHA dialer", style = MikaType.Caption, color = c.accent, fontWeight = FontWeight.Bold)
+            }
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -3774,6 +3788,7 @@ private fun openMainAgent(
     voiceCall: Boolean = false,
     openModels: Boolean = false,
     openLauncherSettings: Boolean = false,
+    openDialer: Boolean = false,
 ) {
     val intent = Intent(context, MainActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
@@ -3781,6 +3796,7 @@ private fun openMainAgent(
     if (voiceCall) intent.putExtra(MainActivity.EXTRA_OPEN_VOICE_CALL, true)
     if (openModels) intent.putExtra(MainActivity.EXTRA_OPEN_MODELS, true)
     if (openLauncherSettings) intent.putExtra(MainActivity.EXTRA_OPEN_LAUNCHER_SETTINGS, true)
+    if (openDialer) intent.putExtra(MainActivity.EXTRA_OPEN_DIALER, true)
     runCatching { context.startActivity(intent) }
         .onFailure { Toast.makeText(context, "Couldn't open Junior", Toast.LENGTH_SHORT).show() }
 }

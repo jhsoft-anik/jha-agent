@@ -1,10 +1,14 @@
 package com.jhsoft.jha.settings.ui
 
+import android.Manifest
 import android.app.ActivityManager
 import android.app.role.RoleManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.provider.Settings
+import android.provider.Telephony
+import android.telecom.TelecomManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -71,6 +75,7 @@ import com.jhsoft.jha.task.ParallelCapability
 import com.jhsoft.jha.ui.components.ButtonKind
 import com.jhsoft.jha.ui.components.ButtonSize
 import com.jhsoft.jha.ui.components.FocusTargetHost
+import com.jhsoft.jha.ui.components.FooterNote
 import com.jhsoft.jha.ui.components.GroupCard
 import com.jhsoft.jha.ui.components.GroupLabel
 import com.jhsoft.jha.ui.components.ListRow
@@ -391,6 +396,8 @@ fun SettingsScreen(
             onOpenPersonal = onOpenPersonal,
             onOpenPlans = onOpenPlans,
             onOpenDialer = onOpenDialer,
+            onOpenLauncherOs = { page = SettingsPage.LauncherOs },
+            onOpenPhoneSms = { page = SettingsPage.PhoneSms },
             onOpenMiniApps = onOpenMiniApps,
             versionName = BuildConfig.VERSION_NAME, updateVersion = updateVersion, onOpenAbout = onOpenAbout,
             searchQuery = searchQuery, onSearchQuery = { searchQuery = it },
@@ -517,6 +524,8 @@ fun SettingsScreen(
         SettingsPage.RunStats -> RunStatsScreen(remember { RunStore(context).metrics }, onBack = back)
         SettingsPage.Proactive -> com.jhsoft.jha.proactive.ProactiveScreen(onBack = back)
         SettingsPage.Backup -> BackupScreen(onBack = back)
+        SettingsPage.LauncherOs -> LauncherOsSettingsContent(onBack = back)
+        SettingsPage.PhoneSms -> PhoneSmsSettingsContent(onBack = back, onOpenDialer = onOpenDialer)
         SettingsPage.Pause -> PauseScreen(onBack = back, onFix = ::fix)
     }
     }
@@ -649,6 +658,10 @@ internal fun SettingsContent(
     onOpenPlans: () -> Unit = {},
     /** 打开 JHA 自己的拨号盘页。 */
     onOpenDialer: () -> Unit = {},
+    /** 「JUNIOR OS Launcher」入口行:点进启动器自己的设置页。 */
+    onOpenLauncherOs: () -> Unit = {},
+    /** 「Phone & SMS」入口行:点进默认电话/短信应用与权限页。 */
+    onOpenPhoneSms: () -> Unit = {},
     /** 小应用列表页(设置「能力」里「小应用」一行)。 */
     onOpenMiniApps: () -> Unit = {},
     versionName: String = "",
@@ -690,6 +703,183 @@ internal fun SettingsContent(
             }
         }
 
+        // JUNIOR OS launcher: entry row only; full controls live on LauncherOsSettingsContent.
+        val launcherContext = LocalContext.current
+        val isDefaultHome = remember { currentHomePackage(launcherContext) == launcherContext.packageName }
+        GroupLabel("JUNIOR OS Launcher")
+        GroupCard {
+            ListRow(
+                MikaIcons.Home, "JUNIOR OS Launcher",
+                subtitle = if (isDefaultHome) "This is your default Home app" else "Not the default Home app yet",
+                first = true,
+                onClick = onOpenLauncherOs,
+            ) { RowChevron() }
+            ListRow(
+                MikaIcons.Message, "Phone & SMS",
+                subtitle = "Default phone/SMS apps & permissions",
+                onClick = onOpenPhoneSms,
+            ) { RowChevron() }
+        }
+
+        GroupLabel(stringResource(R.string.settings_capabilities))
+        GroupCard {
+            ListRow(MikaIcons.Phone, stringResource(R.string.settings_phone_ops), first = true, onClick = onOpenPhoneOps) {
+                PhoneOpsPill(status)
+                RowChevron()
+            }
+            ListRow(MikaIcons.Handset, "Phone", subtitle = "JHA dialer, contacts & recent calls", onClick = onOpenDialer) { RowChevron() }
+            ListRow(MikaIcons.Clock, stringResource(R.string.drawer_plans), onClick = onOpenPlans) { RowChevron() }
+            ListRow(MikaIcons.Paperclip, stringResource(R.string.file_library_title), onClick = onOpenFiles) { RowChevron() }
+            ListRow(MikaIcons.Chats, stringResource(R.string.wechat_title), onClick = onOpenWechat) {
+                WechatEntryStatus(wechatState, wechatBound)
+                RowChevron()
+            }
+            ListRow(MikaIcons.Message, stringResource(R.string.telegram_title), onClick = onOpenTelegram) {
+                TelegramEntryStatus(telegramState, telegramBound)
+                RowChevron()
+            }
+            if (discord != null) {
+                ListRow(MikaIcons.Message, stringResource(R.string.discord_title), onClick = onOpenDiscord) {
+                    Text(
+                        com.jhsoft.jha.discord.ui.DiscordEntryStatus(discord),
+                        style = com.jhsoft.jha.ui.theme.MikaType.Caption,
+                        color = MikaTheme.colors.ink3,
+                    )
+                    RowChevron()
+                }
+            }
+            if (slack != null) {
+                ListRow(MikaIcons.Message, stringResource(R.string.slack_title), onClick = onOpenSlack) {
+                    Text(
+                        com.jhsoft.jha.slack.ui.SlackEntryStatus(slack),
+                        style = com.jhsoft.jha.ui.theme.MikaType.Caption,
+                        color = MikaTheme.colors.ink3,
+                    )
+                    RowChevron()
+                }
+            }
+            ListRow(MikaIcons.Ripple, stringResource(R.string.proactive_title), onClick = onOpenProactive) { RowChevron() }
+            // 小应用的入口在这里（列表页能新建、导入、管理）
+            ListRow(MikaIcons.Apps, stringResource(R.string.miniapp_flag_title), onClick = onOpenMiniApps) { RowChevron() }
+            // 小应用目录的仓库（设计稿 §12.3），默认空
+            com.jhsoft.jha.miniapp.ui.MiniAppRepoRow()
+            if (personalStart) {
+                ListRow(MikaIcons.Message, stringResource(R.string.drawer_personal), onClick = onOpenPersonal) { RowChevron() }
+            }
+        }
+
+        GroupLabel(stringResource(R.string.settings_preferences))
+        GroupCard {
+            ListRow(MikaIcons.Moon, stringResource(R.string.settings_during_work), first = true, onClick = onOpenDuringWork) { RowChevron() }
+            ListRow(MikaIcons.Message, CapsuleSettingsCopy.TITLE, onClick = onOpenCapsule) {
+                RowValue(CapsuleSettingsCopy.label(capsuleMode))
+                RowChevron()
+            }
+            ListRow(MikaIcons.Globe, stringResource(R.string.settings_language_appearance), onClick = onOpenLanguage) {
+                RowValue(languageLabel(language))
+                RowChevron()
+            }
+            // 人格和语言、外观是一类:定 JHA 怎么表现的全局取值。行尾是现在在用的,主界面上没有别的地方显示它
+            onOpenPersonas?.let { open ->
+                val personas = (LocalContext.current.applicationContext as? com.jhsoft.jha.MikaApp)?.personas
+                ListRow(MikaIcons.Chats, stringResource(R.string.persona_title), onClick = open) {
+                    if (personas != null) RowValue(personaSummaryValue(personas))
+                    RowChevron()
+                }
+            }
+            val (notifText, notifTone) = StatusCopy.notificationSummary(status.notificationOverview().summary)
+            ListRow(MikaIcons.Bell, StatusCopy.NOTIFICATIONS, onClick = onOpenNotifications) {
+                RowValue(notifText, notifTone)
+                RowChevron()
+            }
+            onPersonalStart?.let { change ->
+                val label = stringResource(R.string.settings_personal_start)
+                ListRow(MikaIcons.Spark, label, modifier = Modifier.focusHighlightTarget(SettingsFocusKey.PERSONAL_START)) {
+                    MikaSwitch(personalStart, change, Modifier.semantics { contentDescription = label })
+                }
+            }
+            onSplashSkip?.let { change ->
+                val label = stringResource(R.string.settings_splash_skip)
+                ListRow(MikaIcons.Phone, label, stringResource(R.string.settings_splash_skip_sub)) {
+                    MikaSwitch(splashSkip, change, Modifier.semantics { contentDescription = label })
+                }
+            }
+        }
+
+        GroupLabel(stringResource(R.string.settings_data))
+        GroupCard {
+            onOpenMemory?.let {
+                ListRow(MikaIcons.Heart, stringResource(R.string.memory_and_skills), first = true, onClick = it) { RowChevron() }
+            }
+            onOpenBackup?.let {
+                ListRow(MikaIcons.Archive, stringResource(R.string.backup_title), first = onOpenMemory == null, onClick = it) { RowChevron() }
+            }
+            ListRow(
+                MikaIcons.Archive,
+                stringResource(R.string.settings_auto_archive),
+                first = onOpenMemory == null && onOpenBackup == null,
+                onClick = onOpenAutoArchive,
+            ) {
+                RowValue(
+                    if (autoArchiveDays <= 0) stringResource(R.string.state_off)
+                    else pluralStringResource(R.plurals.settings_auto_archive_days, autoArchiveDays, autoArchiveDays),
+                )
+                RowChevron()
+            }
+            ListRow(
+                MikaIcons.Message,
+                stringResource(R.string.recommendations_title),
+                onClick = onOpenRecommendations,
+            ) { RowChevron() }
+            ListRow(MikaIcons.Shield, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
+            ListRow(MikaIcons.Shield, stringResource(R.string.sms_login_title), onClick = onOpenSmsLogin) { RowChevron() }
+            val runContext = LocalContext.current
+            var keepScreens by remember { mutableStateOf(FeatureFlags.get(runContext).keepRunScreens()) }
+            val setKeepScreens: (Boolean) -> Unit = { on ->
+                keepScreens = on
+                FeatureFlags.get(runContext).setKeepRunScreens(on)
+                if (!on) Thread { RunStore(runContext).clearScreens() }.start()
+            }
+            ListRow(
+                MikaIcons.EyeOff, stringResource(R.string.settings_keep_run_screens), note = stringResource(R.string.settings_keep_run_screens_sub),
+                onClick = { setKeepScreens(!keepScreens) },
+            ) { MikaSwitch(keepScreens, setKeepScreens, Modifier.testTag("keep-run-screens")) }
+        }
+
+        GroupLabel(stringResource(R.string.settings_advanced))
+        GroupCard {
+            ListRow(MikaIcons.Wrench, stringResource(R.string.settings_advanced), first = true, onClick = onOpenAdvanced) { RowChevron() }
+        }
+        // 暂停是少用的总闸:像「退出 JHA」一样单独一块,放在首页下面
+        onOpenPause?.let {
+            GroupCard {
+                ListRow(
+                    MikaIcons.Power, stringResource(R.string.pause_title),
+                    stringResource(if (mikaPaused) R.string.pause_row_sub_paused else R.string.pause_row_sub_active),
+                    first = true,
+                    onClick = it,
+                ) {
+                    RowValue(
+                        stringResource(if (mikaPaused) R.string.pause_helper_paused else R.string.pause_state_active),
+                        if (mikaPaused) ValueTone.Plain else ValueTone.Ok,
+                    )
+                    RowChevron()
+                }
+            }
+        }
+        GroupCard {
+            ListRow(MikaIcons.Info, stringResource(R.string.settings_about), first = true, onClick = onOpenAbout) {
+                TrailingValue(AboutCopy.settingsValue(updateVersion, versionName))
+                RowChevron()
+            }
+        }
+    }
+}
+
+/** JUNIOR OS Launcher 设置页:从设置首页入口行进入;状态与逻辑与原来内嵌在首页时完全一致。 */
+@Composable
+fun LauncherOsSettingsContent(onBack: () -> Unit) {
+    PageScaffold("JUNIOR OS Launcher", onBack) {
         // JUNIOR OS launcher: open the home surface, or make it the default Home app.
         val launcherContext = LocalContext.current
         var homePkg by remember { mutableStateOf(currentHomePackage(launcherContext)) }
@@ -922,159 +1112,93 @@ internal fun SettingsContent(
                 subtitle = if (hotwordState.hotwordEnabled) "On — change it in Voice settings" else "Off — change it in Voice settings",
             ) {}
         }
+    }
+}
 
-        GroupLabel(stringResource(R.string.settings_capabilities))
-        GroupCard {
-            ListRow(MikaIcons.Phone, stringResource(R.string.settings_phone_ops), first = true, onClick = onOpenPhoneOps) {
-                PhoneOpsPill(status)
-                RowChevron()
-            }
-            ListRow(MikaIcons.Handset, "Phone", subtitle = "JHA dialer, contacts & recent calls", onClick = onOpenDialer) { RowChevron() }
-            ListRow(MikaIcons.Clock, stringResource(R.string.drawer_plans), onClick = onOpenPlans) { RowChevron() }
-            ListRow(MikaIcons.Paperclip, stringResource(R.string.file_library_title), onClick = onOpenFiles) { RowChevron() }
-            ListRow(MikaIcons.Chats, stringResource(R.string.wechat_title), onClick = onOpenWechat) {
-                WechatEntryStatus(wechatState, wechatBound)
-                RowChevron()
-            }
-            ListRow(MikaIcons.Message, stringResource(R.string.telegram_title), onClick = onOpenTelegram) {
-                TelegramEntryStatus(telegramState, telegramBound)
-                RowChevron()
-            }
-            if (discord != null) {
-                ListRow(MikaIcons.Message, stringResource(R.string.discord_title), onClick = onOpenDiscord) {
-                    Text(
-                        com.jhsoft.jha.discord.ui.DiscordEntryStatus(discord),
-                        style = com.jhsoft.jha.ui.theme.MikaType.Caption,
-                        color = MikaTheme.colors.ink3,
-                    )
-                    RowChevron()
-                }
-            }
-            if (slack != null) {
-                ListRow(MikaIcons.Message, stringResource(R.string.slack_title), onClick = onOpenSlack) {
-                    Text(
-                        com.jhsoft.jha.slack.ui.SlackEntryStatus(slack),
-                        style = com.jhsoft.jha.ui.theme.MikaType.Caption,
-                        color = MikaTheme.colors.ink3,
-                    )
-                    RowChevron()
-                }
-            }
-            ListRow(MikaIcons.Ripple, stringResource(R.string.proactive_title), onClick = onOpenProactive) { RowChevron() }
-            // 小应用的入口在这里（列表页能新建、导入、管理）
-            ListRow(MikaIcons.Apps, stringResource(R.string.miniapp_flag_title), onClick = onOpenMiniApps) { RowChevron() }
-            // 小应用目录的仓库（设计稿 §12.3），默认空
-            com.jhsoft.jha.miniapp.ui.MiniAppRepoRow()
-            if (personalStart) {
-                ListRow(MikaIcons.Message, stringResource(R.string.drawer_personal), onClick = onOpenPersonal) { RowChevron() }
-            }
+/** Phone & SMS 设置页:当前默认电话/短信应用、打开 JHA 拨号盘、系统默认应用设置和相关权限状态。 */
+@Composable
+fun PhoneSmsSettingsContent(
+    onBack: () -> Unit,
+    onOpenDialer: () -> Unit = {},
+) {
+    PageScaffold("Phone & SMS", onBack) {
+        val context = LocalContext.current
+        val appLabel: (String?) -> String = { pkg ->
+            pkg?.let { p ->
+                runCatching {
+                    context.packageManager.getApplicationInfo(p, 0).loadLabel(context.packageManager).toString()
+                }.getOrNull() ?: p
+            } ?: "System"
         }
-
-        GroupLabel(stringResource(R.string.settings_preferences))
-        GroupCard {
-            ListRow(MikaIcons.Moon, stringResource(R.string.settings_during_work), first = true, onClick = onOpenDuringWork) { RowChevron() }
-            ListRow(MikaIcons.Message, CapsuleSettingsCopy.TITLE, onClick = onOpenCapsule) {
-                RowValue(CapsuleSettingsCopy.label(capsuleMode))
-                RowChevron()
-            }
-            ListRow(MikaIcons.Globe, stringResource(R.string.settings_language_appearance), onClick = onOpenLanguage) {
-                RowValue(languageLabel(language))
-                RowChevron()
-            }
-            // 人格和语言、外观是一类:定 JHA 怎么表现的全局取值。行尾是现在在用的,主界面上没有别的地方显示它
-            onOpenPersonas?.let { open ->
-                val personas = (LocalContext.current.applicationContext as? com.jhsoft.jha.MikaApp)?.personas
-                ListRow(MikaIcons.Chats, stringResource(R.string.persona_title), onClick = open) {
-                    if (personas != null) RowValue(personaSummaryValue(personas))
-                    RowChevron()
-                }
-            }
-            val (notifText, notifTone) = StatusCopy.notificationSummary(status.notificationOverview().summary)
-            ListRow(MikaIcons.Bell, StatusCopy.NOTIFICATIONS, onClick = onOpenNotifications) {
-                RowValue(notifText, notifTone)
-                RowChevron()
-            }
-            onPersonalStart?.let { change ->
-                val label = stringResource(R.string.settings_personal_start)
-                ListRow(MikaIcons.Spark, label, modifier = Modifier.focusHighlightTarget(SettingsFocusKey.PERSONAL_START)) {
-                    MikaSwitch(personalStart, change, Modifier.semantics { contentDescription = label })
-                }
-            }
-            onSplashSkip?.let { change ->
-                val label = stringResource(R.string.settings_splash_skip)
-                ListRow(MikaIcons.Phone, label, stringResource(R.string.settings_splash_skip_sub)) {
-                    MikaSwitch(splashSkip, change, Modifier.semantics { contentDescription = label })
-                }
-            }
+        val dialerPkg = remember {
+            runCatching { context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage }.getOrNull()
         }
-
-        GroupLabel(stringResource(R.string.settings_data))
-        GroupCard {
-            onOpenMemory?.let {
-                ListRow(MikaIcons.Heart, stringResource(R.string.memory_and_skills), first = true, onClick = it) { RowChevron() }
-            }
-            onOpenBackup?.let {
-                ListRow(MikaIcons.Archive, stringResource(R.string.backup_title), first = onOpenMemory == null, onClick = it) { RowChevron() }
-            }
-            ListRow(
-                MikaIcons.Archive,
-                stringResource(R.string.settings_auto_archive),
-                first = onOpenMemory == null && onOpenBackup == null,
-                onClick = onOpenAutoArchive,
-            ) {
-                RowValue(
-                    if (autoArchiveDays <= 0) stringResource(R.string.state_off)
-                    else pluralStringResource(R.plurals.settings_auto_archive_days, autoArchiveDays, autoArchiveDays),
+        val smsPkg = remember {
+            runCatching { Telephony.Sms.getDefaultSmsPackage(context) }.getOrNull()
+        }
+        val contactsGranted = remember {
+            context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
+        }
+        val callLogGranted = remember {
+            context.checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED
+        }
+        val smsGranted = remember {
+            context.checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
+        }
+        val openAppSettings: () -> Unit = {
+            runCatching {
+                context.startActivity(
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
                 )
-                RowChevron()
             }
+        }
+        GroupLabel("Default apps")
+        GroupCard {
+            ListRow(MikaIcons.Handset, "Default phone app", subtitle = appLabel(dialerPkg), first = true) {}
+            ListRow(MikaIcons.Message, "Default SMS app", subtitle = appLabel(smsPkg)) {}
+        }
+        GroupCard {
+            ListRow(MikaIcons.Phone, "Open JHA dialer", first = true, onClick = onOpenDialer) { RowChevron() }
             ListRow(
-                MikaIcons.Message,
-                stringResource(R.string.recommendations_title),
-                onClick = onOpenRecommendations,
+                MikaIcons.Gear, "Default apps settings",
+                subtitle = "Choose the default phone and SMS apps in Android settings",
+                onClick = {
+                    runCatching { context.startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) }
+                        .onFailure {
+                            runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
+                        }
+                },
             ) { RowChevron() }
-            ListRow(MikaIcons.Shield, stringResource(R.string.appaccess_title), onClick = onOpenAppAccess) { RowChevron() }
-            ListRow(MikaIcons.Shield, stringResource(R.string.sms_login_title), onClick = onOpenSmsLogin) { RowChevron() }
-            val runContext = LocalContext.current
-            var keepScreens by remember { mutableStateOf(FeatureFlags.get(runContext).keepRunScreens()) }
-            val setKeepScreens: (Boolean) -> Unit = { on ->
-                keepScreens = on
-                FeatureFlags.get(runContext).setKeepRunScreens(on)
-                if (!on) Thread { RunStore(runContext).clearScreens() }.start()
+        }
+        GroupLabel("Permissions")
+        GroupCard {
+            ListRow(
+                MikaIcons.Person, "Contacts",
+                subtitle = "READ_CONTACTS",
+                first = true,
+                onClick = if (contactsGranted) null else openAppSettings,
+            ) {
+                RowValue(if (contactsGranted) "Granted" else "Not granted", if (contactsGranted) ValueTone.Ok else ValueTone.Warn)
+                if (!contactsGranted) RowChevron()
             }
             ListRow(
-                MikaIcons.EyeOff, stringResource(R.string.settings_keep_run_screens), note = stringResource(R.string.settings_keep_run_screens_sub),
-                onClick = { setKeepScreens(!keepScreens) },
-            ) { MikaSwitch(keepScreens, setKeepScreens, Modifier.testTag("keep-run-screens")) }
-        }
-
-        GroupLabel(stringResource(R.string.settings_advanced))
-        GroupCard {
-            ListRow(MikaIcons.Wrench, stringResource(R.string.settings_advanced), first = true, onClick = onOpenAdvanced) { RowChevron() }
-        }
-        // 暂停是少用的总闸:像「退出 JHA」一样单独一块,放在首页下面
-        onOpenPause?.let {
-            GroupCard {
-                ListRow(
-                    MikaIcons.Power, stringResource(R.string.pause_title),
-                    stringResource(if (mikaPaused) R.string.pause_row_sub_paused else R.string.pause_row_sub_active),
-                    first = true,
-                    onClick = it,
-                ) {
-                    RowValue(
-                        stringResource(if (mikaPaused) R.string.pause_helper_paused else R.string.pause_state_active),
-                        if (mikaPaused) ValueTone.Plain else ValueTone.Ok,
-                    )
-                    RowChevron()
-                }
+                MikaIcons.Clock, "Call log",
+                subtitle = "READ_CALL_LOG",
+                onClick = if (callLogGranted) null else openAppSettings,
+            ) {
+                RowValue(if (callLogGranted) "Granted" else "Not granted", if (callLogGranted) ValueTone.Ok else ValueTone.Warn)
+                if (!callLogGranted) RowChevron()
+            }
+            ListRow(
+                MikaIcons.Message, "SMS",
+                subtitle = "READ_SMS",
+                onClick = if (smsGranted) null else openAppSettings,
+            ) {
+                RowValue(if (smsGranted) "Granted" else "Not granted", if (smsGranted) ValueTone.Ok else ValueTone.Warn)
+                if (!smsGranted) RowChevron()
             }
         }
-        GroupCard {
-            ListRow(MikaIcons.Info, stringResource(R.string.settings_about), first = true, onClick = onOpenAbout) {
-                TrailingValue(AboutCopy.settingsValue(updateVersion, versionName))
-                RowChevron()
-            }
-        }
+        FooterNote("JHA becomes the default phone/SMS app only after its own in-call and messaging UI ship.")
     }
 }
 

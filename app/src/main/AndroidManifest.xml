@@ -346,6 +346,15 @@
                 android:resource="@xml/widget_junior_robot_info" />
         </receiver>
 
+        <!-- Floating capsule keep-alive: only started while capsule mode is Always. -->
+        <service android:name=".capsule.CapsuleKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the user-enabled floating Junior capsule visible in other apps; stops when the capsule is hidden or JHA is fully quit" />
+        </service>
+
         <!-- 「Junior」唤醒词:只有设置里打开才跑的前台麦克风服务。 -->
         <service android:name=".hotword.HotwordService"
             android:exported="false"

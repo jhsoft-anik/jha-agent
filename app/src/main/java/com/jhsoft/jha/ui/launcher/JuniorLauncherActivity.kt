@@ -21,6 +21,8 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.ContactsContract
 import android.provider.Settings
 import android.service.notification.StatusBarNotification
@@ -91,8 +93,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -227,6 +232,24 @@ class JuniorLauncherActivity : ComponentActivity() {
         enableEdgeToEdge()
         widgetHost = AppWidgetHost(this, HOST_ID)
         super.onCreate(savedInstanceState)
+        // Crash-loop guard: fresh starts landing within 15s of each other
+        // count as a streak; surviving 4s clears it. A streak of 3 shows a
+        // plain fallback screen instead of the full launcher, so a broken
+        // build can never trap the Home button.
+        val safety = getSharedPreferences("junior_launcher_safety", MODE_PRIVATE)
+        val nowMs = System.currentTimeMillis()
+        val lastStart = safety.getLong("last_start", 0)
+        var streak = safety.getInt("streak", 0)
+        if (nowMs - lastStart > 15_000 || nowMs < lastStart) streak = 0
+        streak += 1
+        safety.edit().putInt("streak", streak).putLong("last_start", nowMs).apply()
+        Handler(Looper.getMainLooper()).postDelayed({
+            if (!isDestroyed) safety.edit().putInt("streak", 0).apply()
+        }, 4_000)
+        if (streak >= 3) {
+            setContent { LauncherFallbackScreen(safety) }
+            return
+        }
         if (intent.action == Intent.ACTION_MAIN) homeSignal++
         if (intent.getBooleanExtra(EXTRA_LISTEN_FROM_HOTWORD, false)) listenSignal++
         setContent {
@@ -446,6 +469,67 @@ internal fun classifyLauncherCategory(
         applicationCategory == ApplicationInfo.CATEGORY_PRODUCTIVITY -> LauncherCategory.AiDev
         isSystem -> LauncherCategory.System
         else -> LauncherCategory.System
+    }
+}
+
+/**
+ * Shown only after repeated fresh-start crashes: keeps the Home button usable
+ * (open JHA, change the default Home app, or retry the launcher) instead of
+ * looping on a broken build.
+ */
+@Composable
+private fun ComponentActivity.LauncherFallbackScreen(safety: android.content.SharedPreferences) {
+    val context = LocalContext.current
+    MaterialTheme {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                "JUNIOR OS বারবার বন্ধ হয়ে যাচ্ছে",
+                style = MaterialTheme.typography.titleLarge,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "Launcher আবার চালু হলে আগের সমস্যা আবার আসতে পারে। JHA খুলে update check করো, অথবা অন্য Home app বেছে নাও।",
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(20.dp))
+            Button(onClick = {
+                safety.edit().putInt("streak", 0).apply()
+                runCatching {
+                    context.startActivity(
+                        Intent(context, MainActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }
+                finish()
+            }) {
+                Text("JHA খুলুন")
+            }
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = {
+                safety.edit().putInt("streak", 0).apply()
+                runCatching {
+                    context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+                }.onFailure {
+                    runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
+                }
+            }) {
+                Text("Default Home settings")
+            }
+            TextButton(onClick = {
+                safety.edit().putInt("streak", 0).apply()
+                recreate()
+            }) {
+                Text("আবার JUNIOR OS চালু করো")
+            }
+        }
     }
 }
 

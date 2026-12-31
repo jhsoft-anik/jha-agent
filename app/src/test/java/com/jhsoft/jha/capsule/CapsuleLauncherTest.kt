@@ -88,13 +88,13 @@ class CapsuleLauncherTest {
         assertEquals(8, items.size)
         assertEquals(CapsuleLauncher.DEFAULT, slots(items).take(4))
         assertEquals(
-            listOf(LaunchEntry.VoiceCall, LaunchEntry.Camera, LaunchEntry.OpenMika),
+            listOf(LaunchEntry.PhoneCall, LaunchEntry.Camera, LaunchEntry.OpenMika),
             slots(items).drop(4).map { it.entry },
         )
         assertEquals(ArcItem.Hide, items.last())
         // 标签是给人看的字
         assertEquals(
-            listOf("问这一屏", "说话", "打字", "常用任务", "语音通话", "相机", "打开 JHA"),
+            listOf("问这一屏", "说话", "打字", "常用任务", "手机", "相机", "打开 JHA"),
             items.filterIsInstance<ArcItem.Slot>().map { it.label },
         )
     }
@@ -122,10 +122,10 @@ class CapsuleLauncherTest {
         assertEquals(LaunchSlot(LaunchEntry.AskScreen), got[2].slot)
         // 还在的那条用任务标题
         assertEquals(ArcItem.Slot(LaunchSlot(LaunchEntry.Saved, "t1"), "查快递"), got[1])
-        // 四格里已有 OpenMika:常驻入口只补语音通话和相机,不重复放
+        // 四格里已有 OpenMika:常驻入口只补手机电话和相机,不重复放
         assertEquals(6, got.size)
         assertEquals(
-            listOf(LaunchEntry.VoiceCall, LaunchEntry.Camera),
+            listOf(LaunchEntry.PhoneCall, LaunchEntry.Camera),
             got.drop(4).map { it.slot.entry },
         )
     }
@@ -292,7 +292,7 @@ class CapsuleLauncherTest {
         assertEquals(
             listOf(
                 LaunchSlot(LaunchEntry.VoiceCall), LaunchSlot(LaunchEntry.Teach), LaunchSlot(LaunchEntry.OpenMika),
-                LaunchSlot(LaunchEntry.Camera),
+                LaunchSlot(LaunchEntry.Camera), LaunchSlot(LaunchEntry.PhoneCall),
                 LaunchSlot(LaunchEntry.Saved, "t1"), LaunchSlot(LaunchEntry.AskScreen), LaunchSlot(LaunchEntry.Talk),
             ),
             CapsuleLauncher.candidates(mine, saved),

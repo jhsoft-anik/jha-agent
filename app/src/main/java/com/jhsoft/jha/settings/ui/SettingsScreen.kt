@@ -1197,6 +1197,29 @@ fun PhoneSmsSettingsContent(
                 RowValue(if (smsGranted) "Granted" else "Not granted", if (smsGranted) ValueTone.Ok else ValueTone.Warn)
                 if (!smsGranted) RowChevron()
             }
+            val batteryExempt = remember(context) {
+                runCatching {
+                    context.getSystemService(android.os.PowerManager::class.java)
+                        ?.isIgnoringBatteryOptimizations(context.packageName) == true
+                }.getOrDefault(false)
+            }
+            ListRow(
+                MikaIcons.Bell, "Battery (keep capsule alive)",
+                subtitle = "Unrestricted battery stops MIUI/Android killing the floating robot",
+                onClick = if (batteryExempt) null else ({
+                    val request = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                        .setData(android.net.Uri.parse("package:${context.packageName}"))
+                    runCatching { context.startActivity(request) }
+                        .onFailure {
+                            runCatching {
+                                context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                            }
+                        }
+                }),
+            ) {
+                RowValue(if (batteryExempt) "Granted" else "Not granted", if (batteryExempt) ValueTone.Ok else ValueTone.Warn)
+                if (!batteryExempt) RowChevron()
+            }
         }
         FooterNote("JHA becomes the default phone/SMS app only after its own in-call and messaging UI ship.")
     }

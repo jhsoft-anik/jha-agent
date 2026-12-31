@@ -334,6 +334,18 @@
                 android:resource="@xml/widget_junior_info" />
         </receiver>
 
+        <!-- Home-screen robot widget: Junior face; Talk/Voice and Chat shortcuts. -->
+        <receiver android:name=".widget.JuniorRobotWidgetProvider"
+            android:exported="true"
+            android:label="Junior">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_junior_robot_info" />
+        </receiver>
+
         <!-- 「Junior」唤醒词:只有设置里打开才跑的前台麦克风服务。 -->
         <service android:name=".hotword.HotwordService"
             android:exported="false"

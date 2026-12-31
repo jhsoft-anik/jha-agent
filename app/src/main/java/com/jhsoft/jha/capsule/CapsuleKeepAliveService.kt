@@ -74,7 +74,11 @@ class CapsuleKeepAliveService : Service() {
 
         @Volatile private var running = false
 
-        fun start(context: Context) {
+        fun startIfAlways(context: Context) {
+    start(context)
+}
+
+fun start(context: Context) {
             if (running) return
             runCatching {
                 context.startForegroundService(Intent(context, CapsuleKeepAliveService::class.java))

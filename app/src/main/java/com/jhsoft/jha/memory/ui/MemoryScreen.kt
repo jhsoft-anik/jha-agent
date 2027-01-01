@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import com.jhsoft.jha.ui.components.MikaDialog
 import com.jhsoft.jha.ui.components.MikaNoticeDialog
 import com.jhsoft.jha.ui.components.MikaTextField
@@ -284,7 +285,7 @@ private fun RelationsSection(vm: MemoryViewModel) {
                 first = i == 0,
                 onClick = { acting = rel },
             ) {
-                if (rel.pinned) Icon(MikaIcons.Pin, null, Modifier.width(16.dp).height(16.dp), tint = MikaTheme.colors.accent)
+                if (rel.pinned) Icon(MikaIcons.Pin, null, Modifier.size(16.dp), tint = MikaTheme.colors.accent)
             }
         }
     }

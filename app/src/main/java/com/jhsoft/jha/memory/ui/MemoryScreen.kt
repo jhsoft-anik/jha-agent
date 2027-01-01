@@ -284,7 +284,7 @@ private fun RelationsSection(vm: MemoryViewModel) {
                 first = i == 0,
                 onClick = { acting = rel },
             ) {
-                if (rel.pinned) Icon(MikaIcons.Pin, null, Modifier.size(16.dp), tint = MikaTheme.colors.accent)
+                if (rel.pinned) Icon(MikaIcons.Pin, null, Modifier.width(16.dp).height(16.dp), tint = MikaTheme.colors.accent)
             }
         }
     }

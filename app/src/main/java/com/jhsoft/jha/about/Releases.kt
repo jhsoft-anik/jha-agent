@@ -82,9 +82,13 @@ object Releases {
      */
     fun fromGitHubList(text: String, deviceAbis: List<String> = emptyList()): ReleaseInfo? {
         val arr = runCatching { json.parseToJsonElement(text) as? JsonArray }.getOrNull() ?: return null
-        return arr.mapNotNull { element ->
+        val parsed = arr.mapNotNull { element ->
             runCatching { fromGitHub(element.toString(), deviceAbis) }.getOrNull()
-        }.maxWithOrNull { a, b -> AppVersion.compare(a.version, b.version) }
+        }
+        // 列表里有正式版时只看正式版:CI 的 build-<n> 版本号比正式版大(比较规则里 CI 标签总算更新),
+        // 但它沿用递增的 versionCode 之外的编号,装在正式版(高编号)上永远是「不比已装的新」,下载多少次都装不上。
+        val proper = parsed.filter { !it.version.startsWith("build-") }
+        return (proper.ifEmpty { parsed }).maxWithOrNull { a, b -> AppVersion.compare(a.version, b.version) }
     }
 
     /** Delta 补丁附件:`jha-patch-<源tag>-to-<目标tag>.bsdiff`,只有一份时取它。 */
@@ -161,6 +165,9 @@ object Releases {
         r.apkUrl?.let { put("apkUrl", it) }
         r.apkSize?.let { put("apkSize", it) }
         r.apkDigest?.let { put("apkDigest", it) }
+        r.patchUrl?.let { put("patchUrl", it) }
+        r.patchSize?.let { put("patchSize", it) }
+        r.patchFromTag?.let { put("patchFromTag", it) }
         if (r.apkListKnown) put("apkListKnown", true)
     }
 
@@ -169,6 +176,8 @@ object Releases {
             version = o.str("version")!!, name = o.str("name") ?: o.str("version")!!, notes = o.str("notes").orEmpty(),
             date = o.str("date"), pageUrl = o.str("pageUrl") ?: MikaLinks.RELEASES, apkUrl = o.str("apkUrl"),
             apkSize = o.strOrNumber("apkSize")?.toLongOrNull(), apkDigest = o.str("apkDigest"),
+            patchUrl = o.str("patchUrl"), patchSize = o.strOrNumber("patchSize")?.toLongOrNull(),
+            patchFromTag = o.str("patchFromTag"),
             apkListKnown = (o["apkListKnown"] as? JsonPrimitive)?.booleanOrNull == true,
         )
     }.getOrNull()

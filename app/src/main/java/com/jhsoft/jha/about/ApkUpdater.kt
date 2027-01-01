@@ -87,8 +87,10 @@ class ApkUpdater(
         // the full APK below.
         val patchUrl = release.patchUrl
         val patchFrom = release.patchFromTag
+        val patchAlreadyFailed = prefs.getBoolean("patchFailed", false) &&
+            (prefs.getString("patchFailedFor", null) == null || prefs.getString("patchFailedFor", null) == official)
         if (patchUrl != null && patchFrom != null && patchFrom == currentReleaseTag() &&
-            !prefs.getBoolean("patchFailed", false)
+            !patchAlreadyFailed
         ) {
             val patchSources = runCatching {
                 UpdateMirrors.candidates(patchUrl, settings).also { candidates ->
@@ -117,7 +119,7 @@ class ApkUpdater(
                         verifyApk(apkFile, release)
                         check(prefs.edit().putString("file", apkFile.name).commit()) { "could not save patched apk" }
                     } catch (e: Exception) {
-                        prefs.edit().putBoolean("patchFailed", true).commit()
+                        prefs.edit().putBoolean("patchFailed", true).putString("patchFailedFor", official).commit()
                         apkFile.delete()
                         throw e
                     }
@@ -161,7 +163,13 @@ class ApkUpdater(
         if (id != -1L) manager.remove(id)
         val target = file
         check(target == null || !target.exists() || target.delete())
+        // 「补丁失败过」要跨取消留住:清掉它下一次又从补丁开始试,全量装不上时就会无限循环下载。
+        val patchFailed = prefs.getBoolean("patchFailed", false)
+        val patchFailedFor = prefs.getString("patchFailedFor", null)
         check(prefs.edit().clear().commit())
+        if (patchFailed) {
+            prefs.edit().putBoolean("patchFailed", true).putString("patchFailedFor", patchFailedFor).commit()
+        }
     }
 
     /** 已经装上(或装了更新的版本)后,下好的安装包没用了:启动时清掉。下载中、暂停、失败的留给关于页处理。 */

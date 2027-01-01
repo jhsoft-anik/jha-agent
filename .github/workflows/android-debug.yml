@@ -224,11 +224,24 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq bsdiff
-          prev=$(gh api "repos/${{ github.repository }}/releases?per_page=30" --jq '[.[] | select(.tag_name != "${{ env.TAG_NAME }}") | select(.assets[]? | .name == "jha-agent-debug.apk")] | first | .tag_name // ""')
+          # Proper releases patch from the previous proper release (installed
+          # users are on proper tags); prerelease builds patch from the latest.
+          if [[ "${{ env.TAG_NAME }}" == v* ]]; then
+            prev=$(gh api "repos/${{ github.repository }}/releases?per_page=30" --jq '[.[] | select(.prerelease == false) | select(.tag_name != "${{ env.TAG_NAME }}") | select(.assets[]? | .name == "jha-agent-debug.apk")] | first | .tag_name // ""')
+          else
+            prev=$(gh api "repos/${{ github.repository }}/releases?per_page=30" --jq '[.[] | select(.tag_name != "${{ env.TAG_NAME }}") | select(.assets[]? | .name == "jha-agent-debug.apk")] | first | .tag_name // ""')
+          fi
           if [ -n "$prev" ]; then
             mkdir -p "$RUNNER_TEMP/prev"
-            gh release download "$prev" -p jha-agent-debug.apk -D "$RUNNER_TEMP/prev"
-            bsdiff "$RUNNER_TEMP/prev/jha-agent-debug.apk" jha-agent-debug.apk "jha-patch-${prev}-to-${{ env.TAG_NAME }}.bsdiff"
+            # The updater picks the arm64 APK on arm64 devices and verifies
+            # against that asset, so the patch must rebuild the arm64 APK,
+            # not the universal one. Fall back to the universal pair.
+            if [ -f jha-agent-arm64.apk ] && gh release download "$prev" -p jha-agent-arm64.apk -D "$RUNNER_TEMP/prev" 2>/dev/null && [ -f "$RUNNER_TEMP/prev/jha-agent-arm64.apk" ]; then
+              bsdiff "$RUNNER_TEMP/prev/jha-agent-arm64.apk" jha-agent-arm64.apk "jha-patch-${prev}-to-${{ env.TAG_NAME }}.bsdiff"
+            else
+              gh release download "$prev" -p jha-agent-debug.apk -D "$RUNNER_TEMP/prev"
+              bsdiff "$RUNNER_TEMP/prev/jha-agent-debug.apk" jha-agent-debug.apk "jha-patch-${prev}-to-${{ env.TAG_NAME }}.bsdiff"
+            fi
             gh release upload "${{ env.TAG_NAME }}" "jha-patch-${prev}-to-${{ env.TAG_NAME }}.bsdiff"
             ls -lh "jha-patch-${prev}-to-${{ env.TAG_NAME }}.bsdiff"
           else

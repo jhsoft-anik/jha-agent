@@ -34,6 +34,14 @@
     <string name="capsule_entries_swap">“%1$s” yerine</string>
     <string name="capsule_entries_deleted">Silinmiş kayıtlı görev</string>
     <string name="capsule_entries_deleted_detail">Şimdilik yerine “%1$s” görünür. Başkasını seçmek için dokunun.</string>
+    <string name="capsule_arc_tools">Araçlar</string>
+    <string name="capsule_arc_back">Geri</string>
+    <string name="capsule_tool_screenshot">Ekran görüntüsü</string>
+    <string name="capsule_tool_flashlight">El feneri</string>
+    <string name="capsule_tool_lock_screen">Ekranı kilitle</string>
+    <string name="capsule_tool_home">Ana sayfa</string>
+    <string name="capsule_tool_back">Geri</string>
+    <string name="capsule_tool_recents">Son kullanılanlar</string>
     <string name="capsule_entries_hold_to_talk">Konuşmak için kapsülü basılı tutun</string>
     <string name="capsule_entries_hold_to_talk_foot">Kapalıyken kapsülü basılı tutmak hiçbir şey yapmaz. Kısayollardaki “Konuş” çalışmaya devam eder.</string>
 </resources>

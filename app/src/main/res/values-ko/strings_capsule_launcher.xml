@@ -33,6 +33,14 @@
     <string name="capsule_entries_swap">“%1$s” 바꾸기</string>
     <string name="capsule_entries_deleted">삭제된 저장한 작업</string>
     <string name="capsule_entries_deleted_detail">지금은 “%1$s” 항목이 대신 표시됩니다. 탭해서 다른 항목을 고르세요</string>
+    <string name="capsule_arc_tools">도구</string>
+    <string name="capsule_arc_back">뒤로</string>
+    <string name="capsule_tool_screenshot">스크린샷</string>
+    <string name="capsule_tool_flashlight">손전등</string>
+    <string name="capsule_tool_lock_screen">화면 잠금</string>
+    <string name="capsule_tool_home">홈</string>
+    <string name="capsule_tool_back">뒤로</string>
+    <string name="capsule_tool_recents">최근 앱</string>
     <string name="capsule_entries_hold_to_talk">캡슐을 길게 눌러 말하기</string>
     <string name="capsule_entries_hold_to_talk_foot">끄면 캡슐을 길게 눌러도 아무 일도 일어나지 않습니다. 바로가기의 “말하기”는 그대로 사용할 수 있습니다.</string>
 </resources>

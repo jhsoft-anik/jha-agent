@@ -34,6 +34,14 @@
     <string name="capsule_entries_swap">عوض کردن «%1$s» با</string>
     <string name="capsule_entries_deleted">کار ذخیره‌شدهٔ حذف‌شده</string>
     <string name="capsule_entries_deleted_detail">فعلاً «%1$s» جای آن نمایش داده می‌شود. بزنید تا میان‌بر دیگری انتخاب کنید.</string>
+    <string name="capsule_arc_tools">ابزارها</string>
+    <string name="capsule_arc_back">بازگشت</string>
+    <string name="capsule_tool_screenshot">اسکرین‌شات</string>
+    <string name="capsule_tool_flashlight">چراغ‌قوه</string>
+    <string name="capsule_tool_lock_screen">قفل صفحه</string>
+    <string name="capsule_tool_home">خانه</string>
+    <string name="capsule_tool_back">بازگشت</string>
+    <string name="capsule_tool_recents">اخیر</string>
     <string name="capsule_entries_hold_to_talk">نگه داشتن کپسول برای صحبت</string>
     <string name="capsule_entries_hold_to_talk_foot">وقتی خاموش است، نگه داشتن کپسول کاری نمی‌کند. «صحبت» در میان‌برها همچنان کار می‌کند.</string>
 </resources>

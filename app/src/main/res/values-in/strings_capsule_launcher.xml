@@ -33,6 +33,14 @@
     <string name="capsule_entries_swap">Ganti “%1$s” dengan</string>
     <string name="capsule_entries_deleted">Tugas tersimpan yang dihapus</string>
     <string name="capsule_entries_deleted_detail">Untuk sementara “%1$s” ditampilkan di sini. Ketuk untuk memilih yang lain.</string>
+    <string name="capsule_arc_tools">Alat</string>
+    <string name="capsule_arc_back">Kembali</string>
+    <string name="capsule_tool_screenshot">Tangkapan layar</string>
+    <string name="capsule_tool_flashlight">Senter</string>
+    <string name="capsule_tool_lock_screen">Kunci layar</string>
+    <string name="capsule_tool_home">Beranda</string>
+    <string name="capsule_tool_back">Kembali</string>
+    <string name="capsule_tool_recents">Terbaru</string>
     <string name="capsule_entries_hold_to_talk">Tahan kapsul untuk bicara</string>
     <string name="capsule_entries_hold_to_talk_foot">Jika nonaktif, menahan kapsul tidak melakukan apa-apa. “Bicara” di pintasan tetap berfungsi.</string>
 </resources>

@@ -36,6 +36,14 @@
     <string name="capsule_entries_swap">Заменить «%1$s» на</string>
     <string name="capsule_entries_deleted">Удалённая сохранённая задача</string>
     <string name="capsule_entries_deleted_detail">Пока вместо неё показывается «%1$s». Нажмите, чтобы выбрать другой.</string>
+    <string name="capsule_arc_tools">Инструменты</string>
+    <string name="capsule_arc_back">Назад</string>
+    <string name="capsule_tool_screenshot">Скриншот</string>
+    <string name="capsule_tool_flashlight">Фонарик</string>
+    <string name="capsule_tool_lock_screen">Блокировка экрана</string>
+    <string name="capsule_tool_home">Главный экран</string>
+    <string name="capsule_tool_back">Назад</string>
+    <string name="capsule_tool_recents">Недавние</string>
     <string name="capsule_entries_hold_to_talk">Удерживать капсулу, чтобы сказать</string>
     <string name="capsule_entries_hold_to_talk_foot">Если выключено, удержание капсулы ничего не делает. «Сказать» в ярлыках работает как прежде.</string>
 </resources>

@@ -74,11 +74,18 @@ class CapsuleKeepAliveService : Service() {
 
         @Volatile private var running = false
 
+        /** 只在胶囊没关、没有完全退出、没有暂停时把进程撑住;否则不启,已经在跑就停掉。 */
         fun startIfAlways(context: Context) {
-    start(context)
-}
+            val flags = com.jhsoft.jha.settings.FeatureFlags.get(context)
+            val paused = com.jhsoft.jha.settings.MikaPause.get(context).paused()
+            if (flags.capsuleMode() == CapsuleMode.Off || flags.quitRequested() || paused) {
+                if (running) stop(context)
+                return
+            }
+            start(context)
+        }
 
-fun start(context: Context) {
+        fun start(context: Context) {
             if (running) return
             runCatching {
                 context.startForegroundService(Intent(context, CapsuleKeepAliveService::class.java))

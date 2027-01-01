@@ -247,8 +247,12 @@ class CapsuleController(
     /** 胶囊此刻真的显示在亮着的屏幕上;任务服务据此把「需要你」通知发得安静些。 */
     val showing: StateFlow<Boolean> = _showing.asStateFlow()
 
+    private var started = false
+
     @OptIn(ExperimentalCoroutinesApi::class)
     fun start() {
+        if (started) return
+        started = true
         val screen = DeviceStateWatcher(context) { -1 }
         // 用户点了「完全退出」:按开关关着算,直到用户重新打开 JHA([resume] 清掉标记后再亮出来)
         val mode = combine(flags.capsuleModeChanges(), flags.quitChanges()) { m, quit -> if (quit) CapsuleMode.Off else m }

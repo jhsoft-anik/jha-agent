@@ -94,7 +94,7 @@ class CapsuleArcTest {
         show(idleItems())
         val buttons = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)).fetchSemanticsNodes()
         assertEquals(
-            listOf("问这一屏", "说话", "打字", "常用任务", "隐藏"),
+            listOf("问这一屏", "说话", "打字", "工具", "隐藏"),
             buttons.map { it.config[SemanticsProperties.ContentDescription].single() },
         )
         compose.onNodeWithContentDescription("打字").performClick()
@@ -130,7 +130,7 @@ class CapsuleArcTest {
         }
         // 读屏顺序也不变:从上到下
         val buttons = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)).fetchSemanticsNodes()
-        assertEquals(listOf("问这一屏", "说话", "打字", "常用任务", "隐藏"), buttons.map { it.config[SemanticsProperties.ContentDescription].single() })
+        assertEquals(listOf("问这一屏", "说话", "打字", "工具", "隐藏"), buttons.map { it.config[SemanticsProperties.ContentDescription].single() })
     }
 
     /** 读屏开着时扇形展开后焦点要放到的那个入口:读屏顺序第一个,就是最上面的「问这一屏」。(真开读屏挪焦点这一步测不了,见 focusFirstArcEntry) */

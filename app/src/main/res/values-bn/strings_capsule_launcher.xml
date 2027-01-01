@@ -34,6 +34,14 @@
     <string name="capsule_entries_swap">\"%1$s\" এর সাথে প্রতিস্থাপন করুন</string>
     <string name="capsule_entries_deleted">সংরক্ষিত টাস্ক মুছে ফেলা হয়েছে</string>
     <string name="capsule_entries_deleted_detail">ক্যাপসুল শর্টকাটগুলি আপাতত এখানে \"%1$s\" দেখায়৷ অন্য বাছাই করতে আলতো চাপুন।</string>
+    <string name="capsule_arc_tools">টুলস</string>
+    <string name="capsule_arc_back">পেছনে</string>
+    <string name="capsule_tool_screenshot">স্ক্রিনশট</string>
+    <string name="capsule_tool_flashlight">টর্চ</string>
+    <string name="capsule_tool_lock_screen">স্ক্রিন লক</string>
+    <string name="capsule_tool_home">হোম</string>
+    <string name="capsule_tool_back">পেছনে</string>
+    <string name="capsule_tool_recents">সাম্প্রতিক</string>
     <string name="capsule_entries_hold_to_talk">কথা বলার জন্য ক্যাপসুল ধরুন</string>
     <string name="capsule_entries_hold_to_talk_foot">বন্ধ হয়ে গেলে, ক্যাপসুল ধরে রাখলে কিছুই হয় না। শর্টকাটে কথা বলা এখনও কাজ করে।</string>
 </resources>

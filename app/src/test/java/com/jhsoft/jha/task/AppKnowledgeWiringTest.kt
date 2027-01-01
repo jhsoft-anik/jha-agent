@@ -50,7 +50,7 @@ class AppKnowledgeWiringTest {
             origin = origin, knowledge = knowledge, outcome = outcome)
 
     private var seq = 0
-    private fun learning(files: AppKnowledgeFiles, model: TextModel, learn: Boolean = true) = RunLearning(MemorySwitches(learnSkills = learn), null, MapSkills(),
+    private fun learning(files: AppKnowledgeFiles, model: TextModel, learn: Boolean = true) = RunLearning(MemorySwitches(learnSkills = learn), null, null, MapSkills(),
         GuideCatalog.loadBundled(), null, null, { "d${++seq}" }, appDrafter = AppKnowledgeDrafter(model), appDrafts = files)
 
     @Test fun draftRequiresApprovalThenDoneTrialVerifies() = runBlocking {

@@ -258,7 +258,8 @@ private enum class ArcTone {
         fun of(item: ArcItem): ArcTone = when (item) {
             is ArcItem.Status -> if (item.kind == CapsuleKind.Done) Done else Status
             is ArcItem.Slot -> if (item.slot.entry == LaunchEntry.AskScreen) Primary else Plain
-            ArcItem.Hide -> Quiet
+            is ArcItem.Contact, is ArcItem.Tool -> Plain
+            ArcItem.BackToRoot, ArcItem.Hide -> Quiet
         }
     }
 }
@@ -267,6 +268,9 @@ private enum class ArcTone {
 internal fun arcLabel(item: ArcItem): String = when (item) {
     is ArcItem.Status -> CapsuleLauncher.statusLabel(item)
     is ArcItem.Slot -> item.label
+    is ArcItem.Contact -> item.name.ifBlank { item.number }
+    is ArcItem.Tool -> CapsuleLauncher.toolLabel(item.tool)
+    ArcItem.BackToRoot -> tr(R.string.capsule_arc_back)
     ArcItem.Hide -> tr(R.string.capsule_arc_hide)
 }
 
@@ -280,6 +284,17 @@ private fun arcIcon(item: ArcItem): ImageVector = when (item) {
         else -> MikaIcons.Spark
     }
     is ArcItem.Slot -> launchIcon(item.slot.entry)
+    is ArcItem.Contact -> MikaIcons.Handset
+    is ArcItem.Tool -> when (item.tool) {
+        CapsuleTool.Screenshot -> MikaIcons.Camera
+        CapsuleTool.SavedTasks -> MikaIcons.Bookmark
+        CapsuleTool.Flashlight -> MikaIcons.Sun
+        CapsuleTool.LockScreen -> MikaIcons.Lock
+        CapsuleTool.Home -> MikaIcons.Home
+        CapsuleTool.Back -> MikaIcons.Back
+        CapsuleTool.Recents -> MikaIcons.Apps
+    }
+    ArcItem.BackToRoot -> MikaIcons.Back
     ArcItem.Hide -> MikaIcons.EyeOff
 }
 
@@ -297,6 +312,7 @@ internal fun launchIcon(entry: LaunchEntry): ImageVector = when (entry) {
     LaunchEntry.MiniApp -> MikaIcons.Apps
     LaunchEntry.Camera -> MikaIcons.PhotoCamera
     LaunchEntry.PhoneCall -> MikaIcons.Phone
+    LaunchEntry.Tools -> MikaIcons.Wrench
 }
 
 private val ArcText = TextStyle(fontSize = 12.5.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold)

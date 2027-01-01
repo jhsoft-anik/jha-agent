@@ -1,6 +1,15 @@
 package com.jhsoft.jha.capsule
 
+import android.Manifest
+import android.content.ContentValues
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
+import android.net.Uri
+import android.os.Environment
+import android.provider.CallLog
+import android.provider.ContactsContract
 import android.provider.MediaStore
 import android.util.Log
 import android.view.Gravity
@@ -14,6 +23,7 @@ import com.jhsoft.jha.miniapp.MiniApps
 import com.jhsoft.jha.chat.ui.ChatCopy
 import com.jhsoft.jha.settings.RecommendedTask
 import com.jhsoft.jha.cap.phone.a11y.OverlayPlacement
+import com.jhsoft.jha.cap.phone.a11y.ScreenAccessibility
 import com.jhsoft.jha.capsule.CapsuleController.Companion.TAG
 import com.jhsoft.jha.capsule.CapsuleController.Companion.BALL_DP
 import com.jhsoft.jha.capsule.CapsuleController.Companion.EDGE_MARGIN_DP
@@ -89,10 +99,12 @@ internal fun CapsuleController.openArc() {
     }
     if (arcOpen && arcClosing) {
         arcClosing = false
+        arcPage = ArcPage.Root
         syncWindowVisibility()
         wake()
         return
     }
+    arcPage = ArcPage.Root
     arcFoot = window?.let { IntSize(it.width, it.height) }?.takeIf { it.width > 0 && it.height > 0 }
     if (!layoutArc()) {
         expand()
@@ -128,6 +140,7 @@ internal fun CapsuleController.arcClosed() {
     if (!arcOpen || !arcClosing) return
     arcOpen = false
     arcClosing = false
+    arcPage = ArcPage.Root
     arcFoot = null
     syncWindowVisibility()
     wake()
@@ -143,7 +156,11 @@ internal fun CapsuleController.layoutArc(): Boolean {
     val w = arcWindow ?: return false
     val screen = windowOn?.overlays()?.area() ?: return false
     val a = area() ?: return false
-    val items = CapsuleLauncher.items(v, statusTitle(v), flags.capsuleSlots(), savedTasks(), canTalk = canTalk(), miniApps = miniAppNames)
+    val items = when (arcPage) {
+        ArcPage.Root -> CapsuleLauncher.items(v, statusTitle(v), flags.capsuleSlots(), savedTasks(), canTalk = canTalk(), miniApps = miniAppNames)
+        ArcPage.Phone -> CapsuleLauncher.phonePage(arcContacts)
+        ArcPage.Tools -> CapsuleLauncher.toolsPage()
+    }
     val room = room()
     val density = context.resources.displayMetrics.density
     val side = dock.side
@@ -212,14 +229,32 @@ internal suspend fun CapsuleController.launchTarget(): CardView.Chat? {
  */
 internal fun CapsuleController.onArcItem(item: ArcItem) {
     if (!arcOpen || arcClosing) return
-    val slot = (item as? ArcItem.Slot)?.slot
+    // 第二页:回根目录、进电话联系人页、进工具页都不收扇形,只换一页重拼按钮。
+    if (item is ArcItem.BackToRoot) {
+        arcPage = ArcPage.Root
+        layoutArc()
+        wake()
+        return
+    }
+    val slot0 = (item as? ArcItem.Slot)?.slot
+    if (arcPage == ArcPage.Root && slot0?.entry == LaunchEntry.Tools) {
+        arcPage = ArcPage.Tools
+        layoutArc()
+        wake()
+        return
+    }
+    if (arcPage == ArcPage.Root && slot0?.entry == LaunchEntry.PhoneCall) {
+        openPhonePage()
+        return
+    }
+    val slot = slot0
     // 换进固定四格的那条常用任务;拼按钮之后又删掉了的,点了只收起
     val saved = slot?.takeIf { it.entry == LaunchEntry.Saved }?.let { s -> savedTasks().firstOrNull { it.id == s.taskId } }
     val toCard = when (slot?.entry) {
-        null -> item is ArcItem.Status
+        null -> item is ArcItem.Status || (item is ArcItem.Tool && item.tool == CapsuleTool.SavedTasks)
         LaunchEntry.AskScreen, LaunchEntry.Type, LaunchEntry.NewChat, LaunchEntry.Favorites -> true
         LaunchEntry.Saved -> saved != null && CapsuleLauncher.savedAction(saved) == SavedAction.Fill
-        LaunchEntry.Talk, LaunchEntry.VoiceCall, LaunchEntry.Teach, LaunchEntry.OpenMika, LaunchEntry.MiniApp, LaunchEntry.Camera, LaunchEntry.PhoneCall -> false
+        LaunchEntry.Talk, LaunchEntry.VoiceCall, LaunchEntry.Teach, LaunchEntry.OpenMika, LaunchEntry.MiniApp, LaunchEntry.Camera, LaunchEntry.PhoneCall, LaunchEntry.Tools -> false
     }
     // 先立起 launching:扇形一收起胶囊就要回来,这一下它得接着让开
     if (toCard) launching = true
@@ -232,6 +267,9 @@ internal fun CapsuleController.onArcItem(item: ArcItem) {
             expand()?.join()
         }
         ArcItem.Hide -> actions.hideCapsule()
+        ArcItem.BackToRoot -> Unit
+        is ArcItem.Contact -> callNumber(item.number)
+        is ArcItem.Tool -> handleTool(item.tool)
         is ArcItem.Slot -> when (item.slot.entry) {
             // 截屏放进卡片预览,等你说要问什么(截之前浮层照旧藏起来)
             LaunchEntry.AskScreen -> launchCard { launchTarget()?.let { previewScreen(into = it) } }
@@ -245,7 +283,8 @@ internal fun CapsuleController.onArcItem(item: ArcItem) {
                 else scope.launch { launchTarget()?.let { pickSaved(task, it) } }
             }
             LaunchEntry.VoiceCall -> actions.voiceChat()
-            LaunchEntry.PhoneCall -> openPhoneDialer()
+            LaunchEntry.Tools -> Unit
+            LaunchEntry.PhoneCall -> if (arcPage == ArcPage.Phone) openPhoneDialer() else openPhonePage()
             LaunchEntry.Camera -> openCamera()
             LaunchEntry.Teach -> openTeach()
             LaunchEntry.OpenMika -> open(null)
@@ -301,6 +340,134 @@ private fun CapsuleController.openCamera() {
             Log.w(TAG, "could not open camera from capsule", it)
             showNote(com.jhsoft.jha.i18n.tr(com.jhsoft.jha.R.string.attach_no_camera), CapsuleKind.Failed, opensMika = false, NOTE_SENT_MS)
         }
+}
+
+/** 进电话第二页:先按已有名单(可能空)拼页,后台读最近通话+通讯录,读完扇形还开着就重拼。没权限时只剩拨号盘和返回。 */
+private fun CapsuleController.openPhonePage() {
+    arcPage = ArcPage.Phone
+    layoutArc()
+    wake()
+    scope.launch {
+        val contacts = withContext(Dispatchers.IO) { runCatching { loadPhoneContacts() }.getOrDefault(emptyList()) }
+        arcContacts = contacts
+        if (arcOpen && !arcClosing && arcPage == ArcPage.Phone) layoutArc()
+    }
+}
+
+/** 最近通话在前、通讯录在后,合并去重([CapsuleLauncher.mergePhoneContacts]);没授的权限跳过那一份。 */
+private fun CapsuleController.loadPhoneContacts(): List<Pair<String, String>> {
+    val recent = mutableListOf<Pair<String, String>>()
+    if (context.checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED) {
+        runCatching {
+            val projection = arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.CACHED_NAME)
+            context.contentResolver.query(CallLog.Calls.CONTENT_URI, projection, null, null, "${CallLog.Calls.DATE} DESC")?.use { c ->
+                val nIdx = c.getColumnIndexOrThrow(CallLog.Calls.NUMBER)
+                val nameIdx = c.getColumnIndexOrThrow(CallLog.Calls.CACHED_NAME)
+                while (c.moveToNext() && recent.size < 30) {
+                    val number = c.getString(nIdx).orEmpty()
+                    if (number.isNotBlank()) recent += c.getString(nameIdx).orEmpty() to number
+                }
+            }
+        }
+    }
+    val phone = mutableListOf<Pair<String, String>>()
+    if (context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) {
+        runCatching {
+            val projection = arrayOf(
+                ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                ContactsContract.CommonDataKinds.Phone.NUMBER,
+            )
+            context.contentResolver.query(
+                ContactsContract.CommonDataKinds.Phone.CONTENT_URI, projection, null, null,
+                "${ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME} ASC",
+            )?.use { c ->
+                val nameIdx = c.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)
+                val nIdx = c.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER)
+                while (c.moveToNext() && phone.size < 60) {
+                    val number = c.getString(nIdx).orEmpty()
+                    val name = c.getString(nameIdx).orEmpty()
+                    if (number.isNotBlank() && name.isNotBlank()) phone += name to number
+                }
+            }
+        }
+    }
+    return CapsuleLauncher.mergePhoneContacts(recent, phone)
+}
+
+/** 直接拨号:有打电话权限就 ACTION_CALL 打出去,没有就 ACTION_DIAL 打开拨号盘填好号码(不替用户按出去)。 */
+private fun CapsuleController.callNumber(number: String) {
+    val clean = number.trim()
+    if (clean.isEmpty()) return
+    val canCall = context.checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
+    val intent = Intent(if (canCall) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.parse("tel:$clean"))
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
+        .recoverCatching {
+            context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$clean")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+        .onFailure { Log.w(TAG, "could not call from capsule", it) }
+}
+
+private var capsuleTorchOn = false
+
+/** 工具页一个工具点下之后做的事;扇形已经收起([onArcItem] 里统一收的),这里只做那件事。 */
+private fun CapsuleController.handleTool(tool: CapsuleTool) {
+    when (tool) {
+        CapsuleTool.Screenshot -> scope.launch {
+            val shot = runCatching { captureScreen() }.getOrNull()
+            val jpeg = shot?.jpeg
+            val saved = jpeg != null && withContext(Dispatchers.IO) { saveScreenshotJpeg(jpeg) }
+            showNote(
+                if (saved) "Screenshot saved" else "Screenshot failed",
+                if (saved) CapsuleKind.Done else CapsuleKind.Failed,
+                opensMika = false, NOTE_SENT_MS,
+            )
+        }
+        CapsuleTool.SavedTasks -> launchCard { launchTarget()?.let(::showSaved) }
+        CapsuleTool.Flashlight -> {
+            val on = toggleCapsuleTorch()
+            showNote(if (on) "Flashlight on" else "Flashlight off", CapsuleKind.Done, opensMika = false, NOTE_SENT_MS)
+        }
+        CapsuleTool.LockScreen -> globalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
+        CapsuleTool.Home -> globalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME)
+        CapsuleTool.Back -> globalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+        CapsuleTool.Recents -> globalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_RECENTS)
+    }
+}
+
+private fun CapsuleController.globalAction(action: Int) {
+    val ok = runCatching {
+        ScreenAccessibility.instance.value?.performGlobalAction(action) == true
+    }.getOrDefault(false)
+    if (!ok) showNote("Accessibility needed", CapsuleKind.Failed, opensMika = false, NOTE_SENT_MS)
+}
+
+private fun CapsuleController.toggleCapsuleTorch(): Boolean {
+    val cm = context.getSystemService(CameraManager::class.java) ?: return capsuleTorchOn
+    val id = cm.cameraIdList.firstOrNull { cameraId ->
+        runCatching {
+            cm.getCameraCharacteristics(cameraId).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+        }.getOrDefault(false)
+    } ?: return capsuleTorchOn
+    capsuleTorchOn = !capsuleTorchOn
+    runCatching { cm.setTorchMode(id, capsuleTorchOn) }
+    return capsuleTorchOn
+}
+
+/** 把截图的 JPEG 存进相册 Pictures/JHA;成功返回 true。 */
+private fun CapsuleController.saveScreenshotJpeg(jpeg: ByteArray): Boolean {
+    val values = ContentValues().apply {
+        put(MediaStore.Images.Media.DISPLAY_NAME, "Junior_${System.currentTimeMillis()}.jpg")
+        put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+        put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/JHA")
+        put(MediaStore.Images.Media.IS_PENDING, 1)
+    }
+    val uri = runCatching { context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) }.getOrNull() ?: return false
+    return runCatching {
+        context.contentResolver.openOutputStream(uri)?.use { it.write(jpeg) } ?: return false
+        context.contentResolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
+        true
+    }.getOrDefault(false)
 }
 
 /**

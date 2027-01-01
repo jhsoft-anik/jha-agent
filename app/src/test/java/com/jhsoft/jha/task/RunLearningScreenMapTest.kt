@@ -39,7 +39,7 @@ class RunLearningScreenMapTest {
     )
 
     private fun learn(store: ScreenMapStore, events: List<RunEvent>) = runBlocking {
-        RunLearning(MemorySwitches(), null, MapSkills(), catalog, null, null, { "id" }, screenMaps = store)
+        RunLearning(MemorySwitches(), null, null, MapSkills(), catalog, null, null, { "id" }, screenMaps = store)
             .learn(aftermath({ events }))
     }
 

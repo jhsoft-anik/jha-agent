@@ -118,6 +118,10 @@ class CapsuleController(
     internal var arcClosing by mutableStateOf(false)
     /** 展开扇形前胶囊那个窗口多大:扇形窗口把这块也盖住(见 [ArcFrame.cover])。 */
     internal var arcFoot: IntSize? = null
+    /** 扇形此刻在哪一页:根目录、电话联系人、工具;关扇形时回根目录。 */
+    internal var arcPage by mutableStateOf(ArcPage.Root)
+    /** 电话页的联系人(名字 → 号码),点电话那格时后台读、读完按新名单重拼。 */
+    internal var arcContacts by mutableStateOf<List<Pair<String, String>>>(emptyList())
     /** 点了扇形里去卡片的入口、卡片还没出来(见 [launchCard]):胶囊一直让开,点它不算。[launchJob] 是那一下还在等的(读盘)。 */
     internal var launching by mutableStateOf(false)
     internal var launchJob: Job? = null

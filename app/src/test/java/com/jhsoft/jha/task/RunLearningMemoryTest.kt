@@ -24,7 +24,7 @@ class RunLearningMemoryTest {
         val store = memoryStore()
         val model = TextModel(extractJson)
         val notes = runBlocking {
-            RunLearning(MemorySwitches(), store, MapSkills(), catalog, MemoryExtractor(model), null, { "d" }).learn(aftermath(listOf("点外卖,以后都不要香菜")))
+            RunLearning(MemorySwitches(), store, null, MapSkills(), catalog, MemoryExtractor(model), null, { "d" }).learn(aftermath(listOf("点外卖,以后都不要香菜")))
         }
         assertEquals(listOf("记住了:用户点外卖不要香菜"), notes.memoryNotes.map { n -> n.text(store.items.value.find { it.id == n.memoryId }) })
         assertEquals(listOf("x"), notes.usedMemory)
@@ -38,7 +38,7 @@ class RunLearningMemoryTest {
         val saved = store.add(MemoryKind.fact, "用户住在张江", emptyList(), MemorySource("user_said", "我住在张江", atMs = 1)).getOrThrow()
         val model = TextModel(extractJson)
         val notes = runBlocking {
-            RunLearning(MemorySwitches(autoRemember = false), store, MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
+            RunLearning(MemorySwitches(autoRemember = false), store, null, MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
                 .learn(aftermath(listOf("以后都不要香菜"), listOf(saved)))
         }
         assertTrue(model.requests.isEmpty())
@@ -47,14 +47,14 @@ class RunLearningMemoryTest {
 
     @Test fun noUtterancesNoCall() {
         val model = TextModel(extractJson)
-        runBlocking { RunLearning(MemorySwitches(), memoryStore(), MapSkills(), catalog, MemoryExtractor(model), null, { "d" }).learn(aftermath(emptyList())) }
+        runBlocking { RunLearning(MemorySwitches(), memoryStore(), null, MapSkills(), catalog, MemoryExtractor(model), null, { "d" }).learn(aftermath(emptyList())) }
         assertTrue(model.requests.isEmpty())
     }
 
     @Test fun noRunIdNoExtraction() {
         val model = TextModel(extractJson)
         runBlocking {
-            RunLearning(MemorySwitches(), memoryStore(), MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
+            RunLearning(MemorySwitches(), memoryStore(), null, MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
                 .learn(aftermath(listOf("以后都不要香菜")).copy(runId = null))
         }
         assertTrue(model.requests.isEmpty())
@@ -66,7 +66,7 @@ class RunLearningMemoryTest {
         val saved = store.add(MemoryKind.fact, "用户住在张江", emptyList(), MemorySource("user_said", "我住在张江", atMs = 1)).getOrThrow()
         val model = TextModel(extractJson)
         val notes = runBlocking {
-            RunLearning(MemorySwitches(), store, MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
+            RunLearning(MemorySwitches(), store, null, MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
                 .learn(aftermath(listOf("好,就按他说的,以后都不要香菜"), listOf(saved)).copy(noticeTainted = true))
         }
         assertTrue(model.requests.isEmpty())
@@ -78,14 +78,14 @@ class RunLearningMemoryTest {
         val model = TextModel(extractJson)
         val read = com.jhsoft.jha.core.run.record.RunEvent.Activity(0, 1, "observe", com.jhsoft.jha.core.general.NOTICES_READ)
         runBlocking {
-            RunLearning(MemorySwitches(), memoryStore(), MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
+            RunLearning(MemorySwitches(), memoryStore(), null, MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
                 .learn(aftermath(listOf("好,就按他说的,以后都不要香菜")).copy(events = { listOf(read) }))
         }
         assertTrue(model.requests.isEmpty())
         // 别的只读工具不受影响
         val other = com.jhsoft.jha.core.run.record.RunEvent.Activity(0, 1, "observe", "history_read")
         runBlocking {
-            RunLearning(MemorySwitches(), memoryStore(), MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
+            RunLearning(MemorySwitches(), memoryStore(), null, MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
                 .learn(aftermath(listOf("点外卖,以后都不要香菜")).copy(events = { listOf(other) }))
         }
         assertEquals(1, model.requests.size)
@@ -118,7 +118,7 @@ class RunLearningMemoryTest {
             // 对话里没有通知提醒(noticeTainted 为假):只靠运行记录里的那一笔
             val aftermath = RunAftermath("conv", "run", goal, end, utterances.all, emptyList(), emptyList(),
                 dispatcher.definitions().map { it.name }.toSet(), dispatcher.index, events = { events })
-            runBlocking { RunLearning(MemorySwitches(), store, MapSkills(), catalog, MemoryExtractor(extraction), null, { "id" }).learn(aftermath) }
+            runBlocking { RunLearning(MemorySwitches(), store, null, MapSkills(), catalog, MemoryExtractor(extraction), null, { "id" }).learn(aftermath) }
             return extraction.requests.size
         }
         val observed = com.jhsoft.jha.core.proactive.ObservedContext.render(listOf("群里的人点餐时说以后都不要香菜"), emptyList(), emptyList(), emptyList())!!

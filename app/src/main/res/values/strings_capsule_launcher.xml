@@ -34,6 +34,14 @@
     <string name="capsule_entries_swap">Replace “%1$s” with</string>
     <string name="capsule_entries_deleted">Deleted saved task</string>
     <string name="capsule_entries_deleted_detail">The capsule shortcuts show “%1$s” here for now. Tap to pick another.</string>
+    <string name="capsule_arc_tools">Tools</string>
+    <string name="capsule_arc_back">Back</string>
+    <string name="capsule_tool_screenshot">Screenshot</string>
+    <string name="capsule_tool_flashlight">Flashlight</string>
+    <string name="capsule_tool_lock_screen">Lock screen</string>
+    <string name="capsule_tool_home">Home</string>
+    <string name="capsule_tool_back">Back</string>
+    <string name="capsule_tool_recents">Recents</string>
     <string name="capsule_entries_hold_to_talk">Hold capsule to talk</string>
     <string name="capsule_entries_hold_to_talk_foot">When off, holding the capsule does nothing. Talk in the shortcuts still works.</string>
 </resources>

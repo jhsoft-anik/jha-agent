@@ -11,10 +11,16 @@ import com.jhsoft.jha.settings.TaskTemplate
  * 点开胶囊后扇形里能放进固定四格的入口;[Saved] 是某一条常用任务、[MiniApp] 是某一个小应用(编号都在 [LaunchSlot.taskId])。
  * 只往后加:存下的写法按名字认,旧的写法照旧读得回。
  */
-enum class LaunchEntry { AskScreen, Talk, Type, Favorites, NewChat, VoiceCall, Teach, OpenMika, Saved, MiniApp, Camera, PhoneCall;
+enum class LaunchEntry { AskScreen, Talk, Type, Favorites, NewChat, VoiceCall, Teach, OpenMika, Saved, MiniApp, Camera, PhoneCall, Tools;
     /** 这一格要带编号([LaunchSlot.taskId]):常用任务、小应用。 */
     val hasId: Boolean get() = this == Saved || this == MiniApp
 }
+
+/** 扇形第二层「工具」页里的一个工具。 */
+enum class CapsuleTool { Screenshot, SavedTasks, Flashlight, LockScreen, Home, Back, Recents }
+
+/** 扇形此刻在哪一页:根目录、电话联系人、工具。 */
+enum class ArcPage { Root, Phone, Tools }
 
 /** 点了一条常用任务:[Send] 直接发出,[Fill] 先在卡片里填好待填的空再发。 */
 enum class SavedAction { Send, Fill }
@@ -48,6 +54,15 @@ sealed interface ArcItem {
     /** 固定四格里的一格;[label] 是按钮旁给人看的字(常用任务用它的标题)。 */
     data class Slot(val slot: LaunchSlot, val label: String) : ArcItem
 
+    /** 电话第二页里的一位联系人:[name] 给人看,[number] 直接拨打。 */
+    data class Contact(val name: String, val number: String) : ArcItem
+
+    /** 工具第二页里的一个工具。 */
+    data class Tool(val tool: CapsuleTool) : ArcItem
+
+    /** 第二页回到根目录。 */
+    data object BackToRoot : ArcItem
+
     /** 是不是「问这一屏」这一格:只有这一格长按才进区域截图,别的入口没有。 */
     fun isAskScreen(): Boolean = this is Slot && slot.entry == LaunchEntry.AskScreen
 
@@ -59,8 +74,8 @@ sealed interface ArcItem {
  * 扇形入口的纯逻辑:固定四格怎么存、此刻拼出哪些按钮、固定四格发给哪个对话。不读盘。
  */
 object CapsuleLauncher {
-    /** 没设过、读不出时的四格:问这一屏、说话、打字、常用任务。 */
-    val DEFAULT: List<LaunchSlot> = listOf(LaunchEntry.AskScreen, LaunchEntry.Talk, LaunchEntry.Type, LaunchEntry.Favorites).map { LaunchSlot(it) }
+    /** 没设过、读不出时的四格:问这一屏、说话、打字、工具(常用任务在工具页里)。 */
+    val DEFAULT: List<LaunchSlot> = listOf(LaunchEntry.AskScreen, LaunchEntry.Talk, LaunchEntry.Type, LaunchEntry.Tools).map { LaunchSlot(it) }
 
     private const val SLOTS = 4
 
@@ -122,6 +137,61 @@ object CapsuleLauncher {
 
     /** 固定四格之后常驻的三个快捷入口:手机电话(系统拨号)、相机、打开 JHA。 */
     val ALWAYS_ON = listOf(LaunchEntry.PhoneCall, LaunchEntry.Camera, LaunchEntry.OpenMika)
+
+    /** 工具第二页:截图、常用任务、手电筒、锁屏、主页、返回、最近任务,最后回根目录。 */
+    fun toolsPage(): List<ArcItem> =
+        CapsuleTool.entries.map { ArcItem.Tool(it) } + ArcItem.BackToRoot
+
+    /**
+     * 电话第二页:先放拨号盘入口,再放联系人(已去重并截到 [limit]),最后回根目录。
+     * 点联系人直接拨打;点拨号盘那格由控制器按当前页开系统拨号界面。
+     */
+    fun phonePage(contacts: List<Pair<String, String>>): List<ArcItem> =
+        listOf(ArcItem.Slot(LaunchSlot(LaunchEntry.PhoneCall), label(LaunchEntry.PhoneCall))) +
+            contacts.take(PHONE_PAGE_LIMIT).map { (name, number) -> ArcItem.Contact(name, number) } +
+            ArcItem.BackToRoot
+
+    const val PHONE_PAGE_LIMIT = 10
+
+    /**
+     * 合并最近通话和通讯录联系人成电话页要显示的名单(纯逻辑):
+     * 最近通话在前、通讯录在后;号码(只留数字、末 10 位)和名字(忽略大小写,空名不算)都不重复;
+     * 空名空号的丢掉,空名时用号码当名字。最多 [limit] 个。
+     */
+    fun mergePhoneContacts(
+        recent: List<Pair<String, String>>,
+        phone: List<Pair<String, String>>,
+        limit: Int = PHONE_PAGE_LIMIT,
+    ): List<Pair<String, String>> {
+        val numbers = mutableSetOf<String>()
+        val names = mutableSetOf<String>()
+        val out = mutableListOf<Pair<String, String>>()
+        for ((rawName, rawNumber) in recent + phone) {
+            if (out.size >= limit) break
+            val number = rawNumber.trim()
+            if (number.isEmpty()) continue
+            val digits = number.filter { it.isDigit() }.let { if (it.length > 10) it.takeLast(10) else it }
+            if (digits.isEmpty() || !numbers.add(digits)) continue
+            val name = rawName.trim()
+            val key = name.lowercase()
+            if (name.isNotEmpty() && key != digits && !names.add(key)) continue
+            out += (if (name.isEmpty()) number else name) to number
+        }
+        return out
+    }
+
+    /** 工具页一个工具旁的字。 */
+    fun toolLabel(tool: CapsuleTool): String = tr(
+        when (tool) {
+            CapsuleTool.Screenshot -> R.string.capsule_tool_screenshot
+            CapsuleTool.SavedTasks -> R.string.recommendations_title
+            CapsuleTool.Flashlight -> R.string.capsule_tool_flashlight
+            CapsuleTool.LockScreen -> R.string.capsule_tool_lock_screen
+            CapsuleTool.Home -> R.string.capsule_tool_home
+            CapsuleTool.Back -> R.string.capsule_tool_back
+            CapsuleTool.Recents -> R.string.capsule_tool_recents
+        },
+    )
 
     /**
      * 四格此刻实际是什么(和 [slots] 一样长):换进来的常用任务已经删了的那格,换成第一个还不在四格里的默认入口([DEFAULT]),
@@ -241,5 +311,6 @@ object CapsuleLauncher {
         LaunchEntry.MiniApp -> tr(R.string.miniapp_flag_title)
         LaunchEntry.Camera -> tr(R.string.attach_camera)
         LaunchEntry.PhoneCall -> tr(R.string.wechat_phone_only)
+        LaunchEntry.Tools -> tr(R.string.capsule_arc_tools)
     }
 }

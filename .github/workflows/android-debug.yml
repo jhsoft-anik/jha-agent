@@ -194,7 +194,7 @@ jobs:
             echo "What's changed in ${{ env.TAG_NAME }}:"
             echo
             if [ -n "$prev" ]; then
-              gh api "repos/${{ github.repository }}/compare/$prev...${{ github.sha }}" --jq '.commits[].commit.message | split("\n")[0] | "- " + .' | head -40
+              if gh api "repos/${{ github.repository }}/compare/$prev...${{ github.sha }}" --jq '.commits[].commit.message | split("\n")[0] | "- " + .' > release-notes-commits.txt 2>/dev/null; then head -40 release-notes-commits.txt; else git log -30 --pretty=format:'- %s'; fi
               echo
               echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/$prev...${{ env.TAG_NAME }}"
             else

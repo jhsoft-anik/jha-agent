@@ -830,6 +830,7 @@ private fun vendorProtocolName(name: String): String? = when (name) {
     "BailianQwenTts" -> "Qwen TTS"
     "BailianQwenAsr" -> "Qwen ASR"
     "MiniMaxT2a" -> "MiniMax T2A"
+    "OnDeviceTts" -> "On-device"
     else -> null
 }
 

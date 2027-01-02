@@ -3,6 +3,7 @@ package com.jhsoft.jha.voice.model
 import android.content.Context
 import com.jhsoft.jha.settings.ProviderStore
 import com.jhsoft.jha.voice.model.adapters.OnDeviceSttAdapter
+import com.jhsoft.jha.voice.model.adapters.OnDeviceTtsAdapter
 import com.jhsoft.jha.voice.ondevice.OnDeviceBackends
 import com.jhsoft.jha.voice.ondevice.OnDeviceEngines
 import com.jhsoft.jha.voice.ondevice.VoicePackCatalog
@@ -171,7 +172,12 @@ class VoiceModelEnvironment(
                 }
             }
             val backends = OnDeviceBackends()
-            val packCatalog by lazy { VoicePackCatalog.load(context, backends::supports) }
+            // 合成包(sherpa-onnx 的 Piper)走 TTS 后端认领,不按识别后端筛掉。
+            val packCatalog by lazy {
+                VoicePackCatalog.load(context) { backend, family ->
+                    backends.supports(backend, family) || backends.ttsSupported(backend, family)
+                }
+            }
             val packCatalogSource = { packCatalog }
             val packs = VoicePackStore(File(context.filesDir, VOICE_PACK_DIR))
             return VoiceModelEnvironment(
@@ -180,6 +186,7 @@ class VoiceModelEnvironment(
                 registry = VoiceAdapterRegistry(
                     sttAdapters = VoiceAdapterRegistry.defaultSttAdapters() +
                         OnDeviceSttAdapter(packCatalogSource, packs, OnDeviceEngines.shared, backends),
+                    ttsAdapters = VoiceAdapterRegistry.defaultTtsAdapters() + OnDeviceTtsAdapter(packCatalogSource, packs),
                 ),
                 credentials = credentials,
                 credentialStore = credentials,

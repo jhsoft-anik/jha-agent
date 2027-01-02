@@ -30,6 +30,10 @@ data class VoicePackEntry(
     val files: List<VoicePackFile>,
     val license: VoicePackLicense,
     val upstream: String,
+    /** 这是本机合成(TTS)包而非识别包:装好后在语音目录里是能说话的模型,由 on-device TTS 后端加载。 */
+    val tts: Boolean = false,
+    /** TTS 包的音色名单(下标即说话人编号);识别包为空。 */
+    val speakers: List<String> = emptyList(),
 ) {
     /** 所有文件加起来的字节数(下载量、占用空间)。 */
     val totalBytes: Long get() = files.sumOf { it.size }

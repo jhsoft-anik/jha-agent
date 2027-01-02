@@ -310,7 +310,9 @@ class VoicePackInstaller(
     private fun verify(file: File, manifest: VoicePackFile) = ApkIntegrity.verify(file, manifest.size, "sha256:" + manifest.sha256)
 
     private fun supported(entry: VoicePackEntry): Boolean =
-        backends.find(entry.backend)?.let { it.supports(entry.family) && it.abiSupported() } == true
+        if (entry.tts) backends.ttsSupported(entry.backend, entry.family) &&
+            backends.find(entry.backend)?.abiSupported() == true
+        else backends.find(entry.backend)?.let { it.supports(entry.family) && it.abiSupported() } == true
 
     /** 空间不够时返回(需要, 可用)。 */
     private fun space(entry: VoicePackEntry): Pair<Long, Long>? {

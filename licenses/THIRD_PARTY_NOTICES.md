@@ -379,6 +379,13 @@ SOFTWARE.
 - License: Apache-2.0
 - Usage: 本机离线语音识别后端之一(`TinyAsrBackend`),未修改其代码。
 
+## Piper Bengali voice (bn_BD)
+
+- Project: https://huggingface.co/rhasspy/piper-voices (bn/bn_BD/google/medium)
+- Artifact: 不随 APK 分发;用户在语音包页主动下载的 `bn_BD-google-medium.onnx`(Piper medium,16 个说话人),清单里固定到上游提交并校验 SHA-256。
+- License: 训练数据 OpenSLR37(CC BY-SA 4.0)+ CMU Indic festival(CMU License,见包里的 MODEL_CARD);Piper 本身 MIT。
+- Usage: sherpa-onnx OfflineTts 的本机离线合成声音(`OnDeviceTtsAdapter`),未修改模型。
+
 ## ONNX Runtime
 
 - Project: https://github.com/microsoft/onnxruntime

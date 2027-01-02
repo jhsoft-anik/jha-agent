@@ -2,6 +2,8 @@ package com.jhsoft.jha.voice.ondevice
 
 import com.jhsoft.jha.voice.model.SttBinding
 import com.jhsoft.jha.voice.model.SttProtocol
+import com.jhsoft.jha.voice.model.TtsBinding
+import com.jhsoft.jha.voice.model.TtsProtocol
 import com.jhsoft.jha.voice.model.VoiceAccount
 import com.jhsoft.jha.voice.model.VoiceCapability
 import com.jhsoft.jha.voice.model.VoiceModel
@@ -22,7 +24,17 @@ object OnDeviceCatalog {
         serviceId = SERVICE_ID,
         id = entry.id,
         displayName = entry.displayName,
-        stt = SttBinding(SttProtocol.OnDevice, endpoint = entry.id),
+        stt = if (entry.tts) null else SttBinding(SttProtocol.OnDevice, endpoint = entry.id),
+        tts = if (entry.tts) {
+            TtsBinding(
+                TtsProtocol.OnDeviceTts,
+                endpoint = entry.id,
+                voice = entry.speakers.firstOrNull().orEmpty(),
+                voices = entry.speakers,
+            )
+        } else {
+            null
+        },
         origin = VoiceModelOrigin.Builtin,
     )
 

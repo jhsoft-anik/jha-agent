@@ -271,5 +271,46 @@
       },
       "upstream": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/688bb321efd4609a4ff1378647faba0a6ce4e48e/models/"
     }
+,
+    {
+      "id": "piper-bn-bd-google",
+      "version": 1,
+      "backend": "sherpa-onnx",
+      "family": "piper_tts",
+      "displayName": "Piper Bengali (Bangladesh)",
+      "languages": ["bn"],
+      "recommendedFor": ["bn"],
+      "files": [
+        {
+          "name": "bn_BD-google-medium.onnx",
+          "role": "model",
+          "size": 76782515,
+          "sha256": "825dd8c2315957e0287a14b9744eca1852a688bc369ae33cf8d005b28d9e4ab1",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/bn/bn_BD/google/medium/bn_BD-google-medium.onnx"
+        },
+        {
+          "name": "bn_BD-google-medium.onnx.json",
+          "role": "config",
+          "size": 6556,
+          "sha256": "d33f871f293f8351498884ee61b23eba39daf92e760e997d7532d819258788fb",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/bn/bn_BD/google/medium/bn_BD-google-medium.onnx.json"
+        },
+        {
+          "name": "MODEL_CARD",
+          "role": "license",
+          "size": 2551,
+          "sha256": "9f50140a18a684ea06ffe273388b211736d0aa7569d341bf8245acb8b5846ec4",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/bn/bn_BD/google/medium/MODEL_CARD"
+        }
+      ],
+      "license": {
+        "name": "CC BY-SA 4.0 + CMU License",
+        "file": "MODEL_CARD",
+        "attribution": "Piper voice bn_BD-google by rhasspy (data OpenSLR37 CC BY-SA 4.0 + CMU Indic festival); see MODEL_CARD. https://huggingface.co/rhasspy/piper-voices"
+      },
+      "upstream": "https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/bn/bn_BD/google/medium/",
+      "tts": true,
+      "speakers": ["00737", "01232", "02194", "03042", "00779", "01701", "0834", "1010", "3108", "3713", "3958", "4046", "4811", "5958", "9169", "rm"]
+    }
   ]
 }

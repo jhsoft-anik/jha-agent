@@ -21,8 +21,12 @@ class SherpaOnnxBackendTest {
         val sherpa = SherpaOnnxBackend()
         val backends = OnDeviceBackends()
         catalog.packs.forEach {
-            assertTrue(it.id, backends.supports(it.backend, it.family))
-            if (it.backend == SherpaOnnxBackend.ID) assertTrue(it.id, sherpa.supports(it.family))
+            if (it.tts) {
+                assertTrue(it.id, backends.ttsSupported(it.backend, it.family))
+            } else {
+                assertTrue(it.id, backends.supports(it.backend, it.family))
+                if (it.backend == SherpaOnnxBackend.ID) assertTrue(it.id, sherpa.supports(it.family))
+            }
         }
         assertFalse(sherpa.supports("paraformer"))
     }

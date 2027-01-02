@@ -84,6 +84,8 @@ class SherpaOnnxBackend : OnDeviceSttBackend {
 
     companion object {
         const val ID = "sherpa-onnx"
+        /** 本机合成包的 family(sherpa-onnx 的 Piper 离线合成,见 OnDeviceTtsAdapter)。 */
+        const val TTS_FAMILY = "piper_tts"
         private const val ABI = "arm64-v8a"
         private const val SENSE_VOICE = "sense_voice"
         private const val WHISPER = "whisper"

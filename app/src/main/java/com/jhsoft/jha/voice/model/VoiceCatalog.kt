@@ -82,6 +82,8 @@ enum class TtsProtocol {
     TencentVoice,
     /** iFlytek online synthesis WebSocket (signed URL). */
     XfyunSynthesis,
+    /** 本机离线合成(已安装的语音包,`endpoint` 是包 id);整段合成,不联网。 */
+    OnDeviceTts,
 }
 
 /** How the two call features turn speech into a reply. */

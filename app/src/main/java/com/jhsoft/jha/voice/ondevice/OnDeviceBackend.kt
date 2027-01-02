@@ -55,4 +55,8 @@ class OnDeviceBackends(private val backends: List<OnDeviceSttBackend> = listOf(S
 
     /** 有这个后端、而且它认这种模型;清单解析时用它筛掉当前版本跑不了的包。 */
     fun supports(backend: String, family: String): Boolean = find(backend)?.supports(family) == true
+
+    /** 本机合成包认不认:sherpa-onnx 的 Piper 合成族(设备架构在下载前检查,见 VoicePackInstaller)。 */
+    fun ttsSupported(backend: String, family: String): Boolean =
+        backend == SherpaOnnxBackend.ID && family == SherpaOnnxBackend.TTS_FAMILY
 }

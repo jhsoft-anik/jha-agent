@@ -18,11 +18,7 @@ import com.jhsoft.jha.voice.model.adapters.VolcDuplexRealtimeAdapter
 
 class VoiceAdapterRegistry(
     sttAdapters: List<SttAdapter> = defaultSttAdapters(),
-    ttsAdapters: List<TtsAdapter> = listOf(
-        OpenAiSpeechTtsAdapter(),
-        GeminiTtsAdapter(),
-        AndroidSystemTtsAdapter(),
-    ) + VendorTtsAdapter.PROTOCOLS.map(::VendorTtsAdapter),
+    ttsAdapters: List<TtsAdapter> = defaultTtsAdapters(),
     realtimeAdapters: List<RealtimeAdapter> = listOf(
         VolcDuplexRealtimeAdapter(),
         OpenAiRealtimeAdapter(),
@@ -47,6 +43,13 @@ class VoiceAdapterRegistry(
          * 不依赖设备的识别协议。本机语音包([com.jhsoft.jha.voice.model.adapters.OnDeviceSttAdapter])
          * 要用 App 的文件目录和共用的模型,由 [VoiceModelEnvironment.get] 另外加上。
          */
+        /** 不依赖设备的合成协议。本机合成([com.jhsoft.jha.voice.model.adapters.OnDeviceTtsAdapter])由 [VoiceModelEnvironment.get] 另外加上。 */
+        fun defaultTtsAdapters(): List<TtsAdapter> = listOf(
+            OpenAiSpeechTtsAdapter(),
+            GeminiTtsAdapter(),
+            AndroidSystemTtsAdapter(),
+        ) + VendorTtsAdapter.PROTOCOLS.map(::VendorTtsAdapter)
+
         fun defaultSttAdapters(): List<SttAdapter> = listOf(
             AndroidSystemSttAdapter(),
             ProviderSttAdapter(SttProtocol.AudioTranscriptions),

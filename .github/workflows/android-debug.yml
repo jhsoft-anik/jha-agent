@@ -142,6 +142,28 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      # tinyasr(Rust)现场构建 arm64 静态库 + JNI 桥,产物直接放进 jniLibs(不进仓库)。
+      - uses: dtolnay/rust-toolchain@stable
+        if: ${{ !inputs.update_snapshots }}
+        with:
+          targets: aarch64-linux-android
+
+      - name: Build TinyASR native library (arm64)
+        if: ${{ !inputs.update_snapshots }}
+        run: |
+          set -euo pipefail
+          NDK_VERSION=27.0.12077973
+          yes | sdkmanager --install "ndk;$NDK_VERSION" >/dev/null 2>&1 || true
+          NDK="$ANDROID_HOME/ndk/$NDK_VERSION"
+          test -x "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang++"
+          git clone --quiet https://github.com/dkaraush/tinyasr.git "$RUNNER_TEMP/tinyasr"
+          git -C "$RUNNER_TEMP/tinyasr" checkout --quiet 82df8aaa266baacd80f54f80459028dd24e55b31
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang"
+          cargo build --release --features c-api --target aarch64-linux-android --manifest-path "$RUNNER_TEMP/tinyasr/Cargo.toml"
+          mkdir -p app/src/main/jniLibs/arm64-v8a
+          "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang++" -O2 -fPIC -shared app/src/main/cpp/tinyasr_jni.cpp -I"$RUNNER_TEMP/tinyasr/include" -L"$RUNNER_TEMP/tinyasr/target/aarch64-linux-android/release" -ltinyasr -llog -ldl -lm -o app/src/main/jniLibs/arm64-v8a/libtinyasr_jni.so
+          ls -lh app/src/main/jniLibs/arm64-v8a/libtinyasr_jni.so
+
       - name: Build signed debug APK
         if: ${{ !inputs.update_snapshots }}
         env:

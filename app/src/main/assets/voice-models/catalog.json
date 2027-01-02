@@ -194,5 +194,82 @@
       },
       "upstream": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/"
     }
+,
+    {
+      "id": "tinyasr-bn",
+      "version": 1,
+      "backend": "tinyasr",
+      "family": "tinyasr",
+      "displayName": "TinyASR Bengali",
+      "languages": ["bn"],
+      "recommendedFor": ["bn"],
+      "files": [
+        {
+          "name": "bn.tzf.gz",
+          "role": "model",
+          "size": 35834382,
+          "sha256": "b867e22dee90a34072d6ef58af37060ed508eb67",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/bn.tzf.gz"
+        },
+        {
+          "name": "silero_vad.onnx.gz",
+          "role": "vad",
+          "size": 1936861,
+          "sha256": "a38a12df11f1782244fd0d90986c25a6c2b86ed1",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz"
+        },
+        {
+          "name": "LICENSE",
+          "role": "license",
+          "size": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/82df8aaa266baacd80f54f80459028dd24e55b31/LICENSE"
+        }
+      ],
+      "license": {
+        "name": "Apache-2.0",
+        "file": "LICENSE",
+        "attribution": "tinyasr by dkaraush (Telegram Messenger); models from TelegramMessenger/TinyASR on Hugging Face. https://github.com/dkaraush/tinyasr"
+      },
+      "upstream": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/"
+    },
+    {
+      "id": "tinyasr-en",
+      "version": 1,
+      "backend": "tinyasr",
+      "family": "tinyasr",
+      "displayName": "TinyASR English",
+      "languages": ["en", "ru", "uk"],
+      "recommendedFor": ["en"],
+      "files": [
+        {
+          "name": "en-ru-uk.tzf.gz",
+          "role": "model",
+          "size": 33400935,
+          "sha256": "420270c4c45d7e0a53cfb4145615fa6156e19c8e",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-ru-uk.tzf.gz"
+        },
+        {
+          "name": "silero_vad.onnx.gz",
+          "role": "vad",
+          "size": 1936861,
+          "sha256": "a38a12df11f1782244fd0d90986c25a6c2b86ed1",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz"
+        },
+        {
+          "name": "LICENSE",
+          "role": "license",
+          "size": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/82df8aaa266baacd80f54f80459028dd24e55b31/LICENSE"
+        }
+      ],
+      "license": {
+        "name": "Apache-2.0",
+        "file": "LICENSE",
+        "attribution": "tinyasr by dkaraush (Telegram Messenger); models from TelegramMessenger/TinyASR on Hugging Face. https://github.com/dkaraush/tinyasr"
+      },
+      "upstream": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/"
+    }
   ]
 }

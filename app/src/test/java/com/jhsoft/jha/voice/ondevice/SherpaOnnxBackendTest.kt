@@ -18,12 +18,13 @@ class SherpaOnnxBackendTest {
 
     @Test
     fun everyBundledPackIsSupported() {
-        val backend = SherpaOnnxBackend()
+        val sherpa = SherpaOnnxBackend()
+        val backends = OnDeviceBackends()
         catalog.packs.forEach {
-            assertEquals(it.id, SherpaOnnxBackend.ID, it.backend)
-            assertTrue(it.id, backend.supports(it.family))
+            assertTrue(it.id, backends.supports(it.backend, it.family))
+            if (it.backend == SherpaOnnxBackend.ID) assertTrue(it.id, sherpa.supports(it.family))
         }
-        assertFalse(backend.supports("paraformer"))
+        assertFalse(sherpa.supports("paraformer"))
     }
 
     @Test

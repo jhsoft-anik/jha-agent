@@ -50,7 +50,7 @@ class OnDeviceSttException(val kind: Kind, message: String, cause: Throwable? = 
 }
 
 /** 后端注册表:构造时传入列表,测试换成假的。 */
-class OnDeviceBackends(private val backends: List<OnDeviceSttBackend> = listOf(SherpaOnnxBackend())) {
+class OnDeviceBackends(private val backends: List<OnDeviceSttBackend> = listOf(SherpaOnnxBackend(), TinyAsrBackend())) {
     fun find(id: String): OnDeviceSttBackend? = backends.firstOrNull { it.id == id }
 
     /** 有这个后端、而且它认这种模型;清单解析时用它筛掉当前版本跑不了的包。 */

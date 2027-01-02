@@ -372,6 +372,13 @@ SOFTWARE.
 - License: Apache-2.0;Copyright (c) Xiaomi Corporation and the k2-fsa/sherpa-onnx contributors
 - Usage: 以库的形式依赖,未修改其代码;本机离线语音识别(`OfflineRecognizer`)。只打包 arm64-v8a 的原生库。
 
+## tinyasr
+
+- Project: https://github.com/dkaraush/tinyasr
+- Artifact: CI 里用 Rust 现场构建的静态库(`cargo build --features c-api --target aarch64-linux-android`,固定提交 `82df8aaa266baacd80f54f80459028dd24e55b31`),经 `app/src/main/cpp/tinyasr_jni.cpp` 的 JNI 桥链接成 `libtinyasr_jni.so`,只打包 arm64-v8a;模型文件另行下载(TelegramMessenger/TinyASR on Hugging Face)。
+- License: Apache-2.0
+- Usage: 本机离线语音识别后端之一(`TinyAsrBackend`),未修改其代码。
+
 ## ONNX Runtime
 
 - Project: https://github.com/microsoft/onnxruntime

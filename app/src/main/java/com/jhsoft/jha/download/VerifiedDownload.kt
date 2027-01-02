@@ -290,7 +290,7 @@ class VerifiedDownload(
                         var done = if (append) startAt else 0L
                         progress(done, total)
                         body.byteStream().use { input ->
-                            part.outputStream(append).use { out ->
+                            java.io.FileOutputStream(part, append).use { out ->
                                 val buf = ByteArray(64 * 1024)
                                 while (true) {
                                     coroutineContext.ensureActive()

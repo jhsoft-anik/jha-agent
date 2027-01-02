@@ -34,6 +34,7 @@ import com.jhsoft.jha.voice.model.adapters.DoubaoSttAdapter
 import com.jhsoft.jha.voice.model.adapters.FunAsrSttAdapter
 import com.jhsoft.jha.voice.model.adapters.GeminiTtsAdapter
 import com.jhsoft.jha.voice.model.adapters.OpenAiRealtimeAdapter
+import com.jhsoft.jha.voice.model.adapters.OnDeviceTtsAdapter
 import com.jhsoft.jha.voice.model.adapters.OpenAiSpeechTtsAdapter
 import com.jhsoft.jha.voice.model.adapters.ProviderSttAdapter
 import com.jhsoft.jha.voice.model.adapters.SttHooks
@@ -144,9 +145,14 @@ class VoiceAdapterRegistryTest {
             sttAdapters = VoiceAdapterRegistry.defaultSttAdapters() + com.jhsoft.jha.voice.model.adapters.testOnDeviceAdapter(
                 java.io.File("/nonexistent"), com.jhsoft.jha.voice.model.adapters.FakeOnDeviceBackend(),
             ),
+            ttsAdapters = VoiceAdapterRegistry.defaultTtsAdapters() + OnDeviceTtsAdapter(
+                { com.jhsoft.jha.voice.ondevice.VoicePackCatalog("", emptyList()) },
+                com.jhsoft.jha.voice.ondevice.VoicePackStore(java.io.File("/nonexistent")),
+            ),
         )
         // 本机语音包要用 App 的文件目录,不在不依赖设备的默认列表里,由 VoiceModelEnvironment.get 加上
         assertTrue(VoiceAdapterRegistry.defaultSttAdapters().none { it.protocol == SttProtocol.OnDevice })
+        assertTrue(VoiceAdapterRegistry.defaultTtsAdapters().none { it.protocol == TtsProtocol.OnDeviceTts })
 
         SttProtocol.entries.forEach { protocol ->
             val account = when (protocol) {

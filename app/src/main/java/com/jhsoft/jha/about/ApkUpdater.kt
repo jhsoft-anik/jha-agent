@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.net.Network
 import android.net.Uri
 import android.os.Environment
+import android.util.Log
 import androidx.core.content.FileProvider
 import com.jhsoft.jha.core.net.NetProxy
 import com.jhsoft.jha.download.DownloadUrls
@@ -51,7 +52,12 @@ class ApkUpdater(
 
     /** 记下的那个下载任务现在的状态;系统里查不到这个任务算失败。 */
     private fun recorded(): ApkDownloadState {
-        if (viaApp) return file?.let(proxied::state) ?: ApkDownloadState(DownloadPhase.Failed)
+        if (viaApp) {
+            val f = file ?: return ApkDownloadState(DownloadPhase.Failed)
+            val s = proxied.state(f)
+            // 补丁文件还不是 APK:进程在「下完补丁、还没拼好」时被杀,光看文件在会误报已下好。
+            return if (s.phase == DownloadPhase.Ready && f.name.endsWith(".bsdiff")) ApkDownloadState(DownloadPhase.Failed) else s
+        }
         val id = prefs.getLong("id", -1)
         manager.query(DownloadManager.Query().setFilterById(id))?.use { cursor ->
             if (cursor.moveToFirst()) {
@@ -100,12 +106,13 @@ class ApkUpdater(
                 }
             }.getOrNull()
             if (patchSources != null) {
-                cancel()
+                resetForDownload()
                 val patchFolder = directory
                 check(patchFolder.mkdirs() || patchFolder.isDirectory)
-                patchFolder.listFiles()?.forEach { it.delete() }
-                val patchFile = File(patchFolder, "update-${UUID.randomUUID()}.bsdiff")
-                val apkFile = File(patchFolder, "update-${UUID.randomUUID()}.apk")
+                // 文件名按地址定:同一次更新的重试能续传上次的 .part;别的文件清掉。
+                val patchFile = File(patchFolder, "update-${nameTag(patchUrl)}.bsdiff")
+                val apkFile = File(patchFolder, "update-${nameTag(official)}.apk")
+                clearFolderExcept(patchFolder, setOf(patchFile.name, patchFile.name + ".part", apkFile.name))
                 check(
                     prefs.edit()
                         .putBoolean("viaApp", true)
@@ -119,6 +126,7 @@ class ApkUpdater(
                         verifyApk(apkFile, release)
                         check(prefs.edit().putString("file", apkFile.name).commit()) { "could not save patched apk" }
                     } catch (e: Exception) {
+                        Log.w(TAG, "delta patch failed for ${release.version}; next attempt uses the full APK", e)
                         prefs.edit().putBoolean("patchFailed", true).putString("patchFailedFor", official).commit()
                         apkFile.delete()
                         throw e
@@ -127,15 +135,15 @@ class ApkUpdater(
                 return
             }
         }
-        cancel()
+        resetForDownload()
         val folder = directory
         check(folder.mkdirs() || folder.isDirectory)
-        // 进程被杀、记录丢了时留下的旧文件也一并清掉,目录里只留这一次的。
-        folder.listFiles()?.forEach { it.delete() }
-        // remove 的后台清理可能晚于下一次下载,不能复用旧任务的文件名。
-        val target = File(folder, "update-${UUID.randomUUID()}.apk")
         // 镜像可能不止一个,要在一次任务里逐个换;系统下载器做不到,所以开了镜像就由 JHA 自己下。
-        if (wifi != null || proxy != null || sources.size > 1) {
+        val viaProxied = wifi != null || proxy != null || sources.size > 1
+        // 应用内下载按地址定名,重试能续传 .part;系统下载器的目标用随机名(remove 的后台清理可能晚于下一次下载)。
+        val target = File(folder, if (viaProxied) "update-${nameTag(official)}.apk" else "update-${UUID.randomUUID()}.apk")
+        clearFolderExcept(folder, setOf(target.name, target.name + ".part"))
+        if (viaProxied) {
             check(prefs.edit().putBoolean("viaApp", true).putString("url", official).putString("file", target.name).commit()) { "could not save download" }
             proxied.start(sources, target, wifi) {
                 verifyApk(it, release)
@@ -163,13 +171,33 @@ class ApkUpdater(
         if (id != -1L) manager.remove(id)
         val target = file
         check(target == null || !target.exists() || target.delete())
-        // 「补丁失败过」要跨取消留住:清掉它下一次又从补丁开始试,全量装不上时就会无限循环下载。
+        clearRecords()
+    }
+
+    /** 开始一次新下载前的停当:停掉在途的(应用内下载留住 .part 续传),系统任务摘掉,清掉记录。 */
+    private fun resetForDownload() {
+        if (viaApp) proxied.stopKeepingPart()
+        val id = prefs.getLong("id", -1)
+        if (id != -1L) manager.remove(id)
+        clearRecords()
+    }
+
+    /** 清掉下载记录;「补丁失败过」跨取消留住,清掉它下一次又从补丁开始试,全量装不上时就会无限循环下载。 */
+    private fun clearRecords() {
         val patchFailed = prefs.getBoolean("patchFailed", false)
         val patchFailedFor = prefs.getString("patchFailedFor", null)
         check(prefs.edit().clear().commit())
         if (patchFailed) {
             prefs.edit().putBoolean("patchFailed", true).putString("patchFailedFor", patchFailedFor).commit()
         }
+    }
+
+    /** 文件名按地址的摘要定:同一次更新的重试用同一个名字,上次的 .part 才能续传。 */
+    private fun nameTag(url: String): String = ApkIntegrity.sha256(url.toByteArray()).take(16)
+
+    /** 只清掉目录里不是这次要用的文件(上次中断的 .part 留着续传)。 */
+    private fun clearFolderExcept(folder: File, keep: Set<String>) {
+        folder.listFiles()?.forEach { if (it.name !in keep) it.delete() }
     }
 
     /** 已经装上(或装了更新的版本)后,下好的安装包没用了:启动时清掉。下载中、暂停、失败的留给关于页处理。 */
@@ -243,6 +271,8 @@ class ApkUpdater(
     }
 
     private companion object {
+        const val TAG = "ApkUpdater"
+
         /** 进程内只下载一份更新。 */
         val proxied by lazy {
             ProxiedApkDownload(NetProxy.shared.client(OkHttpClient.Builder().readTimeout(60, TimeUnit.SECONDS)))

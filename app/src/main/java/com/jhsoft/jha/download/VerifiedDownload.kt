@@ -154,12 +154,18 @@ class VerifiedDownload(
 
     /** 停掉 [key] 的任务:连带掐断连接,不等读完这一块;正在下的半截文件删掉,进度回到 [DownloadPhase.Idle]。 */
     @Synchronized
-    fun cancel(key: String) {
+    fun cancel(key: String) = stop(key, deletePart = true)
+
+    /** 同 [cancel],但留住半截文件:下一次 [start] 对同一目标会用 Range 续传(调用方马上要重开时用)。 */
+    @Synchronized
+    fun cancelKeepingPart(key: String) = stop(key, deletePart = false)
+
+    private fun stop(key: String, deletePart: Boolean) {
         val run = runs.remove(key) ?: return
         run.job.cancel()
         run.call?.cancel()
         run.call = null
-        run.current?.let { File(it.path + PART).delete() }
+        if (deletePart) run.current?.let { File(it.path + PART).delete() }
         flow(key).value = DownloadProgress(DownloadPhase.Idle, 0, -1)
     }
 
@@ -242,38 +248,82 @@ class VerifiedDownload(
     companion object {
         private const val PART = ".part"
 
-        /** 把 [url] 下到 [file]:边下边报进度(已下、总共,不知道总共为 -1);不是 2xx、或没下完整就抛错,不留目标文件。 */
+        /**
+         * 把 [url] 下到 [file]:边下边报进度(已下、总共,不知道总共为 -1);不是 2xx、或没下完整就抛错,不留目标文件。
+         * 同目标上次中断留下的 `.part` 会用 Range 续传(服务器回 206 且起点对得上时);流到一半断了留住 `.part`
+         * 给下一次续传,取消、HTTP 错误和别的开头失败删掉它。
+         */
         suspend fun fetch(http: OkHttpClient, url: String, file: File, onCall: (Call) -> Unit = {}, progress: (Long, Long) -> Unit) {
             val part = File(file.path + PART)
-            try {
-                val call = http.newCall(Request.Builder().url(url).build())
+            var startAt = part.takeIf { it.isFile }?.length() ?: 0L
+            var restarted = false
+            while (true) {
+                val builder = Request.Builder().url(url)
+                if (startAt > 0) builder.header("Range", "bytes=$startAt-")
+                val call = http.newCall(builder.build())
                 onCall(call)
-                coroutineContext.ensureActive()
-                call.execute().use { resp ->
-                    if (!resp.isSuccessful) throw IOException("HTTP ${resp.code}")
-                    val body = resp.body ?: throw IOException("empty body")
-                    val size = body.contentLength()
-                    var done = 0L
-                    progress(0, size)
-                    body.byteStream().use { input ->
-                        part.outputStream().use { out ->
-                            val buf = ByteArray(64 * 1024)
-                            while (true) {
-                                coroutineContext.ensureActive()
-                                val n = input.read(buf)
-                                if (n < 0) break
-                                out.write(buf, 0, n)
-                                done += n
-                                progress(done, size)
+                var retryFresh = false
+                var httpFailed = false
+                try {
+                    coroutineContext.ensureActive()
+                    call.execute().use { resp ->
+                        if (resp.code == 416 && startAt > 0) {
+                            retryFresh = true
+                            return@use
+                        }
+                        if (!resp.isSuccessful) {
+                            httpFailed = true
+                            throw IOException("HTTP ${resp.code}")
+                        }
+                        val body = resp.body ?: throw IOException("empty body")
+                        val append = resp.code == 206 && startAt > 0
+                        if (append) {
+                            val rangeStart = resp.header("Content-Range")
+                                ?.substringBefore('/')?.removePrefix("bytes ")?.substringBefore('-')?.toLongOrNull()
+                            if (rangeStart != null && rangeStart != startAt) {
+                                retryFresh = true
+                                return@use
                             }
                         }
+                        val length = body.contentLength()
+                        val total = if (length < 0) -1L else if (append) startAt + length else length
+                        var done = if (append) startAt else 0L
+                        progress(done, total)
+                        body.byteStream().use { input ->
+                            part.outputStream(append).use { out ->
+                                val buf = ByteArray(64 * 1024)
+                                while (true) {
+                                    coroutineContext.ensureActive()
+                                    val n = input.read(buf)
+                                    if (n < 0) break
+                                    out.write(buf, 0, n)
+                                    done += n
+                                    progress(done, total)
+                                }
+                            }
+                        }
+                        if (total >= 0 && done != total) throw IOException("incomplete download")
                     }
-                    if (size >= 0 && done != size) throw IOException("incomplete download")
+                    if (retryFresh) {
+                        if (restarted) {
+                            part.delete()
+                            throw IOException("range not satisfied")
+                        }
+                        restarted = true
+                        part.delete()
+                        startAt = 0L
+                        continue
+                    }
+                    coroutineContext.ensureActive()
+                    if (!part.renameTo(file)) throw IOException("cannot move download")
+                    return
+                } catch (e: CancellationException) {
+                    part.delete()
+                    throw e
+                } catch (e: IOException) {
+                    if (httpFailed) part.delete()
+                    throw e
                 }
-                coroutineContext.ensureActive()
-                if (!part.renameTo(file)) throw IOException("cannot move download")
-            } finally {
-                part.delete()
             }
         }
     }

@@ -28,6 +28,8 @@ internal class AutomaticUpdates(context: Context, private val updater: ApkUpdate
     private val _ready = MutableStateFlow<ReleaseInfo?>(null)
     val ready = _ready.asStateFlow()
     private var dismissedUrl: String? = null
+    /** 自动下失败过的地址:别再自动重下(弱网下全量包每下到一半就断,会无限循环);手动点下载不受影响。 */
+    private var failedUrl: String? = null
 
     fun setEnabled(enabled: Boolean) {
         prefs.edit().putBoolean("enabled", enabled).apply()
@@ -45,23 +47,29 @@ internal class AutomaticUpdates(context: Context, private val updater: ApkUpdate
             state.update?.takeIf { on && it.apkUrl != null } to wifi
         }.distinctUntilChanged().collectLatest { (release, wifi) ->
             if (_ready.value?.apkUrl != release?.apkUrl) _ready.value = null
-            if (release == null || release.apkUrl == dismissedUrl) return@collectLatest
+            if (release == null || release.apkUrl == dismissedUrl || release.apkUrl == failedUrl) return@collectLatest
             try {
                 // 开了自动更新就下:有 Wi-Fi 绑定 Wi-Fi 下,没有就走系统下载器(用户明确要自动,别静默等不到)。
                 withContext(Dispatchers.IO) { updater.download(release, wifi) }
                 while (true) {
                     when (withContext(Dispatchers.IO) { updater.state(release).phase }) {
                         DownloadPhase.Ready -> {
+                            failedUrl = null
                             if (enabled.value && release.apkUrl != dismissedUrl) _ready.value = release
                             break
                         }
                         DownloadPhase.Downloading, DownloadPhase.Paused -> delay(1000)
-                        DownloadPhase.Idle, DownloadPhase.Failed -> break
+                        DownloadPhase.Idle, DownloadPhase.Failed -> {
+                            // 别马上重试同一地址:每收到一次新状态就重下全量包,弱网下永远下不完。
+                            failedUrl = release.apkUrl
+                            break
+                        }
                     }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                failedUrl = release.apkUrl
                 Log.w("MikaAutoUpdate", "Could not download update ${release.version}", e)
             }
         }

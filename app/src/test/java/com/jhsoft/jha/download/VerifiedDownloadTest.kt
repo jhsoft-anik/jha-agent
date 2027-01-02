@@ -260,6 +260,42 @@ class VerifiedDownloadTest {
         assertEquals(DownloadProgress(DownloadPhase.Ready, 6, 6), d.progress("pack").value)
     }
 
+    /** 上次中断留下的 .part:带 Range 续传,服务器回 206 就接上剩下那段。 */
+    @Test fun resumesFromPartWithRange() = runTest {
+        val body = ByteArray(10_000) { (it % 253).toByte() }
+        File(dir, "big.part").writeBytes(body.copyOfRange(0, 4_000))
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                assertEquals("bytes=4000-", request.getHeader("Range"))
+                return MockResponse().setResponseCode(206)
+                    .setHeader("Content-Range", "bytes 4000-${body.size - 1}/${body.size}")
+                    .setBody(okio.Buffer().write(body.copyOfRange(4_000, body.size)))
+            }
+        }
+        val d = VerifiedDownload(http, this)
+        val target = File(dir, "big")
+        d.start("pack", listOf(DownloadFile(target, listOf(url("/big")), { f ->
+            if (!f.readBytes().contentEquals(body)) throw IOException("resumed content mismatch")
+        })))
+        advanceUntilIdle()
+        assertEquals(DownloadPhase.Ready, d.progress("pack").value.phase)
+        assertTrue(target.readBytes().contentEquals(body))
+        assertFalse(File(dir, "big.part").exists())
+    }
+
+    /** 服务器不管 Range、回 200 全量:从头写,不接错半截。 */
+    @Test fun rangeIgnoredRestartsFromZero() = runTest {
+        File(dir, "big.part").writeBytes(ByteArray(100) { 9 })
+        server.enqueue(MockResponse().setBody("hello-resumed-world"))
+        val d = VerifiedDownload(http, this)
+        val target = File(dir, "big")
+        d.start("pack", listOf(DownloadFile(target, listOf(url("/big")), expect("hello-resumed-world"))))
+        advanceUntilIdle()
+        assertEquals(DownloadPhase.Ready, d.progress("pack").value.phase)
+        assertEquals("hello-resumed-world", target.readText())
+        assertEquals("bytes=100-", server.takeRequest().getHeader("Range"))
+    }
+
     private fun waitFor(timeoutMs: Long = 5_000, ok: () -> Boolean) {
         val end = System.currentTimeMillis() + timeoutMs
         while (!ok()) {

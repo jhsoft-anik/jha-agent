@@ -44,7 +44,8 @@ class ProxiedApkDownload(
         verify: (File) -> Unit = {},
     ) {
         require(sources.isNotEmpty()) { "no download source" }
-        cancel()
+        // 重开时留住上次的 .part,同一文件能续传;明确取消走 [cancel] 才删。
+        stopKeepingPart()
         target = file
         // 使用 Wi-Fi 自己的 DNS 和 socket，断开后连接失败，不会切到移动数据继续下载。
         val client = wifi?.let { network ->
@@ -74,6 +75,12 @@ class ProxiedApkDownload(
         // 连带掐断连接,不等读完这一块
         downloads.cancel(KEY)
         target?.let { File(it.path + PART).delete() }
+    }
+
+    /** 停掉在跑的任务但留住 .part(内部重开、失败重试时用,下一次 [start] 对同一文件续传)。 */
+    @Synchronized
+    fun stopKeepingPart() {
+        downloads.cancelKeepingPart(KEY)
     }
 
     companion object {
